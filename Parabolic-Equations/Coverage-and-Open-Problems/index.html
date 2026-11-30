@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><script>(function(){
+<html lang="en"><head><script>(function(){
   const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
   if (!(path.endsWith("/") || path.endsWith(".html"))) {
     window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
@@ -28,1270 +28,7 @@
         // Leave the default width in place when local storage is unavailable.
     }
 })();
-</script><base href="./../../"/><meta charset="utf-8"/><meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1"/><title>Coverage and Open Problems</title><link rel="stylesheet" href="book.css"/><link rel="stylesheet" href="verso-vars.css"/><script defer="defer" src="-verso-search/elasticlunr.min.js"></script><script defer="defer" src="-verso-search/fuzzysort.min.js"></script><script defer="defer" src="-verso-search/searchIndex.js"></script><script defer="defer" src="-verso-search/search-config.js"></script><script type="module" src="-verso-search/search-init.js"></script><link rel="stylesheet" href="-verso-search/search-box.css"/><link rel="stylesheet" href="-verso-search/search-page.css"/><link rel="stylesheet" href="-verso-search/search-highlight.css"/><link rel="stylesheet" href="-verso-search/domain-display.css"/><script src="-verso-search/search-highlight.js" defer="defer"></script><script src="toc-resize.js" defer="defer"></script><script src="-verso-data/katex/katex.js" defer="defer"></script><script src="-verso-data/katex/math.js" defer="defer"></script><script src="-verso-data/popper.min.js"></script><script src="-verso-data/tippy-bundle.umd.min.js"></script><link rel="stylesheet" href="-verso-data/tippy-border.css"/><link rel="stylesheet" href="-verso-data/katex/katex.css"/><style>
-/* Keep these light and dark values synchronized with Blueprint.lean;
-   these standalone fallbacks have zero specificity, so the site's own definitions always win. */
-:where(html) {
-  --leanpde-fig-surface: #fffdf8;
-  --leanpde-fig-ink: #292923;
-  --leanpde-fig-muted: #706b61;
-  --leanpde-fig-accent: #176b68;
-  --leanpde-fig-accent-2: #a4442d;
-  --leanpde-fig-band: rgba(23, 107, 104, 0.14);
-  --leanpde-fig-warn: #a3302a;
-}
-
-:where(html[data-theme="dark"]) {
-  --leanpde-fig-surface: #191d1c;
-  --leanpde-fig-ink: #e8e6dc;
-  --leanpde-fig-muted: #aaa99c;
-  --leanpde-fig-accent: #7cc5bd;
-  --leanpde-fig-accent-2: #eea07c;
-  --leanpde-fig-band: rgba(124, 197, 189, 0.2);
-  --leanpde-fig-warn: #e2796b;
-}
-
-.leanpde-fig {
-  margin: 1.5rem 0 1.9rem;
-  max-width: 46rem;
-}
-
-.leanpde-fig-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  font-family: inherit;
-  background: var(--leanpde-fig-surface);
-}
-
-.leanpde-fig-caption {
-  margin: 0.55rem 0 0;
-  font-size: 0.87rem;
-  line-height: 1.5;
-  color: var(--leanpde-fig-muted);
-}
-
-.leanpde-fig-caption strong {
-  color: var(--leanpde-fig-ink);
-  font-weight: 600;
-}
-
-.leanpde-fig-svg .lfs-ink { stroke: var(--leanpde-fig-ink); }
-.leanpde-fig-svg .lfs-muted { stroke: var(--leanpde-fig-muted); }
-.leanpde-fig-svg .lfs-accent { stroke: var(--leanpde-fig-accent); }
-.leanpde-fig-svg .lfs-accent2 { stroke: var(--leanpde-fig-accent-2); }
-.leanpde-fig-svg .lfs-band { stroke: var(--leanpde-fig-band); }
-.leanpde-fig-svg .lfs-warn { stroke: var(--leanpde-fig-warn); }
-.leanpde-fig-svg .lfs-surface { stroke: var(--leanpde-fig-surface); }
-
-.leanpde-fig-svg .lff-ink { fill: var(--leanpde-fig-ink); }
-.leanpde-fig-svg .lff-muted { fill: var(--leanpde-fig-muted); }
-.leanpde-fig-svg .lff-accent { fill: var(--leanpde-fig-accent); }
-.leanpde-fig-svg .lff-accent2 { fill: var(--leanpde-fig-accent-2); }
-.leanpde-fig-svg .lff-band { fill: var(--leanpde-fig-band); }
-.leanpde-fig-svg .lff-warn { fill: var(--leanpde-fig-warn); }
-.leanpde-fig-svg .lff-surface { fill: var(--leanpde-fig-surface); }
-
-/* HTML mathematics inside SVG uses the same roles as the drawn curves. */
-.leanpde-fig-svg .lf-math-label.lff-ink { color: var(--leanpde-fig-ink); }
-.leanpde-fig-svg .lf-math-label.lff-muted { color: var(--leanpde-fig-muted); }
-.leanpde-fig-svg .lf-math-label.lff-accent { color: var(--leanpde-fig-accent); }
-.leanpde-fig-svg .lf-math-label.lff-accent2 { color: var(--leanpde-fig-accent-2); }
-.leanpde-fig-svg .lf-math-label.lff-band { color: var(--leanpde-fig-band); }
-.leanpde-fig-svg .lf-math-label.lff-warn { color: var(--leanpde-fig-warn); }
-.leanpde-fig-svg .lf-math-label.lff-surface { color: var(--leanpde-fig-surface); }
-
-.leanpde-fig-svg .lf-math-label { overflow: visible; }
-.leanpde-fig-svg .lf-math {
-  width: max-content;
-  max-width: none;
-  white-space: nowrap;
-  line-height: 1.2;
-  transform: translate(var(--lf-math-anchor), -50%);
-}
-.leanpde-fig-svg .lf-math .katex {
-  font-size: 1em;
-  color: inherit;
-}
-.leanpde-fig-svg .lf-math-halo {
-  text-shadow: 0 0 2px var(--leanpde-fig-surface),
-               0 0 3px var(--leanpde-fig-surface);
-}
-.leanpde-fig-caption .katex { font-size: 1em; }
-
-/* A label that crosses a curve keeps the surface colour behind its glyphs. */
-.leanpde-fig-svg .lfh {
-  paint-order: stroke;
-  stroke: var(--leanpde-fig-surface);
-  stroke-width: 2.5px;
-  stroke-linejoin: round;
-}
-
-.leanpde-fig-pause {
-  margin-left: 0.4rem;
-  padding: 0 0.4rem;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--leanpde-fig-muted);
-  background: transparent;
-  border: 1px solid var(--leanpde-fig-muted);
-  border-radius: 3px;
-  cursor: pointer;
-}
-
-.leanpde-fig-pause:hover,
-.leanpde-fig-pause:focus {
-  color: var(--leanpde-fig-ink);
-  border-color: var(--leanpde-fig-ink);
-}
-
-/* Keep mobile labels near their drawn size, with a little enlargement: a
-   9-unit label in a 640-unit viewBox becomes 11.25px. The width follows the
-   viewBox within bounds, and the figure contains the horizontal scrolling. */
-@media screen and (max-width: 700px) {
-  .leanpde-fig {
-    overflow-x: auto;
-  }
-
-  /* Keep the caption and its animation control visible while the SVG pans. */
-  .leanpde-fig-caption {
-    position: sticky;
-    left: 0;
-  }
-
-  .leanpde-fig-svg {
-    width: clamp(34rem, calc(var(--leanpde-fig-viewbox-width) * 1.25), 60rem);
-    max-width: none;
-  }
-}
-</style><style>.bp_bibliography {
-  margin-top: 1rem;
-}
-
-.bp_bibliography_section {
-  border: 1px solid var(--bp-color-biblio-border);
-  border-radius: 0.6rem;
-  padding: 0.2rem 0.8rem 0.75rem;
-  margin-bottom: 0.8rem;
-  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
-}
-
-.bp_bibliography_section > summary {
-  cursor: pointer;
-  font-weight: 700;
-  padding: 0.6rem 0;
-}
-
-.bp_bibliography_list {
-  margin: 0.25rem 0 0.15rem;
-  padding-left: 1.2rem;
-}
-
-.bp_bibliography_empty {
-  color: var(--bp-color-text-faint);
-  font-style: italic;
-}
-
-.bp_bibliography_uses {
-  margin-top: 0.3rem;
-  border: 1px solid var(--bp-color-biblio-border-soft);
-  border-radius: var(--bp-radius-md);
-  padding: 0.2rem 0.5rem 0.4rem;
-  background: var(--bp-color-biblio-surface-soft);
-}
-
-.bp_bibliography_uses > summary {
-  cursor: pointer;
-  font-size: 0.88rem;
-  color: var(--bp-color-biblio-link);
-}
-
-.bp_bibliography_uses_list {
-  margin: 0.2rem 0 0;
-  padding-left: 1.2rem;
-}
-
-.bp_bibliography_use_item {
-  margin-top: 0.18rem;
-}
-
-.bp_bibliography_use_line {
-  color: inherit;
-}
-
-.bp_bibliography_use_inline_meta {
-  color: inherit;
-  font-style: normal;
-}
-
-html[data-bp-style="modern"] .bp_bibliography_section {
-  border-color: var(--bp-color-biblio-border);
-  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
-}
-
-html[data-bp-style="modern"] .bp_bibliography_uses {
-  border-color: var(--bp-color-biblio-border-soft);
-  background: var(--bp-color-biblio-surface-soft);
-}
-
-html[data-bp-style="bold"] .bp_bibliography_section {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: 0.9rem;
-  box-shadow: var(--bp-shadow-bold);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.18), transparent 40%),
-    var(--bp-color-surface);
-}
-
-html[data-bp-style="bold"] .bp_bibliography_uses {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: var(--bp-radius-2xl);
-  background: var(--bp-color-surface);
-}
-</style><style>
-:root {
-  --bp-color-surface: #ffffff;
-  --bp-color-surface-muted: #f8fafc;
-  --bp-color-surface-subtle: #f9fafb;
-  --bp-color-surface-modern: #f8fbff;
-  --bp-color-surface-warn: #fff7ed;
-  --bp-color-surface-warn-soft: #ffedd5;
-  --bp-color-surface-note: #fffbeb;
-  --bp-color-border: #cbd5e1;
-  --bp-color-border-soft: #e2e8f0;
-  --bp-color-border-muted: #d1d5db;
-  --bp-color-border-panel: #dbe4ee;
-  --bp-color-border-strong: #94a3b8;
-  --bp-color-text-strong: #0f172a;
-  --bp-color-text: #111827;
-  --bp-color-text-muted: #334155;
-  --bp-color-text-subtle: #475569;
-  --bp-color-text-faint: #64748b;
-  --bp-color-accent-success: #16a34a;
-  --bp-color-accent-warning: #ca8a04;
-  --bp-color-accent-danger: #dc2626;
-  --bp-color-accent-info: #7c3aed;
-  --bp-color-status-success-text: #166534;
-  --bp-color-status-warning-text: #a16207;
-  --bp-color-status-warning-strong: #9a3412;
-  --bp-color-status-warning-border: #fdba74;
-  --bp-color-status-warning-border-soft: #fed7aa;
-  --bp-color-status-error-text: #b91c1c;
-  --bp-color-status-error-strong: #991b1b;
-  --bp-color-status-error-border-soft: #fecaca;
-  --bp-color-status-note-border: #fcd34d;
-  --bp-color-status-note-text: #92400e;
-  --bp-color-focus-border: #93c5fd;
-  --bp-color-focus-surface: #eff6ff;
-  --bp-color-focus-ring: rgba(59, 130, 246, 0.12);
-  --bp-color-selection: rgba(59, 130, 246, 0.18);
-  --bp-color-selection-ring: rgba(59, 130, 246, 0.22);
-  --bp-color-selection-surface-strong: rgba(59, 130, 246, 0.28);
-  --bp-color-selection-surface-soft: rgba(59, 130, 246, 0.14);
-  --bp-color-selection-surface-faint: rgba(59, 130, 246, 0.1);
-  --bp-color-selection-shadow-strong: rgba(59, 130, 246, 0.3);
-  --bp-color-selection-shadow-soft: rgba(59, 130, 246, 0.24);
-  --bp-color-selection-shadow-faint: rgba(59, 130, 246, 0.16);
-  --bp-color-target-ring: rgba(37, 99, 235, 0.22);
-  --bp-color-target-surface: rgba(37, 99, 235, 0.14);
-  --bp-color-target-ring-strong: rgba(37, 99, 235, 0.28);
-  --bp-color-modern-border: #d6deea;
-  --bp-color-modern-surface-alt: #f5f9ff;
-  --bp-color-modern-caption: #e0ecff;
-  --bp-color-bold-surface-glow-1: rgba(251, 191, 36, 0.2);
-  --bp-color-bold-surface-glow-2: rgba(16, 185, 129, 0.2);
-  --bp-color-bold-link: #7c2d12;
-  --bp-color-bold-label: #f59e0b;
-  --bp-color-biblio-border: #d6ccff;
-  --bp-color-biblio-surface: #faf7ff;
-  --bp-color-biblio-border-soft: #e9ddff;
-  --bp-color-biblio-surface-soft: #fdfbff;
-  --bp-color-biblio-link: #4c1d95;
-  --bp-radius-sm: 0.35rem;
-  --bp-radius-md: 0.45rem;
-  --bp-radius-lg: 0.5rem;
-  --bp-radius-xl: 0.55rem;
-  --bp-radius-2xl: 0.7rem;
-  --bp-radius-3xl: 0.85rem;
-  --bp-radius-pill: 999px;
-  --bp-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.1);
-  --bp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.16);
-  --bp-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
-  --bp-shadow-modern: 0 6px 18px rgba(15, 23, 42, 0.08);
-  --bp-shadow-bold: 0 7px 0 var(--bp-color-text-strong);
-  --bp-shadow-bold-lg: 0 9px 0 var(--bp-color-text-strong);
-}
-</style><style>
-
-.hl.lean {
-  white-space: pre;
-  font-weight: normal;
-  font-style: normal;
-  font-size: inherit;
-}
-
-.hl.lean .keyword {
-  color: var(--verso-code-keyword-color,);
-  font-weight: var(--verso-code-keyword-weight, bold);
-  font-style: var(--verso-code-keyword-style, normal);
-  font-family: var(--verso-code-keyword-font-family,);
-}
-
-.hl.lean .const {
-  color: var(--verso-code-const-color,);
-  font-weight: var(--verso-code-const-weight, normal);
-  font-style: var(--verso-code-const-style, normal);
-  font-family: var(--verso-code-const-font-family,);
-}
-
-.hl.lean .var {
-  color: var(--verso-code-var-color,);
-  font-weight: var(--verso-code-var-weight, normal);
-  font-style: var(--verso-code-var-style, italic);
-  font-family: var(--verso-code-var-font-family,);
-
-  position: relative;
-}
-
-.hl.lean .literal, .hl.lean .unknown {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
-   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
-.hl.lean .anon-ctor,
-.hl.lean .number,
-.hl.lean .char,
-.hl.lean .comment,
-.hl.lean .punctuation,
-.hl.lean .delim,
-.hl.lean .wildcard {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-.hover-container {
-  width: 0;
-  height: 0;
-  position: relative;
-  display: inline;
-}
-
-.hl.lean a {
-  color: inherit;
-  text-decoration: currentcolor underline dotted;
-}
-
-.hl.lean a:hover {
-  text-decoration: currentcolor underline solid;
-}
-
-/* Links inside tooltips show their underline only when hovered. */
-.tippy-box .hl.lean a {
-  text-decoration: none;
-}
-
-.hl.lean .hover-info {
-  white-space: normal;
-}
-
-.hl.lean .token .hover-info {
-  display: none;
-  position: absolute;
-  color: var(--verso-tooltip-color, black);
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 300;
-}
-
-.hl.lean .hover-info.messages {
-  max-height: 10rem;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  padding: 0 0.5rem 0 0;
-  display: block;
-}
-
-.hl.lean .hover-info code {
-  white-space: pre-wrap;
-  background: none;
-}
-
-.hl.lean .hover-info code:not(.verso-message) {
-  color: var(--verso-tooltip-color, black);
-}
-
-.hl.lean .hover-info.messages > code {
-  padding: 0.5rem;
-  display: block;
-  width: fit-content;
-}
-
-.hl.lean .hover-info.messages > code:only-child {
-  margin: 0;
-}
-
-.hl.lean .hover-info.messages > code {
-  margin: 0.1rem;
-}
-
-.hl.lean .hover-info.messages > code:not(:first-child) {
-  margin-top: 0rem;
-}
-
-.hl.lean {
-}
-
-.hl.lean.block {
-  display: block;
-}
-
-.hl.lean.inline {
-  display: inline;
-  white-space: pre-wrap;
-}
-
-.hl.lean * {
-}
-
-.hl.lean .token {
-  transition: all 0.25s; /* Slight fade for highlights */
-}
-
-@media (hover: hover) {
-  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
-     region's proof state is the tooltip that appears there, and its label is what
-     highlights. `:where` keeps the exclusion out of the specificity computation. */
-  .hl.lean .token.binding-hl,
-  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-    border-radius: 2px;
-    transition: none;
-  }
-
-  /* Within a hovered message span, token hover backgrounds are removed so the span's own
-     hover background shows across the whole span. The exception is a hovered documented
-     token, which keeps its background because its tooltip is the one shown. */
-  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
-  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
-  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
-  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
-    background-color: transparent;
-  }
-}
-
-
-.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
-  text-decoration-style: wavy;
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  text-decoration-skip-ink: none;
-}
-
-/*
-The underline color comes from the nearest enclosing message span: each severity's span rule
-sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
-another severity keeps its own indicator color.
-*/
-.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
-  text-decoration-color: var(--verso--region-indicator-color);
-}
-
-.hl.lean .has-info .hover-info {
-  display: none;
-  position: absolute;
-  transform: translate(0.25rem, 0.3rem);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 400;
-  text-align: left;
-}
-
-.hl.lean .has-info.error {
-  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
-  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
-  color: var(--verso-code-error-color, currentcolor);
-  background-color: var(--verso-code-error-bg-color, transparent);
-}
-
-/*
-The hover highlight follows the tooltip: a message span highlights only when its own tooltip
-is the one that appears. When a hovered nested message span, a hovered documented token, or
-a hovered collapsed tactic label shows its own tooltip instead, the message span does not
-highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
-it shows the region's proof state; `:where` keeps that exclusion out of the specificity
-computation.
-
-The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
-which each severity's span rule sets. This keeps the hover conditions in this one rule, and
-because the properties inherit, a region nested inside one of another severity keeps its own
-hover colors.
-*/
-@media (hover: hover) {
-  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    color: var(--verso--region-hover-color, currentcolor);
-    background-color: var(--verso--region-hover-bg-color, transparent);
-  }
-}
-
-.hl.lean .hover-info.messages > code.error {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-
-/*
-A tooltip that shows only messages of the box's own severity leaves severity styling to the
-box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
-combines messages with other content (such as documentation), each message keeps its
-severity accent to distinguish them.
-*/
-.tippy-box .hl.lean.mixed > .hover-info.messages {
-  margin-bottom: 0.5rem;
-}
-
-.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
-  background: none;
-  border: none;
-}
-
-.error .verso-message, .error .verso-message .token, .error .verso-message label {
-  color: var(--verso-message-error-color, #cc0000);
-}
-
-.error .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-error-color, #cc0000) !important;
-}
-
-.hl.lean .has-info.warning {
-  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
-  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
-  color: var(--verso-code-warning-color, currentcolor);
-  background-color: var(--verso-code-warning-bg-color, transparent);
-}
-
-.hl.lean .hover-info.messages > code.warning {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-
-.lean-output {
-  border-left: 0.2em solid transparent;
-  padding: 0 0 0 0.5em;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.lean-output.error {
-  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
-}
-
-.lean-output.information {
-  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
-}
-
-.lean-output.warning {
-  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
-}
-
-.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
-  background: none;
-  border: none;
-}
-
-.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, currentcolor);
-}
-
-.warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, currentcolor) !important;
-}
-
-
-.hl.lean .has-info.information {
-  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
-  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
-  color: var(--verso-code-info-color, currentcolor);
-  background-color: var(--verso-code-info-bg-color, transparent);
-}
-
-
-.hl.lean .hover-info.messages > code.information {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-
-.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
-  background: none;
-  border: none;
-}
-
-.information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, currentcolor);
-}
-
-.information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, currentcolor) !important;
-}
-
-.hl.lean div.docstring {
-  font-family: var(--verso-text-font-family, sans-serif);
-  white-space: normal;
-  max-width: calc(min(40rem, 90vw));
-  width: max-content;
-}
-
-.hl.lean div.docstring > :last-child {
-  margin-bottom: 0;
-}
-
-.hl.lean div.docstring > :first-child {
-  margin-top: 0;
-}
-
-.hl.lean .hover-info .sep {
-  display: block;
-  width: auto;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0;
-  height: 1px;
-  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
-}
-
-.hl.lean code {
-  font-family: var(--verso-code-font-family);
-}
-
-.hl.lean .tactic-state {
-  display: none;
-  position: relative;
-  width: fit-content;
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-  border-radius: 0.1rem;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  color: var(--verso-tactic-state-color, black);
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-.hl.lean.popup .tactic-state {
-  position: static;
-  display: block;
-  width: auto;
-  border: none;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-
-.hl.lean .tactic {
-  position: relative;
-  display: inline;
-  vertical-align: top;
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-.hl.lean .tactic:has(> .tactic-toggle:checked) {
-  display: inline-grid;
-  grid-template-columns: 1fr;
-}
-
-.hl.lean .tactic-toggle:checked ~ .tactic-state {
-  display: inline-block;
-  vertical-align: top;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.hl.lean .tactic > label {
-  position: relative;
-  grid-row: 1;
-  display: inline;
-}
-
-@media (hover: hover) {
-  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
-     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
-     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
-     tooltip for everything else in its label, so the label keeps its highlight while any of that
-     content is hovered. */
-  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-  }
-}
-
-.hl.lean .tactic-toggle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .tactic > label::after {
-  content: "";
-  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
-  /* These need to be em, not rem, to scale with the font */
-  border-radius: 1em;
-  height: 0.25em;
-  vertical-align: middle;
-  width: 0.6em;
-  margin-left: 0.1em;
-  margin-right: 0.1em;
-  display: inline-block;
-  transition: all 0.5s;
-}
-
-/*
-@media (hover: hover) {
-  .hl.lean .tactic > label:hover::after {
-    border: 1px solid #aaaaaa;
-    background-color: #aaaaaa;
-    transition: all 0.5s;
-  }
-}
-*/
-
-.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
-  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
-  background-color: var(--verso-tactic-toggle-checked-color, #999999);
-  transition: all 0.5s;
-}
-
-.hl.lean .tactic-state .goal + .goal {
-  margin-top: 1.5em;
-}
-
-/*
-Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
-*/
-
-.hl.lean details {
-  display: block !important;
-  margin: 0;
-}
-
-.hl.lean details summary {
-  display: list-item !important;
-  margin: 0;
-}
-
-.hl.lean details summary:focus {
-  outline: none;
-  outline-offset: none;
-  color: inherit;
-}
-
-.hl.lean ul > li {
-  margin-bottom: 0;
-}
-
-.hl.lean details summary::marker {
-  display: inline !important;
-}
-
-.hl.lean details > summary:first-of-type {
-  list-style-type: disclosure-closed;
-  list-style-position: inside;
-}
-
-.hl.lean details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-
-.hl.lean details summary::before, .hl.lean details summary::after {
-  content: "" !important;
-  background: none;
-  display: none;
-}
-
-.hl.lean .tactic-state summary {
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: -0.5em;
-}
-
-.hl.lean .tactic-state details {
-  /* These need to be em, not rem, to scale with the font */
-  padding-left: 0.5em;
-}
-
-.hl.lean .case-label {
-  display: block;
-  position: relative;
-}
-
-.hl.lean .case-label input[type="checkbox"] {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"])::before {
-  display: inline-block;
-  background-color: currentcolor;
-  content: ' ';
-  transition: ease 0.2s;
-  margin-right: 0.7em;
-  clip-path: polygon(100% 0, 0 0, 50% 100%);
-  width: 0.6em;
-  height: 0.6em;
-  vertical-align: middle;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
-  transform: rotate(-90deg);
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]) {
-
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:checked) {
-
-}
-
-
-.hl.lean .labeled-case > :not(:first-child) {
-  max-height: 0px;
-  display: block;
-  overflow: hidden;
-  transition: max-height 0.1s ease-in;
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: 0.5em;
-  margin-top: 0.1em;
-}
-
-.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
-  max-height: 100%;
-}
-
-
-.hl.lean .goal-name::before {
-  font-style: normal;
-  content: "case ";
-}
-
-.hl.lean .goal-name {
-  font-style: italic;
-  font-family: var(--verso-code-font-family);
-  color: inherit;
-}
-
-.hl.lean .hypotheses {
-  display: table;
-}
-
-.hl.lean .hypothesis {
-  display: table-row;
-}
-
-.hl.lean .hypothesis > * {
-  display: table-cell;
-}
-
-
-.hl.lean .hypotheses .colon {
-  text-align: center;
-  /* This needs to be em, not rem, to scale with the font */
-  min-width: 1em;
-}
-
-.hl.lean .hypotheses .name {
-  text-align: right;
-}
-
-.hl.lean .hypotheses .name,
-.hl.lean .hypotheses .type,
-.hl.lean .conclusion .type {
-  font-family: var(--verso-code-font-family);
-}
-
-.tippy-box {
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/*
-Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
-placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
-and its border extension paints the outline triangle with the box's border color. Setting
-`color` on the arrow therefore matches it to the tooltip background for every placement.
-*/
-.tippy-box[data-theme~='lean'] {
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-}
-.tippy-box[data-theme~='lean'] > .tippy-arrow {
-  color: var(--verso-tooltip-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
-  bottom: -11px;
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
-  top: -11px;
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
-  border-width: 11px 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
-  right: -11px;
-  border-width: 11px 0 11px 11px;
-}
-
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
-  border-width: 11px 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
-  left: -11px;
-  border-width: 11px 11px 11px 0;
-}
-
-
-
-.tippy-box[data-theme~='warning'] {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-warning-color, black);
-  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-.tippy-box[data-theme~='warning'] > .tippy-arrow {
-  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='error'] {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-error-color, black);
-  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-.tippy-box[data-theme~='error'] > .tippy-arrow {
-  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='info'] {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-info-color, black);
-  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-.tippy-box[data-theme~='info'] > .tippy-arrow {
-  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='tactic'] {
-  background-color: var(--verso-tactic-state-bg-color, white);
-  color: var(--verso-tactic-state-color, black);
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-}
-.tippy-box[data-theme~='tactic'] > .tippy-arrow {
-  color: var(--verso-tactic-state-bg-color, white);
-}
-
-.extra-doc-links {
-  list-style-type: none;
-  margin-left: 0;
-  padding: 0;
-}
-
-.extra-doc-links > li {
-  display: inline-block;
-}
-
-.extra-doc-links > li:not(:last-child)::after {
-  content: '|';
-  display: inline-block;
-  margin: 0 0.25em;
-}
-
-.verso-message .trace {
-  display: block;
-}
-
-.verso-message .trace > summary::marker {
-  color: var(--verso-text-color, black);
-}
-
-.verso-message .trace-children {
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .trace-children > li {
-  list-style-type: none;
-  margin-left: 1.5em;
-}
-
-.verso-message .trace-children > li:not(:has(.trace)) {
-  margin-left: 0;
-}
-
-.verso-message .trace-class {
-  color: color-mix(in srgb, currentColor 70%, transparent);
-  font-weight: bold;
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .text {
-  white-space: pre-wrap;
-}
-
-</style><style>
-.bp_build_metadata {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem 0.75rem;
-  margin: 0.45rem 0 1.1rem;
-  color: var(--bp-color-text-muted, #475569);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-
-.bp_build_metadata_item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.28rem;
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-.bp_build_metadata_label {
-  color: var(--bp-color-text-subtle, #475569);
-  font-weight: 600;
-}
-
-.bp_build_metadata_link {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 0.12em;
-}
-
-.bp_build_metadata_link:hover {
-  text-decoration-style: solid;
-}
-
-.bp_build_metadata_commit {
-  padding: 0.02rem 0.22rem;
-  border: 1px solid var(--bp-color-border-soft, #e2e8f0);
-  border-radius: 0.25rem;
-  background: var(--bp-color-surface-muted, #f8fafc);
-  color: var(--bp-color-text-strong, #0f172a);
-  font-size: 0.86em;
-}
-
-.bp_build_metadata_commit_link {
-  text-decoration: none;
-}
-
-.bp_build_metadata_commit_link:hover .bp_build_metadata_commit {
-  border-color: var(--bp-color-link, #2563eb);
-}
-
-.bp_build_metadata_subject {
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-  .bp_build_metadata {
-    justify-content: flex-start;
-  }
-}
-</style><style>
-#bp-style-switcher {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem 0.6rem;
-  flex-wrap: wrap;
-  background: var(--bp-color-surface);
-  border: 1px solid var(--bp-color-border);
-  border-radius: var(--bp-radius-md);
-  box-shadow: var(--bp-shadow-sm);
-  padding: 0.4rem 0.55rem;
-  font-size: 0.82rem;
-}
-
-#bp-style-switcher .bp-style-switcher-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-#bp-style-switcher label {
-  font-weight: 600;
-}
-
-#bp-style-switcher select {
-  border: 1px solid var(--bp-color-border);
-  border-radius: 0.3rem;
-  background: var(--bp-color-surface);
-  font-size: 0.82rem;
-  padding: 0.1rem 0.25rem;
-}
-
-html[data-bp-style="blueprint"] .bp_wrapper {
-  border: 1px solid var(--bp-color-border);
-  border-radius: var(--bp-radius-sm);
-  padding: 0.45rem 0.6rem 0.55rem;
-  background: var(--bp-color-surface);
-}
-
-html[data-bp-style="blueprint"] .bp_heading {
-  border-bottom: 1px solid var(--bp-color-border-soft);
-  padding-bottom: 0.35rem;
-}
-
-html[data-bp-style="blueprint"] .bp_content {
-  margin-top: 0.35rem;
-  padding-left: 0.45rem;
-}
-
-html[data-bp-style="blueprint"] .bp_kind_theorem_content,
-html[data-bp-style="blueprint"] .bp_kind_proposition_content,
-html[data-bp-style="blueprint"] .bp_kind_lemma_content,
-html[data-bp-style="blueprint"] .bp_kind_corollary_content,
-html[data-bp-style="blueprint"] .bp_kind_proof_content,
-html[data-bp-style="blueprint"] div.theorem_thmcontent,
-html[data-bp-style="blueprint"] div.proposition_thmcontent,
-html[data-bp-style="blueprint"] div.lemma_thmcontent,
-html[data-bp-style="blueprint"] div.corollary_thmcontent,
-html[data-bp-style="blueprint"] div.proof_content {
-  border-left-color: var(--bp-color-text-muted);
-}
-
-html[data-bp-style="modern"] .bp_wrapper {
-  border: 1px solid var(--bp-color-modern-border);
-  border-radius: var(--bp-radius-2xl);
-  padding: 0.6rem 0.7rem 0.68rem;
-  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-surface-modern));
-  box-shadow: var(--bp-shadow-modern);
-}
-
-html[data-bp-style="modern"] .bp_heading {
-  border-bottom: 1px solid var(--bp-color-border-soft);
-  padding-bottom: 0.4rem;
-}
-
-html[data-bp-style="modern"] .bp_caption {
-  background: var(--bp-color-modern-caption);
-  border-radius: var(--bp-radius-pill);
-  padding: 0.08rem 0.5rem;
-}
-
-html[data-bp-style="modern"] .bp_content {
-  margin-top: 0.45rem;
-  padding-left: 0.5rem;
-}
-
-html[data-bp-style="modern"] .bp_kind_theorem_content,
-html[data-bp-style="modern"] .bp_kind_proposition_content,
-html[data-bp-style="modern"] .bp_kind_lemma_content,
-html[data-bp-style="modern"] .bp_kind_corollary_content,
-html[data-bp-style="modern"] .bp_kind_proof_content,
-html[data-bp-style="modern"] .bp_wrapper div.theorem_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.proposition_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.lemma_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.corollary_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.proof_content {
-  border-left-color: var(--bp-color-text-faint);
-}
-
-html[data-bp-style="bold"] .bp_wrapper {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: var(--bp-radius-3xl);
-  padding: 0.6rem 0.75rem 0.75rem;
-  background:
-    radial-gradient(circle at 100% 0%, var(--bp-color-bold-surface-glow-1), transparent 36%),
-    radial-gradient(circle at 0% 100%, var(--bp-color-bold-surface-glow-2), transparent 32%),
-    var(--bp-color-surface);
-  box-shadow: var(--bp-shadow-bold-lg);
-}
-
-html[data-bp-style="bold"] .bp_heading {
-  border-bottom: 2px solid var(--bp-color-text-strong);
-  padding-bottom: 0.45rem;
-  letter-spacing: 0.01em;
-}
-
-html[data-bp-style="bold"] .bp_caption {
-  background: var(--bp-color-text-strong);
-  color: var(--bp-color-surface-muted);
-  border-radius: 0.25rem;
-  padding: 0.08rem 0.45rem;
-  text-transform: uppercase;
-}
-
-html[data-bp-style="bold"] .bp_label {
-  background: var(--bp-color-bold-label);
-  color: var(--bp-color-text);
-  border-radius: var(--bp-radius-pill);
-  padding: 0.06rem 0.42rem;
-}
-
-html[data-bp-style="bold"] .bp_code_link {
-  color: var(--bp-color-bold-link);
-  font-weight: 700;
-}
-
-html[data-bp-style="bold"] .bp_code_hover {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: var(--bp-radius-xl);
-  box-shadow: var(--bp-shadow-bold);
-}
-
-html[data-bp-style="bold"] .bp_content {
-  margin-top: 0.5rem;
-  padding-left: 0.6rem;
-}
-
-html[data-bp-style="bold"] .bp_kind_theorem_content,
-html[data-bp-style="bold"] .bp_kind_proposition_content,
-html[data-bp-style="bold"] .bp_kind_lemma_content,
-html[data-bp-style="bold"] .bp_kind_corollary_content,
-html[data-bp-style="bold"] .bp_kind_proof_content,
-html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.proposition_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.lemma_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.corollary_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.proof_content {
-  border-left: 0.2rem solid var(--bp-color-text-strong);
-}
-</style><style>
+</script><base href="./../../"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coverage and Open Problems · Parabolic Equations</title><link rel="stylesheet" href="book.css"/><link rel="stylesheet" href="verso-vars.css"/><script defer="defer" src="-verso-search/fuzzysort.min.js"></script><script defer="defer" src="-verso-search/search-config.js"></script><script type="module" src="-verso-search/search-init.js"></script><link rel="stylesheet" href="-verso-search/search-box.css"/><link rel="stylesheet" href="-verso-search/search-page.css"/><link rel="stylesheet" href="-verso-search/search-highlight.css"/><link rel="stylesheet" href="-verso-search/domain-display.css"/><script src="-verso-search/search-highlight.js" defer="defer"></script><script src="toc-resize.js" defer="defer"></script><script src="-verso-data/katex/katex.js" defer="defer"></script><script src="-verso-data/katex/math.js" defer="defer"></script><script src="-verso-data/popper.min.js"></script><script src="-verso-data/tippy-bundle.umd.min.js"></script><link rel="stylesheet" href="-verso-data/tippy-border.css"/><link rel="stylesheet" href="-verso-data/katex/katex.css"/><style>
 /* Typography. */
 html:root {
   --verso-text-font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "STIX Two Text", Georgia, "Times New Roman", "DejaVu Serif", serif;
@@ -3300,6 +2037,1269 @@ html {
 }
 @media (max-width: 700px) {
   #highlight-controls { min-width: 0; }
+}
+</style><style>
+/* Keep these light and dark values synchronized with Blueprint.lean;
+   these standalone fallbacks have zero specificity, so the site's own definitions always win. */
+:where(html) {
+  --leanpde-fig-surface: #fffdf8;
+  --leanpde-fig-ink: #292923;
+  --leanpde-fig-muted: #706b61;
+  --leanpde-fig-accent: #176b68;
+  --leanpde-fig-accent-2: #a4442d;
+  --leanpde-fig-band: rgba(23, 107, 104, 0.14);
+  --leanpde-fig-warn: #a3302a;
+}
+
+:where(html[data-theme="dark"]) {
+  --leanpde-fig-surface: #191d1c;
+  --leanpde-fig-ink: #e8e6dc;
+  --leanpde-fig-muted: #aaa99c;
+  --leanpde-fig-accent: #7cc5bd;
+  --leanpde-fig-accent-2: #eea07c;
+  --leanpde-fig-band: rgba(124, 197, 189, 0.2);
+  --leanpde-fig-warn: #e2796b;
+}
+
+.leanpde-fig {
+  margin: 1.5rem 0 1.9rem;
+  max-width: 46rem;
+}
+
+.leanpde-fig-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+  background: var(--leanpde-fig-surface);
+}
+
+.leanpde-fig-caption {
+  margin: 0.55rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--leanpde-fig-muted);
+}
+
+.leanpde-fig-caption strong {
+  color: var(--leanpde-fig-ink);
+  font-weight: 600;
+}
+
+.leanpde-fig-svg .lfs-ink { stroke: var(--leanpde-fig-ink); }
+.leanpde-fig-svg .lfs-muted { stroke: var(--leanpde-fig-muted); }
+.leanpde-fig-svg .lfs-accent { stroke: var(--leanpde-fig-accent); }
+.leanpde-fig-svg .lfs-accent2 { stroke: var(--leanpde-fig-accent-2); }
+.leanpde-fig-svg .lfs-band { stroke: var(--leanpde-fig-band); }
+.leanpde-fig-svg .lfs-warn { stroke: var(--leanpde-fig-warn); }
+.leanpde-fig-svg .lfs-surface { stroke: var(--leanpde-fig-surface); }
+
+.leanpde-fig-svg .lff-ink { fill: var(--leanpde-fig-ink); }
+.leanpde-fig-svg .lff-muted { fill: var(--leanpde-fig-muted); }
+.leanpde-fig-svg .lff-accent { fill: var(--leanpde-fig-accent); }
+.leanpde-fig-svg .lff-accent2 { fill: var(--leanpde-fig-accent-2); }
+.leanpde-fig-svg .lff-band { fill: var(--leanpde-fig-band); }
+.leanpde-fig-svg .lff-warn { fill: var(--leanpde-fig-warn); }
+.leanpde-fig-svg .lff-surface { fill: var(--leanpde-fig-surface); }
+
+/* HTML mathematics inside SVG uses the same roles as the drawn curves. */
+.leanpde-fig-svg .lf-math-label.lff-ink { color: var(--leanpde-fig-ink); }
+.leanpde-fig-svg .lf-math-label.lff-muted { color: var(--leanpde-fig-muted); }
+.leanpde-fig-svg .lf-math-label.lff-accent { color: var(--leanpde-fig-accent); }
+.leanpde-fig-svg .lf-math-label.lff-accent2 { color: var(--leanpde-fig-accent-2); }
+.leanpde-fig-svg .lf-math-label.lff-band { color: var(--leanpde-fig-band); }
+.leanpde-fig-svg .lf-math-label.lff-warn { color: var(--leanpde-fig-warn); }
+.leanpde-fig-svg .lf-math-label.lff-surface { color: var(--leanpde-fig-surface); }
+
+.leanpde-fig-svg .lf-math-label { overflow: visible; }
+.leanpde-fig-svg .lf-math {
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  line-height: 1.2;
+  transform: translate(var(--lf-math-anchor), -50%);
+}
+.leanpde-fig-svg .lf-math .katex {
+  font-size: 1em;
+  color: inherit;
+}
+.leanpde-fig-svg .lf-math-halo {
+  text-shadow: 0 0 2px var(--leanpde-fig-surface),
+               0 0 3px var(--leanpde-fig-surface);
+}
+.leanpde-fig-caption .katex { font-size: 1em; }
+
+/* A label that crosses a curve keeps the surface colour behind its glyphs. */
+.leanpde-fig-svg .lfh {
+  paint-order: stroke;
+  stroke: var(--leanpde-fig-surface);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+
+.leanpde-fig-pause {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--leanpde-fig-muted);
+  background: transparent;
+  border: 1px solid var(--leanpde-fig-muted);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.leanpde-fig-pause:hover,
+.leanpde-fig-pause:focus {
+  color: var(--leanpde-fig-ink);
+  border-color: var(--leanpde-fig-ink);
+}
+
+/* Keep mobile labels near their drawn size, with a little enlargement: a
+   9-unit label in a 640-unit viewBox becomes 11.25px. The width follows the
+   viewBox within bounds, and the figure contains the horizontal scrolling. */
+@media screen and (max-width: 700px) {
+  .leanpde-fig {
+    overflow-x: auto;
+  }
+
+  /* Keep the caption and its animation control visible while the SVG pans. */
+  .leanpde-fig-caption {
+    position: sticky;
+    left: 0;
+  }
+
+  .leanpde-fig-svg {
+    width: clamp(34rem, calc(var(--leanpde-fig-viewbox-width) * 1.25), 60rem);
+    max-width: none;
+  }
+}
+</style><style>.bp_bibliography {
+  margin-top: 1rem;
+}
+
+.bp_bibliography_section {
+  border: 1px solid var(--bp-color-biblio-border);
+  border-radius: 0.6rem;
+  padding: 0.2rem 0.8rem 0.75rem;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
+}
+
+.bp_bibliography_section > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.6rem 0;
+}
+
+.bp_bibliography_list {
+  margin: 0.25rem 0 0.15rem;
+  padding-left: 1.2rem;
+}
+
+.bp_bibliography_empty {
+  color: var(--bp-color-text-faint);
+  font-style: italic;
+}
+
+.bp_bibliography_uses {
+  margin-top: 0.3rem;
+  border: 1px solid var(--bp-color-biblio-border-soft);
+  border-radius: var(--bp-radius-md);
+  padding: 0.2rem 0.5rem 0.4rem;
+  background: var(--bp-color-biblio-surface-soft);
+}
+
+.bp_bibliography_uses > summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--bp-color-biblio-link);
+}
+
+.bp_bibliography_uses_list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.bp_bibliography_use_item {
+  margin-top: 0.18rem;
+}
+
+.bp_bibliography_use_line {
+  color: inherit;
+}
+
+.bp_bibliography_use_inline_meta {
+  color: inherit;
+  font-style: normal;
+}
+
+html[data-bp-style="modern"] .bp_bibliography_section {
+  border-color: var(--bp-color-biblio-border);
+  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
+}
+
+html[data-bp-style="modern"] .bp_bibliography_uses {
+  border-color: var(--bp-color-biblio-border-soft);
+  background: var(--bp-color-biblio-surface-soft);
+}
+
+html[data-bp-style="bold"] .bp_bibliography_section {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: 0.9rem;
+  box-shadow: var(--bp-shadow-bold);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.18), transparent 40%),
+    var(--bp-color-surface);
+}
+
+html[data-bp-style="bold"] .bp_bibliography_uses {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: var(--bp-radius-2xl);
+  background: var(--bp-color-surface);
+}
+</style><style>
+:root {
+  --bp-color-surface: #ffffff;
+  --bp-color-surface-muted: #f8fafc;
+  --bp-color-surface-subtle: #f9fafb;
+  --bp-color-surface-modern: #f8fbff;
+  --bp-color-surface-warn: #fff7ed;
+  --bp-color-surface-warn-soft: #ffedd5;
+  --bp-color-surface-note: #fffbeb;
+  --bp-color-border: #cbd5e1;
+  --bp-color-border-soft: #e2e8f0;
+  --bp-color-border-muted: #d1d5db;
+  --bp-color-border-panel: #dbe4ee;
+  --bp-color-border-strong: #94a3b8;
+  --bp-color-text-strong: #0f172a;
+  --bp-color-text: #111827;
+  --bp-color-text-muted: #334155;
+  --bp-color-text-subtle: #475569;
+  --bp-color-text-faint: #64748b;
+  --bp-color-accent-success: #16a34a;
+  --bp-color-accent-warning: #ca8a04;
+  --bp-color-accent-danger: #dc2626;
+  --bp-color-accent-info: #7c3aed;
+  --bp-color-status-success-text: #166534;
+  --bp-color-status-warning-text: #a16207;
+  --bp-color-status-warning-strong: #9a3412;
+  --bp-color-status-warning-border: #fdba74;
+  --bp-color-status-warning-border-soft: #fed7aa;
+  --bp-color-status-error-text: #b91c1c;
+  --bp-color-status-error-strong: #991b1b;
+  --bp-color-status-error-border-soft: #fecaca;
+  --bp-color-status-note-border: #fcd34d;
+  --bp-color-status-note-text: #92400e;
+  --bp-color-focus-border: #93c5fd;
+  --bp-color-focus-surface: #eff6ff;
+  --bp-color-focus-ring: rgba(59, 130, 246, 0.12);
+  --bp-color-selection: rgba(59, 130, 246, 0.18);
+  --bp-color-selection-ring: rgba(59, 130, 246, 0.22);
+  --bp-color-selection-surface-strong: rgba(59, 130, 246, 0.28);
+  --bp-color-selection-surface-soft: rgba(59, 130, 246, 0.14);
+  --bp-color-selection-surface-faint: rgba(59, 130, 246, 0.1);
+  --bp-color-selection-shadow-strong: rgba(59, 130, 246, 0.3);
+  --bp-color-selection-shadow-soft: rgba(59, 130, 246, 0.24);
+  --bp-color-selection-shadow-faint: rgba(59, 130, 246, 0.16);
+  --bp-color-target-ring: rgba(37, 99, 235, 0.22);
+  --bp-color-target-surface: rgba(37, 99, 235, 0.14);
+  --bp-color-target-ring-strong: rgba(37, 99, 235, 0.28);
+  --bp-color-modern-border: #d6deea;
+  --bp-color-modern-surface-alt: #f5f9ff;
+  --bp-color-modern-caption: #e0ecff;
+  --bp-color-bold-surface-glow-1: rgba(251, 191, 36, 0.2);
+  --bp-color-bold-surface-glow-2: rgba(16, 185, 129, 0.2);
+  --bp-color-bold-link: #7c2d12;
+  --bp-color-bold-label: #f59e0b;
+  --bp-color-biblio-border: #d6ccff;
+  --bp-color-biblio-surface: #faf7ff;
+  --bp-color-biblio-border-soft: #e9ddff;
+  --bp-color-biblio-surface-soft: #fdfbff;
+  --bp-color-biblio-link: #4c1d95;
+  --bp-radius-sm: 0.35rem;
+  --bp-radius-md: 0.45rem;
+  --bp-radius-lg: 0.5rem;
+  --bp-radius-xl: 0.55rem;
+  --bp-radius-2xl: 0.7rem;
+  --bp-radius-3xl: 0.85rem;
+  --bp-radius-pill: 999px;
+  --bp-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.1);
+  --bp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.16);
+  --bp-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
+  --bp-shadow-modern: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --bp-shadow-bold: 0 7px 0 var(--bp-color-text-strong);
+  --bp-shadow-bold-lg: 0 9px 0 var(--bp-color-text-strong);
+}
+</style><style>
+
+.hl.lean {
+  white-space: pre;
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+}
+
+.hl.lean .keyword {
+  color: var(--verso-code-keyword-color,);
+  font-weight: var(--verso-code-keyword-weight, bold);
+  font-style: var(--verso-code-keyword-style, normal);
+  font-family: var(--verso-code-keyword-font-family,);
+}
+
+.hl.lean .const {
+  color: var(--verso-code-const-color,);
+  font-weight: var(--verso-code-const-weight, normal);
+  font-style: var(--verso-code-const-style, normal);
+  font-family: var(--verso-code-const-font-family,);
+}
+
+.hl.lean .var {
+  color: var(--verso-code-var-color,);
+  font-weight: var(--verso-code-var-weight, normal);
+  font-style: var(--verso-code-var-style, italic);
+  font-family: var(--verso-code-var-font-family,);
+
+  position: relative;
+}
+
+.hl.lean .literal, .hl.lean .unknown {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
+   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
+.hl.lean .anon-ctor,
+.hl.lean .number,
+.hl.lean .char,
+.hl.lean .comment,
+.hl.lean .punctuation,
+.hl.lean .delim,
+.hl.lean .wildcard {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+.hover-container {
+  width: 0;
+  height: 0;
+  position: relative;
+  display: inline;
+}
+
+.hl.lean a {
+  color: inherit;
+  text-decoration: currentcolor underline dotted;
+}
+
+.hl.lean a:hover {
+  text-decoration: currentcolor underline solid;
+}
+
+/* Links inside tooltips show their underline only when hovered. */
+.tippy-box .hl.lean a {
+  text-decoration: none;
+}
+
+.hl.lean .hover-info {
+  white-space: normal;
+}
+
+.hl.lean .token .hover-info {
+  display: none;
+  position: absolute;
+  color: var(--verso-tooltip-color, black);
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 300;
+}
+
+.hl.lean .hover-info.messages {
+  max-height: 10rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 0 0.5rem 0 0;
+  display: block;
+}
+
+.hl.lean .hover-info code {
+  white-space: pre-wrap;
+  background: none;
+}
+
+.hl.lean .hover-info code:not(.verso-message) {
+  color: var(--verso-tooltip-color, black);
+}
+
+.hl.lean .hover-info.messages > code {
+  padding: 0.5rem;
+  display: block;
+  width: fit-content;
+}
+
+.hl.lean .hover-info.messages > code:only-child {
+  margin: 0;
+}
+
+.hl.lean .hover-info.messages > code {
+  margin: 0.1rem;
+}
+
+.hl.lean .hover-info.messages > code:not(:first-child) {
+  margin-top: 0rem;
+}
+
+.hl.lean {
+}
+
+.hl.lean.block {
+  display: block;
+}
+
+.hl.lean.inline {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.hl.lean * {
+}
+
+.hl.lean .token {
+  transition: all 0.25s; /* Slight fade for highlights */
+}
+
+@media (hover: hover) {
+  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
+     region's proof state is the tooltip that appears there, and its label is what
+     highlights. `:where` keeps the exclusion out of the specificity computation. */
+  .hl.lean .token.binding-hl,
+  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+    border-radius: 2px;
+    transition: none;
+  }
+
+  /* Within a hovered message span, token hover backgrounds are removed so the span's own
+     hover background shows across the whole span. The exception is a hovered documented
+     token, which keeps its background because its tooltip is the one shown. */
+  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
+  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
+  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
+  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
+    background-color: transparent;
+  }
+}
+
+
+.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
+  text-decoration-style: wavy;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/*
+The underline color comes from the nearest enclosing message span: each severity's span rule
+sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
+another severity keeps its own indicator color.
+*/
+.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
+  text-decoration-color: var(--verso--region-indicator-color);
+}
+
+.hl.lean .has-info .hover-info {
+  display: none;
+  position: absolute;
+  transform: translate(0.25rem, 0.3rem);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 400;
+  text-align: left;
+}
+
+.hl.lean .has-info.error {
+  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
+  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
+  color: var(--verso-code-error-color, currentcolor);
+  background-color: var(--verso-code-error-bg-color, transparent);
+}
+
+/*
+The hover highlight follows the tooltip: a message span highlights only when its own tooltip
+is the one that appears. When a hovered nested message span, a hovered documented token, or
+a hovered collapsed tactic label shows its own tooltip instead, the message span does not
+highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
+it shows the region's proof state; `:where` keeps that exclusion out of the specificity
+computation.
+
+The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
+which each severity's span rule sets. This keeps the hover conditions in this one rule, and
+because the properties inherit, a region nested inside one of another severity keeps its own
+hover colors.
+*/
+@media (hover: hover) {
+  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    color: var(--verso--region-hover-color, currentcolor);
+    background-color: var(--verso--region-hover-bg-color, transparent);
+  }
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+
+/*
+A tooltip that shows only messages of the box's own severity leaves severity styling to the
+box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
+combines messages with other content (such as documentation), each message keeps its
+severity accent to distinguish them.
+*/
+.tippy-box .hl.lean.mixed > .hover-info.messages {
+  margin-bottom: 0.5rem;
+}
+
+.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
+  background: none;
+  border: none;
+}
+
+.error .verso-message, .error .verso-message .token, .error .verso-message label {
+  color: var(--verso-message-error-color, #cc0000);
+}
+
+.error .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-error-color, #cc0000) !important;
+}
+
+.hl.lean .has-info.warning {
+  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
+  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
+  color: var(--verso-code-warning-color, currentcolor);
+  background-color: var(--verso-code-warning-bg-color, transparent);
+}
+
+.hl.lean .hover-info.messages > code.warning {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+
+.lean-output {
+  border-left: 0.2em solid transparent;
+  padding: 0 0 0 0.5em;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.lean-output.error {
+  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
+}
+
+.lean-output.information {
+  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
+}
+
+.lean-output.warning {
+  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
+}
+
+.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
+  background: none;
+  border: none;
+}
+
+.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
+  color: var(--verso-message-warning-color, currentcolor);
+}
+
+.warning .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
+}
+
+
+.hl.lean .has-info.information {
+  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
+  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
+  color: var(--verso-code-info-color, currentcolor);
+  background-color: var(--verso-code-info-bg-color, transparent);
+}
+
+
+.hl.lean .hover-info.messages > code.information {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+
+.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
+  background: none;
+  border: none;
+}
+
+.information .verso-message, .information .verso-message .token, .information .verso-message label {
+  color: var(--verso-message-info-color, currentcolor);
+}
+
+.information .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-info-color, currentcolor) !important;
+}
+
+.hl.lean div.docstring {
+  font-family: var(--verso-text-font-family, sans-serif);
+  white-space: normal;
+  max-width: calc(min(40rem, 90vw));
+  width: max-content;
+}
+
+.hl.lean div.docstring > :last-child {
+  margin-bottom: 0;
+}
+
+.hl.lean div.docstring > :first-child {
+  margin-top: 0;
+}
+
+.hl.lean .hover-info .sep {
+  display: block;
+  width: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  height: 1px;
+  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
+}
+
+.hl.lean code {
+  font-family: var(--verso-code-font-family);
+}
+
+.hl.lean .tactic-state {
+  display: none;
+  position: relative;
+  width: fit-content;
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+  border-radius: 0.1rem;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  color: var(--verso-tactic-state-color, black);
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+.hl.lean.popup .tactic-state {
+  position: static;
+  display: block;
+  width: auto;
+  border: none;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+
+.hl.lean .tactic {
+  position: relative;
+  display: inline;
+  vertical-align: top;
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.hl.lean .tactic:has(> .tactic-toggle:checked) {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+
+.hl.lean .tactic-toggle:checked ~ .tactic-state {
+  display: inline-block;
+  vertical-align: top;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.hl.lean .tactic > label {
+  position: relative;
+  grid-row: 1;
+  display: inline;
+}
+
+@media (hover: hover) {
+  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
+     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
+     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
+     tooltip for everything else in its label, so the label keeps its highlight while any of that
+     content is hovered. */
+  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+  }
+}
+
+.hl.lean .tactic-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .tactic > label::after {
+  content: "";
+  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
+  /* These need to be em, not rem, to scale with the font */
+  border-radius: 1em;
+  height: 0.25em;
+  vertical-align: middle;
+  width: 0.6em;
+  margin-left: 0.1em;
+  margin-right: 0.1em;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover::after {
+    border: 1px solid #aaaaaa;
+    background-color: #aaaaaa;
+    transition: all 0.5s;
+  }
+}
+*/
+
+.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
+  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
+  background-color: var(--verso-tactic-toggle-checked-color, #999999);
+  transition: all 0.5s;
+}
+
+.hl.lean .tactic-state .goal + .goal {
+  margin-top: 1.5em;
+}
+
+/*
+Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
+*/
+
+.hl.lean details {
+  display: block !important;
+  margin: 0;
+}
+
+.hl.lean details summary {
+  display: list-item !important;
+  margin: 0;
+}
+
+.hl.lean details summary:focus {
+  outline: none;
+  outline-offset: none;
+  color: inherit;
+}
+
+.hl.lean ul > li {
+  margin-bottom: 0;
+}
+
+.hl.lean details summary::marker {
+  display: inline !important;
+}
+
+.hl.lean details > summary:first-of-type {
+  list-style-type: disclosure-closed;
+  list-style-position: inside;
+}
+
+.hl.lean details[open] > summary:first-of-type {
+  list-style-type: disclosure-open;
+}
+
+.hl.lean details summary::before, .hl.lean details summary::after {
+  content: "" !important;
+  background: none;
+  display: none;
+}
+
+.hl.lean .tactic-state summary {
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: -0.5em;
+}
+
+.hl.lean .tactic-state details {
+  /* These need to be em, not rem, to scale with the font */
+  padding-left: 0.5em;
+}
+
+.hl.lean .case-label {
+  display: block;
+  position: relative;
+}
+
+.hl.lean .case-label input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"])::before {
+  display: inline-block;
+  background-color: currentcolor;
+  content: ' ';
+  transition: ease 0.2s;
+  margin-right: 0.7em;
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  width: 0.6em;
+  height: 0.6em;
+  vertical-align: middle;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
+  transform: rotate(-90deg);
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]) {
+
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:checked) {
+
+}
+
+
+.hl.lean .labeled-case > :not(:first-child) {
+  max-height: 0px;
+  display: block;
+  overflow: hidden;
+  transition: max-height 0.1s ease-in;
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: 0.5em;
+  margin-top: 0.1em;
+}
+
+.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
+  max-height: 100%;
+}
+
+
+.hl.lean .goal-name::before {
+  font-style: normal;
+  content: "case ";
+}
+
+.hl.lean .goal-name {
+  font-style: italic;
+  font-family: var(--verso-code-font-family);
+  color: inherit;
+}
+
+.hl.lean .hypotheses {
+  display: table;
+}
+
+.hl.lean .hypothesis {
+  display: table-row;
+}
+
+.hl.lean .hypothesis > * {
+  display: table-cell;
+}
+
+
+.hl.lean .hypotheses .colon {
+  text-align: center;
+  /* This needs to be em, not rem, to scale with the font */
+  min-width: 1em;
+}
+
+.hl.lean .hypotheses .name {
+  text-align: right;
+}
+
+.hl.lean .hypotheses .name,
+.hl.lean .hypotheses .type,
+.hl.lean .conclusion .type {
+  font-family: var(--verso-code-font-family);
+}
+
+.tippy-box {
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
+placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
+and its border extension paints the outline triangle with the box's border color. Setting
+`color` on the arrow therefore matches it to the tooltip background for every placement.
+*/
+.tippy-box[data-theme~='lean'] {
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+}
+.tippy-box[data-theme~='lean'] > .tippy-arrow {
+  color: var(--verso-tooltip-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
+  bottom: -11px;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
+  top: -11px;
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
+  border-width: 11px 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
+  border-width: 11px 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+}
+
+
+
+.tippy-box[data-theme~='warning'] {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-warning-color, black);
+  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+.tippy-box[data-theme~='warning'] > .tippy-arrow {
+  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='error'] {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-error-color, black);
+  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+.tippy-box[data-theme~='error'] > .tippy-arrow {
+  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='info'] {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-info-color, black);
+  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+.tippy-box[data-theme~='info'] > .tippy-arrow {
+  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='tactic'] {
+  background-color: var(--verso-tactic-state-bg-color, white);
+  color: var(--verso-tactic-state-color, black);
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+}
+.tippy-box[data-theme~='tactic'] > .tippy-arrow {
+  color: var(--verso-tactic-state-bg-color, white);
+}
+
+.extra-doc-links {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.extra-doc-links > li {
+  display: inline-block;
+}
+
+.extra-doc-links > li:not(:last-child)::after {
+  content: '|';
+  display: inline-block;
+  margin: 0 0.25em;
+}
+
+.verso-message .trace {
+  display: block;
+}
+
+.verso-message .trace > summary::marker {
+  color: var(--verso-text-color, black);
+}
+
+.verso-message .trace-children {
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .trace-children > li {
+  list-style-type: none;
+  margin-left: 1.5em;
+}
+
+.verso-message .trace-children > li:not(:has(.trace)) {
+  margin-left: 0;
+}
+
+.verso-message .trace-class {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .text {
+  white-space: pre-wrap;
+}
+
+</style><style>
+.bp_build_metadata {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.75rem;
+  margin: 0.45rem 0 1.1rem;
+  color: var(--bp-color-text-muted, #475569);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.bp_build_metadata_item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.bp_build_metadata_label {
+  color: var(--bp-color-text-subtle, #475569);
+  font-weight: 600;
+}
+
+.bp_build_metadata_link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.12em;
+}
+
+.bp_build_metadata_link:hover {
+  text-decoration-style: solid;
+}
+
+.bp_build_metadata_commit {
+  padding: 0.02rem 0.22rem;
+  border: 1px solid var(--bp-color-border-soft, #e2e8f0);
+  border-radius: 0.25rem;
+  background: var(--bp-color-surface-muted, #f8fafc);
+  color: var(--bp-color-text-strong, #0f172a);
+  font-size: 0.86em;
+}
+
+.bp_build_metadata_commit_link {
+  text-decoration: none;
+}
+
+.bp_build_metadata_commit_link:hover .bp_build_metadata_commit {
+  border-color: var(--bp-color-link, #2563eb);
+}
+
+.bp_build_metadata_subject {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .bp_build_metadata {
+    justify-content: flex-start;
+  }
+}
+</style><style>
+#bp-style-switcher {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  flex-wrap: wrap;
+  background: var(--bp-color-surface);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-md);
+  box-shadow: var(--bp-shadow-sm);
+  padding: 0.4rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+#bp-style-switcher .bp-style-switcher-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#bp-style-switcher label {
+  font-weight: 600;
+}
+
+#bp-style-switcher select {
+  border: 1px solid var(--bp-color-border);
+  border-radius: 0.3rem;
+  background: var(--bp-color-surface);
+  font-size: 0.82rem;
+  padding: 0.1rem 0.25rem;
+}
+
+html[data-bp-style="blueprint"] .bp_wrapper {
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-sm);
+  padding: 0.45rem 0.6rem 0.55rem;
+  background: var(--bp-color-surface);
+}
+
+html[data-bp-style="blueprint"] .bp_heading {
+  border-bottom: 1px solid var(--bp-color-border-soft);
+  padding-bottom: 0.35rem;
+}
+
+html[data-bp-style="blueprint"] .bp_content {
+  margin-top: 0.35rem;
+  padding-left: 0.45rem;
+}
+
+html[data-bp-style="blueprint"] .bp_kind_theorem_content,
+html[data-bp-style="blueprint"] .bp_kind_proposition_content,
+html[data-bp-style="blueprint"] .bp_kind_lemma_content,
+html[data-bp-style="blueprint"] .bp_kind_corollary_content,
+html[data-bp-style="blueprint"] .bp_kind_proof_content,
+html[data-bp-style="blueprint"] div.theorem_thmcontent,
+html[data-bp-style="blueprint"] div.proposition_thmcontent,
+html[data-bp-style="blueprint"] div.lemma_thmcontent,
+html[data-bp-style="blueprint"] div.corollary_thmcontent,
+html[data-bp-style="blueprint"] div.proof_content {
+  border-left-color: var(--bp-color-text-muted);
+}
+
+html[data-bp-style="modern"] .bp_wrapper {
+  border: 1px solid var(--bp-color-modern-border);
+  border-radius: var(--bp-radius-2xl);
+  padding: 0.6rem 0.7rem 0.68rem;
+  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-surface-modern));
+  box-shadow: var(--bp-shadow-modern);
+}
+
+html[data-bp-style="modern"] .bp_heading {
+  border-bottom: 1px solid var(--bp-color-border-soft);
+  padding-bottom: 0.4rem;
+}
+
+html[data-bp-style="modern"] .bp_caption {
+  background: var(--bp-color-modern-caption);
+  border-radius: var(--bp-radius-pill);
+  padding: 0.08rem 0.5rem;
+}
+
+html[data-bp-style="modern"] .bp_content {
+  margin-top: 0.45rem;
+  padding-left: 0.5rem;
+}
+
+html[data-bp-style="modern"] .bp_kind_theorem_content,
+html[data-bp-style="modern"] .bp_kind_proposition_content,
+html[data-bp-style="modern"] .bp_kind_lemma_content,
+html[data-bp-style="modern"] .bp_kind_corollary_content,
+html[data-bp-style="modern"] .bp_kind_proof_content,
+html[data-bp-style="modern"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.corollary_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.proof_content {
+  border-left-color: var(--bp-color-text-faint);
+}
+
+html[data-bp-style="bold"] .bp_wrapper {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: var(--bp-radius-3xl);
+  padding: 0.6rem 0.75rem 0.75rem;
+  background:
+    radial-gradient(circle at 100% 0%, var(--bp-color-bold-surface-glow-1), transparent 36%),
+    radial-gradient(circle at 0% 100%, var(--bp-color-bold-surface-glow-2), transparent 32%),
+    var(--bp-color-surface);
+  box-shadow: var(--bp-shadow-bold-lg);
+}
+
+html[data-bp-style="bold"] .bp_heading {
+  border-bottom: 2px solid var(--bp-color-text-strong);
+  padding-bottom: 0.45rem;
+  letter-spacing: 0.01em;
+}
+
+html[data-bp-style="bold"] .bp_caption {
+  background: var(--bp-color-text-strong);
+  color: var(--bp-color-surface-muted);
+  border-radius: 0.25rem;
+  padding: 0.08rem 0.45rem;
+  text-transform: uppercase;
+}
+
+html[data-bp-style="bold"] .bp_label {
+  background: var(--bp-color-bold-label);
+  color: var(--bp-color-text);
+  border-radius: var(--bp-radius-pill);
+  padding: 0.06rem 0.42rem;
+}
+
+html[data-bp-style="bold"] .bp_code_link {
+  color: var(--bp-color-bold-link);
+  font-weight: 700;
+}
+
+html[data-bp-style="bold"] .bp_code_hover {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: var(--bp-radius-xl);
+  box-shadow: var(--bp-shadow-bold);
+}
+
+html[data-bp-style="bold"] .bp_content {
+  margin-top: 0.5rem;
+  padding-left: 0.6rem;
+}
+
+html[data-bp-style="bold"] .bp_kind_theorem_content,
+html[data-bp-style="bold"] .bp_kind_proposition_content,
+html[data-bp-style="bold"] .bp_kind_lemma_content,
+html[data-bp-style="bold"] .bp_kind_corollary_content,
+html[data-bp-style="bold"] .bp_kind_proof_content,
+html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.corollary_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.proof_content {
+  border-left: 0.2rem solid var(--bp-color-text-strong);
 }
 </style><style>
 .bp_preview_header_heading {
@@ -8786,6 +8786,8 @@ window.onload = async () => {
         }, 0);
       });
   });
+
+    globalThis.leanpdeLeanHoverKit = { defaultTippyProps, tokenSelector, tacticTippySelector, closedTactics, isInsideClosedTactic, blockedByTactic, bindingCache };
 }
 </script><script>window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script><script>(function () {
   const styleStorageKey = "verso-blueprint-style";
@@ -9118,47 +9120,47 @@ window.onload = async () => {
   var meta = document.getElementById("leanpde-theme-color");
   if (meta) meta.setAttribute("content", choice === "dark" ? "#191d1c" : "#fffdf8");
 })();
-</script><script type="module" src="-verso-data/blueprint-page-runtime.mjs"></script></head><body><header><div class="header-logo-wrapper"></div><div class="header-title-wrapper"><a href class="header-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a></div></header><label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc"><div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div><nav id="toc"><input type="checkbox" id="toggle-toc"/><div class="first"><a href class="toc-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a><div class="split-tocs"><div class="split-toc book"><div class="title"><label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot"/></label><span class>Table of Contents</span></div><table><tr class="numbered"><td class="num">1.</td><td><a href="Introduction/#pde-introduction">Introduction</a></td></tr><tr class="numbered"><td class="num">2.</td><td><a href="Related-Work/#related-work">Related Work</a></td></tr><tr class="numbered"><td class="num">3.</td><td><a href="Foundations/#PDEAtlas--Foundations">Foundations</a></td></tr><tr class="numbered"><td class="num">4.</td><td><a href="Sobolev-Spaces-and-Weak-Derivatives/#PDEAtlas--Sobolev-Spaces-and-Weak-Derivatives">Sobolev Spaces</a></td></tr><tr class="numbered"><td class="num">5.</td><td><a href="Elliptic-Equations/#PDEAtlas--Elliptic-Equations">Elliptic Equations</a></td></tr><tr class="current numbered"><td class="num">6.</td><td><a href="Parabolic-Equations/#PDEAtlas--Parabolic-Equations">Parabolic Equations</a></td></tr><tr class="numbered"><td class="num">7.</td><td><a href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations">Hyperbolic Equations</a></td></tr><tr class="numbered"><td class="num">8.</td><td><a href="Incompressible-Fluid-Mechanics/#PDEAtlas--Incompressible-Fluid-Mechanics">Fluid Mechanics</a></td></tr><tr class="numbered"><td class="num">9.</td><td><a href="Representation-Formulas___-Variational-Principles___-and-Fixed-Points/#PDEAtlas--Representation-Formulas___-Variational-Principles___-and-Fixed-Points">Variational Methods</a></td></tr><tr class="numbered"><td class="num">10.</td><td><a href="Verified-Symbolic-and-Continuous-Computation/#verified-computation">CAS and Certified Bounds</a></td></tr><tr class="numbered"><td class="num">11.</td><td><a href="Dependency-Atlas/#PDEAtlas--Dependency-Atlas">Dependency Atlas</a></td></tr><tr class="numbered"><td class="num">12.</td><td><a href="Bibliography/#PDEAtlas--Bibliography">Bibliography</a></td></tr></table></div><div class="split-toc"><div class="title"><label for="--verso-manual-toc-PDEAtlas--Parabolic-Equations" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-PDEAtlas--Parabolic-Equations" checked="checked"/></label><span class="number">6.</span> <span class><a href="Parabolic-Equations/#PDEAtlas--Parabolic-Equations">Parabolic Equations</a></span></div><table><tr class="numbered"><td class="num">6.1.</td><td><a href="Parabolic-Equations/Diffusion-and-weak-evolution/#PDEAtlas--Parabolic-Equations--Diffusion-and-weak-evolution">Diffusion and weak evolution</a></td></tr><tr class="numbered"><td class="num">6.2.</td><td><a href="Parabolic-Equations/Classical-Heat-Flow/#PDEAtlas--Parabolic-Equations--Classical-Heat-Flow">Classical Heat Flow</a></td></tr><tr class="numbered"><td class="num">6.3.</td><td><a href="Parabolic-Equations/Weak-Evolution/#PDEAtlas--Parabolic-Equations--Weak-Evolution">Weak Evolution</a></td></tr><tr class="numbered"><td class="num">6.4.</td><td><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#PDEAtlas--Parabolic-Equations--Bounded-Domains-and-Improved-Regularity">Bounded Domains and Improved Regularity</a></td></tr><tr class="numbered"><td class="num">6.5.</td><td><a href="Parabolic-Equations/Nonlinear-gradient-diffusion/#PDEAtlas--Parabolic-Equations--Nonlinear-gradient-diffusion">Nonlinear gradient diffusion</a></td></tr><tr class="numbered"><td class="num">6.6.</td><td><a href="Parabolic-Equations/Diffusion-driven-linear-instability/#PDEAtlas--Parabolic-Equations--Diffusion-driven-linear-instability">Diffusion-driven linear instability</a></td></tr><tr class="numbered"><td class="num">6.7.</td><td><a href="Parabolic-Equations/Finite-Time-Behavior/#PDEAtlas--Parabolic-Equations--Finite-Time-Behavior">Finite-Time Behavior</a></td></tr><tr class="current numbered"><td class="num">6.8.</td><td><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems">Coverage and Open Problems</a></td></tr></table></div><div class="split-toc"><div class="title"><label for="--verso-manual-toc-PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems" checked="checked"/></label><span class="number">6.8.</span> <span class="current"><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems">Coverage and Open Problems</a></span></div><table><tr class="numbered"><td class="num">6.8.1.</td><td><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow">Classical and Weak Heat Flow</a></td></tr></table></div></div></div><div class="last"></div></nav><div class="toc-resize-handle"></div><main><div class="content-wrapper"><nav class="prev-next-buttons"><a class="local-button active" href="Parabolic-Equations/Finite-Time-Behavior/#PDEAtlas--Parabolic-Equations--Finite-Time-Behavior" rel="prev" title="6.7. Finite-Time Behavior"><span class="arrow">←</span><span class="where">6.7. Finite-Time Behavior</span></a><a class="local-button active" href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations" rel="next" title="7. Hyperbolic Equations"><span class="where">7. Hyperbolic Equations</span><span class="arrow">→</span></a></nav><section><h1 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems">6.8. Coverage and Open Problems<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems" title="Permalink">🔗</a></span></h1><section><h2 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow">6.8.1. Classical and Weak Heat Flow<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow" title="Permalink">🔗</a></span></h2><section><h3 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Whole-space-formulas">6.8.1.1. Whole-space formulas<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Whole-space-formulas" title="Permalink">🔗</a></span></h3><p>The Gaussian kernel is treated in every dimension. Its convolution with bounded
+</script><script type="module" src="-verso-data/blueprint-page-runtime.mjs"></script><style>.bp_code_panel_deferred{margin:0;padding:.4rem .7rem}.bp_defer_status,.bp_defer_offline{margin:0;font-size:.9em;font-style:italic;opacity:.7}.bp_defer_offline{display:none}</style><noscript><style>.bp_defer_status{display:none}.bp_defer_offline{display:block}</style></noscript><script type="module" src="-verso-data/leanpde-defer.mjs" data-bp-defer-dir="Parabolic-Equations/Coverage-and-Open-Problems/" data-bp-defer-code-chunks="0" data-bp-defer-hover-chunks="1"></script></head><body><header><div class="header-logo-wrapper"></div><div class="header-title-wrapper"><a href class="header-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a></div></header><label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc"><div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div><nav id="toc"><input type="checkbox" id="toggle-toc"/><div class="first"><a href class="toc-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a><p class="leanpde-toc-subtitle">Partial differential equations in Lean</p><div class="split-tocs"><div class="split-toc book"><div class="title"><label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot"/ checked="checked"></label><span class>Contents</span></div><table><tr class="unnumbered leanpde-toc-preface"><td class="num"></td><td><a href="">Overview</a></td></tr><tr class="numbered"><td class="num">1.</td><td><a href="Introduction/#pde-introduction">Introduction</a></td></tr><tr class="numbered"><td class="num">2.</td><td><a href="Related-Work/#related-work">Related Work</a></td></tr><tr class="numbered"><td class="num">3.</td><td><a href="Foundations/#PDEAtlas--Foundations">Foundations</a></td></tr><tr class="numbered"><td class="num">4.</td><td><a href="Sobolev-Spaces-and-Weak-Derivatives/#PDEAtlas--Sobolev-Spaces-and-Weak-Derivatives">Sobolev Spaces</a></td></tr><tr class="numbered"><td class="num">5.</td><td><a href="Elliptic-Equations/#PDEAtlas--Elliptic-Equations">Elliptic Equations</a></td></tr><tr class="current numbered"><td class="num">6.</td><td><a href="Parabolic-Equations/#PDEAtlas--Parabolic-Equations">Parabolic Equations</a></td></tr><tr class="numbered"><td class="num">7.</td><td><a href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations">Hyperbolic Equations</a></td></tr><tr class="numbered"><td class="num">8.</td><td><a href="Incompressible-Fluid-Mechanics/#PDEAtlas--Incompressible-Fluid-Mechanics">Fluid Mechanics</a></td></tr><tr class="numbered"><td class="num">9.</td><td><a href="Representation-Formulas___-Variational-Principles___-and-Fixed-Points/#PDEAtlas--Representation-Formulas___-Variational-Principles___-and-Fixed-Points">Variational Methods</a></td></tr><tr class="numbered"><td class="num">10.</td><td><a href="Verified-Symbolic-and-Continuous-Computation/#verified-computation">CAS and Certified Bounds</a></td></tr><tr class="numbered"><td class="num">11.</td><td><a href="Dependency-Atlas/#PDEAtlas--Dependency-Atlas">Dependency Atlas</a></td></tr><tr class="numbered"><td class="num">12.</td><td><a href="Bibliography/#PDEAtlas--Bibliography">Bibliography</a></td></tr></table></div><div class="split-toc"><div class="title"><label for="--verso-manual-toc-PDEAtlas--Parabolic-Equations" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-PDEAtlas--Parabolic-Equations" checked="checked"/></label><span class="number">6.</span> <span class><a href="Parabolic-Equations/#PDEAtlas--Parabolic-Equations">Parabolic Equations</a></span></div><table><tr class="numbered"><td class="num">6.1.</td><td><a href="Parabolic-Equations/Diffusion-and-weak-evolution/#PDEAtlas--Parabolic-Equations--Diffusion-and-weak-evolution">Diffusion and weak evolution</a></td></tr><tr class="numbered"><td class="num">6.2.</td><td><a href="Parabolic-Equations/Classical-Heat-Flow/#PDEAtlas--Parabolic-Equations--Classical-Heat-Flow">Classical Heat Flow</a></td></tr><tr class="numbered"><td class="num">6.3.</td><td><a href="Parabolic-Equations/Weak-Evolution/#PDEAtlas--Parabolic-Equations--Weak-Evolution">Weak Evolution</a></td></tr><tr class="numbered"><td class="num">6.4.</td><td><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#PDEAtlas--Parabolic-Equations--Bounded-Domains-and-Improved-Regularity">Bounded Domains and Improved Regularity</a></td></tr><tr class="numbered"><td class="num">6.5.</td><td><a href="Parabolic-Equations/Nonlinear-gradient-diffusion/#PDEAtlas--Parabolic-Equations--Nonlinear-gradient-diffusion">Nonlinear gradient diffusion</a></td></tr><tr class="numbered"><td class="num">6.6.</td><td><a href="Parabolic-Equations/Diffusion-driven-linear-instability/#PDEAtlas--Parabolic-Equations--Diffusion-driven-linear-instability">Diffusion-driven linear instability</a></td></tr><tr class="numbered"><td class="num">6.7.</td><td><a href="Parabolic-Equations/Finite-Time-Behavior/#PDEAtlas--Parabolic-Equations--Finite-Time-Behavior">Finite-Time Behavior</a></td></tr><tr class="current numbered"><td class="num">6.8.</td><td><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems">Coverage and Open Problems</a></td></tr></table></div><div class="split-toc"><div class="title"><label for="--verso-manual-toc-PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems" checked="checked"/></label><span class="number">6.8.</span> <span class="current"><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems">Coverage and Open Problems</a></span></div><table><tr class="numbered"><td class="num">6.8.1.</td><td><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow">Classical and Weak Heat Flow</a></td></tr></table></div></div></div><div class="last"><div class="leanpde-toc-footer"><button type="button" class="leanpde-theme" aria-label="Theme: system. Switch to light theme.">Theme: system</button><p class="leanpde-toc-links"><a href="https://github.com/lean-dojo/PDEAtlas">Repository</a></p></div></div></nav><div class="toc-resize-handle"></div><main><nav class="leanpde-rail" data-leanpde-open="false" aria-labelledby="leanpde-rail-label"><div class="leanpde-rail-box"><p class="leanpde-rail-chapter">Parabolic Equations</p><p class="leanpde-rail-head"><span class="leanpde-rail-label" id="leanpde-rail-label">On this page</span><span class="leanpde-rail-here" aria-hidden="true"></span><button type="button" class="leanpde-rail-toggle" hidden="hidden" aria-expanded="false" aria-controls="leanpde-rail-list"><span>5 sections</span><span class="leanpde-rail-chevron" aria-hidden="true">▾</span></button></p><ul class="leanpde-rail-list" id="leanpde-rail-list"><li class="leanpde-rail-item leanpde-rail-level-2" data-leanpde-target="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow" data-leanpde-short="Classical and Weak Heat Flow"><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow"><span class="leanpde-rail-num">6.8.1.</span>Classical and Weak Heat Flow</a></li><li class="leanpde-rail-item leanpde-rail-level-3" data-leanpde-target="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Whole-space-formulas" data-leanpde-short="Whole-space formulas"><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Whole-space-formulas"><span class="leanpde-rail-num">6.8.1.1.</span>Whole-space formulas</a></li><li class="leanpde-rail-item leanpde-rail-level-3" data-leanpde-target="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Variational-evolution" data-leanpde-short="Variational evolution"><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Variational-evolution"><span class="leanpde-rail-num">6.8.1.2.</span>Variational evolution</a></li><li class="leanpde-rail-item leanpde-rail-level-3" data-leanpde-target="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Nonlinear-diffusion-and-reaction" data-leanpde-short="Nonlinear diffusion and reaction"><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Nonlinear-diffusion-and-reaction"><span class="leanpde-rail-num">6.8.1.3.</span>Nonlinear diffusion and reaction</a></li><li class="leanpde-rail-item leanpde-rail-level-3" data-leanpde-target="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Improved-regularity" data-leanpde-short="Improved regularity"><a href="Parabolic-Equations/Coverage-and-Open-Problems/#PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Improved-regularity"><span class="leanpde-rail-num">6.8.1.4.</span>Improved regularity</a></li></ul></div></nav><div class="content-wrapper"><nav class="prev-next-buttons"><a class="local-button active" href="Parabolic-Equations/Finite-Time-Behavior/#PDEAtlas--Parabolic-Equations--Finite-Time-Behavior" rel="prev" title="6.7. Finite-Time Behavior"><span class="arrow">←</span><span class="where">6.7. Finite-Time Behavior</span></a><a class="local-button active" href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations" rel="next" title="7. Hyperbolic Equations"><span class="where">7. Hyperbolic Equations</span><span class="arrow">→</span></a></nav><section><h1 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems">6.8. Coverage and Open Problems<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems" title="Permalink">🔗</a></span></h1><section><h2 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow">6.8.1. Classical and Weak Heat Flow<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow" title="Permalink">🔗</a></span></h2><section><h3 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Whole-space-formulas">6.8.1.1. Whole-space formulas<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Whole-space-formulas" title="Permalink">🔗</a></span></h3><p>The Gaussian kernel is treated in every dimension. Its convolution with bounded
 continuous data solves the heat equation at positive time and attains the datum
 locally uniformly, and Duhamel's formula solves the forced problem for globally
 <code class="bp_math inline">C^2</code>, compactly supported sources. The weak maximum and comparison principles
 hold for classical solutions on compact parabolic cylinders. The strong maximum
 principle and the Harnack inequality of Evans §7.1.4 hold for uniformly
-elliptic nondivergence operators with continuous coefficients (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Estrong-005Fmaximum-005Fprinciple-00BB----statement" data-bp-preview-title="Theorem 6.43" data-bp-preview-key="«parabolic.strong_maximum_principle»--statement"><a href="Parabolic-Equations/Classical-Heat-Flow/#--informal-preview-_FLQQ_parabolic___strong_maximum_principle_FLQQ_--statement" title="parabolic.strong_maximum_principle">Theorem 6.43</a></span></span> and
-<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eharnack-00BB----statement" data-bp-preview-title="Theorem 6.46" data-bp-preview-key="«parabolic.harnack»--statement"><a href="Parabolic-Equations/Classical-Heat-Flow/#--informal-preview-_FLQQ_parabolic___harnack_FLQQ_--statement" title="parabolic.harnack">Theorem 6.46</a></span></span>). For measure data, the porous-medium
-<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABmethods-002Esimilarity-002Ebarenblatt-00BB----statement" data-bp-preview-title="Theorem 9.22" data-bp-preview-key="«methods.similarity.barenblatt»--statement"><a href="Representation-Formulas___-Variational-Principles___-and-Fixed-Points/Representing-Solutions/#--informal-preview-_FLQQ_methods___similarity___barenblatt_FLQQ_--statement" title="methods.similarity.barenblatt">Barenblatt profile</a></span></span> has prescribed
+elliptic nondivergence operators with continuous coefficients (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Estrong-005Fmaximum-005Fprinciple-00BB----statement" data-bp-preview-key="«parabolic.strong_maximum_principle»--statement" data-bp-defer-attrs="0/a0"><a href="Parabolic-Equations/Classical-Heat-Flow/#--informal-preview-_FLQQ_parabolic___strong_maximum_principle_FLQQ_--statement" title="parabolic.strong_maximum_principle">Theorem 6.43</a></span></span> and
+<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eharnack-00BB----statement" data-bp-preview-key="«parabolic.harnack»--statement" data-bp-defer-attrs="0/a1"><a href="Parabolic-Equations/Classical-Heat-Flow/#--informal-preview-_FLQQ_parabolic___harnack_FLQQ_--statement" title="parabolic.harnack">Theorem 6.46</a></span></span>). For measure data, the porous-medium
+<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABmethods-002Esimilarity-002Ebarenblatt-00BB----statement" data-bp-preview-key="«methods.similarity.barenblatt»--statement" data-bp-defer-attrs="0/a2"><a href="Representation-Formulas___-Variational-Principles___-and-Fixed-Points/Representing-Solutions/#--informal-preview-_FLQQ_methods___similarity___barenblatt_FLQQ_--statement" title="methods.similarity.barenblatt">Barenblatt profile</a></span></span> has prescribed
 positive mass and a Dirac initial trace.</p></section><section><h3 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Variational-evolution">6.8.1.2. Variational evolution<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Variational-evolution" title="Permalink">🔗</a></span></h3><p>Galerkin existence, the Lions–Magenes representative, the energy estimate, and
 uniqueness hold for the Dirichlet heat equation on any bounded open set
-(<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Edirichlet-005Fexistence-005Fenergy-00BB----statement" data-bp-preview-title="Theorem 6.111" data-bp-preview-key="«parabolic.dirichlet_existence_energy»--statement"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___dirichlet_existence_energy_FLQQ_--statement" title="parabolic.dirichlet_existence_energy">Theorem 6.111</a></span></span>); boundary smoothness enters
+(<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Edirichlet-005Fexistence-005Fenergy-00BB----statement" data-bp-preview-key="«parabolic.dirichlet_existence_energy»--statement" data-bp-defer-attrs="0/a3"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___dirichlet_existence_energy_FLQQ_--statement" title="parabolic.dirichlet_existence_energy">Theorem 6.111</a></span></span>); boundary smoothness enters
 only when elliptic regularity is applied to almost every spatial slice. For
 time-dependent divergence-form operators with a uniformly elliptic principal
 part and bounded lower-order terms, the same conclusions hold after a Gårding
 shift, provided the form <code class="bp_math inline">B(t):V\to V^*</code> is almost everywhere strongly
 measurable and uniformly bounded in operator norm
-(<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Edivergence-005Fexistence-005Fenergy-00BB----statement" data-bp-preview-title="Theorem 6.119" data-bp-preview-key="«parabolic.divergence_existence_energy»--statement"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___divergence_existence_energy_FLQQ_--statement" title="parabolic.divergence_existence_energy">Theorem 6.119</a></span></span>). On <code class="bp_math inline">L^2(\Omega)</code> for any
+(<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Edivergence-005Fexistence-005Fenergy-00BB----statement" data-bp-preview-key="«parabolic.divergence_existence_energy»--statement" data-bp-defer-attrs="0/a4"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___divergence_existence_energy_FLQQ_--statement" title="parabolic.divergence_existence_energy">Theorem 6.119</a></span></span>). On <code class="bp_math inline">L^2(\Omega)</code> for any
 open set <code class="bp_math inline">\Omega</code>, the Dirichlet heat semigroup is constructed by
-Hille–Yosida (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Edirichlet-005Fsemigroup-00BB----statement" data-bp-preview-title="Definition 6.113" data-bp-preview-key="«parabolic.dirichlet_semigroup»--statement"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___dirichlet_semigroup_FLQQ_--statement" title="parabolic.dirichlet_semigroup">Definition 6.113</a></span></span>).</p></section><section><h3 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Nonlinear-diffusion-and-reaction">6.8.1.3. Nonlinear diffusion and reaction<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Nonlinear-diffusion-and-reaction" title="Permalink">🔗</a></span></h3><p>Convex gradient diffusion (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Egradient-005Fdiffusion-00BB----statement" data-bp-preview-title="Theorem 6.5.1" data-bp-preview-key="«parabolic.gradient_diffusion»--statement"><a href="Parabolic-Equations/Nonlinear-gradient-diffusion/#--informal-preview-_FLQQ_parabolic___gradient_diffusion_FLQQ_--statement" title="parabolic.gradient_diffusion">Theorem 6.5.1</a></span></span>) has a
+Hille–Yosida (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Edirichlet-005Fsemigroup-00BB----statement" data-bp-preview-key="«parabolic.dirichlet_semigroup»--statement" data-bp-defer-attrs="0/a5"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___dirichlet_semigroup_FLQQ_--statement" title="parabolic.dirichlet_semigroup">Definition 6.113</a></span></span>).</p></section><section><h3 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Nonlinear-diffusion-and-reaction">6.8.1.3. Nonlinear diffusion and reaction<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Nonlinear-diffusion-and-reaction" title="Permalink">🔗</a></span></h3><p>Convex gradient diffusion (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Egradient-005Fdiffusion-00BB----statement" data-bp-preview-key="«parabolic.gradient_diffusion»--statement" data-bp-defer-attrs="0/a6"><a href="Parabolic-Equations/Nonlinear-gradient-diffusion/#--informal-preview-_FLQQ_parabolic___gradient_diffusion_FLQQ_--statement" title="parabolic.gradient_diffusion">Theorem 6.5.1</a></span></span>) has a
 global weak Dirichlet solution from <code class="bp_math inline">H^2\cap H^1_0</code> data on bounded <code class="bp_math inline">C^2</code>
 graph domains, for <code class="bp_math inline">C^2</code> uniformly convex densities with bounded Hessian.
-Turing instability (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eturing-005Finstability-00BB----statement" data-bp-preview-title="Theorem 6.6.1" data-bp-preview-key="«parabolic.turing_instability»--statement"><a href="Parabolic-Equations/Diffusion-driven-linear-instability/#--informal-preview-_FLQQ_parabolic___turing_instability_FLQQ_--statement" title="parabolic.turing_instability">Theorem 6.6.1</a></span></span>) is proved for
+Turing instability (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eturing-005Finstability-00BB----statement" data-bp-preview-key="«parabolic.turing_instability»--statement" data-bp-defer-attrs="0/a7"><a href="Parabolic-Equations/Diffusion-driven-linear-instability/#--informal-preview-_FLQQ_parabolic___turing_instability_FLQQ_--statement" title="parabolic.turing_instability">Theorem 6.6.1</a></span></span>) is proved for
 the linear two-species system from the raw coefficient inequalities. For a
 convex reaction dominating a superlinear power, the weak nonlinear heat
 equation on a bounded connected domain has no nonnegative solution up to a
 prescribed time once the initial eigenfunction moment exceeds an explicit
-sufficient threshold (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Enonlinear-005Fheat-005Flarge-005Fdata-00BB----statement" data-bp-preview-title="Theorem 6.155" data-bp-preview-key="«parabolic.nonlinear_heat_large_data»--statement"><a href="Parabolic-Equations/Finite-Time-Behavior/#--informal-preview-_FLQQ_parabolic___nonlinear_heat_large_data_FLQQ_--statement" title="parabolic.nonlinear_heat_large_data">Theorem 6.155</a></span></span>).</p></section><section><h3 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Improved-regularity">6.8.1.4. Improved regularity<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Improved-regularity" title="Permalink">🔗</a></span></h3><p>The <code class="bp_math inline">H^2</code> theorems take an autonomous symmetric, uniformly elliptic principal
+sufficient threshold (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Enonlinear-005Fheat-005Flarge-005Fdata-00BB----statement" data-bp-preview-key="«parabolic.nonlinear_heat_large_data»--statement" data-bp-defer-attrs="0/a8"><a href="Parabolic-Equations/Finite-Time-Behavior/#--informal-preview-_FLQQ_parabolic___nonlinear_heat_large_data_FLQQ_--statement" title="parabolic.nonlinear_heat_large_data">Theorem 6.155</a></span></span>).</p></section><section><h3 id="PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Improved-regularity">6.8.1.4. Improved regularity<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Parabolic-Equations--Coverage-and-Open-Problems--Classical-and-Weak-Heat-Flow--Improved-regularity" title="Permalink">🔗</a></span></h3><p>The <code class="bp_math inline">H^2</code> theorems take an autonomous symmetric, uniformly elliptic principal
 part without lower-order terms, with <code class="bp_math inline">W^{1,\infty}(\Omega)</code> coefficients
 admitting global <code class="bp_math inline">C^1</code> representatives, on a domain <code class="bp_math inline">\Omega\subseteq\mathbb R^n</code>,
 <code class="bp_math inline">n&gt;0</code>, carrying a twice differentiable boundary atlas. Data <code class="bp_math inline">f\in L^2_tL^2_x</code> and
 <code class="bp_math inline">u_0\in H^1_{0,x}</code> give <code class="bp_math inline">u\in L^\infty_tH^1_{0,x}\cap L^2_tH^2_x</code> and
-<code class="bp_math inline">u_t\in L^2_tL^2_x</code> (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eautonomous-005Fh2-005Fbootstrap-00BB----statement" data-bp-preview-title="Theorem 6.131" data-bp-preview-key="«parabolic.autonomous_h2_bootstrap»--statement"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___autonomous_h2_bootstrap_FLQQ_--statement" title="parabolic.autonomous_h2_bootstrap">Theorem 6.131</a></span></span>). Forcing in
+<code class="bp_math inline">u_t\in L^2_tL^2_x</code> (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eautonomous-005Fh2-005Fbootstrap-00BB----statement" data-bp-preview-key="«parabolic.autonomous_h2_bootstrap»--statement" data-bp-defer-attrs="0/a9"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___autonomous_h2_bootstrap_FLQQ_--statement" title="parabolic.autonomous_h2_bootstrap">Theorem 6.131</a></span></span>). Forcing in
 <code class="bp_math inline">H^1_tL^2_x</code> and compatible initial data in <code class="bp_math inline">H^2_x\cap H^1_{0,x}</code> give the
 principal-part case of Evans's Section 7.1.3, Theorem 5(ii), with data-only
-bounds (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eimproved-005Fspatial-005Fregularity-00BB----statement" data-bp-preview-title="Theorem 6.133" data-bp-preview-key="«parabolic.improved_spatial_regularity»--statement"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___improved_spatial_regularity_FLQQ_--statement" title="parabolic.improved_spatial_regularity">Theorem 6.133</a></span></span>). Regularity of every
+bounds (<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eimproved-005Fspatial-005Fregularity-00BB----statement" data-bp-preview-key="«parabolic.improved_spatial_regularity»--statement" data-bp-defer-attrs="0/a10"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___improved_spatial_regularity_FLQQ_--statement" title="parabolic.improved_spatial_regularity">Theorem 6.133</a></span></span>). Regularity of every
 order and a unique classical solution smooth up to the boundary, Theorems 6
 and 7, hold for smooth time-independent coefficients, lower-order terms
 included, on bounded domains whose boundary is <code class="bp_math inline">C^r</code> for every <code class="bp_math inline">r</code>
-(<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eall-005Forder-005Fregularity-00BB----statement" data-bp-preview-title="Theorem 6.134" data-bp-preview-key="«parabolic.all_order_regularity»--statement"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___all_order_regularity_FLQQ_--statement" title="parabolic.all_order_regularity">Theorem 6.134</a></span></span> and
-<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Esmooth-005Fclassical-005Fsolution-00BB----statement" data-bp-preview-title="Theorem 6.135" data-bp-preview-key="«parabolic.smooth_classical_solution»--statement"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___smooth_classical_solution_FLQQ_--statement" title="parabolic.smooth_classical_solution">Theorem 6.135</a></span></span>). The open directions closest
+(<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Eall-005Forder-005Fregularity-00BB----statement" data-bp-preview-key="«parabolic.all_order_regularity»--statement" data-bp-defer-attrs="0/a11"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___all_order_regularity_FLQQ_--statement" title="parabolic.all_order_regularity">Theorem 6.134</a></span></span> and
+<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses--00ABparabolic-002Esmooth-005Fclassical-005Fsolution-00BB----statement" data-bp-preview-key="«parabolic.smooth_classical_solution»--statement" data-bp-defer-attrs="0/a12"><a href="Parabolic-Equations/Bounded-Domains-and-Improved-Regularity/#--informal-preview-_FLQQ_parabolic___smooth_classical_solution_FLQQ_--statement" title="parabolic.smooth_classical_solution">Theorem 6.135</a></span></span>). The open directions closest
 to these results are general measure-valued initial data, nonhomogeneous and
 mixed boundary conditions, and <code class="bp_math inline">H^2</code> estimates for time-dependent
-coefficients.</p></section></section></section><nav class="prev-next-buttons"><a class="local-button active" href="Parabolic-Equations/Finite-Time-Behavior/#PDEAtlas--Parabolic-Equations--Finite-Time-Behavior" rel="prev" title="6.7. Finite-Time Behavior"><span class="arrow">←</span><span class="where">6.7. Finite-Time Behavior</span></a><a class="local-button active" href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations" rel="next" title="7. Hyperbolic Equations"><span class="where">7. Hyperbolic Equations</span><span class="arrow">→</span></a></nav></div></main></div></body></html>
+coefficients.</p></section></section></section><nav class="prev-next-buttons"><a class="local-button active" href="Parabolic-Equations/Finite-Time-Behavior/#PDEAtlas--Parabolic-Equations--Finite-Time-Behavior" rel="prev" title="6.7. Finite-Time Behavior"><span class="arrow">←</span><span class="where">6.7. Finite-Time Behavior</span></a><a class="local-button active" href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations" rel="next" title="7. Hyperbolic Equations"><span class="where">7. Hyperbolic Equations</span><span class="arrow">→</span></a></nav></div></main></div><div class="leanpde-progress" hidden="hidden" aria-hidden="true"><div class="leanpde-progress-fill"></div></div><button type="button" class="leanpde-top" hidden="hidden" data-leanpde-shown="false" data-leanpde-clear="true" aria-label="Back to the top of the page"><span class="leanpde-top-pct" aria-hidden="true">0%</span><span class="leanpde-top-arrow" aria-hidden="true">↑</span></button></body></html>

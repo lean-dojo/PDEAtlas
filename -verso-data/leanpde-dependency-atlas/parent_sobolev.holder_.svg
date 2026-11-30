@@ -1,18 +1,18 @@
-<svg data-node-count="7" data-edge-count="8" data-cluster-count="1" data-variant-key="parent:«sobolev.holder»" width="290pt" height="439pt"
- viewBox="0.00 0.00 290.00 439.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 435)">
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-435 286,-435 286,4 -4,4"/>
+<svg data-node-count="7" data-edge-count="8" data-cluster-count="1" data-variant-key="parent:«sobolev.holder»" width="313pt" height="441pt"
+ viewBox="0.00 0.00 313.00 441.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 437.25)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-437.25 309,-437.25 309,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_0</title>
-<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 262,-8 262,-8 268,-8 274,-14 274,-20 274,-20 274,-411 274,-411 274,-417 268,-423 262,-423 262,-423 20,-423 20,-423 14,-423 8,-417 8,-411 8,-411 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="middle" x="141" y="-407.8" font-family="Helvetica" font-size="14.00">Hölder spaces</text>
+<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 285,-8 285,-8 291,-8 297,-14 297,-20 297,-20 297,-413.25 297,-413.25 297,-419.25 291,-425.25 285,-425.25 285,-425.25 20,-425.25 20,-425.25 14,-425.25 8,-419.25 8,-413.25 8,-413.25 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="152.5" y="-407.95" font-family="Helvetica,sans-Serif" font-size="14.00">Hölder spaces</text>
 </g>
 <!-- «sobolev.holder.banach» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Ebanach&#45;00BB" class="node">
 <title>«sobolev.holder.banach»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Ebanach&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___holder___banach_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="142" cy="-102" rx="41.32" ry="18"/>
-<text text-anchor="middle" x="142" y="-99.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">holder.banach</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="154" cy="-102" rx="46.5" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-98.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">holder.banach</text>
 </a>
 </g>
 </g>
@@ -20,103 +20,103 @@
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Erestriction&#45;00BB" class="node">
 <title>«sobolev.holder.restriction»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Erestriction&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___holder___restriction_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="101.5,-52 16.5,-52 16.5,-16 101.5,-16 101.5,-52"/>
-<text text-anchor="middle" x="59" y="-31.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">holder.restriction</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="110.01,-52 15.99,-52 15.99,-16 110.01,-16 110.01,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="63" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">holder.restriction</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.holder.banach»&#45;&gt;«sobolev.holder.restriction» -->
 <g id="edge5" class="edge">
 <title>«sobolev.holder.banach»&#45;&gt;«sobolev.holder.restriction»</title>
-<path fill="none" stroke="#6b7280" d="M122.75,-85.69C111.59,-76.82 97.38,-65.52 85.21,-55.84"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="80.48,-52.08 86.86,-53.7 82.83,-53.95 85.18,-55.82 85.18,-55.82 85.18,-55.82 82.83,-53.95 83.5,-57.93 80.48,-52.08 80.48,-52.08"/>
+<path fill="none" stroke="#6b7280" d="M132.43,-85.36C120.86,-76.96 106.39,-66.47 93.66,-57.24"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="88.94,-53.81 95.38,-55.15 90.38,-54.86 93.8,-57.34 93.8,-57.34 93.8,-57.34 90.38,-54.86 92.21,-59.52 88.94,-53.81"/>
 </g>
 <!-- «sobolev.holder.observation_operators» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Eobservation&#45;005Foperators&#45;00BB" class="node">
 <title>«sobolev.holder.observation_operators»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Eobservation&#45;005Foperators&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___holder___observation_operators_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="265.5,-52 126.5,-52 126.5,-16 265.5,-16 265.5,-52"/>
-<text text-anchor="middle" x="196" y="-31.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">holder.observation_operators</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="289.01,-52 134.99,-52 134.99,-16 289.01,-16 289.01,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="212" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">holder.observation_operators</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.holder.banach»&#45;&gt;«sobolev.holder.observation_operators» -->
 <g id="edge8" class="edge">
 <title>«sobolev.holder.banach»&#45;&gt;«sobolev.holder.observation_operators»</title>
-<path fill="none" stroke="#6b7280" d="M155.35,-84.69C162.2,-76.31 170.64,-65.99 178.06,-56.93"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="182.05,-52.05 180.34,-58.4 180.15,-54.37 178.25,-56.69 178.25,-56.69 178.25,-56.69 180.15,-54.37 176.16,-54.98 182.05,-52.05 182.05,-52.05"/>
+<path fill="none" stroke="#6b7280" d="M168.94,-84C175.83,-76.16 184.12,-66.72 191.58,-58.23"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="195.29,-54.01 193.36,-60.3 194.12,-55.35 191.33,-58.52 191.33,-58.52 191.33,-58.52 194.12,-55.35 189.31,-56.73 195.29,-54.01"/>
 </g>
 <!-- «sobolev.holder.seminorm» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Eseminorm&#45;00BB" class="node">
 <title>«sobolev.holder.seminorm»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Eseminorm&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___holder___seminorm_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="184.5,-188 99.5,-188 99.5,-152 184.5,-152 184.5,-188"/>
-<text text-anchor="middle" x="142" y="-167.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">holder.seminorm</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="201.01,-188 106.99,-188 106.99,-152 201.01,-152 201.01,-188"/>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-166.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">holder.seminorm</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.holder.seminorm»&#45;&gt;«sobolev.holder.banach» -->
 <g id="edge1" class="edge">
 <title>«sobolev.holder.seminorm»&#45;&gt;«sobolev.holder.banach»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M142,-151.66C142,-143.99 142,-134.85 142,-126.58"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="142,-120.45 144.7,-126.45 142.1,-123.45 142.1,-126.45 142,-126.45 141.9,-126.45 141.9,-123.45 139.3,-126.45 142,-120.45 142,-120.45"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M154,-150.97C154,-143.98 154,-135.86 154,-128.31"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="154,-122.48 156.7,-128.48 154.1,-124.01 154.1,-128.48 154,-128.48 153.9,-128.48 153.9,-124.01 151.3,-128.48 154,-122.48"/>
 </g>
 <!-- «sobolev.holder.quantitative» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Equantitative&#45;00BB" class="node">
 <title>«sobolev.holder.quantitative»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Equantitative&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___holder___quantitative_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="153.5,-324 62.5,-324 62.5,-288 153.5,-288 153.5,-324"/>
-<text text-anchor="middle" x="108" y="-303.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">holder.quantitative</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="169.88,-324 66.12,-324 66.12,-288 169.88,-288 169.88,-324"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-302.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">holder.quantitative</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.holder.quantitative»&#45;&gt;«sobolev.holder.seminorm» -->
 <g id="edge3" class="edge">
 <title>«sobolev.holder.quantitative»&#45;&gt;«sobolev.holder.seminorm»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M109.68,-287.82C111.65,-270.47 115.49,-243.03 122,-220 124.43,-211.4 127.9,-202.27 131.27,-194.25"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="133.8,-188.35 133.91,-194.93 132.71,-191.15 131.52,-193.9 131.43,-193.87 131.34,-193.83 132.52,-191.07 128.95,-192.8 133.8,-188.35 133.8,-188.35"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M119.59,-287.11C121.45,-269.7 125.18,-242.63 132,-220 134.52,-211.63 138.15,-202.82 141.73,-195.01"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="144.08,-190.04 143.95,-196.62 143.51,-191.48 141.6,-195.51 141.51,-195.47 141.42,-195.43 143.33,-191.39 139.07,-194.31 144.08,-190.04"/>
 </g>
 <!-- «sobolev.holder.c0gamma» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Ec0gamma&#45;00BB" class="node">
 <title>«sobolev.holder.c0gamma»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Ec0gamma&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___holder___c0gamma_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="219.5,-256 134.5,-256 134.5,-220 219.5,-220 219.5,-256"/>
-<text text-anchor="middle" x="177" y="-235.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">holder.c0gamma</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="237.63,-256 144.37,-256 144.37,-220 237.63,-220 237.63,-256"/>
+<text xml:space="preserve" text-anchor="middle" x="191" y="-234.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">holder.c0gamma</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.holder.quantitative»&#45;&gt;«sobolev.holder.c0gamma» -->
 <g id="edge7" class="edge">
 <title>«sobolev.holder.quantitative»&#45;&gt;«sobolev.holder.c0gamma»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M126.13,-287.66C134.78,-279.39 145.21,-269.41 154.37,-260.65"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="158.75,-256.45 156.28,-262.55 156.65,-258.6 154.49,-260.67 154.42,-260.6 154.35,-260.53 156.52,-258.46 152.55,-258.65 158.75,-256.45 158.75,-256.45"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M137.95,-286.97C146.48,-279.25 156.54,-270.16 165.59,-261.97"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="169.99,-257.99 167.35,-264.02 168.92,-259.1 165.61,-262.09 165.54,-262.02 165.47,-261.94 168.78,-258.95 163.73,-260.01 169.99,-257.99"/>
 </g>
 <!-- «sobolev.holder.c0gamma»&#45;&gt;«sobolev.holder.seminorm» -->
 <g id="edge2" class="edge">
 <title>«sobolev.holder.c0gamma»&#45;&gt;«sobolev.holder.seminorm»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M167.8,-219.66C163.66,-211.84 158.7,-202.49 154.24,-194.09"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="151.26,-188.45 156.45,-192.49 152.75,-191.06 154.16,-193.71 154.07,-193.75 153.98,-193.8 152.57,-191.15 151.68,-195.02 151.26,-188.45 151.26,-188.45"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M180.89,-218.97C176.81,-211.69 172.04,-203.18 167.66,-195.37"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="164.81,-190.29 170.1,-194.2 165.65,-191.58 167.83,-195.47 167.75,-195.52 167.66,-195.57 165.48,-191.68 165.39,-196.84 164.81,-190.29"/>
 </g>
 <!-- «sobolev.holder.exponent» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Eexponent&#45;00BB" class="node">
 <title>«sobolev.holder.exponent»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eholder&#45;002Eexponent&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___holder___exponent_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="185,-392 103,-392 103,-356 185,-356 185,-392"/>
-<text text-anchor="middle" x="144" y="-371.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">holder.exponent</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="202.13,-392 111.87,-392 111.87,-356 202.13,-356 202.13,-392"/>
+<text xml:space="preserve" text-anchor="middle" x="157" y="-370.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">holder.exponent</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.holder.exponent»&#45;&gt;«sobolev.holder.quantitative» -->
 <g id="edge4" class="edge">
 <title>«sobolev.holder.exponent»&#45;&gt;«sobolev.holder.quantitative»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M134.54,-355.66C130.28,-347.84 125.18,-338.49 120.59,-330.09"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="117.52,-324.45 122.76,-328.43 119.04,-327.04 120.48,-329.67 120.39,-329.72 120.31,-329.77 118.87,-327.14 118.02,-331.01 117.52,-324.45 117.52,-324.45"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M146.34,-354.97C142.04,-347.69 137.02,-339.18 132.4,-331.37"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="129.39,-326.27 134.76,-330.06 130.26,-327.54 132.53,-331.39 132.44,-331.44 132.35,-331.49 130.08,-327.65 130.12,-332.81 129.39,-326.27"/>
 </g>
 <!-- «sobolev.holder.exponent»&#45;&gt;«sobolev.holder.c0gamma» -->
 <g id="edge6" class="edge">
 <title>«sobolev.holder.exponent»&#45;&gt;«sobolev.holder.c0gamma»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M153.23,-355.78C157.77,-346.59 162.91,-334.95 166,-324 171.77,-303.59 174.52,-279.57 175.83,-262.28"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="176.25,-256.23 178.53,-262.4 176.14,-259.23 175.93,-262.22 175.83,-262.21 175.73,-262.21 175.94,-259.21 173.14,-262.03 176.25,-256.23 176.25,-256.23"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M168.17,-355.05C173.23,-346.06 178.79,-334.8 182,-324 187.79,-304.51 189.96,-281.53 190.73,-264.39"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="190.94,-258.41 193.42,-264.5 190.98,-259.95 190.82,-264.41 190.72,-264.41 190.62,-264.4 190.78,-259.95 188.03,-264.31 190.94,-258.41"/>
 </g>
 </g>
 </svg>

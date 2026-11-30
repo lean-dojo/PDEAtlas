@@ -1,18 +1,18 @@
-<svg data-node-count="6" data-edge-count="6" data-cluster-count="1" data-variant-key="parent:«symbolic.autodiff»" width="355pt" height="235pt"
- viewBox="0.00 0.00 355.00 235.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 231)">
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-231 351,-231 351,4 -4,4"/>
+<svg data-node-count="6" data-edge-count="6" data-cluster-count="1" data-variant-key="parent:«symbolic.autodiff»" width="379pt" height="237pt"
+ viewBox="0.00 0.00 379.00 237.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 233.25)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-233.25 375,-233.25 375,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_0</title>
-<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 327,-8 327,-8 333,-8 339,-14 339,-20 339,-20 339,-207 339,-207 339,-213 333,-219 327,-219 327,-219 20,-219 20,-219 14,-219 8,-213 8,-207 8,-207 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="middle" x="173.5" y="-203.8" font-family="Helvetica" font-size="14.00">Formal jets and residual losses</text>
+<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 351,-8 351,-8 357,-8 363,-14 363,-20 363,-20 363,-209.25 363,-209.25 363,-215.25 357,-221.25 351,-221.25 351,-221.25 20,-221.25 20,-221.25 14,-221.25 8,-215.25 8,-209.25 8,-209.25 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="185.5" y="-203.95" font-family="Helvetica,sans-Serif" font-size="14.00">Formal jets and residual losses</text>
 </g>
 <!-- «symbolic.gradient_step» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Egradient&#45;005Fstep&#45;00BB" class="node">
 <title>«symbolic.gradient_step»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Egradient&#45;005Fstep&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___gradient_step_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="128,-120 16,-120 16,-84 128,-84 128,-120"/>
-<text text-anchor="middle" x="72" y="-99.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.gradient_step</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="354.76,-120 229.24,-120 229.24,-84 354.76,-84 354.76,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="292" y="-98.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.gradient_step</text>
 </a>
 </g>
 </g>
@@ -20,8 +20,8 @@
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Einterval&#45;005Fjet&#45;00BB" class="node">
 <title>«symbolic.interval_jet»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Einterval&#45;005Fjet&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___interval_jet_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="330.5,-52 229.5,-52 229.5,-16 330.5,-16 330.5,-52"/>
-<text text-anchor="middle" x="280" y="-31.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.interval_jet</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="285.13,-52 170.87,-52 170.87,-16 285.13,-16 285.13,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="228" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.interval_jet</text>
 </a>
 </g>
 </g>
@@ -29,74 +29,74 @@
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Etaylor&#45;005Fjet&#45;00BB" class="node">
 <title>«symbolic.taylor_jet»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Etaylor&#45;005Fjet&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___taylor_jet_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="289,-188 195,-188 195,-152 289,-152 289,-188"/>
-<text text-anchor="middle" x="242" y="-167.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.taylor_jet</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="162.63,-188 57.37,-188 57.37,-152 162.63,-152 162.63,-188"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-166.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.taylor_jet</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.taylor_jet»&#45;&gt;«symbolic.interval_jet» -->
 <g id="edge2" class="edge">
 <title>«symbolic.taylor_jet»&#45;&gt;«symbolic.interval_jet»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M282.43,-151.94C295.56,-144.23 308.64,-133.71 316,-120 327.16,-99.22 313.59,-74.24 300.04,-56.76"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="296.24,-52.04 302.1,-55.02 298.2,-54.31 300.08,-56.65 300,-56.71 299.92,-56.77 298.04,-54.44 297.9,-58.41 296.24,-52.04 296.24,-52.04"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M149.71,-150.92C163.82,-143 178.93,-132.6 190,-120 205.26,-102.63 215.33,-78.14 221.24,-59.91"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="222.95,-54.4 223.75,-60.93 222.59,-55.9 221.27,-60.16 221.17,-60.13 221.08,-60.11 222.4,-55.84 218.59,-59.34 222.95,-54.4"/>
 </g>
 <!-- «symbolic.expression_jet» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eexpression&#45;005Fjet&#45;00BB" class="node">
 <title>«symbolic.expression_jet»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eexpression&#45;005Fjet&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___expression_jet_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="204.5,-52 87.5,-52 87.5,-16 204.5,-16 204.5,-52"/>
-<text text-anchor="middle" x="146" y="-31.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.expression_jet</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="146.01,-52 15.99,-52 15.99,-16 146.01,-16 146.01,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="81" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.expression_jet</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.taylor_jet»&#45;&gt;«symbolic.expression_jet» -->
 <g id="edge4" class="edge">
 <title>«symbolic.taylor_jet»&#45;&gt;«symbolic.expression_jet»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M205.32,-151.94C191.8,-143.98 177.48,-133.3 168,-120 155.07,-101.87 149.73,-76.76 147.53,-58.54"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="146.86,-52.16 150.18,-57.84 147.27,-55.13 147.59,-58.11 147.49,-58.12 147.39,-58.13 147.07,-55.15 144.81,-58.41 146.86,-52.16 146.86,-52.16"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M63.43,-151.01C50.26,-143.51 37.48,-133.36 30,-120 22.18,-106.04 23.73,-98.72 30,-84 34.22,-74.09 41.54,-65.21 49.34,-57.83"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="53.69,-53.94 51.02,-59.95 52.61,-55.04 49.29,-58.01 49.22,-57.94 49.15,-57.86 52.48,-54.89 47.42,-55.92 53.69,-53.94"/>
 </g>
 <!-- «symbolic.first_order_jet_semantics» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Efirst&#45;005Forder&#45;005Fjet&#45;005Fsemantics&#45;00BB" class="node">
 <title>«symbolic.first_order_jet_semantics»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Efirst&#45;005Forder&#45;005Fjet&#45;005Fsemantics&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___first_order_jet_semantics_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="303.5,-120 180.5,-120 180.5,-84 303.5,-84 303.5,-120"/>
-<text text-anchor="middle" x="242" y="-105" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="242" y="-94" font-family="Helvetica" font-size="10.00" fill="#ffffff">first_order_jet_semantics</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="177.26,-120 42.74,-120 42.74,-84 177.26,-84 177.26,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-105.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-92.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">first_order_jet_semantics</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.taylor_jet»&#45;&gt;«symbolic.first_order_jet_semantics» -->
 <g id="edge6" class="edge">
 <title>«symbolic.taylor_jet»&#45;&gt;«symbolic.first_order_jet_semantics»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M242,-151.66C242,-143.99 242,-134.85 242,-126.58"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="242,-120.45 244.7,-126.45 242.1,-123.45 242.1,-126.45 242,-126.45 241.9,-126.45 241.9,-123.45 239.3,-126.45 242,-120.45 242,-120.45"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M110,-150.97C110,-143.98 110,-135.86 110,-128.31"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="110,-122.48 112.7,-128.48 110.1,-124.01 110.1,-128.48 110,-128.48 109.9,-128.48 109.9,-124.01 107.3,-128.48 110,-122.48"/>
 </g>
 <!-- «symbolic.residual_loss» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eresidual&#45;005Floss&#45;00BB" class="node">
 <title>«symbolic.residual_loss»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eresidual&#45;005Floss&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___residual_loss_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="127.5,-188 16.5,-188 16.5,-152 127.5,-152 127.5,-188"/>
-<text text-anchor="middle" x="72" y="-167.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.residual_loss</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="353.26,-188 230.74,-188 230.74,-152 353.26,-152 353.26,-188"/>
+<text xml:space="preserve" text-anchor="middle" x="292" y="-166.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.residual_loss</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.residual_loss»&#45;&gt;«symbolic.gradient_step» -->
 <g id="edge1" class="edge">
 <title>«symbolic.residual_loss»&#45;&gt;«symbolic.gradient_step»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M72,-151.66C72,-143.99 72,-134.85 72,-126.58"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="72,-120.45 74.7,-126.45 72.1,-123.45 72.1,-126.45 72,-126.45 71.9,-126.45 71.9,-123.45 69.3,-126.45 72,-120.45 72,-120.45"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M292,-150.97C292,-143.98 292,-135.86 292,-128.31"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="292,-122.48 294.7,-128.48 292.1,-124.01 292.1,-128.48 292,-128.48 291.9,-128.48 291.9,-124.01 289.3,-128.48 292,-122.48"/>
 </g>
 <!-- «symbolic.first_order_jet_semantics»&#45;&gt;«symbolic.interval_jet» -->
 <g id="edge3" class="edge">
 <title>«symbolic.first_order_jet_semantics»&#45;&gt;«symbolic.interval_jet»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M251.98,-83.66C256.49,-75.84 261.87,-66.49 266.71,-58.09"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="269.95,-52.45 269.3,-59 268.54,-55.1 267.04,-57.7 266.96,-57.65 266.87,-57.6 268.37,-55 264.62,-56.31 269.95,-52.45 269.95,-52.45"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M142.24,-82.97C156.81,-74.82 174.14,-65.12 189.4,-56.59"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="194.52,-53.73 190.6,-59.01 193.23,-54.56 189.33,-56.74 189.28,-56.66 189.23,-56.57 193.13,-54.39 187.96,-54.3 194.52,-53.73"/>
 </g>
 <!-- «symbolic.first_order_jet_semantics»&#45;&gt;«symbolic.expression_jet» -->
 <g id="edge5" class="edge">
 <title>«symbolic.first_order_jet_semantics»&#45;&gt;«symbolic.expression_jet»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M217.03,-83.83C204.47,-75.2 189.16,-64.67 175.97,-55.61"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="170.85,-52.08 177.32,-53.26 173.38,-53.7 175.85,-55.4 175.79,-55.48 175.73,-55.56 173.26,-53.86 174.26,-57.71 170.85,-52.08 170.85,-52.08"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M102.08,-82.97C98.94,-75.84 95.29,-67.52 91.91,-59.84"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="89.5,-54.35 94.39,-58.76 90.21,-55.72 92.01,-59.8 91.92,-59.84 91.83,-59.88 90.03,-55.8 89.44,-60.93 89.5,-54.35"/>
 </g>
 </g>
 </svg>

@@ -1,0 +1,77 @@
+{
+  "revision": "bf55108",
+  "examples": [
+    {
+      "id": "heat",
+      "file": "PDE/Parabolic/Symbolic/Heat/SeparationOfVariables.lean",
+      "sourceSha256": "4feef3f9c6bfcf8bd86a612963bd09c2740de1e729cd9768bc74719e8d32bfdb",
+      "excerpts": [
+        {
+          "firstLine": 46,
+          "lastLine": 48,
+          "text": "def separatedHeatMode1DAnsatz : Verified.Expr (Fin 2) :=\n  .exp (-(x : Verified.Expr (Fin 2))) *\n    .sin (y : Verified.Expr (Fin 2))"
+        },
+        {
+          "firstLine": 51,
+          "lastLine": 54,
+          "text": "def separatedHeatMode1DResidual : Verified.Expr (Fin 2) :=\n  Scalar.residual\n    HeatEquation.Symbolic.Space1.heat1DEquation\n    separatedHeatMode1DAnsatz"
+        },
+        {
+          "firstLine": 57,
+          "lastLine": 60,
+          "text": "theorem separatedHeatMode1D_closed_residual_eq_zero :\n    Set.EqOn (Exact.exprFn separatedHeatMode1DResidual)\n      Exact.zeroFn Set.univ := by\n  cas"
+        }
+      ],
+      "supportingExcerpts": [
+        {
+          "firstLine": 63,
+          "lastLine": 69,
+          "text": "private theorem separatedHeatMode1D_analytic_side_condition\n    (p : ℝ^2) (_hp : p ∈ Set.univ) :\n    DiffExpr.AnalyticSideCondition\n      (Scalar.ansatz separatedHeatMode1DAnsatz)\n      p\n      HeatEquation.Symbolic.Space1.heat1DEquation.residual := by\n  symbolic_assumptions"
+        },
+        {
+          "firstLine": 72,
+          "lastLine": 86,
+          "text": "theorem separatedHeatMode1D_analytic_residual_eq_zero :\n    ∀ p, p ∈ Set.univ →\n      DiffExpr.Equation.analyticResidual\n        (Scalar.ansatz separatedHeatMode1DAnsatz)\n        p\n        HeatEquation.Symbolic.Space1.heat1DEquation = 0 := by\n  intro p hp\n  have hclosed :\n      (Scalar.residual\n        HeatEquation.Symbolic.Space1.heat1DEquation\n        separatedHeatMode1DAnsatz).eval p = 0 := by\n    simpa [separatedHeatMode1DResidual, Exact.exprFn, Exact.zeroFn] using\n      separatedHeatMode1D_closed_residual_eq_zero hp\n  exact DiffExpr.Equation.analyticResidual_eq_zero_of_closedResidualVanishesAt\n    hclosed (separatedHeatMode1D_analytic_side_condition p hp)"
+        }
+      ],
+      "mathematics": [
+        "u(t,x)=e^{-t}\\sin x,\\qquad u_t=u_{xx}",
+        "u_t-u_{xx}=0"
+      ]
+    },
+    {
+      "id": "rational",
+      "file": "PDE/Examples/Symbolic/CAS/BasicReports.lean",
+      "sourceSha256": "d17dc52e04a67c4ca591a2cb8a8db24b09f7d9f43704f619c68189cadc5c2560",
+      "excerpts": [
+        {
+          "firstLine": 168,
+          "lastLine": 168,
+          "text": "#cas [simplify] ((x ^ 4 - 1) / (x ^ 2 - 1))"
+        }
+      ],
+      "supportingExcerpts": [],
+      "mathematics": [
+        "\\frac{x^4-1}{x^2-1},\\qquad x^2-1\\ne 0",
+        "\\frac{x^4-1}{x^2-1}=x^2+1"
+      ]
+    },
+    {
+      "id": "enclosure",
+      "file": "PDE/Examples/Symbolic/CAS/BasicReports.lean",
+      "sourceSha256": "d17dc52e04a67c4ca591a2cb8a8db24b09f7d9f43704f619c68189cadc5c2560",
+      "excerpts": [
+        {
+          "firstLine": 1002,
+          "lastLine": 1002,
+          "text": "#cas [enclose x in [0, 1]] (x / (1 + x))"
+        }
+      ],
+      "supportingExcerpts": [],
+      "mathematics": [
+        "f(x)=\\frac{x}{1+x},\\qquad 0\\le x\\le 1",
+        "0\\le \\frac{x}{1+x}\\le \\frac12"
+      ]
+    }
+  ]
+}

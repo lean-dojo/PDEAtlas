@@ -1,18 +1,18 @@
-<svg data-node-count="17" data-edge-count="20" data-cluster-count="1" data-variant-key="parent:«symbolic.exact»" width="1006pt" height="385pt"
- viewBox="0.00 0.00 1006.00 385.39" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 381.39)">
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-381.39 1002,-381.39 1002,4 -4,4"/>
+<svg data-node-count="17" data-edge-count="20" data-cluster-count="1" data-variant-key="parent:«symbolic.exact»" width="1109pt" height="406pt"
+ viewBox="0.00 0.00 1109.00 406.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 402.08)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-402.08 1105,-402.08 1105,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_0</title>
-<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 978,-8 978,-8 984,-8 990,-14 990,-20 990,-20 990,-357.39 990,-357.39 990,-363.39 984,-369.39 978,-369.39 978,-369.39 20,-369.39 20,-369.39 14,-369.39 8,-363.39 8,-357.39 8,-357.39 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="middle" x="499" y="-354.19" font-family="Helvetica" font-size="14.00">Exact symbolic computation</text>
+<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 1081,-8 1081,-8 1087,-8 1093,-14 1093,-20 1093,-20 1093,-378.08 1093,-378.08 1093,-384.08 1087,-390.08 1081,-390.08 1081,-390.08 20,-390.08 20,-390.08 14,-390.08 8,-384.08 8,-378.08 8,-378.08 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="550.5" y="-372.78" font-family="Helvetica,sans-Serif" font-size="14.00">Exact symbolic computation</text>
 </g>
 <!-- «symbolic.unique_root_bracket» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eunique&#45;005Froot&#45;005Fbracket&#45;00BB" class="node">
 <title>«symbolic.unique_root_bracket»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eunique&#45;005Froot&#45;005Fbracket&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___unique_root_bracket_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="348" cy="-246.99" rx="79.96" ry="18"/>
-<text text-anchor="middle" x="348" y="-244.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.unique_root_bracket</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="798" cy="-258.52" rx="91.97" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="798" y="-255.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.unique_root_bracket</text>
 </a>
 </g>
 </g>
@@ -20,23 +20,23 @@
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eroot&#45;005Fatlas&#45;005Fcover&#45;00BB" class="node">
 <title>«symbolic.root_atlas_cover»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eroot&#45;005Fatlas&#45;005Fcover&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___root_atlas_cover_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="473" cy="-175.4" rx="70.81" ry="18"/>
-<text text-anchor="middle" x="473" y="-172.9" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.root_atlas_cover</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="978" cy="-182.31" rx="81.48" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="978" y="-179.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.root_atlas_cover</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.unique_root_bracket»&#45;&gt;«symbolic.root_atlas_cover» -->
 <g id="edge15" class="edge">
 <title>«symbolic.unique_root_bracket»&#45;&gt;«symbolic.root_atlas_cover»</title>
-<path fill="none" stroke="#6b7280" d="M376.68,-230.03C395.39,-219.61 419.89,-205.97 439.49,-195.05"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="444.89,-192.05 440.96,-197.33 442.27,-193.51 439.64,-194.97 439.64,-194.97 439.64,-194.97 442.27,-193.51 438.33,-192.61 444.89,-192.05 444.89,-192.05"/>
+<path fill="none" stroke="#6b7280" d="M837.5,-241.24C865.69,-229.61 903.65,-213.96 933.01,-201.86"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="938.39,-199.64 933.87,-204.43 936.74,-200.32 932.84,-201.93 932.84,-201.93 932.84,-201.93 936.74,-200.32 931.81,-199.43 938.39,-199.64"/>
 </g>
 <!-- «symbolic.sturm_root_count» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Froot&#45;005Fcount&#45;00BB" class="node">
 <title>«symbolic.sturm_root_count»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Froot&#45;005Fcount&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___sturm_root_count_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="162" cy="-175.4" rx="73.98" ry="18"/>
-<text text-anchor="middle" x="162" y="-172.9" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.sturm_root_count</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="759" cy="-182.31" rx="84.1" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="759" y="-179.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.sturm_root_count</text>
 </a>
 </g>
 </g>
@@ -44,40 +44,40 @@
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Finterval&#45;005Fsubdivision&#45;00BB" class="node">
 <title>«symbolic.sturm_interval_subdivision»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Finterval&#45;005Fsubdivision&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___sturm_interval_subdivision_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="338" cy="-103.8" rx="90.52" ry="19.6"/>
-<text text-anchor="middle" x="338" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="338" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">sturm_interval_subdivision</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="753" cy="-106.1" rx="101.48" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="753" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="753" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sturm_interval_subdivision</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.sturm_root_count»&#45;&gt;«symbolic.sturm_interval_subdivision» -->
 <g id="edge10" class="edge">
 <title>«symbolic.sturm_root_count»&#45;&gt;«symbolic.sturm_interval_subdivision»</title>
-<path fill="none" stroke="#6b7280" d="M198.9,-159.81C225.45,-149.31 261.5,-135.05 290.25,-123.68"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="295.9,-121.45 291.31,-126.16 293.11,-122.55 290.32,-123.65 290.32,-123.65 290.32,-123.65 293.11,-122.55 289.33,-121.14 295.9,-121.45 295.9,-121.45"/>
+<path fill="none" stroke="#6b7280" d="M757.55,-163.35C756.89,-155.23 756.1,-145.42 755.36,-136.28"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="754.88,-130.36 758.05,-136.12 755.02,-132.13 755.36,-136.34 755.36,-136.34 755.36,-136.34 755.02,-132.13 752.67,-136.56 754.88,-130.36"/>
 </g>
 <!-- «symbolic.root_free_interval» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eroot&#45;005Ffree&#45;005Finterval&#45;00BB" class="node">
 <title>«symbolic.root_free_interval»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eroot&#45;005Ffree&#45;005Finterval&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___root_free_interval_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="526" cy="-246.99" rx="73.35" ry="18"/>
-<text text-anchor="middle" x="526" y="-244.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.root_free_interval</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="1000" cy="-258.52" rx="84.98" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1000" y="-255.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.root_free_interval</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.root_free_interval»&#45;&gt;«symbolic.root_atlas_cover» -->
 <g id="edge14" class="edge">
 <title>«symbolic.root_free_interval»&#45;&gt;«symbolic.root_atlas_cover»</title>
-<path fill="none" stroke="#6b7280" d="M513.17,-229.15C506.18,-219.97 497.44,-208.49 489.9,-198.59"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="486.08,-193.57 491.86,-196.71 487.9,-195.96 489.71,-198.35 489.71,-198.35 489.71,-198.35 487.9,-195.96 487.57,-199.98 486.08,-193.57 486.08,-193.57"/>
+<path fill="none" stroke="#6b7280" d="M994.67,-239.56C991.88,-230.15 988.42,-218.48 985.38,-208.21"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="983.7,-202.54 987.99,-207.52 984.21,-204.24 985.4,-208.29 985.4,-208.29 985.4,-208.29 984.21,-204.24 982.82,-209.06 983.7,-202.54"/>
 </g>
 <!-- «symbolic.real_power_normal_form» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Ereal&#45;005Fpower&#45;005Fnormal&#45;005Fform&#45;00BB" class="node">
 <title>«symbolic.real_power_normal_form»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Ereal&#45;005Fpower&#45;005Fnormal&#45;005Fform&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___real_power_normal_form_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="564" cy="-103.8" rx="83.38" ry="19.6"/>
-<text text-anchor="middle" x="564" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="564" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">real_power_normal_form</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="111" cy="-106.1" rx="94.59" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="111" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="111" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">real_power_normal_form</text>
 </a>
 </g>
 </g>
@@ -85,8 +85,8 @@
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Ecauchy&#45;005Froot&#45;005Fbound&#45;00BB" class="node">
 <title>«symbolic.cauchy_root_bound»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Ecauchy&#45;005Froot&#45;005Fbound&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___cauchy_root_bound_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="903" cy="-103.8" rx="78.69" ry="18"/>
-<text text-anchor="middle" x="903" y="-101.3" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.cauchy_root_bound</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="969" cy="-106.1" rx="89.35" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="969" y="-102.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.cauchy_root_bound</text>
 </a>
 </g>
 </g>
@@ -94,24 +94,24 @@
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eglobal&#45;005Fpolynomial&#45;005Fisolation&#45;00BB" class="node">
 <title>«symbolic.global_polynomial_isolation»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eglobal&#45;005Fpolynomial&#45;005Fisolation&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___global_polynomial_isolation_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="461.5,-52 330.5,-52 330.5,-16 461.5,-16 461.5,-52"/>
-<text text-anchor="middle" x="396" y="-37" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="396" y="-26" font-family="Helvetica" font-size="10.00" fill="#ffffff">global_polynomial_isolation</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="935.38,-52 786.62,-52 786.62,-16 935.38,-16 935.38,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="861" y="-37.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="861" y="-24.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">global_polynomial_isolation</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.cauchy_root_bound»&#45;&gt;«symbolic.global_polynomial_isolation» -->
 <g id="edge18" class="edge">
 <title>«symbolic.cauchy_root_bound»&#45;&gt;«symbolic.global_polynomial_isolation»</title>
-<path fill="none" stroke="#6b7280" d="M848.28,-90.7C836.36,-88.28 823.78,-85.91 812,-84 691.89,-64.56 551.09,-49.6 467.94,-41.57"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="461.81,-40.98 468.04,-38.86 464.8,-41.26 467.78,-41.55 467.78,-41.55 467.78,-41.55 464.8,-41.26 467.52,-44.24 461.81,-40.98 461.81,-40.98"/>
+<path fill="none" stroke="#6b7280" d="M942.58,-87.95C928.14,-78.58 910.09,-66.87 894.65,-56.84"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="889.68,-53.61 896.18,-54.62 891.17,-54.58 894.71,-56.88 894.71,-56.88 894.71,-56.88 891.17,-54.58 893.24,-59.15 889.68,-53.61"/>
 </g>
 <!-- «symbolic.normalization_sound» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Enormalization&#45;005Fsound&#45;00BB" class="node">
 <title>«symbolic.normalization_sound»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Enormalization&#45;005Fsound&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___normalization_sound_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="705" cy="-246.99" rx="81.23" ry="18"/>
-<text text-anchor="middle" x="705" y="-244.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.normalization_sound</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="180" cy="-258.52" rx="93.72" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="180" y="-255.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.normalization_sound</text>
 </a>
 </g>
 </g>
@@ -119,175 +119,175 @@
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eside&#45;005Fnormalization&#45;005Fsound&#45;00BB" class="node">
 <title>«symbolic.side_normalization_sound»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eside&#45;005Fnormalization&#45;005Fsound&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___side_normalization_sound_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="698" cy="-175.4" rx="88.28" ry="19.6"/>
-<text text-anchor="middle" x="698" y="-178.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="698" y="-167.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">side_normalization_sound</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="178" cy="-182.31" rx="98.3" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="178" y="-185.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="178" y="-172.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">side_normalization_sound</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.normalization_sound»&#45;&gt;«symbolic.side_normalization_sound» -->
 <g id="edge6" class="edge">
 <title>«symbolic.normalization_sound»&#45;&gt;«symbolic.side_normalization_sound»</title>
-<path fill="none" stroke="#6b7280" d="M703.27,-228.79C702.44,-220.55 701.43,-210.52 700.52,-201.45"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="699.91,-195.36 703.19,-201.06 700.21,-198.35 700.51,-201.33 700.51,-201.33 700.51,-201.33 700.21,-198.35 697.82,-201.6 699.91,-195.36 699.91,-195.36"/>
+<path fill="none" stroke="#6b7280" d="M179.52,-239.56C179.3,-231.43 179.03,-221.63 178.79,-212.49"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="178.63,-206.57 181.49,-212.49 178.67,-208.35 178.79,-212.57 178.79,-212.57 178.79,-212.57 178.67,-208.35 176.09,-212.64 178.63,-206.57"/>
 </g>
 <!-- «symbolic.side_normalization_sound»&#45;&gt;«symbolic.real_power_normal_form» -->
 <g id="edge4" class="edge">
 <title>«symbolic.side_normalization_sound»&#45;&gt;«symbolic.real_power_normal_form»</title>
-<path fill="none" stroke="#6b7280" d="M664.53,-157.01C645.83,-147.3 622.42,-135.14 602.9,-125"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="597.51,-122.2 604.08,-122.57 600.17,-123.58 602.83,-124.97 602.83,-124.97 602.83,-124.97 600.17,-123.58 601.59,-127.36 597.51,-122.2 597.51,-122.2"/>
+<path fill="none" stroke="#6b7280" d="M158.62,-159.85C151.32,-151.77 142.93,-142.47 135.25,-133.96"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="131.38,-129.68 137.41,-132.33 132.58,-131 135.41,-134.13 135.41,-134.13 135.41,-134.13 132.58,-131 133.4,-135.94 131.38,-129.68"/>
 </g>
 <!-- «symbolic.side_claim_route» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eside&#45;005Fclaim&#45;005Froute&#45;00BB" class="node">
 <title>«symbolic.side_claim_route»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eside&#45;005Fclaim&#45;005Froute&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___side_claim_route_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="799.5,-121.8 672.5,-121.8 672.5,-85.8 799.5,-85.8 799.5,-121.8"/>
-<text text-anchor="middle" x="736" y="-101.3" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.side_claim_route</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="373.01,-124.1 230.99,-124.1 230.99,-88.1 373.01,-88.1 373.01,-124.1"/>
+<text xml:space="preserve" text-anchor="middle" x="302" y="-102.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.side_claim_route</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.side_normalization_sound»&#45;&gt;«symbolic.side_claim_route» -->
 <g id="edge8" class="edge">
 <title>«symbolic.side_normalization_sound»&#45;&gt;«symbolic.side_claim_route»</title>
-<path fill="none" stroke="#6b7280" d="M708.38,-155.38C713.12,-146.71 718.75,-136.39 723.69,-127.34"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="726.67,-121.89 726.16,-128.45 725.23,-124.52 723.79,-127.16 723.79,-127.16 723.79,-127.16 725.23,-124.52 721.42,-125.86 726.67,-121.89 726.67,-121.89"/>
+<path fill="none" stroke="#6b7280" d="M212.54,-160.64C229.13,-150.71 249.02,-138.81 265.82,-128.76"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="270.81,-125.77 267.05,-131.17 269.29,-126.68 265.67,-128.85 265.67,-128.85 265.67,-128.85 269.29,-126.68 264.28,-126.53 270.81,-125.77"/>
 </g>
 <!-- «symbolic.sturm_interval_subdivision»&#45;&gt;«symbolic.global_polynomial_isolation» -->
 <g id="edge20" class="edge">
 <title>«symbolic.sturm_interval_subdivision»&#45;&gt;«symbolic.global_polynomial_isolation»</title>
-<path fill="none" stroke="#6b7280" d="M353.85,-84.27C361.09,-75.8 369.73,-65.71 377.29,-56.87"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="381.36,-52.11 379.52,-58.42 379.41,-54.39 377.46,-56.67 377.46,-56.67 377.46,-56.67 379.41,-54.39 375.41,-54.91 381.36,-52.11 381.36,-52.11"/>
+<path fill="none" stroke="#6b7280" d="M785.11,-84.26C798.38,-75.65 813.76,-65.66 827.2,-56.94"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="832.2,-53.7 828.63,-59.23 830.7,-54.67 827.16,-56.96 827.16,-56.96 827.16,-56.96 830.7,-54.67 825.69,-54.7 832.2,-53.7"/>
 </g>
 <!-- «symbolic.square_free_radical_certificate» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esquare&#45;005Ffree&#45;005Fradical&#45;005Fcertificate&#45;00BB" class="node">
 <title>«symbolic.square_free_radical_certificate»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esquare&#45;005Ffree&#45;005Fradical&#45;005Fcertificate&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___square_free_radical_certificate_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="119" cy="-103.8" rx="103.48" ry="19.6"/>
-<text text-anchor="middle" x="119" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="119" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">square_free_radical_certificate</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="512" cy="-106.1" rx="114.21" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="512" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="512" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">square_free_radical_certificate</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.square_free_radical_certificate»&#45;&gt;«symbolic.global_polynomial_isolation» -->
 <g id="edge19" class="edge">
 <title>«symbolic.square_free_radical_certificate»&#45;&gt;«symbolic.global_polynomial_isolation»</title>
-<path fill="none" stroke="#6b7280" d="M180.13,-87.84C222.67,-77.42 279.55,-63.5 324.25,-52.56"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="330.19,-51.11 325,-55.16 327.28,-51.82 324.36,-52.53 324.36,-52.53 324.36,-52.53 327.28,-51.82 323.72,-49.91 330.19,-51.11 330.19,-51.11"/>
+<path fill="none" stroke="#6b7280" d="M590.76,-89.28C646.78,-78.03 721.88,-62.95 778.69,-51.53"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="784.33,-50.4 778.98,-54.23 782.58,-50.75 778.45,-51.58 778.45,-51.58 778.45,-51.58 782.58,-50.75 777.91,-48.94 784.33,-50.4"/>
 </g>
 <!-- «symbolic.expression» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eexpression&#45;00BB" class="node">
 <title>«symbolic.expression»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eexpression&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___expression_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="808.5,-336.59 707.5,-336.59 707.5,-300.59 808.5,-300.59 808.5,-336.59"/>
-<text text-anchor="middle" x="758" y="-316.09" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic.expression</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="297.01,-352.73 184.99,-352.73 184.99,-316.73 297.01,-316.73 297.01,-352.73"/>
+<text xml:space="preserve" text-anchor="middle" x="241" y="-331.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic.expression</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.expression»&#45;&gt;«symbolic.normalization_sound» -->
 <g id="edge5" class="edge">
 <title>«symbolic.expression»&#45;&gt;«symbolic.normalization_sound»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M744.9,-300.39C737.9,-291.2 729.22,-279.8 721.74,-269.97"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="717.95,-265 723.73,-268.14 719.85,-267.33 721.67,-269.71 721.59,-269.77 721.51,-269.84 719.69,-267.45 719.44,-271.41 717.95,-265 717.95,-265"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M226.23,-315.77C218.14,-305.92 208.01,-293.6 199.3,-283"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="195.56,-278.45 201.45,-281.37 196.61,-279.57 199.45,-283.02 199.37,-283.08 199.29,-283.15 196.46,-279.7 197.28,-284.8 195.56,-278.45"/>
 </g>
 <!-- «symbolic.expression»&#45;&gt;«symbolic.side_claim_route» -->
 <g id="edge7" class="edge">
 <title>«symbolic.expression»&#45;&gt;«symbolic.side_claim_route»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M777.01,-300.22C785.49,-291.18 794.55,-279.4 799,-266.79 815.46,-220.19 820.32,-200.18 799,-155.6 793.27,-143.62 783.18,-133.56 772.73,-125.63"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="767.59,-121.92 774.04,-123.24 770.08,-123.59 772.51,-125.35 772.46,-125.43 772.4,-125.51 769.97,-123.76 770.87,-127.62 767.59,-121.92 767.59,-121.92"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M260.85,-316.01C270.15,-306.5 280.39,-294 286,-280.62 306.69,-231.35 306.44,-167.46 304.3,-132.59"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="303.9,-126.65 307,-132.45 304.1,-128.18 304.41,-132.63 304.31,-132.63 304.21,-132.64 303.9,-128.19 301.61,-132.82 303.9,-126.65"/>
 </g>
 <!-- «symbolic.sturm_chain_generation» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Fchain&#45;005Fgeneration&#45;00BB" class="node">
 <title>«symbolic.sturm_chain_generation»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Fchain&#45;005Fgeneration&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___sturm_chain_generation_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="377,-193.4 261,-193.4 261,-157.4 377,-157.4 377,-193.4"/>
-<text text-anchor="middle" x="319" y="-178.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="319" y="-167.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">sturm_chain_generation</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="649.63,-200.31 520.37,-200.31 520.37,-164.31 649.63,-164.31 649.63,-200.31"/>
+<text xml:space="preserve" text-anchor="middle" x="585" y="-185.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="585" y="-172.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sturm_chain_generation</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.sturm_chain_generation»&#45;&gt;«symbolic.sturm_interval_subdivision» -->
 <g id="edge11" class="edge">
 <title>«symbolic.sturm_chain_generation»&#45;&gt;«symbolic.sturm_interval_subdivision»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M323.7,-157.19C325.97,-148.87 328.74,-138.73 331.23,-129.59"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="332.82,-123.76 333.85,-130.26 332.13,-126.68 331.34,-129.58 331.24,-129.55 331.15,-129.52 331.94,-126.63 328.64,-128.84 332.82,-123.76 332.82,-123.76"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M625.67,-163.35C648.48,-153.27 677.16,-140.6 701.53,-129.84"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="706.94,-127.45 702.54,-132.34 705.58,-128.16 701.49,-129.96 701.45,-129.87 701.41,-129.78 705.49,-127.98 700.36,-127.4 706.94,-127.45"/>
 </g>
 <!-- «symbolic.polynomial_interval_evaluation» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Epolynomial&#45;005Finterval&#45;005Fevaluation&#45;00BB" class="node">
 <title>«symbolic.polynomial_interval_evaluation»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Epolynomial&#45;005Finterval&#45;005Fevaluation&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___polynomial_interval_evaluation_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="443" cy="-318.59" rx="102.56" ry="19.6"/>
-<text text-anchor="middle" x="443" y="-321.59" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="443" y="-310.59" font-family="Helvetica" font-size="10.00" fill="#ffffff">polynomial_interval_evaluation</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="883" cy="-334.73" rx="117.39" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="883" y="-337.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="883" y="-325.23" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">polynomial_interval_evaluation</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.polynomial_interval_evaluation»&#45;&gt;«symbolic.unique_root_bracket» -->
 <g id="edge1" class="edge">
 <title>«symbolic.polynomial_interval_evaluation»&#45;&gt;«symbolic.unique_root_bracket»</title>
-<path fill="none" stroke="#6b7280" d="M418.04,-299.31C405.03,-289.78 389.09,-278.1 375.7,-268.29"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="370.52,-264.49 376.96,-265.86 372.94,-266.27 375.36,-268.04 375.36,-268.04 375.36,-268.04 372.94,-266.27 373.77,-270.22 370.52,-264.49 370.52,-264.49"/>
+<path fill="none" stroke="#6b7280" d="M858.41,-312.26C847.37,-302.63 834.36,-291.27 823.25,-281.56"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="818.88,-277.75 825.17,-279.66 820.22,-278.92 823.39,-281.69 823.39,-281.69 823.39,-281.69 820.22,-278.92 821.62,-283.73 818.88,-277.75"/>
 </g>
 <!-- «symbolic.polynomial_interval_evaluation»&#45;&gt;«symbolic.root_free_interval» -->
 <g id="edge3" class="edge">
 <title>«symbolic.polynomial_interval_evaluation»&#45;&gt;«symbolic.root_free_interval»</title>
-<path fill="none" stroke="#6b7280" d="M465.24,-298.94C476.42,-289.57 489.99,-278.19 501.47,-268.57"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="506.25,-264.56 503.38,-270.48 503.95,-266.49 501.65,-268.41 501.65,-268.41 501.65,-268.41 503.95,-266.49 499.91,-266.35 506.25,-264.56 506.25,-264.56"/>
+<path fill="none" stroke="#6b7280" d="M916.21,-312.66C932.22,-302.51 951.35,-290.38 967.29,-280.27"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="971.98,-277.29 968.36,-282.79 970.47,-278.25 966.91,-280.51 966.91,-280.51 966.91,-280.51 970.47,-278.25 965.46,-278.23 971.98,-277.29"/>
 </g>
 <!-- «symbolic.root_atlas_cover»&#45;&gt;«symbolic.sturm_interval_subdivision» -->
 <g id="edge9" class="edge">
 <title>«symbolic.root_atlas_cover»&#45;&gt;«symbolic.sturm_interval_subdivision»</title>
-<path fill="none" stroke="#6b7280" d="M443.04,-158.95C423.79,-149.03 398.56,-136.02 377.65,-125.24"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="372.16,-122.41 378.73,-122.76 374.83,-123.78 377.49,-125.16 377.49,-125.16 377.49,-125.16 374.83,-123.78 376.25,-127.56 372.16,-122.41 372.16,-122.41"/>
+<path fill="none" stroke="#6b7280" d="M932.74,-166.38C899.03,-155.27 852.61,-139.96 815.38,-127.68"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="809.7,-125.81 816.25,-125.12 811.4,-126.36 815.4,-127.69 815.4,-127.69 815.4,-127.69 811.4,-126.36 814.56,-130.25 809.7,-125.81"/>
 </g>
 <!-- «symbolic.root_atlas_cover»&#45;&gt;«symbolic.global_polynomial_isolation» -->
 <g id="edge17" class="edge">
 <title>«symbolic.root_atlas_cover»&#45;&gt;«symbolic.global_polynomial_isolation»</title>
-<path fill="none" stroke="#6b7280" d="M469.11,-157.17C464.36,-138.29 455.16,-107.54 441,-84 435.07,-74.15 426.95,-64.55 419.23,-56.49"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="415.01,-52.18 421.14,-54.57 417.11,-54.33 419.21,-56.47 419.21,-56.47 419.21,-56.47 417.11,-54.33 417.28,-58.36 415.01,-52.18 415.01,-52.18"/>
+<path fill="none" stroke="#6b7280" d="M1023.74,-166.68C1041.78,-158.41 1060.64,-146.06 1071,-128.21 1080.86,-111.22 1083.21,-99.39 1071,-84 1054.91,-63.72 994.92,-51.05 943.16,-43.69"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="937.45,-42.9 943.76,-41.05 939.21,-43.14 943.39,-43.72 943.39,-43.72 943.39,-43.72 939.21,-43.14 943.02,-46.4 937.45,-42.9"/>
 </g>
 <!-- «symbolic.exact_division_certificate» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eexact&#45;005Fdivision&#45;005Fcertificate&#45;00BB" class="node">
 <title>«symbolic.exact_division_certificate»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Eexact&#45;005Fdivision&#45;005Fcertificate&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___exact_division_certificate_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="144" cy="-318.59" rx="86.95" ry="19.6"/>
-<text text-anchor="middle" x="144" y="-321.59" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="144" y="-310.59" font-family="Helvetica" font-size="10.00" fill="#ffffff">exact_division_certificate</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="518" cy="-334.73" rx="96.18" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="518" y="-337.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="518" y="-325.23" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">exact_division_certificate</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.exact_division_certificate»&#45;&gt;«symbolic.square_free_radical_certificate» -->
 <g id="edge12" class="edge">
 <title>«symbolic.exact_division_certificate»&#45;&gt;«symbolic.square_free_radical_certificate»</title>
-<path fill="none" stroke="#6b7280" d="M106.5,-300.54C93.09,-292.37 79.46,-281.19 72,-266.79 65.02,-253.32 69.67,-171.49 76,-155.6 79.97,-145.64 86.7,-136.23 93.68,-128.28"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="98.04,-123.52 95.98,-129.77 96.01,-125.74 93.98,-127.95 93.98,-127.95 93.98,-127.95 96.01,-125.74 91.99,-126.13 98.04,-123.52 98.04,-123.52"/>
+<path fill="none" stroke="#6b7280" d="M503.97,-311.9C498.82,-302.64 493.6,-291.49 491,-280.62 478.97,-230.41 492.21,-170.29 502.44,-135.61"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="504.09,-130.2 504.93,-136.72 503.57,-131.9 502.34,-135.94 502.34,-135.94 502.34,-135.94 503.57,-131.9 499.76,-135.15 504.09,-130.2"/>
 </g>
 <!-- «symbolic.sturm_chain_validation» -->
 <g id="bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Fchain&#45;005Fvalidation&#45;00BB" class="node">
 <title>«symbolic.sturm_chain_validation»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsymbolic&#45;002Esturm&#45;005Fchain&#45;005Fvalidation&#45;00BB"><a xlink:href="Verified-Symbolic-and-Continuous-Computation/Exact-Symbolic-Calculus/#--informal-preview-_FLQQ_symbolic___sturm_chain_validation_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="164" cy="-246.99" rx="79.39" ry="19.6"/>
-<text text-anchor="middle" x="164" y="-249.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">symbolic</text>
-<text text-anchor="middle" x="164" y="-238.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">sturm_chain_validation</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="592" cy="-258.52" rx="88.76" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="592" y="-261.77" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">symbolic</text>
+<text xml:space="preserve" text-anchor="middle" x="592" y="-249.02" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sturm_chain_validation</text>
 </a>
 </g>
 </g>
 <!-- «symbolic.exact_division_certificate»&#45;&gt;«symbolic.sturm_chain_validation» -->
 <g id="edge16" class="edge">
 <title>«symbolic.exact_division_certificate»&#45;&gt;«symbolic.sturm_chain_validation»</title>
-<path fill="none" stroke="#6b7280" d="M149.47,-298.57C151.71,-290.75 154.35,-281.57 156.76,-273.2"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="158.54,-266.99 159.48,-273.5 157.71,-269.87 156.88,-272.76 156.88,-272.76 156.88,-272.76 157.71,-269.87 154.29,-272.01 158.54,-266.99 158.54,-266.99"/>
+<path fill="none" stroke="#6b7280" d="M539.4,-312.26C547.69,-303.96 557.25,-294.37 565.93,-285.67"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="569.78,-281.8 567.46,-287.95 568.53,-283.06 565.55,-286.05 565.55,-286.05 565.55,-286.05 568.53,-283.06 563.64,-284.14 569.78,-281.8"/>
 </g>
 <!-- «symbolic.sturm_chain_validation»&#45;&gt;«symbolic.sturm_root_count» -->
 <g id="edge2" class="edge">
 <title>«symbolic.sturm_chain_validation»&#45;&gt;«symbolic.sturm_root_count»</title>
-<path fill="none" stroke="#6b7280" d="M163.45,-226.98C163.21,-218.56 162.92,-208.57 162.67,-199.71"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="162.49,-193.49 165.36,-199.41 162.58,-196.49 162.66,-199.49 162.66,-199.49 162.66,-199.49 162.58,-196.49 159.96,-199.56 162.49,-193.49 162.49,-193.49"/>
+<path fill="none" stroke="#6b7280" d="M635.44,-238.22C660.28,-227.18 691.32,-213.39 716.07,-202.39"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="721.44,-200 717.05,-204.91 719.81,-200.73 715.95,-202.44 715.95,-202.44 715.95,-202.44 719.81,-200.73 714.86,-199.97 721.44,-200"/>
 </g>
 <!-- «symbolic.sturm_chain_validation»&#45;&gt;«symbolic.sturm_chain_generation» -->
 <g id="edge13" class="edge">
 <title>«symbolic.sturm_chain_validation»&#45;&gt;«symbolic.sturm_chain_generation»</title>
-<path fill="none" stroke="#6b7280" d="M201.13,-229.32C223.51,-219.27 252.14,-206.42 275.57,-195.9"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="281.1,-193.41 276.73,-198.34 278.36,-194.64 275.63,-195.87 275.63,-195.87 275.63,-195.87 278.36,-194.64 274.52,-193.41 281.1,-193.41 281.1,-193.41"/>
+<path fill="none" stroke="#6b7280" d="M589.94,-235.66C589.13,-227.11 588.2,-217.25 587.37,-208.41"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="586.81,-202.49 590.06,-208.21 586.98,-204.26 587.37,-208.46 587.37,-208.46 587.37,-208.46 586.98,-204.26 584.68,-208.72 586.81,-202.49"/>
 </g>
 </g>
 </svg>

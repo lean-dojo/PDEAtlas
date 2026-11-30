@@ -1,19 +1,19 @@
-<svg data-node-count="11" data-edge-count="14" data-cluster-count="1" data-variant-key="parent:«sobolev.extension»" width="925pt" height="310pt"
- viewBox="0.00 0.00 925.00 310.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 306.2)">
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-306.2 921,-306.2 921,4 -4,4"/>
+<svg data-node-count="11" data-edge-count="14" data-cluster-count="1" data-variant-key="parent:«sobolev.extension»" width="1013pt" height="322pt"
+ viewBox="0.00 0.00 1013.00 322.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 317.67)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-317.67 1009,-317.67 1009,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_0</title>
-<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 897,-8 897,-8 903,-8 909,-14 909,-20 909,-20 909,-282.2 909,-282.2 909,-288.2 903,-294.2 897,-294.2 897,-294.2 20,-294.2 20,-294.2 14,-294.2 8,-288.2 8,-282.2 8,-282.2 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="middle" x="458.5" y="-279" font-family="Helvetica" font-size="14.00">Sobolev extension</text>
+<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 985,-8 985,-8 991,-8 997,-14 997,-20 997,-20 997,-293.67 997,-293.67 997,-299.67 991,-305.67 985,-305.67 985,-305.67 20,-305.67 20,-305.67 14,-305.67 8,-299.67 8,-293.67 8,-293.67 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="502.5" y="-288.37" font-family="Helvetica,sans-Serif" font-size="14.00">Sobolev extension</text>
 </g>
 <!-- «sobolev.supported_extension_operator» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Esupported&#45;005Fextension&#45;005Foperator&#45;00BB" class="node">
 <title>«sobolev.supported_extension_operator»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Esupported&#45;005Fextension&#45;005Foperator&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___supported_extension_operator_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="901,-121.8 757,-121.8 757,-85.8 901,-85.8 901,-121.8"/>
-<text text-anchor="middle" x="829" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev</text>
-<text text-anchor="middle" x="829" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">supported_extension_operator</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="176.01,-124.1 15.99,-124.1 15.99,-88.1 176.01,-88.1 176.01,-124.1"/>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev</text>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">supported_extension_operator</text>
 </a>
 </g>
 </g>
@@ -21,69 +21,69 @@
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Ec1&#45;005Fextension&#45;002Esupported&#45;00BB" class="node">
 <title>«sobolev.c1_extension.supported»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Ec1&#45;005Fextension&#45;002Esupported&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___c1_extension___supported_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="648" cy="-34" rx="66.23" ry="18"/>
-<text text-anchor="middle" x="648" y="-31.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">c1_extension.supported</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="182" cy="-34" rx="74.48" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="182" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">c1_extension.supported</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.supported_extension_operator»&#45;&gt;«sobolev.c1_extension.supported» -->
 <g id="edge3" class="edge">
 <title>«sobolev.supported_extension_operator»&#45;&gt;«sobolev.c1_extension.supported»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M783.33,-85.69C755.07,-75.11 719.01,-61.6 691.23,-51.19"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="685.43,-49.02 691.99,-48.6 688.27,-49.98 691.08,-51.03 691.05,-51.12 691.01,-51.22 688.2,-50.17 690.1,-53.65 685.43,-49.02 685.43,-49.02"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M118.15,-87.05C129.44,-77.85 143.26,-66.58 155.15,-56.88"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="159.68,-53.19 156.74,-59.07 158.56,-54.24 155.1,-57.06 155.03,-56.98 154.97,-56.9 158.43,-54.09 153.33,-54.89 159.68,-53.19"/>
 </g>
 <!-- «sobolev.extension_operator» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Foperator&#45;00BB" class="node">
 <title>«sobolev.extension_operator»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Foperator&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___extension_operator_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="615.5,-193.4 484.5,-193.4 484.5,-157.4 615.5,-157.4 615.5,-193.4"/>
-<text text-anchor="middle" x="550" y="-172.9" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev.extension_operator</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="342.26,-200.31 195.74,-200.31 195.74,-164.31 342.26,-164.31 342.26,-200.31"/>
+<text xml:space="preserve" text-anchor="middle" x="269" y="-179.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev.extension_operator</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.extension_operator»&#45;&gt;«sobolev.supported_extension_operator» -->
 <g id="edge1" class="edge">
 <title>«sobolev.extension_operator»&#45;&gt;«sobolev.supported_extension_operator»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M615.77,-157.99C657.46,-147.59 711.5,-134.11 754.73,-123.32"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="760.76,-121.82 755.59,-125.89 757.88,-122.64 754.96,-123.37 754.94,-123.27 754.92,-123.18 757.83,-122.45 754.29,-120.65 760.76,-121.82 760.76,-121.82"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M227.12,-163.35C202.34,-152.72 170.82,-139.2 144.9,-128.08"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="139.44,-125.74 146.01,-125.62 140.89,-126.25 144.99,-128.01 144.95,-128.1 144.91,-128.19 140.81,-126.43 143.89,-130.58 139.44,-125.74"/>
 </g>
 <!-- «sobolev.c1_extension» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Ec1&#45;005Fextension&#45;00BB" class="node">
 <title>«sobolev.c1_extension»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Ec1&#45;005Fextension&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___c1_extension_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="467" cy="-103.8" rx="60.25" ry="18"/>
-<text text-anchor="middle" x="467" y="-101.3" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev.c1_extension</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="269" cy="-106.1" rx="67.93" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="269" y="-102.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev.c1_extension</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.extension_operator»&#45;&gt;«sobolev.c1_extension» -->
 <g id="edge11" class="edge">
 <title>«sobolev.extension_operator»&#45;&gt;«sobolev.c1_extension»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M529.48,-157.19C517.87,-147.46 503.28,-135.22 491.13,-125.03"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="486.43,-121.09 492.76,-122.87 488.79,-122.94 491.09,-124.87 491.02,-124.94 490.96,-125.02 488.66,-123.09 489.29,-127.01 486.43,-121.09 486.43,-121.09"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M269,-163.35C269,-154.12 269,-142.71 269,-132.59"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="269,-126.62 271.7,-132.62 269.1,-128.16 269.1,-132.62 269,-132.62 268.9,-132.62 268.9,-128.16 266.3,-132.62 269,-126.62"/>
 </g>
 <!-- «sobolev.extension_operator_bridge» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Foperator&#45;005Fbridge&#45;00BB" class="node">
 <title>«sobolev.extension_operator_bridge»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Foperator&#45;005Fbridge&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___extension_operator_bridge_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="642" cy="-103.8" rx="89.61" ry="19.6"/>
-<text text-anchor="middle" x="642" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev</text>
-<text text-anchor="middle" x="642" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">extension_operator_bridge</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="635" cy="-106.1" rx="100.42" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="635" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev</text>
+<text xml:space="preserve" text-anchor="middle" x="635" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">extension_operator_bridge</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.extension_operator»&#45;&gt;«sobolev.extension_operator_bridge» -->
 <g id="edge13" class="edge">
 <title>«sobolev.extension_operator»&#45;&gt;«sobolev.extension_operator_bridge»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M572.74,-157.19C584.86,-148.02 599.9,-136.64 612.87,-126.84"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="617.91,-123.02 614.76,-128.79 615.58,-124.91 613.19,-126.72 613.13,-126.64 613.07,-126.56 615.46,-124.75 611.5,-124.49 617.91,-123.02 617.91,-123.02"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M343.31,-165.36C351.63,-163.6 360,-161.86 368,-160.21 430.02,-147.43 500.26,-133.48 553.12,-123.09"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="558.7,-121.99 553.34,-125.8 557.21,-122.39 552.83,-123.25 552.81,-123.15 552.8,-123.05 557.17,-122.19 552.29,-120.5 558.7,-121.99"/>
 </g>
 <!-- «sobolev.extension.atlas» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;002Eatlas&#45;00BB" class="node">
 <title>«sobolev.extension.atlas»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;002Eatlas&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___extension___atlas_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="449.5,-193.4 370.5,-193.4 370.5,-157.4 449.5,-157.4 449.5,-193.4"/>
-<text text-anchor="middle" x="410" y="-172.9" font-family="Helvetica" font-size="10.00" fill="#ffffff">extension.atlas</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="467.26,-200.31 380.74,-200.31 380.74,-164.31 467.26,-164.31 467.26,-200.31"/>
+<text xml:space="preserve" text-anchor="middle" x="424" y="-179.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">extension.atlas</text>
 </a>
 </g>
 </g>
@@ -91,30 +91,30 @@
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;002Econcrete&#45;005Finterval&#45;00BB" class="node">
 <title>«sobolev.extension.concrete_interval»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;002Econcrete&#45;005Finterval&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___extension___concrete_interval_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="382,-121.8 250,-121.8 250,-85.8 382,-85.8 382,-121.8"/>
-<text text-anchor="middle" x="316" y="-101.3" font-family="Helvetica" font-size="10.00" fill="#ffffff">extension.concrete_interval</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="509.63,-124.1 362.37,-124.1 362.37,-88.1 509.63,-88.1 509.63,-124.1"/>
+<text xml:space="preserve" text-anchor="middle" x="436" y="-102.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">extension.concrete_interval</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.extension.atlas»&#45;&gt;«sobolev.extension.concrete_interval» -->
 <g id="edge9" class="edge">
 <title>«sobolev.extension.atlas»&#45;&gt;«sobolev.extension.concrete_interval»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M386.76,-157.19C373.79,-147.58 357.53,-135.55 343.87,-125.44"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="338.97,-121.81 345.4,-123.21 341.44,-123.51 343.85,-125.3 343.79,-125.38 343.73,-125.46 341.32,-123.67 342.18,-127.55 338.97,-121.81 338.97,-121.81"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M426.9,-163.35C428.41,-154.03 430.28,-142.49 431.93,-132.3"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="432.85,-126.6 434.55,-132.96 432.7,-128.14 431.99,-132.54 431.89,-132.53 431.79,-132.51 432.5,-128.11 429.22,-132.1 432.85,-126.6"/>
 </g>
 <!-- «sobolev.extension.atlas»&#45;&gt;«sobolev.c1_extension» -->
 <g id="edge10" class="edge">
 <title>«sobolev.extension.atlas»&#45;&gt;«sobolev.c1_extension»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M424.09,-157.19C431.68,-147.92 441.13,-136.39 449.22,-126.51"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="453.07,-121.81 451.36,-128.16 451.25,-124.19 449.35,-126.51 449.27,-126.45 449.19,-126.38 451.09,-124.06 447.18,-124.74 453.07,-121.81 453.07,-121.81"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M386.48,-163.35C362.81,-152.02 332.29,-137.41 308.29,-125.92"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="303.03,-123.4 309.61,-123.55 304.46,-123.97 308.48,-125.9 308.44,-125.99 308.4,-126.08 304.37,-124.15 307.27,-128.42 303.03,-123.4"/>
 </g>
 <!-- «sobolev.extension_domain_approximation» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Fdomain&#45;005Fapproximation&#45;00BB" class="node">
 <title>«sobolev.extension_domain_approximation»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Fdomain&#45;005Fapproximation&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___extension_domain_approximation_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="224" cy="-175.4" rx="111.03" ry="19.6"/>
-<text text-anchor="middle" x="224" y="-178.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev</text>
-<text text-anchor="middle" x="224" y="-167.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">extension_domain_approximation</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="787" cy="-182.31" rx="125.88" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="787" y="-185.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev</text>
+<text xml:space="preserve" text-anchor="middle" x="787" y="-172.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">extension_domain_approximation</text>
 </a>
 </g>
 </g>
@@ -122,78 +122,78 @@
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Ec1&#45;005Fdensity&#45;00BB" class="node">
 <title>«sobolev.c1_density»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Ec1&#45;005Fdensity&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___c1_density_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="345" cy="-34" rx="54.41" ry="18"/>
-<text text-anchor="middle" x="345" y="-31.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev.c1_density</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="698" cy="-34" rx="60.93" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="698" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev.c1_density</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.extension_domain_approximation»&#45;&gt;«sobolev.c1_density» -->
 <g id="edge7" class="edge">
 <title>«sobolev.extension_domain_approximation»&#45;&gt;«sobolev.c1_density»</title>
-<path fill="none" stroke="#6b7280" d="M222.02,-155.45C220.98,-135.65 222.39,-104.65 238,-84 251.91,-65.6 274.36,-53.9 295.11,-46.57"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="300.91,-44.62 296.09,-49.09 298.07,-45.58 295.23,-46.53 295.23,-46.53 295.23,-46.53 298.07,-45.58 294.36,-43.97 300.91,-44.62 300.91,-44.62"/>
+<path fill="none" stroke="#6b7280" d="M781.01,-159.18C774.79,-138.59 763.76,-107.62 748,-84 741.41,-74.12 732.56,-64.64 724.15,-56.7"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="719.88,-52.79 726.13,-54.86 721.2,-53.99 724.3,-56.85 724.3,-56.85 724.3,-56.85 721.2,-53.99 722.48,-58.83 719.88,-52.79"/>
 </g>
 <!-- «sobolev.extension_domain_density» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Fdomain&#45;005Fdensity&#45;00BB" class="node">
 <title>«sobolev.extension_domain_density»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Eextension&#45;005Fdomain&#45;005Fdensity&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___extension_domain_density_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="107" cy="-103.8" rx="90.52" ry="19.6"/>
-<text text-anchor="middle" x="107" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev</text>
-<text text-anchor="middle" x="107" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">extension_domain_density</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="888" cy="-106.1" rx="100.95" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="888" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev</text>
+<text xml:space="preserve" text-anchor="middle" x="888" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">extension_domain_density</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.extension_domain_approximation»&#45;&gt;«sobolev.extension_domain_density» -->
 <g id="edge12" class="edge">
 <title>«sobolev.extension_domain_approximation»&#45;&gt;«sobolev.extension_domain_density»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M193.57,-156.29C177.87,-146.96 158.64,-135.52 142.3,-125.8"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="136.88,-122.57 143.41,-123.32 139.63,-123.8 142.21,-125.34 142.03,-125.64 141.86,-125.94 139.28,-124.41 140.65,-127.96 136.88,-122.57 136.88,-122.57"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M816.21,-159.85C827.62,-151.47 840.8,-141.79 852.72,-133.02"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="857.53,-129.49 854.3,-135.22 856.99,-130.32 852.9,-133.32 852.7,-133.04 852.49,-132.76 856.58,-129.76 851.1,-130.87 857.53,-129.49"/>
 </g>
 <!-- «sobolev.representative_extension» -->
 <g id="bp&#45;node&#45;&#45;00ABsobolev&#45;002Erepresentative&#45;005Fextension&#45;00BB" class="node">
 <title>«sobolev.representative_extension»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABsobolev&#45;002Erepresentative&#45;005Fextension&#45;00BB"><a xlink:href="Sobolev-Spaces-and-Weak-Derivatives/Extension___-Trace___-and-Embeddings/#--informal-preview-_FLQQ_sobolev___representative_extension_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="493.5,-263.2 372.5,-263.2 372.5,-227.2 493.5,-227.2 493.5,-263.2"/>
-<text text-anchor="middle" x="433" y="-248.2" font-family="Helvetica" font-size="10.00" fill="#ffffff">sobolev</text>
-<text text-anchor="middle" x="433" y="-237.2" font-family="Helvetica" font-size="10.00" fill="#ffffff">representative_extension</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="779.01,-272.42 642.99,-272.42 642.99,-236.42 779.01,-236.42 779.01,-272.42"/>
+<text xml:space="preserve" text-anchor="middle" x="711" y="-257.67" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">sobolev</text>
+<text xml:space="preserve" text-anchor="middle" x="711" y="-244.92" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">representative_extension</text>
 </a>
 </g>
 </g>
 <!-- «sobolev.representative_extension»&#45;&gt;«sobolev.extension_domain_approximation» -->
 <g id="edge2" class="edge">
 <title>«sobolev.representative_extension»&#45;&gt;«sobolev.extension_domain_approximation»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M380.53,-227.17C350.25,-217.35 312.15,-204.99 281.11,-194.92"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="275.41,-193.07 281.95,-192.36 278.29,-193.9 281.14,-194.83 281.11,-194.92 281.08,-195.02 278.23,-194.09 280.28,-197.49 275.41,-193.07 275.41,-193.07"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M730.57,-235.36C738.95,-227.63 748.92,-218.44 758.12,-209.95"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="762.36,-206.04 759.78,-212.1 761.29,-207.16 758.01,-210.19 757.95,-210.11 757.88,-210.04 761.16,-207.01 756.12,-208.13 762.36,-206.04"/>
 </g>
 <!-- «sobolev.representative_extension»&#45;&gt;«sobolev.extension_operator_bridge» -->
 <g id="edge14" class="edge">
 <title>«sobolev.representative_extension»&#45;&gt;«sobolev.extension_operator_bridge»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M493.56,-236.37C543.87,-228.58 610.01,-214.93 628,-195.2 644,-177.65 646.08,-149.76 645.05,-129.59"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="644.64,-123.6 647.74,-129.41 644.95,-126.59 645.15,-129.58 645.05,-129.59 644.95,-129.6 644.75,-126.6 642.36,-129.77 644.64,-123.6 644.64,-123.6"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M679.24,-235.41C667.91,-227.39 656.19,-216.9 649,-204.42 637.14,-183.82 634.04,-156.85 633.68,-136.53"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="633.67,-130.55 636.38,-136.54 633.77,-132.09 633.78,-136.55 633.68,-136.55 633.58,-136.55 633.57,-132.09 630.98,-136.56 633.67,-130.55"/>
 </g>
 <!-- «sobolev.c1_extension»&#45;&gt;«sobolev.c1_extension.supported» -->
 <g id="edge4" class="edge">
 <title>«sobolev.c1_extension»&#45;&gt;«sobolev.c1_extension.supported»</title>
-<path fill="none" stroke="#6b7280" d="M503.19,-89.24C532.52,-78.26 573.93,-62.75 604.96,-51.12"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="610.63,-49 605.95,-53.63 607.82,-50.05 605.01,-51.1 605.01,-51.1 605.01,-51.1 607.82,-50.05 604.06,-48.58 610.63,-49 610.63,-49"/>
+<path fill="none" stroke="#6b7280" d="M247.94,-88.13C236.25,-78.72 221.59,-66.9 209.06,-56.8"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="204.42,-53.07 210.79,-54.73 205.81,-54.18 209.09,-56.83 209.09,-56.83 209.09,-56.83 205.81,-54.18 207.4,-58.93 204.42,-53.07"/>
 </g>
 <!-- «sobolev.c1_extension»&#45;&gt;«sobolev.c1_density» -->
 <g id="edge5" class="edge">
 <title>«sobolev.c1_extension»&#45;&gt;«sobolev.c1_density»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M439.62,-87.58C421.13,-77.31 396.64,-63.7 377.21,-52.9"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="371.87,-49.93 378.42,-50.49 374.66,-51.08 377.28,-52.54 377.11,-52.85 376.94,-53.15 374.32,-51.69 375.8,-55.21 371.87,-49.93 371.87,-49.93"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M315.48,-92.02C326.72,-89.12 338.74,-86.25 350,-84 447.65,-64.47 562.23,-49.93 632.47,-41.95"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="638.33,-41.29 632.67,-44.64 637.45,-41.74 632.41,-42.31 632.37,-41.96 632.33,-41.61 637.37,-41.04 632.07,-39.28 638.33,-41.29"/>
 </g>
 <!-- «sobolev.extension_domain_density»&#45;&gt;«sobolev.c1_density» -->
 <g id="edge8" class="edge">
 <title>«sobolev.extension_domain_density»&#45;&gt;«sobolev.c1_density»</title>
-<path fill="none" stroke="#6b7280" d="M160.12,-87.67C201.73,-75.81 259.04,-59.49 298.78,-48.17"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="305,-46.4 299.97,-50.64 302.11,-47.22 299.23,-48.04 299.23,-48.04 299.23,-48.04 302.11,-47.22 298.49,-45.44 305,-46.4 305,-46.4"/>
+<path fill="none" stroke="#6b7280" d="M836.58,-86.13C807.18,-75.28 770.66,-61.81 742.5,-51.42"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="737.04,-49.4 743.6,-48.95 738.71,-50.02 742.66,-51.48 742.66,-51.48 742.66,-51.48 738.71,-50.02 741.73,-54.01 737.04,-49.4"/>
 </g>
 <!-- «sobolev.extension_operator_bridge»&#45;&gt;«sobolev.c1_density» -->
 <g id="edge6" class="edge">
 <title>«sobolev.extension_operator_bridge»&#45;&gt;«sobolev.c1_density»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M581.9,-89.08C526.84,-76.51 446.31,-58.13 394.77,-46.36"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="388.63,-44.96 395.08,-43.66 391.64,-45.29 394.56,-45.95 394.48,-46.3 394.41,-46.64 391.48,-45.97 393.88,-48.93 388.63,-44.96 388.63,-44.96"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M654.24,-83.69C661.65,-75.45 670.13,-66.01 677.64,-57.65"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="681.28,-53.61 679.28,-59.87 680.92,-54.53 677.53,-58.3 677.27,-58.07 677.01,-57.83 680.4,-54.06 675.26,-56.26 681.28,-53.61"/>
 </g>
 </g>
 </svg>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><script>(function(){
+<html lang="en"><head><script>(function(){
   const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
   if (!(path.endsWith("/") || path.endsWith(".html"))) {
     window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
@@ -28,1270 +28,8 @@
         // Leave the default width in place when local storage is unavailable.
     }
 })();
-</script><base href="./../"/><meta charset="utf-8"/><meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1"/><title>Related Work</title><link rel="stylesheet" href="book.css"/><link rel="stylesheet" href="verso-vars.css"/><script defer="defer" src="-verso-search/elasticlunr.min.js"></script><script defer="defer" src="-verso-search/fuzzysort.min.js"></script><script defer="defer" src="-verso-search/searchIndex.js"></script><script defer="defer" src="-verso-search/search-config.js"></script><script type="module" src="-verso-search/search-init.js"></script><link rel="stylesheet" href="-verso-search/search-box.css"/><link rel="stylesheet" href="-verso-search/search-page.css"/><link rel="stylesheet" href="-verso-search/search-highlight.css"/><link rel="stylesheet" href="-verso-search/domain-display.css"/><script src="-verso-search/search-highlight.js" defer="defer"></script><script src="toc-resize.js" defer="defer"></script><script src="-verso-data/katex/katex.js" defer="defer"></script><script src="-verso-data/katex/math.js" defer="defer"></script><script src="-verso-data/popper.min.js"></script><script src="-verso-data/tippy-bundle.umd.min.js"></script><link rel="stylesheet" href="-verso-data/tippy-border.css"/><link rel="stylesheet" href="-verso-data/katex/katex.css"/><style>
-/* Keep these light and dark values synchronized with Blueprint.lean;
-   these standalone fallbacks have zero specificity, so the site's own definitions always win. */
-:where(html) {
-  --leanpde-fig-surface: #fffdf8;
-  --leanpde-fig-ink: #292923;
-  --leanpde-fig-muted: #706b61;
-  --leanpde-fig-accent: #176b68;
-  --leanpde-fig-accent-2: #a4442d;
-  --leanpde-fig-band: rgba(23, 107, 104, 0.14);
-  --leanpde-fig-warn: #a3302a;
-}
-
-:where(html[data-theme="dark"]) {
-  --leanpde-fig-surface: #191d1c;
-  --leanpde-fig-ink: #e8e6dc;
-  --leanpde-fig-muted: #aaa99c;
-  --leanpde-fig-accent: #7cc5bd;
-  --leanpde-fig-accent-2: #eea07c;
-  --leanpde-fig-band: rgba(124, 197, 189, 0.2);
-  --leanpde-fig-warn: #e2796b;
-}
-
-.leanpde-fig {
-  margin: 1.5rem 0 1.9rem;
-  max-width: 46rem;
-}
-
-.leanpde-fig-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  font-family: inherit;
-  background: var(--leanpde-fig-surface);
-}
-
-.leanpde-fig-caption {
-  margin: 0.55rem 0 0;
-  font-size: 0.87rem;
-  line-height: 1.5;
-  color: var(--leanpde-fig-muted);
-}
-
-.leanpde-fig-caption strong {
-  color: var(--leanpde-fig-ink);
-  font-weight: 600;
-}
-
-.leanpde-fig-svg .lfs-ink { stroke: var(--leanpde-fig-ink); }
-.leanpde-fig-svg .lfs-muted { stroke: var(--leanpde-fig-muted); }
-.leanpde-fig-svg .lfs-accent { stroke: var(--leanpde-fig-accent); }
-.leanpde-fig-svg .lfs-accent2 { stroke: var(--leanpde-fig-accent-2); }
-.leanpde-fig-svg .lfs-band { stroke: var(--leanpde-fig-band); }
-.leanpde-fig-svg .lfs-warn { stroke: var(--leanpde-fig-warn); }
-.leanpde-fig-svg .lfs-surface { stroke: var(--leanpde-fig-surface); }
-
-.leanpde-fig-svg .lff-ink { fill: var(--leanpde-fig-ink); }
-.leanpde-fig-svg .lff-muted { fill: var(--leanpde-fig-muted); }
-.leanpde-fig-svg .lff-accent { fill: var(--leanpde-fig-accent); }
-.leanpde-fig-svg .lff-accent2 { fill: var(--leanpde-fig-accent-2); }
-.leanpde-fig-svg .lff-band { fill: var(--leanpde-fig-band); }
-.leanpde-fig-svg .lff-warn { fill: var(--leanpde-fig-warn); }
-.leanpde-fig-svg .lff-surface { fill: var(--leanpde-fig-surface); }
-
-/* HTML mathematics inside SVG uses the same roles as the drawn curves. */
-.leanpde-fig-svg .lf-math-label.lff-ink { color: var(--leanpde-fig-ink); }
-.leanpde-fig-svg .lf-math-label.lff-muted { color: var(--leanpde-fig-muted); }
-.leanpde-fig-svg .lf-math-label.lff-accent { color: var(--leanpde-fig-accent); }
-.leanpde-fig-svg .lf-math-label.lff-accent2 { color: var(--leanpde-fig-accent-2); }
-.leanpde-fig-svg .lf-math-label.lff-band { color: var(--leanpde-fig-band); }
-.leanpde-fig-svg .lf-math-label.lff-warn { color: var(--leanpde-fig-warn); }
-.leanpde-fig-svg .lf-math-label.lff-surface { color: var(--leanpde-fig-surface); }
-
-.leanpde-fig-svg .lf-math-label { overflow: visible; }
-.leanpde-fig-svg .lf-math {
-  width: max-content;
-  max-width: none;
-  white-space: nowrap;
-  line-height: 1.2;
-  transform: translate(var(--lf-math-anchor), -50%);
-}
-.leanpde-fig-svg .lf-math .katex {
-  font-size: 1em;
-  color: inherit;
-}
-.leanpde-fig-svg .lf-math-halo {
-  text-shadow: 0 0 2px var(--leanpde-fig-surface),
-               0 0 3px var(--leanpde-fig-surface);
-}
-.leanpde-fig-caption .katex { font-size: 1em; }
-
-/* A label that crosses a curve keeps the surface colour behind its glyphs. */
-.leanpde-fig-svg .lfh {
-  paint-order: stroke;
-  stroke: var(--leanpde-fig-surface);
-  stroke-width: 2.5px;
-  stroke-linejoin: round;
-}
-
-.leanpde-fig-pause {
-  margin-left: 0.4rem;
-  padding: 0 0.4rem;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--leanpde-fig-muted);
-  background: transparent;
-  border: 1px solid var(--leanpde-fig-muted);
-  border-radius: 3px;
-  cursor: pointer;
-}
-
-.leanpde-fig-pause:hover,
-.leanpde-fig-pause:focus {
-  color: var(--leanpde-fig-ink);
-  border-color: var(--leanpde-fig-ink);
-}
-
-/* Keep mobile labels near their drawn size, with a little enlargement: a
-   9-unit label in a 640-unit viewBox becomes 11.25px. The width follows the
-   viewBox within bounds, and the figure contains the horizontal scrolling. */
-@media screen and (max-width: 700px) {
-  .leanpde-fig {
-    overflow-x: auto;
-  }
-
-  /* Keep the caption and its animation control visible while the SVG pans. */
-  .leanpde-fig-caption {
-    position: sticky;
-    left: 0;
-  }
-
-  .leanpde-fig-svg {
-    width: clamp(34rem, calc(var(--leanpde-fig-viewbox-width) * 1.25), 60rem);
-    max-width: none;
-  }
-}
-</style><style>.bp_bibliography {
-  margin-top: 1rem;
-}
-
-.bp_bibliography_section {
-  border: 1px solid var(--bp-color-biblio-border);
-  border-radius: 0.6rem;
-  padding: 0.2rem 0.8rem 0.75rem;
-  margin-bottom: 0.8rem;
-  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
-}
-
-.bp_bibliography_section > summary {
-  cursor: pointer;
-  font-weight: 700;
-  padding: 0.6rem 0;
-}
-
-.bp_bibliography_list {
-  margin: 0.25rem 0 0.15rem;
-  padding-left: 1.2rem;
-}
-
-.bp_bibliography_empty {
-  color: var(--bp-color-text-faint);
-  font-style: italic;
-}
-
-.bp_bibliography_uses {
-  margin-top: 0.3rem;
-  border: 1px solid var(--bp-color-biblio-border-soft);
-  border-radius: var(--bp-radius-md);
-  padding: 0.2rem 0.5rem 0.4rem;
-  background: var(--bp-color-biblio-surface-soft);
-}
-
-.bp_bibliography_uses > summary {
-  cursor: pointer;
-  font-size: 0.88rem;
-  color: var(--bp-color-biblio-link);
-}
-
-.bp_bibliography_uses_list {
-  margin: 0.2rem 0 0;
-  padding-left: 1.2rem;
-}
-
-.bp_bibliography_use_item {
-  margin-top: 0.18rem;
-}
-
-.bp_bibliography_use_line {
-  color: inherit;
-}
-
-.bp_bibliography_use_inline_meta {
-  color: inherit;
-  font-style: normal;
-}
-
-html[data-bp-style="modern"] .bp_bibliography_section {
-  border-color: var(--bp-color-biblio-border);
-  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
-}
-
-html[data-bp-style="modern"] .bp_bibliography_uses {
-  border-color: var(--bp-color-biblio-border-soft);
-  background: var(--bp-color-biblio-surface-soft);
-}
-
-html[data-bp-style="bold"] .bp_bibliography_section {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: 0.9rem;
-  box-shadow: var(--bp-shadow-bold);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.18), transparent 40%),
-    var(--bp-color-surface);
-}
-
-html[data-bp-style="bold"] .bp_bibliography_uses {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: var(--bp-radius-2xl);
-  background: var(--bp-color-surface);
-}
-</style><style>
-:root {
-  --bp-color-surface: #ffffff;
-  --bp-color-surface-muted: #f8fafc;
-  --bp-color-surface-subtle: #f9fafb;
-  --bp-color-surface-modern: #f8fbff;
-  --bp-color-surface-warn: #fff7ed;
-  --bp-color-surface-warn-soft: #ffedd5;
-  --bp-color-surface-note: #fffbeb;
-  --bp-color-border: #cbd5e1;
-  --bp-color-border-soft: #e2e8f0;
-  --bp-color-border-muted: #d1d5db;
-  --bp-color-border-panel: #dbe4ee;
-  --bp-color-border-strong: #94a3b8;
-  --bp-color-text-strong: #0f172a;
-  --bp-color-text: #111827;
-  --bp-color-text-muted: #334155;
-  --bp-color-text-subtle: #475569;
-  --bp-color-text-faint: #64748b;
-  --bp-color-accent-success: #16a34a;
-  --bp-color-accent-warning: #ca8a04;
-  --bp-color-accent-danger: #dc2626;
-  --bp-color-accent-info: #7c3aed;
-  --bp-color-status-success-text: #166534;
-  --bp-color-status-warning-text: #a16207;
-  --bp-color-status-warning-strong: #9a3412;
-  --bp-color-status-warning-border: #fdba74;
-  --bp-color-status-warning-border-soft: #fed7aa;
-  --bp-color-status-error-text: #b91c1c;
-  --bp-color-status-error-strong: #991b1b;
-  --bp-color-status-error-border-soft: #fecaca;
-  --bp-color-status-note-border: #fcd34d;
-  --bp-color-status-note-text: #92400e;
-  --bp-color-focus-border: #93c5fd;
-  --bp-color-focus-surface: #eff6ff;
-  --bp-color-focus-ring: rgba(59, 130, 246, 0.12);
-  --bp-color-selection: rgba(59, 130, 246, 0.18);
-  --bp-color-selection-ring: rgba(59, 130, 246, 0.22);
-  --bp-color-selection-surface-strong: rgba(59, 130, 246, 0.28);
-  --bp-color-selection-surface-soft: rgba(59, 130, 246, 0.14);
-  --bp-color-selection-surface-faint: rgba(59, 130, 246, 0.1);
-  --bp-color-selection-shadow-strong: rgba(59, 130, 246, 0.3);
-  --bp-color-selection-shadow-soft: rgba(59, 130, 246, 0.24);
-  --bp-color-selection-shadow-faint: rgba(59, 130, 246, 0.16);
-  --bp-color-target-ring: rgba(37, 99, 235, 0.22);
-  --bp-color-target-surface: rgba(37, 99, 235, 0.14);
-  --bp-color-target-ring-strong: rgba(37, 99, 235, 0.28);
-  --bp-color-modern-border: #d6deea;
-  --bp-color-modern-surface-alt: #f5f9ff;
-  --bp-color-modern-caption: #e0ecff;
-  --bp-color-bold-surface-glow-1: rgba(251, 191, 36, 0.2);
-  --bp-color-bold-surface-glow-2: rgba(16, 185, 129, 0.2);
-  --bp-color-bold-link: #7c2d12;
-  --bp-color-bold-label: #f59e0b;
-  --bp-color-biblio-border: #d6ccff;
-  --bp-color-biblio-surface: #faf7ff;
-  --bp-color-biblio-border-soft: #e9ddff;
-  --bp-color-biblio-surface-soft: #fdfbff;
-  --bp-color-biblio-link: #4c1d95;
-  --bp-radius-sm: 0.35rem;
-  --bp-radius-md: 0.45rem;
-  --bp-radius-lg: 0.5rem;
-  --bp-radius-xl: 0.55rem;
-  --bp-radius-2xl: 0.7rem;
-  --bp-radius-3xl: 0.85rem;
-  --bp-radius-pill: 999px;
-  --bp-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.1);
-  --bp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.16);
-  --bp-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
-  --bp-shadow-modern: 0 6px 18px rgba(15, 23, 42, 0.08);
-  --bp-shadow-bold: 0 7px 0 var(--bp-color-text-strong);
-  --bp-shadow-bold-lg: 0 9px 0 var(--bp-color-text-strong);
-}
-</style><style>
-
-.hl.lean {
-  white-space: pre;
-  font-weight: normal;
-  font-style: normal;
-  font-size: inherit;
-}
-
-.hl.lean .keyword {
-  color: var(--verso-code-keyword-color,);
-  font-weight: var(--verso-code-keyword-weight, bold);
-  font-style: var(--verso-code-keyword-style, normal);
-  font-family: var(--verso-code-keyword-font-family,);
-}
-
-.hl.lean .const {
-  color: var(--verso-code-const-color,);
-  font-weight: var(--verso-code-const-weight, normal);
-  font-style: var(--verso-code-const-style, normal);
-  font-family: var(--verso-code-const-font-family,);
-}
-
-.hl.lean .var {
-  color: var(--verso-code-var-color,);
-  font-weight: var(--verso-code-var-weight, normal);
-  font-style: var(--verso-code-var-style, italic);
-  font-family: var(--verso-code-var-font-family,);
-
-  position: relative;
-}
-
-.hl.lean .literal, .hl.lean .unknown {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
-   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
-.hl.lean .anon-ctor,
-.hl.lean .number,
-.hl.lean .char,
-.hl.lean .comment,
-.hl.lean .punctuation,
-.hl.lean .delim,
-.hl.lean .wildcard {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-.hover-container {
-  width: 0;
-  height: 0;
-  position: relative;
-  display: inline;
-}
-
-.hl.lean a {
-  color: inherit;
-  text-decoration: currentcolor underline dotted;
-}
-
-.hl.lean a:hover {
-  text-decoration: currentcolor underline solid;
-}
-
-/* Links inside tooltips show their underline only when hovered. */
-.tippy-box .hl.lean a {
-  text-decoration: none;
-}
-
-.hl.lean .hover-info {
-  white-space: normal;
-}
-
-.hl.lean .token .hover-info {
-  display: none;
-  position: absolute;
-  color: var(--verso-tooltip-color, black);
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 300;
-}
-
-.hl.lean .hover-info.messages {
-  max-height: 10rem;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  padding: 0 0.5rem 0 0;
-  display: block;
-}
-
-.hl.lean .hover-info code {
-  white-space: pre-wrap;
-  background: none;
-}
-
-.hl.lean .hover-info code:not(.verso-message) {
-  color: var(--verso-tooltip-color, black);
-}
-
-.hl.lean .hover-info.messages > code {
-  padding: 0.5rem;
-  display: block;
-  width: fit-content;
-}
-
-.hl.lean .hover-info.messages > code:only-child {
-  margin: 0;
-}
-
-.hl.lean .hover-info.messages > code {
-  margin: 0.1rem;
-}
-
-.hl.lean .hover-info.messages > code:not(:first-child) {
-  margin-top: 0rem;
-}
-
-.hl.lean {
-}
-
-.hl.lean.block {
-  display: block;
-}
-
-.hl.lean.inline {
-  display: inline;
-  white-space: pre-wrap;
-}
-
-.hl.lean * {
-}
-
-.hl.lean .token {
-  transition: all 0.25s; /* Slight fade for highlights */
-}
-
-@media (hover: hover) {
-  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
-     region's proof state is the tooltip that appears there, and its label is what
-     highlights. `:where` keeps the exclusion out of the specificity computation. */
-  .hl.lean .token.binding-hl,
-  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-    border-radius: 2px;
-    transition: none;
-  }
-
-  /* Within a hovered message span, token hover backgrounds are removed so the span's own
-     hover background shows across the whole span. The exception is a hovered documented
-     token, which keeps its background because its tooltip is the one shown. */
-  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
-  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
-  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
-  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
-    background-color: transparent;
-  }
-}
-
-
-.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
-  text-decoration-style: wavy;
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  text-decoration-skip-ink: none;
-}
-
-/*
-The underline color comes from the nearest enclosing message span: each severity's span rule
-sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
-another severity keeps its own indicator color.
-*/
-.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
-  text-decoration-color: var(--verso--region-indicator-color);
-}
-
-.hl.lean .has-info .hover-info {
-  display: none;
-  position: absolute;
-  transform: translate(0.25rem, 0.3rem);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 400;
-  text-align: left;
-}
-
-.hl.lean .has-info.error {
-  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
-  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
-  color: var(--verso-code-error-color, currentcolor);
-  background-color: var(--verso-code-error-bg-color, transparent);
-}
-
-/*
-The hover highlight follows the tooltip: a message span highlights only when its own tooltip
-is the one that appears. When a hovered nested message span, a hovered documented token, or
-a hovered collapsed tactic label shows its own tooltip instead, the message span does not
-highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
-it shows the region's proof state; `:where` keeps that exclusion out of the specificity
-computation.
-
-The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
-which each severity's span rule sets. This keeps the hover conditions in this one rule, and
-because the properties inherit, a region nested inside one of another severity keeps its own
-hover colors.
-*/
-@media (hover: hover) {
-  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    color: var(--verso--region-hover-color, currentcolor);
-    background-color: var(--verso--region-hover-bg-color, transparent);
-  }
-}
-
-.hl.lean .hover-info.messages > code.error {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-
-/*
-A tooltip that shows only messages of the box's own severity leaves severity styling to the
-box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
-combines messages with other content (such as documentation), each message keeps its
-severity accent to distinguish them.
-*/
-.tippy-box .hl.lean.mixed > .hover-info.messages {
-  margin-bottom: 0.5rem;
-}
-
-.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
-  background: none;
-  border: none;
-}
-
-.error .verso-message, .error .verso-message .token, .error .verso-message label {
-  color: var(--verso-message-error-color, #cc0000);
-}
-
-.error .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-error-color, #cc0000) !important;
-}
-
-.hl.lean .has-info.warning {
-  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
-  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
-  color: var(--verso-code-warning-color, currentcolor);
-  background-color: var(--verso-code-warning-bg-color, transparent);
-}
-
-.hl.lean .hover-info.messages > code.warning {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-
-.lean-output {
-  border-left: 0.2em solid transparent;
-  padding: 0 0 0 0.5em;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.lean-output.error {
-  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
-}
-
-.lean-output.information {
-  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
-}
-
-.lean-output.warning {
-  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
-}
-
-.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
-  background: none;
-  border: none;
-}
-
-.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, currentcolor);
-}
-
-.warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, currentcolor) !important;
-}
-
-
-.hl.lean .has-info.information {
-  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
-  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
-  color: var(--verso-code-info-color, currentcolor);
-  background-color: var(--verso-code-info-bg-color, transparent);
-}
-
-
-.hl.lean .hover-info.messages > code.information {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-
-.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
-  background: none;
-  border: none;
-}
-
-.information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, currentcolor);
-}
-
-.information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, currentcolor) !important;
-}
-
-.hl.lean div.docstring {
-  font-family: var(--verso-text-font-family, sans-serif);
-  white-space: normal;
-  max-width: calc(min(40rem, 90vw));
-  width: max-content;
-}
-
-.hl.lean div.docstring > :last-child {
-  margin-bottom: 0;
-}
-
-.hl.lean div.docstring > :first-child {
-  margin-top: 0;
-}
-
-.hl.lean .hover-info .sep {
-  display: block;
-  width: auto;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0;
-  height: 1px;
-  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
-}
-
-.hl.lean code {
-  font-family: var(--verso-code-font-family);
-}
-
-.hl.lean .tactic-state {
-  display: none;
-  position: relative;
-  width: fit-content;
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-  border-radius: 0.1rem;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  color: var(--verso-tactic-state-color, black);
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-.hl.lean.popup .tactic-state {
-  position: static;
-  display: block;
-  width: auto;
-  border: none;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-
-.hl.lean .tactic {
-  position: relative;
-  display: inline;
-  vertical-align: top;
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-.hl.lean .tactic:has(> .tactic-toggle:checked) {
-  display: inline-grid;
-  grid-template-columns: 1fr;
-}
-
-.hl.lean .tactic-toggle:checked ~ .tactic-state {
-  display: inline-block;
-  vertical-align: top;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.hl.lean .tactic > label {
-  position: relative;
-  grid-row: 1;
-  display: inline;
-}
-
-@media (hover: hover) {
-  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
-     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
-     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
-     tooltip for everything else in its label, so the label keeps its highlight while any of that
-     content is hovered. */
-  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-  }
-}
-
-.hl.lean .tactic-toggle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .tactic > label::after {
-  content: "";
-  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
-  /* These need to be em, not rem, to scale with the font */
-  border-radius: 1em;
-  height: 0.25em;
-  vertical-align: middle;
-  width: 0.6em;
-  margin-left: 0.1em;
-  margin-right: 0.1em;
-  display: inline-block;
-  transition: all 0.5s;
-}
-
-/*
-@media (hover: hover) {
-  .hl.lean .tactic > label:hover::after {
-    border: 1px solid #aaaaaa;
-    background-color: #aaaaaa;
-    transition: all 0.5s;
-  }
-}
-*/
-
-.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
-  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
-  background-color: var(--verso-tactic-toggle-checked-color, #999999);
-  transition: all 0.5s;
-}
-
-.hl.lean .tactic-state .goal + .goal {
-  margin-top: 1.5em;
-}
-
-/*
-Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
-*/
-
-.hl.lean details {
-  display: block !important;
-  margin: 0;
-}
-
-.hl.lean details summary {
-  display: list-item !important;
-  margin: 0;
-}
-
-.hl.lean details summary:focus {
-  outline: none;
-  outline-offset: none;
-  color: inherit;
-}
-
-.hl.lean ul > li {
-  margin-bottom: 0;
-}
-
-.hl.lean details summary::marker {
-  display: inline !important;
-}
-
-.hl.lean details > summary:first-of-type {
-  list-style-type: disclosure-closed;
-  list-style-position: inside;
-}
-
-.hl.lean details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-
-.hl.lean details summary::before, .hl.lean details summary::after {
-  content: "" !important;
-  background: none;
-  display: none;
-}
-
-.hl.lean .tactic-state summary {
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: -0.5em;
-}
-
-.hl.lean .tactic-state details {
-  /* These need to be em, not rem, to scale with the font */
-  padding-left: 0.5em;
-}
-
-.hl.lean .case-label {
-  display: block;
-  position: relative;
-}
-
-.hl.lean .case-label input[type="checkbox"] {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"])::before {
-  display: inline-block;
-  background-color: currentcolor;
-  content: ' ';
-  transition: ease 0.2s;
-  margin-right: 0.7em;
-  clip-path: polygon(100% 0, 0 0, 50% 100%);
-  width: 0.6em;
-  height: 0.6em;
-  vertical-align: middle;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
-  transform: rotate(-90deg);
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]) {
-
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:checked) {
-
-}
-
-
-.hl.lean .labeled-case > :not(:first-child) {
-  max-height: 0px;
-  display: block;
-  overflow: hidden;
-  transition: max-height 0.1s ease-in;
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: 0.5em;
-  margin-top: 0.1em;
-}
-
-.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
-  max-height: 100%;
-}
-
-
-.hl.lean .goal-name::before {
-  font-style: normal;
-  content: "case ";
-}
-
-.hl.lean .goal-name {
-  font-style: italic;
-  font-family: var(--verso-code-font-family);
-  color: inherit;
-}
-
-.hl.lean .hypotheses {
-  display: table;
-}
-
-.hl.lean .hypothesis {
-  display: table-row;
-}
-
-.hl.lean .hypothesis > * {
-  display: table-cell;
-}
-
-
-.hl.lean .hypotheses .colon {
-  text-align: center;
-  /* This needs to be em, not rem, to scale with the font */
-  min-width: 1em;
-}
-
-.hl.lean .hypotheses .name {
-  text-align: right;
-}
-
-.hl.lean .hypotheses .name,
-.hl.lean .hypotheses .type,
-.hl.lean .conclusion .type {
-  font-family: var(--verso-code-font-family);
-}
-
-.tippy-box {
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/*
-Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
-placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
-and its border extension paints the outline triangle with the box's border color. Setting
-`color` on the arrow therefore matches it to the tooltip background for every placement.
-*/
-.tippy-box[data-theme~='lean'] {
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-}
-.tippy-box[data-theme~='lean'] > .tippy-arrow {
-  color: var(--verso-tooltip-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
-  bottom: -11px;
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
-  top: -11px;
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
-  border-width: 11px 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
-  right: -11px;
-  border-width: 11px 0 11px 11px;
-}
-
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
-  border-width: 11px 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
-  left: -11px;
-  border-width: 11px 11px 11px 0;
-}
-
-
-
-.tippy-box[data-theme~='warning'] {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-warning-color, black);
-  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-.tippy-box[data-theme~='warning'] > .tippy-arrow {
-  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='error'] {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-error-color, black);
-  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-.tippy-box[data-theme~='error'] > .tippy-arrow {
-  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='info'] {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-info-color, black);
-  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-.tippy-box[data-theme~='info'] > .tippy-arrow {
-  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='tactic'] {
-  background-color: var(--verso-tactic-state-bg-color, white);
-  color: var(--verso-tactic-state-color, black);
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-}
-.tippy-box[data-theme~='tactic'] > .tippy-arrow {
-  color: var(--verso-tactic-state-bg-color, white);
-}
-
-.extra-doc-links {
-  list-style-type: none;
-  margin-left: 0;
-  padding: 0;
-}
-
-.extra-doc-links > li {
-  display: inline-block;
-}
-
-.extra-doc-links > li:not(:last-child)::after {
-  content: '|';
-  display: inline-block;
-  margin: 0 0.25em;
-}
-
-.verso-message .trace {
-  display: block;
-}
-
-.verso-message .trace > summary::marker {
-  color: var(--verso-text-color, black);
-}
-
-.verso-message .trace-children {
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .trace-children > li {
-  list-style-type: none;
-  margin-left: 1.5em;
-}
-
-.verso-message .trace-children > li:not(:has(.trace)) {
-  margin-left: 0;
-}
-
-.verso-message .trace-class {
-  color: color-mix(in srgb, currentColor 70%, transparent);
-  font-weight: bold;
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .text {
-  white-space: pre-wrap;
-}
-
-</style><style>
-.bp_build_metadata {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem 0.75rem;
-  margin: 0.45rem 0 1.1rem;
-  color: var(--bp-color-text-muted, #475569);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-
-.bp_build_metadata_item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.28rem;
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-.bp_build_metadata_label {
-  color: var(--bp-color-text-subtle, #475569);
-  font-weight: 600;
-}
-
-.bp_build_metadata_link {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 0.12em;
-}
-
-.bp_build_metadata_link:hover {
-  text-decoration-style: solid;
-}
-
-.bp_build_metadata_commit {
-  padding: 0.02rem 0.22rem;
-  border: 1px solid var(--bp-color-border-soft, #e2e8f0);
-  border-radius: 0.25rem;
-  background: var(--bp-color-surface-muted, #f8fafc);
-  color: var(--bp-color-text-strong, #0f172a);
-  font-size: 0.86em;
-}
-
-.bp_build_metadata_commit_link {
-  text-decoration: none;
-}
-
-.bp_build_metadata_commit_link:hover .bp_build_metadata_commit {
-  border-color: var(--bp-color-link, #2563eb);
-}
-
-.bp_build_metadata_subject {
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-  .bp_build_metadata {
-    justify-content: flex-start;
-  }
-}
-</style><style>
-#bp-style-switcher {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem 0.6rem;
-  flex-wrap: wrap;
-  background: var(--bp-color-surface);
-  border: 1px solid var(--bp-color-border);
-  border-radius: var(--bp-radius-md);
-  box-shadow: var(--bp-shadow-sm);
-  padding: 0.4rem 0.55rem;
-  font-size: 0.82rem;
-}
-
-#bp-style-switcher .bp-style-switcher-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-#bp-style-switcher label {
-  font-weight: 600;
-}
-
-#bp-style-switcher select {
-  border: 1px solid var(--bp-color-border);
-  border-radius: 0.3rem;
-  background: var(--bp-color-surface);
-  font-size: 0.82rem;
-  padding: 0.1rem 0.25rem;
-}
-
-html[data-bp-style="blueprint"] .bp_wrapper {
-  border: 1px solid var(--bp-color-border);
-  border-radius: var(--bp-radius-sm);
-  padding: 0.45rem 0.6rem 0.55rem;
-  background: var(--bp-color-surface);
-}
-
-html[data-bp-style="blueprint"] .bp_heading {
-  border-bottom: 1px solid var(--bp-color-border-soft);
-  padding-bottom: 0.35rem;
-}
-
-html[data-bp-style="blueprint"] .bp_content {
-  margin-top: 0.35rem;
-  padding-left: 0.45rem;
-}
-
-html[data-bp-style="blueprint"] .bp_kind_theorem_content,
-html[data-bp-style="blueprint"] .bp_kind_proposition_content,
-html[data-bp-style="blueprint"] .bp_kind_lemma_content,
-html[data-bp-style="blueprint"] .bp_kind_corollary_content,
-html[data-bp-style="blueprint"] .bp_kind_proof_content,
-html[data-bp-style="blueprint"] div.theorem_thmcontent,
-html[data-bp-style="blueprint"] div.proposition_thmcontent,
-html[data-bp-style="blueprint"] div.lemma_thmcontent,
-html[data-bp-style="blueprint"] div.corollary_thmcontent,
-html[data-bp-style="blueprint"] div.proof_content {
-  border-left-color: var(--bp-color-text-muted);
-}
-
-html[data-bp-style="modern"] .bp_wrapper {
-  border: 1px solid var(--bp-color-modern-border);
-  border-radius: var(--bp-radius-2xl);
-  padding: 0.6rem 0.7rem 0.68rem;
-  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-surface-modern));
-  box-shadow: var(--bp-shadow-modern);
-}
-
-html[data-bp-style="modern"] .bp_heading {
-  border-bottom: 1px solid var(--bp-color-border-soft);
-  padding-bottom: 0.4rem;
-}
-
-html[data-bp-style="modern"] .bp_caption {
-  background: var(--bp-color-modern-caption);
-  border-radius: var(--bp-radius-pill);
-  padding: 0.08rem 0.5rem;
-}
-
-html[data-bp-style="modern"] .bp_content {
-  margin-top: 0.45rem;
-  padding-left: 0.5rem;
-}
-
-html[data-bp-style="modern"] .bp_kind_theorem_content,
-html[data-bp-style="modern"] .bp_kind_proposition_content,
-html[data-bp-style="modern"] .bp_kind_lemma_content,
-html[data-bp-style="modern"] .bp_kind_corollary_content,
-html[data-bp-style="modern"] .bp_kind_proof_content,
-html[data-bp-style="modern"] .bp_wrapper div.theorem_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.proposition_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.lemma_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.corollary_thmcontent,
-html[data-bp-style="modern"] .bp_wrapper div.proof_content {
-  border-left-color: var(--bp-color-text-faint);
-}
-
-html[data-bp-style="bold"] .bp_wrapper {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: var(--bp-radius-3xl);
-  padding: 0.6rem 0.75rem 0.75rem;
-  background:
-    radial-gradient(circle at 100% 0%, var(--bp-color-bold-surface-glow-1), transparent 36%),
-    radial-gradient(circle at 0% 100%, var(--bp-color-bold-surface-glow-2), transparent 32%),
-    var(--bp-color-surface);
-  box-shadow: var(--bp-shadow-bold-lg);
-}
-
-html[data-bp-style="bold"] .bp_heading {
-  border-bottom: 2px solid var(--bp-color-text-strong);
-  padding-bottom: 0.45rem;
-  letter-spacing: 0.01em;
-}
-
-html[data-bp-style="bold"] .bp_caption {
-  background: var(--bp-color-text-strong);
-  color: var(--bp-color-surface-muted);
-  border-radius: 0.25rem;
-  padding: 0.08rem 0.45rem;
-  text-transform: uppercase;
-}
-
-html[data-bp-style="bold"] .bp_label {
-  background: var(--bp-color-bold-label);
-  color: var(--bp-color-text);
-  border-radius: var(--bp-radius-pill);
-  padding: 0.06rem 0.42rem;
-}
-
-html[data-bp-style="bold"] .bp_code_link {
-  color: var(--bp-color-bold-link);
-  font-weight: 700;
-}
-
-html[data-bp-style="bold"] .bp_code_hover {
-  border: 2px solid var(--bp-color-text-strong);
-  border-radius: var(--bp-radius-xl);
-  box-shadow: var(--bp-shadow-bold);
-}
-
-html[data-bp-style="bold"] .bp_content {
-  margin-top: 0.5rem;
-  padding-left: 0.6rem;
-}
-
-html[data-bp-style="bold"] .bp_kind_theorem_content,
-html[data-bp-style="bold"] .bp_kind_proposition_content,
-html[data-bp-style="bold"] .bp_kind_lemma_content,
-html[data-bp-style="bold"] .bp_kind_corollary_content,
-html[data-bp-style="bold"] .bp_kind_proof_content,
-html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.proposition_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.lemma_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.corollary_thmcontent,
-html[data-bp-style="bold"] .bp_wrapper div.proof_content {
-  border-left: 0.2rem solid var(--bp-color-text-strong);
-}
-</style><style>
+</script><base href="./../"/><meta charset="utf-8"/>
+        <meta name="description" content="Computing a PDE residual, bounding an approximation error, and constructing a solution are different mathematical tasks."><meta name="viewport" content="width=device-width, initial-scale=1"><title>Related Work · PDEAtlas</title><link rel="stylesheet" href="book.css"/><link rel="stylesheet" href="verso-vars.css"/><script defer="defer" src="-verso-search/fuzzysort.min.js"></script><script defer="defer" src="-verso-search/search-config.js"></script><script type="module" src="-verso-search/search-init.js"></script><link rel="stylesheet" href="-verso-search/search-box.css"/><link rel="stylesheet" href="-verso-search/search-page.css"/><link rel="stylesheet" href="-verso-search/search-highlight.css"/><link rel="stylesheet" href="-verso-search/domain-display.css"/><script src="-verso-search/search-highlight.js" defer="defer"></script><script src="toc-resize.js" defer="defer"></script><script src="-verso-data/katex/katex.js" defer="defer"></script><script src="-verso-data/katex/math.js" defer="defer"></script><script src="-verso-data/popper.min.js"></script><script src="-verso-data/tippy-bundle.umd.min.js"></script><link rel="stylesheet" href="-verso-data/tippy-border.css"/><link rel="stylesheet" href="-verso-data/katex/katex.css"/><style>
 /* Typography. */
 html:root {
   --verso-text-font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "STIX Two Text", Georgia, "Times New Roman", "DejaVu Serif", serif;
@@ -3300,6 +2038,1269 @@ html {
 }
 @media (max-width: 700px) {
   #highlight-controls { min-width: 0; }
+}
+</style><style>
+/* Keep these light and dark values synchronized with Blueprint.lean;
+   these standalone fallbacks have zero specificity, so the site's own definitions always win. */
+:where(html) {
+  --leanpde-fig-surface: #fffdf8;
+  --leanpde-fig-ink: #292923;
+  --leanpde-fig-muted: #706b61;
+  --leanpde-fig-accent: #176b68;
+  --leanpde-fig-accent-2: #a4442d;
+  --leanpde-fig-band: rgba(23, 107, 104, 0.14);
+  --leanpde-fig-warn: #a3302a;
+}
+
+:where(html[data-theme="dark"]) {
+  --leanpde-fig-surface: #191d1c;
+  --leanpde-fig-ink: #e8e6dc;
+  --leanpde-fig-muted: #aaa99c;
+  --leanpde-fig-accent: #7cc5bd;
+  --leanpde-fig-accent-2: #eea07c;
+  --leanpde-fig-band: rgba(124, 197, 189, 0.2);
+  --leanpde-fig-warn: #e2796b;
+}
+
+.leanpde-fig {
+  margin: 1.5rem 0 1.9rem;
+  max-width: 46rem;
+}
+
+.leanpde-fig-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+  background: var(--leanpde-fig-surface);
+}
+
+.leanpde-fig-caption {
+  margin: 0.55rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--leanpde-fig-muted);
+}
+
+.leanpde-fig-caption strong {
+  color: var(--leanpde-fig-ink);
+  font-weight: 600;
+}
+
+.leanpde-fig-svg .lfs-ink { stroke: var(--leanpde-fig-ink); }
+.leanpde-fig-svg .lfs-muted { stroke: var(--leanpde-fig-muted); }
+.leanpde-fig-svg .lfs-accent { stroke: var(--leanpde-fig-accent); }
+.leanpde-fig-svg .lfs-accent2 { stroke: var(--leanpde-fig-accent-2); }
+.leanpde-fig-svg .lfs-band { stroke: var(--leanpde-fig-band); }
+.leanpde-fig-svg .lfs-warn { stroke: var(--leanpde-fig-warn); }
+.leanpde-fig-svg .lfs-surface { stroke: var(--leanpde-fig-surface); }
+
+.leanpde-fig-svg .lff-ink { fill: var(--leanpde-fig-ink); }
+.leanpde-fig-svg .lff-muted { fill: var(--leanpde-fig-muted); }
+.leanpde-fig-svg .lff-accent { fill: var(--leanpde-fig-accent); }
+.leanpde-fig-svg .lff-accent2 { fill: var(--leanpde-fig-accent-2); }
+.leanpde-fig-svg .lff-band { fill: var(--leanpde-fig-band); }
+.leanpde-fig-svg .lff-warn { fill: var(--leanpde-fig-warn); }
+.leanpde-fig-svg .lff-surface { fill: var(--leanpde-fig-surface); }
+
+/* HTML mathematics inside SVG uses the same roles as the drawn curves. */
+.leanpde-fig-svg .lf-math-label.lff-ink { color: var(--leanpde-fig-ink); }
+.leanpde-fig-svg .lf-math-label.lff-muted { color: var(--leanpde-fig-muted); }
+.leanpde-fig-svg .lf-math-label.lff-accent { color: var(--leanpde-fig-accent); }
+.leanpde-fig-svg .lf-math-label.lff-accent2 { color: var(--leanpde-fig-accent-2); }
+.leanpde-fig-svg .lf-math-label.lff-band { color: var(--leanpde-fig-band); }
+.leanpde-fig-svg .lf-math-label.lff-warn { color: var(--leanpde-fig-warn); }
+.leanpde-fig-svg .lf-math-label.lff-surface { color: var(--leanpde-fig-surface); }
+
+.leanpde-fig-svg .lf-math-label { overflow: visible; }
+.leanpde-fig-svg .lf-math {
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  line-height: 1.2;
+  transform: translate(var(--lf-math-anchor), -50%);
+}
+.leanpde-fig-svg .lf-math .katex {
+  font-size: 1em;
+  color: inherit;
+}
+.leanpde-fig-svg .lf-math-halo {
+  text-shadow: 0 0 2px var(--leanpde-fig-surface),
+               0 0 3px var(--leanpde-fig-surface);
+}
+.leanpde-fig-caption .katex { font-size: 1em; }
+
+/* A label that crosses a curve keeps the surface colour behind its glyphs. */
+.leanpde-fig-svg .lfh {
+  paint-order: stroke;
+  stroke: var(--leanpde-fig-surface);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+
+.leanpde-fig-pause {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--leanpde-fig-muted);
+  background: transparent;
+  border: 1px solid var(--leanpde-fig-muted);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.leanpde-fig-pause:hover,
+.leanpde-fig-pause:focus {
+  color: var(--leanpde-fig-ink);
+  border-color: var(--leanpde-fig-ink);
+}
+
+/* Keep mobile labels near their drawn size, with a little enlargement: a
+   9-unit label in a 640-unit viewBox becomes 11.25px. The width follows the
+   viewBox within bounds, and the figure contains the horizontal scrolling. */
+@media screen and (max-width: 700px) {
+  .leanpde-fig {
+    overflow-x: auto;
+  }
+
+  /* Keep the caption and its animation control visible while the SVG pans. */
+  .leanpde-fig-caption {
+    position: sticky;
+    left: 0;
+  }
+
+  .leanpde-fig-svg {
+    width: clamp(34rem, calc(var(--leanpde-fig-viewbox-width) * 1.25), 60rem);
+    max-width: none;
+  }
+}
+</style><style>.bp_bibliography {
+  margin-top: 1rem;
+}
+
+.bp_bibliography_section {
+  border: 1px solid var(--bp-color-biblio-border);
+  border-radius: 0.6rem;
+  padding: 0.2rem 0.8rem 0.75rem;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
+}
+
+.bp_bibliography_section > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.6rem 0;
+}
+
+.bp_bibliography_list {
+  margin: 0.25rem 0 0.15rem;
+  padding-left: 1.2rem;
+}
+
+.bp_bibliography_empty {
+  color: var(--bp-color-text-faint);
+  font-style: italic;
+}
+
+.bp_bibliography_uses {
+  margin-top: 0.3rem;
+  border: 1px solid var(--bp-color-biblio-border-soft);
+  border-radius: var(--bp-radius-md);
+  padding: 0.2rem 0.5rem 0.4rem;
+  background: var(--bp-color-biblio-surface-soft);
+}
+
+.bp_bibliography_uses > summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--bp-color-biblio-link);
+}
+
+.bp_bibliography_uses_list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.bp_bibliography_use_item {
+  margin-top: 0.18rem;
+}
+
+.bp_bibliography_use_line {
+  color: inherit;
+}
+
+.bp_bibliography_use_inline_meta {
+  color: inherit;
+  font-style: normal;
+}
+
+html[data-bp-style="modern"] .bp_bibliography_section {
+  border-color: var(--bp-color-biblio-border);
+  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-biblio-surface));
+}
+
+html[data-bp-style="modern"] .bp_bibliography_uses {
+  border-color: var(--bp-color-biblio-border-soft);
+  background: var(--bp-color-biblio-surface-soft);
+}
+
+html[data-bp-style="bold"] .bp_bibliography_section {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: 0.9rem;
+  box-shadow: var(--bp-shadow-bold);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(167, 139, 250, 0.18), transparent 40%),
+    var(--bp-color-surface);
+}
+
+html[data-bp-style="bold"] .bp_bibliography_uses {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: var(--bp-radius-2xl);
+  background: var(--bp-color-surface);
+}
+</style><style>
+:root {
+  --bp-color-surface: #ffffff;
+  --bp-color-surface-muted: #f8fafc;
+  --bp-color-surface-subtle: #f9fafb;
+  --bp-color-surface-modern: #f8fbff;
+  --bp-color-surface-warn: #fff7ed;
+  --bp-color-surface-warn-soft: #ffedd5;
+  --bp-color-surface-note: #fffbeb;
+  --bp-color-border: #cbd5e1;
+  --bp-color-border-soft: #e2e8f0;
+  --bp-color-border-muted: #d1d5db;
+  --bp-color-border-panel: #dbe4ee;
+  --bp-color-border-strong: #94a3b8;
+  --bp-color-text-strong: #0f172a;
+  --bp-color-text: #111827;
+  --bp-color-text-muted: #334155;
+  --bp-color-text-subtle: #475569;
+  --bp-color-text-faint: #64748b;
+  --bp-color-accent-success: #16a34a;
+  --bp-color-accent-warning: #ca8a04;
+  --bp-color-accent-danger: #dc2626;
+  --bp-color-accent-info: #7c3aed;
+  --bp-color-status-success-text: #166534;
+  --bp-color-status-warning-text: #a16207;
+  --bp-color-status-warning-strong: #9a3412;
+  --bp-color-status-warning-border: #fdba74;
+  --bp-color-status-warning-border-soft: #fed7aa;
+  --bp-color-status-error-text: #b91c1c;
+  --bp-color-status-error-strong: #991b1b;
+  --bp-color-status-error-border-soft: #fecaca;
+  --bp-color-status-note-border: #fcd34d;
+  --bp-color-status-note-text: #92400e;
+  --bp-color-focus-border: #93c5fd;
+  --bp-color-focus-surface: #eff6ff;
+  --bp-color-focus-ring: rgba(59, 130, 246, 0.12);
+  --bp-color-selection: rgba(59, 130, 246, 0.18);
+  --bp-color-selection-ring: rgba(59, 130, 246, 0.22);
+  --bp-color-selection-surface-strong: rgba(59, 130, 246, 0.28);
+  --bp-color-selection-surface-soft: rgba(59, 130, 246, 0.14);
+  --bp-color-selection-surface-faint: rgba(59, 130, 246, 0.1);
+  --bp-color-selection-shadow-strong: rgba(59, 130, 246, 0.3);
+  --bp-color-selection-shadow-soft: rgba(59, 130, 246, 0.24);
+  --bp-color-selection-shadow-faint: rgba(59, 130, 246, 0.16);
+  --bp-color-target-ring: rgba(37, 99, 235, 0.22);
+  --bp-color-target-surface: rgba(37, 99, 235, 0.14);
+  --bp-color-target-ring-strong: rgba(37, 99, 235, 0.28);
+  --bp-color-modern-border: #d6deea;
+  --bp-color-modern-surface-alt: #f5f9ff;
+  --bp-color-modern-caption: #e0ecff;
+  --bp-color-bold-surface-glow-1: rgba(251, 191, 36, 0.2);
+  --bp-color-bold-surface-glow-2: rgba(16, 185, 129, 0.2);
+  --bp-color-bold-link: #7c2d12;
+  --bp-color-bold-label: #f59e0b;
+  --bp-color-biblio-border: #d6ccff;
+  --bp-color-biblio-surface: #faf7ff;
+  --bp-color-biblio-border-soft: #e9ddff;
+  --bp-color-biblio-surface-soft: #fdfbff;
+  --bp-color-biblio-link: #4c1d95;
+  --bp-radius-sm: 0.35rem;
+  --bp-radius-md: 0.45rem;
+  --bp-radius-lg: 0.5rem;
+  --bp-radius-xl: 0.55rem;
+  --bp-radius-2xl: 0.7rem;
+  --bp-radius-3xl: 0.85rem;
+  --bp-radius-pill: 999px;
+  --bp-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.1);
+  --bp-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.16);
+  --bp-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
+  --bp-shadow-modern: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --bp-shadow-bold: 0 7px 0 var(--bp-color-text-strong);
+  --bp-shadow-bold-lg: 0 9px 0 var(--bp-color-text-strong);
+}
+</style><style>
+
+.hl.lean {
+  white-space: pre;
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+}
+
+.hl.lean .keyword {
+  color: var(--verso-code-keyword-color,);
+  font-weight: var(--verso-code-keyword-weight, bold);
+  font-style: var(--verso-code-keyword-style, normal);
+  font-family: var(--verso-code-keyword-font-family,);
+}
+
+.hl.lean .const {
+  color: var(--verso-code-const-color,);
+  font-weight: var(--verso-code-const-weight, normal);
+  font-style: var(--verso-code-const-style, normal);
+  font-family: var(--verso-code-const-font-family,);
+}
+
+.hl.lean .var {
+  color: var(--verso-code-var-color,);
+  font-weight: var(--verso-code-var-weight, normal);
+  font-style: var(--verso-code-var-style, italic);
+  font-family: var(--verso-code-var-font-family,);
+
+  position: relative;
+}
+
+.hl.lean .literal, .hl.lean .unknown {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
+   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
+.hl.lean .anon-ctor,
+.hl.lean .number,
+.hl.lean .char,
+.hl.lean .comment,
+.hl.lean .punctuation,
+.hl.lean .delim,
+.hl.lean .wildcard {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+.hover-container {
+  width: 0;
+  height: 0;
+  position: relative;
+  display: inline;
+}
+
+.hl.lean a {
+  color: inherit;
+  text-decoration: currentcolor underline dotted;
+}
+
+.hl.lean a:hover {
+  text-decoration: currentcolor underline solid;
+}
+
+/* Links inside tooltips show their underline only when hovered. */
+.tippy-box .hl.lean a {
+  text-decoration: none;
+}
+
+.hl.lean .hover-info {
+  white-space: normal;
+}
+
+.hl.lean .token .hover-info {
+  display: none;
+  position: absolute;
+  color: var(--verso-tooltip-color, black);
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 300;
+}
+
+.hl.lean .hover-info.messages {
+  max-height: 10rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 0 0.5rem 0 0;
+  display: block;
+}
+
+.hl.lean .hover-info code {
+  white-space: pre-wrap;
+  background: none;
+}
+
+.hl.lean .hover-info code:not(.verso-message) {
+  color: var(--verso-tooltip-color, black);
+}
+
+.hl.lean .hover-info.messages > code {
+  padding: 0.5rem;
+  display: block;
+  width: fit-content;
+}
+
+.hl.lean .hover-info.messages > code:only-child {
+  margin: 0;
+}
+
+.hl.lean .hover-info.messages > code {
+  margin: 0.1rem;
+}
+
+.hl.lean .hover-info.messages > code:not(:first-child) {
+  margin-top: 0rem;
+}
+
+.hl.lean {
+}
+
+.hl.lean.block {
+  display: block;
+}
+
+.hl.lean.inline {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.hl.lean * {
+}
+
+.hl.lean .token {
+  transition: all 0.25s; /* Slight fade for highlights */
+}
+
+@media (hover: hover) {
+  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
+     region's proof state is the tooltip that appears there, and its label is what
+     highlights. `:where` keeps the exclusion out of the specificity computation. */
+  .hl.lean .token.binding-hl,
+  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+    border-radius: 2px;
+    transition: none;
+  }
+
+  /* Within a hovered message span, token hover backgrounds are removed so the span's own
+     hover background shows across the whole span. The exception is a hovered documented
+     token, which keeps its background because its tooltip is the one shown. */
+  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
+  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
+  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
+  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
+    background-color: transparent;
+  }
+}
+
+
+.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
+  text-decoration-style: wavy;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/*
+The underline color comes from the nearest enclosing message span: each severity's span rule
+sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
+another severity keeps its own indicator color.
+*/
+.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
+  text-decoration-color: var(--verso--region-indicator-color);
+}
+
+.hl.lean .has-info .hover-info {
+  display: none;
+  position: absolute;
+  transform: translate(0.25rem, 0.3rem);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 400;
+  text-align: left;
+}
+
+.hl.lean .has-info.error {
+  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
+  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
+  color: var(--verso-code-error-color, currentcolor);
+  background-color: var(--verso-code-error-bg-color, transparent);
+}
+
+/*
+The hover highlight follows the tooltip: a message span highlights only when its own tooltip
+is the one that appears. When a hovered nested message span, a hovered documented token, or
+a hovered collapsed tactic label shows its own tooltip instead, the message span does not
+highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
+it shows the region's proof state; `:where` keeps that exclusion out of the specificity
+computation.
+
+The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
+which each severity's span rule sets. This keeps the hover conditions in this one rule, and
+because the properties inherit, a region nested inside one of another severity keeps its own
+hover colors.
+*/
+@media (hover: hover) {
+  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    color: var(--verso--region-hover-color, currentcolor);
+    background-color: var(--verso--region-hover-bg-color, transparent);
+  }
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+
+/*
+A tooltip that shows only messages of the box's own severity leaves severity styling to the
+box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
+combines messages with other content (such as documentation), each message keeps its
+severity accent to distinguish them.
+*/
+.tippy-box .hl.lean.mixed > .hover-info.messages {
+  margin-bottom: 0.5rem;
+}
+
+.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
+  background: none;
+  border: none;
+}
+
+.error .verso-message, .error .verso-message .token, .error .verso-message label {
+  color: var(--verso-message-error-color, #cc0000);
+}
+
+.error .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-error-color, #cc0000) !important;
+}
+
+.hl.lean .has-info.warning {
+  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
+  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
+  color: var(--verso-code-warning-color, currentcolor);
+  background-color: var(--verso-code-warning-bg-color, transparent);
+}
+
+.hl.lean .hover-info.messages > code.warning {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+
+.lean-output {
+  border-left: 0.2em solid transparent;
+  padding: 0 0 0 0.5em;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.lean-output.error {
+  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
+}
+
+.lean-output.information {
+  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
+}
+
+.lean-output.warning {
+  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
+}
+
+.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
+  background: none;
+  border: none;
+}
+
+.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
+  color: var(--verso-message-warning-color, currentcolor);
+}
+
+.warning .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
+}
+
+
+.hl.lean .has-info.information {
+  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
+  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
+  color: var(--verso-code-info-color, currentcolor);
+  background-color: var(--verso-code-info-bg-color, transparent);
+}
+
+
+.hl.lean .hover-info.messages > code.information {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+
+.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
+  background: none;
+  border: none;
+}
+
+.information .verso-message, .information .verso-message .token, .information .verso-message label {
+  color: var(--verso-message-info-color, currentcolor);
+}
+
+.information .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-info-color, currentcolor) !important;
+}
+
+.hl.lean div.docstring {
+  font-family: var(--verso-text-font-family, sans-serif);
+  white-space: normal;
+  max-width: calc(min(40rem, 90vw));
+  width: max-content;
+}
+
+.hl.lean div.docstring > :last-child {
+  margin-bottom: 0;
+}
+
+.hl.lean div.docstring > :first-child {
+  margin-top: 0;
+}
+
+.hl.lean .hover-info .sep {
+  display: block;
+  width: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  height: 1px;
+  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
+}
+
+.hl.lean code {
+  font-family: var(--verso-code-font-family);
+}
+
+.hl.lean .tactic-state {
+  display: none;
+  position: relative;
+  width: fit-content;
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+  border-radius: 0.1rem;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  color: var(--verso-tactic-state-color, black);
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+.hl.lean.popup .tactic-state {
+  position: static;
+  display: block;
+  width: auto;
+  border: none;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+
+.hl.lean .tactic {
+  position: relative;
+  display: inline;
+  vertical-align: top;
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.hl.lean .tactic:has(> .tactic-toggle:checked) {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+
+.hl.lean .tactic-toggle:checked ~ .tactic-state {
+  display: inline-block;
+  vertical-align: top;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.hl.lean .tactic > label {
+  position: relative;
+  grid-row: 1;
+  display: inline;
+}
+
+@media (hover: hover) {
+  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
+     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
+     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
+     tooltip for everything else in its label, so the label keeps its highlight while any of that
+     content is hovered. */
+  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+  }
+}
+
+.hl.lean .tactic-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .tactic > label::after {
+  content: "";
+  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
+  /* These need to be em, not rem, to scale with the font */
+  border-radius: 1em;
+  height: 0.25em;
+  vertical-align: middle;
+  width: 0.6em;
+  margin-left: 0.1em;
+  margin-right: 0.1em;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover::after {
+    border: 1px solid #aaaaaa;
+    background-color: #aaaaaa;
+    transition: all 0.5s;
+  }
+}
+*/
+
+.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
+  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
+  background-color: var(--verso-tactic-toggle-checked-color, #999999);
+  transition: all 0.5s;
+}
+
+.hl.lean .tactic-state .goal + .goal {
+  margin-top: 1.5em;
+}
+
+/*
+Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
+*/
+
+.hl.lean details {
+  display: block !important;
+  margin: 0;
+}
+
+.hl.lean details summary {
+  display: list-item !important;
+  margin: 0;
+}
+
+.hl.lean details summary:focus {
+  outline: none;
+  outline-offset: none;
+  color: inherit;
+}
+
+.hl.lean ul > li {
+  margin-bottom: 0;
+}
+
+.hl.lean details summary::marker {
+  display: inline !important;
+}
+
+.hl.lean details > summary:first-of-type {
+  list-style-type: disclosure-closed;
+  list-style-position: inside;
+}
+
+.hl.lean details[open] > summary:first-of-type {
+  list-style-type: disclosure-open;
+}
+
+.hl.lean details summary::before, .hl.lean details summary::after {
+  content: "" !important;
+  background: none;
+  display: none;
+}
+
+.hl.lean .tactic-state summary {
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: -0.5em;
+}
+
+.hl.lean .tactic-state details {
+  /* These need to be em, not rem, to scale with the font */
+  padding-left: 0.5em;
+}
+
+.hl.lean .case-label {
+  display: block;
+  position: relative;
+}
+
+.hl.lean .case-label input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"])::before {
+  display: inline-block;
+  background-color: currentcolor;
+  content: ' ';
+  transition: ease 0.2s;
+  margin-right: 0.7em;
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  width: 0.6em;
+  height: 0.6em;
+  vertical-align: middle;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
+  transform: rotate(-90deg);
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]) {
+
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:checked) {
+
+}
+
+
+.hl.lean .labeled-case > :not(:first-child) {
+  max-height: 0px;
+  display: block;
+  overflow: hidden;
+  transition: max-height 0.1s ease-in;
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: 0.5em;
+  margin-top: 0.1em;
+}
+
+.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
+  max-height: 100%;
+}
+
+
+.hl.lean .goal-name::before {
+  font-style: normal;
+  content: "case ";
+}
+
+.hl.lean .goal-name {
+  font-style: italic;
+  font-family: var(--verso-code-font-family);
+  color: inherit;
+}
+
+.hl.lean .hypotheses {
+  display: table;
+}
+
+.hl.lean .hypothesis {
+  display: table-row;
+}
+
+.hl.lean .hypothesis > * {
+  display: table-cell;
+}
+
+
+.hl.lean .hypotheses .colon {
+  text-align: center;
+  /* This needs to be em, not rem, to scale with the font */
+  min-width: 1em;
+}
+
+.hl.lean .hypotheses .name {
+  text-align: right;
+}
+
+.hl.lean .hypotheses .name,
+.hl.lean .hypotheses .type,
+.hl.lean .conclusion .type {
+  font-family: var(--verso-code-font-family);
+}
+
+.tippy-box {
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
+placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
+and its border extension paints the outline triangle with the box's border color. Setting
+`color` on the arrow therefore matches it to the tooltip background for every placement.
+*/
+.tippy-box[data-theme~='lean'] {
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+}
+.tippy-box[data-theme~='lean'] > .tippy-arrow {
+  color: var(--verso-tooltip-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
+  bottom: -11px;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
+  top: -11px;
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
+  border-width: 11px 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
+  border-width: 11px 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+}
+
+
+
+.tippy-box[data-theme~='warning'] {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-warning-color, black);
+  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+.tippy-box[data-theme~='warning'] > .tippy-arrow {
+  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='error'] {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-error-color, black);
+  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+.tippy-box[data-theme~='error'] > .tippy-arrow {
+  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='info'] {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-info-color, black);
+  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+.tippy-box[data-theme~='info'] > .tippy-arrow {
+  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='tactic'] {
+  background-color: var(--verso-tactic-state-bg-color, white);
+  color: var(--verso-tactic-state-color, black);
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+}
+.tippy-box[data-theme~='tactic'] > .tippy-arrow {
+  color: var(--verso-tactic-state-bg-color, white);
+}
+
+.extra-doc-links {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.extra-doc-links > li {
+  display: inline-block;
+}
+
+.extra-doc-links > li:not(:last-child)::after {
+  content: '|';
+  display: inline-block;
+  margin: 0 0.25em;
+}
+
+.verso-message .trace {
+  display: block;
+}
+
+.verso-message .trace > summary::marker {
+  color: var(--verso-text-color, black);
+}
+
+.verso-message .trace-children {
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .trace-children > li {
+  list-style-type: none;
+  margin-left: 1.5em;
+}
+
+.verso-message .trace-children > li:not(:has(.trace)) {
+  margin-left: 0;
+}
+
+.verso-message .trace-class {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .text {
+  white-space: pre-wrap;
+}
+
+</style><style>
+.bp_build_metadata {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.75rem;
+  margin: 0.45rem 0 1.1rem;
+  color: var(--bp-color-text-muted, #475569);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.bp_build_metadata_item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.bp_build_metadata_label {
+  color: var(--bp-color-text-subtle, #475569);
+  font-weight: 600;
+}
+
+.bp_build_metadata_link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.12em;
+}
+
+.bp_build_metadata_link:hover {
+  text-decoration-style: solid;
+}
+
+.bp_build_metadata_commit {
+  padding: 0.02rem 0.22rem;
+  border: 1px solid var(--bp-color-border-soft, #e2e8f0);
+  border-radius: 0.25rem;
+  background: var(--bp-color-surface-muted, #f8fafc);
+  color: var(--bp-color-text-strong, #0f172a);
+  font-size: 0.86em;
+}
+
+.bp_build_metadata_commit_link {
+  text-decoration: none;
+}
+
+.bp_build_metadata_commit_link:hover .bp_build_metadata_commit {
+  border-color: var(--bp-color-link, #2563eb);
+}
+
+.bp_build_metadata_subject {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .bp_build_metadata {
+    justify-content: flex-start;
+  }
+}
+</style><style>
+#bp-style-switcher {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  flex-wrap: wrap;
+  background: var(--bp-color-surface);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-md);
+  box-shadow: var(--bp-shadow-sm);
+  padding: 0.4rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+#bp-style-switcher .bp-style-switcher-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+#bp-style-switcher label {
+  font-weight: 600;
+}
+
+#bp-style-switcher select {
+  border: 1px solid var(--bp-color-border);
+  border-radius: 0.3rem;
+  background: var(--bp-color-surface);
+  font-size: 0.82rem;
+  padding: 0.1rem 0.25rem;
+}
+
+html[data-bp-style="blueprint"] .bp_wrapper {
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-sm);
+  padding: 0.45rem 0.6rem 0.55rem;
+  background: var(--bp-color-surface);
+}
+
+html[data-bp-style="blueprint"] .bp_heading {
+  border-bottom: 1px solid var(--bp-color-border-soft);
+  padding-bottom: 0.35rem;
+}
+
+html[data-bp-style="blueprint"] .bp_content {
+  margin-top: 0.35rem;
+  padding-left: 0.45rem;
+}
+
+html[data-bp-style="blueprint"] .bp_kind_theorem_content,
+html[data-bp-style="blueprint"] .bp_kind_proposition_content,
+html[data-bp-style="blueprint"] .bp_kind_lemma_content,
+html[data-bp-style="blueprint"] .bp_kind_corollary_content,
+html[data-bp-style="blueprint"] .bp_kind_proof_content,
+html[data-bp-style="blueprint"] div.theorem_thmcontent,
+html[data-bp-style="blueprint"] div.proposition_thmcontent,
+html[data-bp-style="blueprint"] div.lemma_thmcontent,
+html[data-bp-style="blueprint"] div.corollary_thmcontent,
+html[data-bp-style="blueprint"] div.proof_content {
+  border-left-color: var(--bp-color-text-muted);
+}
+
+html[data-bp-style="modern"] .bp_wrapper {
+  border: 1px solid var(--bp-color-modern-border);
+  border-radius: var(--bp-radius-2xl);
+  padding: 0.6rem 0.7rem 0.68rem;
+  background: linear-gradient(180deg, var(--bp-color-surface), var(--bp-color-surface-modern));
+  box-shadow: var(--bp-shadow-modern);
+}
+
+html[data-bp-style="modern"] .bp_heading {
+  border-bottom: 1px solid var(--bp-color-border-soft);
+  padding-bottom: 0.4rem;
+}
+
+html[data-bp-style="modern"] .bp_caption {
+  background: var(--bp-color-modern-caption);
+  border-radius: var(--bp-radius-pill);
+  padding: 0.08rem 0.5rem;
+}
+
+html[data-bp-style="modern"] .bp_content {
+  margin-top: 0.45rem;
+  padding-left: 0.5rem;
+}
+
+html[data-bp-style="modern"] .bp_kind_theorem_content,
+html[data-bp-style="modern"] .bp_kind_proposition_content,
+html[data-bp-style="modern"] .bp_kind_lemma_content,
+html[data-bp-style="modern"] .bp_kind_corollary_content,
+html[data-bp-style="modern"] .bp_kind_proof_content,
+html[data-bp-style="modern"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.corollary_thmcontent,
+html[data-bp-style="modern"] .bp_wrapper div.proof_content {
+  border-left-color: var(--bp-color-text-faint);
+}
+
+html[data-bp-style="bold"] .bp_wrapper {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: var(--bp-radius-3xl);
+  padding: 0.6rem 0.75rem 0.75rem;
+  background:
+    radial-gradient(circle at 100% 0%, var(--bp-color-bold-surface-glow-1), transparent 36%),
+    radial-gradient(circle at 0% 100%, var(--bp-color-bold-surface-glow-2), transparent 32%),
+    var(--bp-color-surface);
+  box-shadow: var(--bp-shadow-bold-lg);
+}
+
+html[data-bp-style="bold"] .bp_heading {
+  border-bottom: 2px solid var(--bp-color-text-strong);
+  padding-bottom: 0.45rem;
+  letter-spacing: 0.01em;
+}
+
+html[data-bp-style="bold"] .bp_caption {
+  background: var(--bp-color-text-strong);
+  color: var(--bp-color-surface-muted);
+  border-radius: 0.25rem;
+  padding: 0.08rem 0.45rem;
+  text-transform: uppercase;
+}
+
+html[data-bp-style="bold"] .bp_label {
+  background: var(--bp-color-bold-label);
+  color: var(--bp-color-text);
+  border-radius: var(--bp-radius-pill);
+  padding: 0.06rem 0.42rem;
+}
+
+html[data-bp-style="bold"] .bp_code_link {
+  color: var(--bp-color-bold-link);
+  font-weight: 700;
+}
+
+html[data-bp-style="bold"] .bp_code_hover {
+  border: 2px solid var(--bp-color-text-strong);
+  border-radius: var(--bp-radius-xl);
+  box-shadow: var(--bp-shadow-bold);
+}
+
+html[data-bp-style="bold"] .bp_content {
+  margin-top: 0.5rem;
+  padding-left: 0.6rem;
+}
+
+html[data-bp-style="bold"] .bp_kind_theorem_content,
+html[data-bp-style="bold"] .bp_kind_proposition_content,
+html[data-bp-style="bold"] .bp_kind_lemma_content,
+html[data-bp-style="bold"] .bp_kind_corollary_content,
+html[data-bp-style="bold"] .bp_kind_proof_content,
+html[data-bp-style="bold"] .bp_wrapper div.theorem_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.proposition_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.lemma_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.corollary_thmcontent,
+html[data-bp-style="bold"] .bp_wrapper div.proof_content {
+  border-left: 0.2rem solid var(--bp-color-text-strong);
 }
 </style><style>
 .bp_preview_header_heading {
@@ -8786,6 +8787,8 @@ window.onload = async () => {
         }, 0);
       });
   });
+
+    globalThis.leanpdeLeanHoverKit = { defaultTippyProps, tokenSelector, tacticTippySelector, closedTactics, isInsideClosedTactic, blockedByTactic, bindingCache };
 }
 </script><script>window.bpTexPreludeTable = Object.assign({}, window.bpTexPreludeTable || {}, {"default":""});</script><script>(function () {
   const styleStorageKey = "verso-blueprint-style";
@@ -9118,18 +9121,18 @@ window.onload = async () => {
   var meta = document.getElementById("leanpde-theme-color");
   if (meta) meta.setAttribute("content", choice === "dark" ? "#191d1c" : "#fffdf8");
 })();
-</script><script type="module" src="-verso-data/blueprint-page-runtime.mjs"></script></head><body><header><div class="header-logo-wrapper"></div><div class="header-title-wrapper"><a href class="header-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a></div></header><label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc"><div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div><nav id="toc"><input type="checkbox" id="toggle-toc"/><div class="first"><a href class="toc-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a><div class="split-tocs"><div class="split-toc book"><div class="title"><label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"/></label><span class>Table of Contents</span></div><table><tr class="numbered"><td class="num">1.</td><td><a href="Introduction/#pde-introduction">Introduction</a></td></tr><tr class="current numbered"><td class="num">2.</td><td><a href="Related-Work/#related-work">Related Work</a></td></tr><tr class="numbered"><td class="num">3.</td><td><a href="Foundations/#PDEAtlas--Foundations">Foundations</a></td></tr><tr class="numbered"><td class="num">4.</td><td><a href="Sobolev-Spaces-and-Weak-Derivatives/#PDEAtlas--Sobolev-Spaces-and-Weak-Derivatives">Sobolev Spaces</a></td></tr><tr class="numbered"><td class="num">5.</td><td><a href="Elliptic-Equations/#PDEAtlas--Elliptic-Equations">Elliptic Equations</a></td></tr><tr class="numbered"><td class="num">6.</td><td><a href="Parabolic-Equations/#PDEAtlas--Parabolic-Equations">Parabolic Equations</a></td></tr><tr class="numbered"><td class="num">7.</td><td><a href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations">Hyperbolic Equations</a></td></tr><tr class="numbered"><td class="num">8.</td><td><a href="Incompressible-Fluid-Mechanics/#PDEAtlas--Incompressible-Fluid-Mechanics">Fluid Mechanics</a></td></tr><tr class="numbered"><td class="num">9.</td><td><a href="Representation-Formulas___-Variational-Principles___-and-Fixed-Points/#PDEAtlas--Representation-Formulas___-Variational-Principles___-and-Fixed-Points">Variational Methods</a></td></tr><tr class="numbered"><td class="num">10.</td><td><a href="Verified-Symbolic-and-Continuous-Computation/#verified-computation">CAS and Certified Bounds</a></td></tr><tr class="numbered"><td class="num">11.</td><td><a href="Dependency-Atlas/#PDEAtlas--Dependency-Atlas">Dependency Atlas</a></td></tr><tr class="numbered"><td class="num">12.</td><td><a href="Bibliography/#PDEAtlas--Bibliography">Bibliography</a></td></tr></table></div><div class="split-toc"><div class="title"><label for="--verso-manual-toc-related-work" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-related-work" checked="checked"/></label><span class="number">2.</span> <span class="current"><a href="Related-Work/#related-work">Related Work</a></span></div><table><tr class="numbered"><td class="num">2.1.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Shared-analysis">Shared analysis</a></td></tr><tr class="numbered"><td class="num">2.2.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Other-PDE-libraries-and-geometric-flow">Other PDE libraries and geometric flow</a></td></tr><tr class="numbered"><td class="num">2.3.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Regularity___-random-media___-and-fluid-flow">Regularity, random media, and fluid flow</a></td></tr><tr class="numbered"><td class="num">2.4.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Computation-with-a-mathematical-conclusion">Computation with a mathematical conclusion</a></td></tr><tr class="numbered"><td class="num">2.5.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Mathlib___s-enclosure-and-polynomial-computation">Mathlib's enclosure and polynomial computation</a></td></tr><tr class="numbered"><td class="num">2.6.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--FloatLib___-exact-algebra___-and-CEGA">FloatLib, exact algebra, and CEGA</a></td></tr></table></div></div></div><div class="last"></div></nav><div class="toc-resize-handle"></div><main><div class="content-wrapper"><nav class="prev-next-buttons"><a class="local-button active" href="Introduction/#pde-introduction" rel="prev" title="1. Introduction"><span class="arrow">←</span><span class="where">1. Introduction</span></a><a class="local-button active" href="Foundations/#PDEAtlas--Foundations" rel="next" title="3. Foundations"><span class="where">3. Foundations</span><span class="arrow">→</span></a></nav><section><h1 id="related-work">2. Related Work<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=related-work" title="Permalink">🔗</a></span></h1><p>Computing a PDE residual, bounding an approximation error, and constructing a
+</script><script type="module" src="-verso-data/blueprint-page-runtime.mjs"></script><style>.bp_code_panel_deferred{margin:0;padding:.4rem .7rem}.bp_defer_status,.bp_defer_offline{margin:0;font-size:.9em;font-style:italic;opacity:.7}.bp_defer_offline{display:none}</style><noscript><style>.bp_defer_status{display:none}.bp_defer_offline{display:block}</style></noscript><script type="module" src="-verso-data/leanpde-defer.mjs" data-bp-defer-dir="Related-Work/" data-bp-defer-code-chunks="0" data-bp-defer-hover-chunks="1"></script></head><body><header><div class="header-logo-wrapper"></div><div class="header-title-wrapper"><a href class="header-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a></div></header><label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc"><div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div><nav id="toc"><input type="checkbox" id="toggle-toc"/><div class="first"><a href class="toc-title"><h1><span class="leanpde-brand-name">PDEAtlas</span><span class="leanpde-wordmark" aria-hidden="true"><img class="leanpde-logo-light" src="-verso-data/leanpde-brand/logo-light.webp" width="1623" height="318" alt="" decoding="async"><img class="leanpde-logo-dark" src="-verso-data/leanpde-brand/logo-dark.webp" width="1623" height="318" alt="" decoding="async"></span></h1></a><p class="leanpde-toc-subtitle">Partial differential equations in Lean</p><div class="split-tocs"><div class="split-toc book"><div class="title"><label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"/></label><span class>Contents</span></div><table><tr class="unnumbered leanpde-toc-preface"><td class="num"></td><td><a href="">Overview</a></td></tr><tr class="numbered"><td class="num">1.</td><td><a href="Introduction/#pde-introduction">Introduction</a></td></tr><tr class="current numbered"><td class="num">2.</td><td><a href="Related-Work/#related-work">Related Work</a></td></tr><tr class="numbered"><td class="num">3.</td><td><a href="Foundations/#PDEAtlas--Foundations">Foundations</a></td></tr><tr class="numbered"><td class="num">4.</td><td><a href="Sobolev-Spaces-and-Weak-Derivatives/#PDEAtlas--Sobolev-Spaces-and-Weak-Derivatives">Sobolev Spaces</a></td></tr><tr class="numbered"><td class="num">5.</td><td><a href="Elliptic-Equations/#PDEAtlas--Elliptic-Equations">Elliptic Equations</a></td></tr><tr class="numbered"><td class="num">6.</td><td><a href="Parabolic-Equations/#PDEAtlas--Parabolic-Equations">Parabolic Equations</a></td></tr><tr class="numbered"><td class="num">7.</td><td><a href="Hyperbolic-Equations/#PDEAtlas--Hyperbolic-Equations">Hyperbolic Equations</a></td></tr><tr class="numbered"><td class="num">8.</td><td><a href="Incompressible-Fluid-Mechanics/#PDEAtlas--Incompressible-Fluid-Mechanics">Fluid Mechanics</a></td></tr><tr class="numbered"><td class="num">9.</td><td><a href="Representation-Formulas___-Variational-Principles___-and-Fixed-Points/#PDEAtlas--Representation-Formulas___-Variational-Principles___-and-Fixed-Points">Variational Methods</a></td></tr><tr class="numbered"><td class="num">10.</td><td><a href="Verified-Symbolic-and-Continuous-Computation/#verified-computation">CAS and Certified Bounds</a></td></tr><tr class="numbered"><td class="num">11.</td><td><a href="Dependency-Atlas/#PDEAtlas--Dependency-Atlas">Dependency Atlas</a></td></tr><tr class="numbered"><td class="num">12.</td><td><a href="Bibliography/#PDEAtlas--Bibliography">Bibliography</a></td></tr></table></div><div class="split-toc"><div class="title"><label for="--verso-manual-toc-related-work" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-related-work" checked="checked"/></label><span class="number">2.</span> <span class="current"><a href="Related-Work/#related-work">Related Work</a></span></div><table><tr class="numbered"><td class="num">2.1.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Shared-analysis">Shared analysis</a></td></tr><tr class="numbered"><td class="num">2.2.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Other-PDE-libraries-and-geometric-flow">Other PDE libraries and geometric flow</a></td></tr><tr class="numbered"><td class="num">2.3.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Regularity___-random-media___-and-fluid-flow">Regularity, random media, and fluid flow</a></td></tr><tr class="numbered"><td class="num">2.4.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Computation-with-a-mathematical-conclusion">Computation with a mathematical conclusion</a></td></tr><tr class="numbered"><td class="num">2.5.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--Mathlib___s-enclosure-and-polynomial-computation">Mathlib's enclosure and polynomial computation</a></td></tr><tr class="numbered"><td class="num">2.6.</td><td><a href="Related-Work/#PDEAtlas--Related-Work--FloatLib___-exact-algebra___-and-CEGA">FloatLib, exact algebra, and CEGA</a></td></tr></table></div></div></div><div class="last"><div class="leanpde-toc-footer"><button type="button" class="leanpde-theme" aria-label="Theme: system. Switch to light theme.">Theme: system</button><p class="leanpde-toc-links"><a href="https://github.com/lean-dojo/PDEAtlas">Repository</a></p></div></div></nav><div class="toc-resize-handle"></div><main><nav class="leanpde-rail" data-leanpde-open="false" aria-labelledby="leanpde-rail-label"><div class="leanpde-rail-box"><p class="leanpde-rail-chapter">Related Work</p><p class="leanpde-rail-head"><span class="leanpde-rail-label" id="leanpde-rail-label">On this page</span><span class="leanpde-rail-here" aria-hidden="true"></span><button type="button" class="leanpde-rail-toggle" hidden="hidden" aria-expanded="false" aria-controls="leanpde-rail-list"><span>6 sections</span><span class="leanpde-rail-chevron" aria-hidden="true">▾</span></button></p><ul class="leanpde-rail-list" id="leanpde-rail-list"><li class="leanpde-rail-item leanpde-rail-level-2" data-leanpde-target="PDEAtlas--Related-Work--Shared-analysis" data-leanpde-short="Shared analysis"><a href="Related-Work/#PDEAtlas--Related-Work--Shared-analysis"><span class="leanpde-rail-num">2.1.</span>Shared analysis</a></li><li class="leanpde-rail-item leanpde-rail-level-2" data-leanpde-target="PDEAtlas--Related-Work--Other-PDE-libraries-and-geometric-flow" data-leanpde-short="Other PDE libraries and geometric flow"><a href="Related-Work/#PDEAtlas--Related-Work--Other-PDE-libraries-and-geometric-flow"><span class="leanpde-rail-num">2.2.</span>Other PDE libraries and geometric flow</a></li><li class="leanpde-rail-item leanpde-rail-level-2" data-leanpde-target="PDEAtlas--Related-Work--Regularity___-random-media___-and-fluid-flow" data-leanpde-short="Regularity, random media, and fluid flow"><a href="Related-Work/#PDEAtlas--Related-Work--Regularity___-random-media___-and-fluid-flow"><span class="leanpde-rail-num">2.3.</span>Regularity, random media, and fluid flow</a></li><li class="leanpde-rail-item leanpde-rail-level-2" data-leanpde-target="PDEAtlas--Related-Work--Computation-with-a-mathematical-conclusion" data-leanpde-short="Computation with a mathematical conclusion"><a href="Related-Work/#PDEAtlas--Related-Work--Computation-with-a-mathematical-conclusion"><span class="leanpde-rail-num">2.4.</span>Computation with a mathematical conclusion</a></li><li class="leanpde-rail-item leanpde-rail-level-2" data-leanpde-target="PDEAtlas--Related-Work--Mathlib___s-enclosure-and-polynomial-computation" data-leanpde-short="Mathlib's enclosure and polynomial computation"><a href="Related-Work/#PDEAtlas--Related-Work--Mathlib___s-enclosure-and-polynomial-computation"><span class="leanpde-rail-num">2.5.</span>Mathlib's enclosure and polynomial computation</a></li><li class="leanpde-rail-item leanpde-rail-level-2" data-leanpde-target="PDEAtlas--Related-Work--FloatLib___-exact-algebra___-and-CEGA" data-leanpde-short="FloatLib, exact algebra, and CEGA"><a href="Related-Work/#PDEAtlas--Related-Work--FloatLib___-exact-algebra___-and-CEGA"><span class="leanpde-rail-num">2.6.</span>FloatLib, exact algebra, and CEGA</a></li></ul></div></nav><div class="content-wrapper"><nav class="prev-next-buttons"><a class="local-button active" href="Introduction/#pde-introduction" rel="prev" title="1. Introduction"><span class="arrow">←</span><span class="where">1. Introduction</span></a><a class="local-button active" href="Foundations/#PDEAtlas--Foundations" rel="next" title="3. Foundations"><span class="where">3. Foundations</span><span class="arrow">→</span></a></nav><section><h1 id="related-work">2. Related Work<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=related-work" title="Permalink">🔗</a></span></h1><p>Computing a PDE residual, bounding an approximation error, and constructing a
 solution are different mathematical tasks. A symbolic identity can verify a
 candidate formula; a numerical enclosure can certify an estimate; an existence
 proof must supply the analytic argument connecting its hypotheses to a solution.</p><section><h2 id="PDEAtlas--Related-Work--Shared-analysis">2.1. Shared analysis<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Related-Work--Shared-analysis" title="Permalink">🔗</a></span></h2><p>Mathlib supplies a common mathematical language as well as individual theorems.
 Its account of a unified, community-maintained library emphasizes the hierarchy
 of structures and the organization that makes results reusable
-<span id="--bp-cite--mathlib-2020-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-2020--textual-none-none" data-bp-preview-title="Bibliography: «mathlib-2020»" data-bp-preview-key="bp-cite--mathlib-2020--textual-none-none"><a href="Bibliography/#bp-bib--mathlib-2020-">Community (2020)</a></span></span>. For PDE work, using the same integrals,
+<span id="--bp-cite--mathlib-2020-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-2020--textual-none-none" data-bp-preview-key="bp-cite--mathlib-2020--textual-none-none" data-bp-defer-attrs="0/a0"><a href="Bibliography/#bp-bib--mathlib-2020-">Community (2020)</a></span></span>. For PDE work, using the same integrals,
 derivatives, function spaces, and continuous linear maps lets an estimate connect
 to existing analysis. PDEAtlas builds on those definitions. Compatibility also
 requires decisions about domains, boundary conditions, and solution concepts:
 two theorems called “Sobolev embedding” need not have interchangeable hypotheses.</p><p>Terence Tao's Lean companion to <em>Analysis I</em> makes this transition explicit
-<span id="--bp-cite--tao-analysis-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tao-analysis-2026--textual-none-none" data-bp-preview-title="Bibliography: «tao-analysis-2026»" data-bp-preview-key="bp-cite--tao-analysis-2026--textual-none-none"><a href="Bibliography/#bp-bib--tao-analysis-2026-">Tao and contributors (2026)</a></span></span>. Its commentary refers readers to the book
+<span id="--bp-cite--tao-analysis-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tao-analysis-2026--textual-none-none" data-bp-preview-key="bp-cite--tao-analysis-2026--textual-none-none" data-bp-defer-attrs="0/a1"><a href="Bibliography/#bp-bib--tao-analysis-2026-">Tao and contributors (2026)</a></span></span>. Its commentary refers readers to the book
 and documents changes required for Mathlib compatibility. Chapter 2 develops a
 separate natural-number type; an epilogue introduces its correspondence with
 Mathlib's natural numbers before later chapters use the shared library.
@@ -9139,12 +9142,14 @@ Dirichlet problem, identifying the closure of
 compactly supported smooth functions in a Sobolev norm with the space of
 functions having zero boundary trace lets an estimate stated in one formulation
 apply in the other.</p><p>The July 2024 Zulip discussion that helped start PDEAtlas
-<span id="--bp-cite--george-pde-zulip-2024-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--george-pde-zulip-2024--textual-none-none" data-bp-preview-title="Bibliography: «george-pde-zulip-2024»" data-bp-preview-key="bp-cite--george-pde-zulip-2024--textual-none-none"><a href="Bibliography/#bp-bib--george-pde-zulip-2024-">George and contributors (2024)</a></span></span> pointed to substantial analysis already
+<span id="--bp-cite--george-pde-zulip-2024-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--george-pde-zulip-2024--textual-none-none" data-bp-preview-key="bp-cite--george-pde-zulip-2024--textual-none-none" data-bp-defer-attrs="0/a2"><a href="Bibliography/#bp-bib--george-pde-zulip-2024-">George and contributors (2024)</a></span></span> pointed to substantial analysis already
 in Mathlib. Turning those foundations into PDE proofs required further work.</p><p>Tau Ceti explores another way to extend that shared library. Its human-written
 roadmaps direct AI contributors, with adversarial review aimed at reusable
 mathematics; the project explicitly defers to Mathlib's design decisions
-<span id="--bp-cite--tauceti-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tauceti-2026--textual-none-none" data-bp-preview-title="Bibliography: «tauceti-2026»" data-bp-preview-key="bp-cite--tauceti-2026--textual-none-none"><a href="Bibliography/#bp-bib--tauceti-2026-">contributors (2026)</a></span></span>. Its PDE roadmap organizes the analysis needed for elliptic and parabolic
-research into six dependency lanes <span id="--bp-cite--tauceti-pde-roadmap-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tauceti-pde-roadmap-2026--textual-none-none" data-bp-preview-title="Bibliography: «tauceti-pde-roadmap-2026»" data-bp-preview-key="bp-cite--tauceti-pde-roadmap-2026--textual-none-none"><a href="Bibliography/#bp-bib--tauceti-pde-roadmap-2026-">contributors (2026)</a></span></span>.
+<span id="--bp-cite--tauceti-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tauceti-2026--textual-none-none" data-bp-preview-key="bp-cite--tauceti-2026--textual-none-none" data-bp-defer-attrs="0/a3"><a href="Bibliography/#bp-bib--tauceti-2026-">contributors (2026)</a></span></span>. Its PDE roadmap organizes the analysis needed for elliptic and parabolic
+research into six dependency lanes <span id="--bp-cite--tauceti-pde-roadmap-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tauceti-pde-roadmap-2026--textual-none-none" data-bp-preview-key="bp-cite--tauceti-pde-roadmap-2026--textual-none-none" data-bp-defer-attrs="0/a4"><a href="Bibliography/#bp-bib--tauceti-pde-roadmap-2026-">contributors (2026)</a></span></span>,
+rows A to F of the table below. The last two rows are areas of PDEAtlas outside
+the roadmap.
 A ✓ marks implemented coverage of the named area, under the hypotheses of
 PDEAtlas's theorems. It is not a claim that every milestone or every domain
 regularity in that lane is covered. “Compare” marks a lane whose full scope
@@ -9193,7 +9198,7 @@ analysis. Sharing estimates, compactness or evolution arguments would require
 connecting our Euclidean objects to the geometric objects and hypotheses of
 that project.</p></section><section><h2 id="PDEAtlas--Related-Work--Regularity___-random-media___-and-fluid-flow">2.3. Regularity, random media, and fluid flow<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Related-Work--Regularity___-random-media___-and-fluid-flow" title="Permalink">🔗</a></span></h2><p>Scott Armstrong and Julia Kempe's formalization of De Giorgi–Nash–Moser theory
 proves regularity from a weak formulation
-<span id="--bp-cite--armstrong-kempe-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kempe-2026--textual-none-none" data-bp-preview-title="Bibliography: «armstrong-kempe-2026»" data-bp-preview-key="bp-cite--armstrong-kempe-2026--textual-none-none"><a href="Bibliography/#bp-bib--armstrong-kempe-2026-">Armstrong and Kempe (2026)</a></span></span>. For uniformly elliptic divergence-form
+<span id="--bp-cite--armstrong-kempe-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kempe-2026--textual-none-none" data-bp-preview-key="bp-cite--armstrong-kempe-2026--textual-none-none" data-bp-defer-attrs="0/a5"><a href="Bibliography/#bp-bib--armstrong-kempe-2026-">Armstrong and Kempe (2026)</a></span></span>. For uniformly elliptic divergence-form
 equations with bounded measurable coefficients, their development in dimensions
 at least three establishes local boundedness, weak Harnack and Harnack
 inequalities, and interior Hölder regularity. The mathematical gain is the passage
@@ -9201,19 +9206,19 @@ from a weak formulation to pointwise regularity without assuming smooth
 coefficients. Their supporting Sobolev and weak-solution infrastructure overlaps
 with the foundations needed throughout PDE formalization.</p><p>Armstrong and Kuusi's CoarseGraining development extends this direction to
 quantitative stochastic homogenization
-<span id="--bp-cite--armstrong-kuusi-coarsegraining-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kuusi-coarsegraining-2026--textual-none-none" data-bp-preview-title="Bibliography: «armstrong-kuusi-coarsegraining-2026»" data-bp-preview-key="bp-cite--armstrong-kuusi-coarsegraining-2026--textual-none-none"><a href="Bibliography/#bp-bib--armstrong-kuusi-coarsegraining-2026-">Armstrong and Kuusi (2026)</a></span></span>. Its public comparison
+<span id="--bp-cite--armstrong-kuusi-coarsegraining-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kuusi-coarsegraining-2026--textual-none-none" data-bp-preview-key="bp-cite--armstrong-kuusi-coarsegraining-2026--textual-none-none" data-bp-defer-attrs="0/a6"><a href="Bibliography/#bp-bib--armstrong-kuusi-coarsegraining-2026-">Armstrong and Kuusi (2026)</a></span></span>. Its public comparison
 theorem is stated for uniformly elliptic, isotropic coefficient laws. Their
 Superdiffusion formalization treats results from work with Bou-Rabee on random
-incompressible flows <span id="--bp-cite--armstrong-kuusi-superdiffusion-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kuusi-superdiffusion-2026--textual-none-none" data-bp-preview-title="Bibliography: «armstrong-kuusi-superdiffusion-2026»" data-bp-preview-key="bp-cite--armstrong-kuusi-superdiffusion-2026--textual-none-none"><a href="Bibliography/#bp-bib--armstrong-kuusi-superdiffusion-2026-">Armstrong and Kuusi (2026)</a></span></span>,
+incompressible flows <span id="--bp-cite--armstrong-kuusi-superdiffusion-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kuusi-superdiffusion-2026--textual-none-none" data-bp-preview-key="bp-cite--armstrong-kuusi-superdiffusion-2026--textual-none-none" data-bp-defer-attrs="0/a7"><a href="Bibliography/#bp-bib--armstrong-kuusi-superdiffusion-2026-">Armstrong and Kuusi (2026)</a></span></span>,
 for a model with specified properties.</p><p>For Navier–Stokes, Tomoki Uda's Leray–Hopf project reports global weak-existence
 theorems for the unforced equation on the three-dimensional torus and on
 <code class="bp_math inline">\mathbb R^3</code>, together with energy inequalities
-<span id="--bp-cite--uda-leray-hopf-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--uda-leray-hopf-2026--textual-none-none" data-bp-preview-title="Bibliography: «uda-leray-hopf-2026»" data-bp-preview-key="bp-cite--uda-leray-hopf-2026--textual-none-none"><a href="Bibliography/#bp-bib--uda-leray-hopf-2026-">Uda (2026)</a></span></span>. Its public weak formulation uses
+<span id="--bp-cite--uda-leray-hopf-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--uda-leray-hopf-2026--textual-none-none" data-bp-preview-key="bp-cite--uda-leray-hopf-2026--textual-none-none" data-bp-defer-attrs="0/a8"><a href="Bibliography/#bp-bib--uda-leray-hopf-2026-">Uda (2026)</a></span></span>. Its public weak formulation uses
 separated tests <code class="bp_math inline">\psi(t)w(x)</code>, and its existence theorems are for weak
 solutions.</p></section><section><h2 id="PDEAtlas--Related-Work--Computation-with-a-mathematical-conclusion">2.4. Computation with a mathematical conclusion<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Related-Work--Computation-with-a-mathematical-conclusion" title="Permalink">🔗</a></span></h2><p>Verified computer algebra has its own history in Lean. Lewis and Wu's
 Lean–Mathematica interface exchanges expressions in both directions and
 reconstructs Lean proofs for selected computations returned by Mathematica
-<span id="--bp-cite--lewis-wu-2021--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--lewis-wu-2021--textual-none-none" data-bp-preview-title="Bibliography: «lewis-wu-2021»" data-bp-preview-key="bp-cite--lewis-wu-2021--textual-none-none"><a href="Bibliography/#bp-bib--lewis-wu-2021-">Lewis and Wu (2021)</a></span></span>. The external algebra system acts as an
+<span id="--bp-cite--lewis-wu-2021--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--lewis-wu-2021--textual-none-none" data-bp-preview-key="bp-cite--lewis-wu-2021--textual-none-none" data-bp-defer-attrs="0/a9"><a href="Bibliography/#bp-bib--lewis-wu-2021-">Lewis and Wu (2021)</a></span></span>. The external algebra system acts as an
 untrusted source of candidates. This distinction also matters for an
 antiderivative: finding a formula and proving that its derivative equals the
 integrand, on the required domain, are separate steps.</p><p>The Lean community asked for computer algebra inside proofs well before PDEAtlas. The
@@ -9226,7 +9231,7 @@ whose results come with proofs over the analytic objects a PDE argument already
 uses.</p><p>Hex provides a more recent comparison inside Lean itself. Its released libraries
 cover verified computational algebra, including polynomial algorithms, lattice
 basis reduction, and algebraic numbers, with separate Mathlib correspondence
-layers where available <span id="--bp-cite--hex-2026--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--hex-2026--textual-none-none" data-bp-preview-title="Bibliography: «hex-2026»" data-bp-preview-key="bp-cite--hex-2026--textual-none-none"><a href="Bibliography/#bp-bib--hex-2026-">contributors (2026)</a></span></span>. This exact algebra supports
+layers where available <span id="--bp-cite--hex-2026--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--hex-2026--textual-none-none" data-bp-preview-key="bp-cite--hex-2026--textual-none-none" data-bp-defer-attrs="0/a10"><a href="Bibliography/#bp-bib--hex-2026-">contributors (2026)</a></span></span>. This exact algebra supports
 computations with finite mathematical objects. PDEAtlas connects symbolic
 differentiation, supported antiderivatives, and certified enclosures to analytic
 functions and PDE residuals. Its procedures return theorems over the analytic
@@ -9236,19 +9241,19 @@ a proved identity inside an analytic argument.</p><p>Validated numerics contribu
 Filliâtre, Mayero, Melquiond, and Weis verified a C implementation of a
 one-dimensional acoustic wave scheme, accounting for both discretization and
 floating-point roundoff errors
-<span id="--bp-cite--boldo-et-al-wave-2013-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--boldo-et-al-wave-2013--textual-none-none" data-bp-preview-title="Bibliography: «boldo-et-al-wave-2013»" data-bp-preview-key="bp-cite--boldo-et-al-wave-2013--textual-none-none"><a href="Bibliography/#bp-bib--boldo-et-al-wave-2013-">Boldo et al. (2013)</a></span></span>. Their analysis connects the program,
+<span id="--bp-cite--boldo-et-al-wave-2013-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--boldo-et-al-wave-2013--textual-none-none" data-bp-preview-key="bp-cite--boldo-et-al-wave-2013--textual-none-none" data-bp-defer-attrs="0/a11"><a href="Bibliography/#bp-bib--boldo-et-al-wave-2013-">Boldo et al. (2013)</a></span></span>. Their analysis connects the program,
 the discrete scheme, and the continuous equation. The distinction explains why
 certifying arithmetic alone cannot establish the accuracy of a PDE solver:
 stability and approximation estimates must connect those levels.</p><p>The Rocq Interval library automates bounds on real expressions and integrals
-<span id="--bp-cite--rocq-interval-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--rocq-interval-2026--textual-none-none" data-bp-preview-title="Bibliography: «rocq-interval-2026»" data-bp-preview-key="bp-cite--rocq-interval-2026--textual-none-none"><a href="Bibliography/#bp-bib--rocq-interval-2026-">Melquiond and contributors (2026)</a></span></span>. In Lean, LeanCert turns interval,
+<span id="--bp-cite--rocq-interval-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--rocq-interval-2026--textual-none-none" data-bp-preview-key="bp-cite--rocq-interval-2026--textual-none-none" data-bp-defer-attrs="0/a12"><a href="Bibliography/#bp-bib--rocq-interval-2026-">Melquiond and contributors (2026)</a></span></span>. In Lean, LeanCert turns interval,
 root, and integral certificates into mathematical conclusions
-<span id="--bp-cite--leancert-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--leancert-2026--textual-none-none" data-bp-preview-title="Bibliography: «leancert-2026»" data-bp-preview-key="bp-cite--leancert-2026--textual-none-none"><a href="Bibliography/#bp-bib--leancert-2026-">contributors (2026)</a></span></span>. Its interval and quadrature tools overlap
+<span id="--bp-cite--leancert-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--leancert-2026--textual-none-none" data-bp-preview-key="bp-cite--leancert-2026--textual-none-none" data-bp-defer-attrs="0/a13"><a href="Bibliography/#bp-bib--leancert-2026-">contributors (2026)</a></span></span>. Its interval and quadrature tools overlap
 closely with CEGA: a finite calculation produces a bound that an analytic proof
 can use. In PDEAtlas, CEGA keeps the function and its domain attached to that
 bound, so an estimate for a residual on one box can feed into a larger PDE
 argument. LeanCert offers kernel reduction and a default native evaluation
 route; the latter additionally relies on Lean's compiler and runtime.</p></section><section><h2 id="PDEAtlas--Related-Work--Mathlib___s-enclosure-and-polynomial-computation">2.5. Mathlib's enclosure and polynomial computation<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Related-Work--Mathlib___s-enclosure-and-polynomial-computation" title="Permalink">🔗</a></span></h2><p>David Ledvinka's <code>inclusion</code> engine is already present in PDEAtlas's pinned
-Mathlib revision <span id="--bp-cite--mathlib-inclusion-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-inclusion-2026--textual-none-none" data-bp-preview-title="Bibliography: «mathlib-inclusion-2026»" data-bp-preview-key="bp-cite--mathlib-inclusion-2026--textual-none-none"><a href="Bibliography/#bp-bib--mathlib-inclusion-2026-">Ledvinka and contributors (2026)</a></span></span>. It connects
+Mathlib revision <span id="--bp-cite--mathlib-inclusion-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-inclusion-2026--textual-none-none" data-bp-preview-key="bp-cite--mathlib-inclusion-2026--textual-none-none" data-bp-defer-attrs="0/a14"><a href="Bibliography/#bp-bib--mathlib-inclusion-2026-">Ledvinka and contributors (2026)</a></span></span>. It connects
 computable enclosure representations to sets through <code>ToSet</code>, then combines
 registered expression handlers, hypotheses, and subdivision to prove a
 membership statement. The <code>dyadic_interval</code> wrapper selects its real dyadic
@@ -9266,8 +9271,8 @@ conditions and local refinements. Both routes prove arithmetic bounds such as
 <a href="https://github.com/lean-dojo/SymLean">SymLean</a> also registers as the
 <code>cega_real</code> family of <code>dyadic_interval</code>.</p><p>Computable polynomial representations are another point of contact.
 Michail Karatarakis's proposed <code>SparsePoly</code> and <code>MvSparsePoly</code> types
-<span id="--bp-cite--mathlib-sparsepoly-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-sparsepoly-2026--textual-none-none" data-bp-preview-title="Bibliography: «mathlib-sparsepoly-2026»" data-bp-preview-key="bp-cite--mathlib-sparsepoly-2026--textual-none-none"><a href="Bibliography/#bp-bib--mathlib-sparsepoly-2026-">Karatarakis (2026)</a></span></span>
-<span id="--bp-cite--mathlib-mvsparsepoly-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-mvsparsepoly-2026--textual-none-none" data-bp-preview-title="Bibliography: «mathlib-mvsparsepoly-2026»" data-bp-preview-key="bp-cite--mathlib-mvsparsepoly-2026--textual-none-none"><a href="Bibliography/#bp-bib--mathlib-mvsparsepoly-2026-">Karatarakis (2026)</a></span></span>
+<span id="--bp-cite--mathlib-sparsepoly-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-sparsepoly-2026--textual-none-none" data-bp-preview-key="bp-cite--mathlib-sparsepoly-2026--textual-none-none" data-bp-defer-attrs="0/a15"><a href="Bibliography/#bp-bib--mathlib-sparsepoly-2026-">Karatarakis (2026)</a></span></span>
+<span id="--bp-cite--mathlib-mvsparsepoly-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-mvsparsepoly-2026--textual-none-none" data-bp-preview-key="bp-cite--mathlib-mvsparsepoly-2026--textual-none-none" data-bp-defer-attrs="0/a16"><a href="Bibliography/#bp-bib--mathlib-mvsparsepoly-2026-">Karatarakis (2026)</a></span></span>
 carry ordered, nonzero-term invariants over generic coefficient rings and
 provide semantics in Mathlib's polynomial types. PDEAtlas uses raw lists of
 rational coefficients and exponent vectors. Its executable normalization and
@@ -9277,13 +9282,13 @@ the same polynomial, these theorems concern evaluation rather than a
 canonical form. The companion
 <code>poly_dvd_cert</code> proposal searches for quotient evidence in compiled metacode
 and checks the resulting identity with <code>ring</code>
-<span id="--bp-cite--mathlib-poly-dvd-cert-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-poly-dvd-cert-2026--textual-none-none" data-bp-preview-title="Bibliography: «mathlib-poly-dvd-cert-2026»" data-bp-preview-key="bp-cite--mathlib-poly-dvd-cert-2026--textual-none-none"><a href="Bibliography/#bp-bib--mathlib-poly-dvd-cert-2026-">Karatarakis (2026)</a></span></span>: proposing algebraic evidence
+<span id="--bp-cite--mathlib-poly-dvd-cert-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--mathlib-poly-dvd-cert-2026--textual-none-none" data-bp-preview-key="bp-cite--mathlib-poly-dvd-cert-2026--textual-none-none" data-bp-defer-attrs="0/a17"><a href="Bibliography/#bp-bib--mathlib-poly-dvd-cert-2026-">Karatarakis (2026)</a></span></span>: proposing algebraic evidence
 and verifying its consequence are separate steps here too.</p></section><section><h2 id="PDEAtlas--Related-Work--FloatLib___-exact-algebra___-and-CEGA">2.6. FloatLib, exact algebra, and CEGA<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=PDEAtlas--Related-Work--FloatLib___-exact-algebra___-and-CEGA" title="Permalink">🔗</a></span></h2><p>FloatLib is our library for connecting executable floating-point arithmetic to
 exact specifications and theorems about decoded real values
-<span id="--bp-cite--floatlib-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--floatlib-2026--textual-none-none" data-bp-preview-title="Bibliography: «floatlib-2026»" data-bp-preview-key="bp-cite--floatlib-2026--textual-none-none"><a href="Bibliography/#bp-bib--floatlib-2026-">George et al. (2026)</a></span></span>. Its
+<span id="--bp-cite--floatlib-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--floatlib-2026--textual-none-none" data-bp-preview-key="bp-cite--floatlib-2026--textual-none-none" data-bp-defer-attrs="0/a18"><a href="Bibliography/#bp-bib--floatlib-2026-">George et al. (2026)</a></span></span>. Its
 <a href="https://lean-dojo.github.io/FloatLib/#/chapter/using-the-library">official guide</a>
 develops this connection through arithmetic and interval examples. TorchLean
-also uses FloatLib <span id="--bp-cite--torchlean-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--torchlean-2026--textual-none-none" data-bp-preview-title="Bibliography: «torchlean-2026»" data-bp-preview-key="bp-cite--torchlean-2026--textual-none-none"><a href="Bibliography/#bp-bib--torchlean-2026-">contributors (2026)</a></span></span>, applying the arithmetic
+also uses FloatLib <span id="--bp-cite--torchlean-2026-"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--torchlean-2026--textual-none-none" data-bp-preview-key="bp-cite--torchlean-2026--textual-none-none" data-bp-defer-attrs="0/a19"><a href="Bibliography/#bp-bib--torchlean-2026-">contributors (2026)</a></span></span>, applying the arithmetic
 library in a different mathematical development.</p><p>In PDEAtlas, exact symbolic computation supplies identities, derivatives, and
 analytic side conditions. CEGA's ordinary interval queries use rational
 endpoints and exact rational calculations to certify bounds on real functions.
@@ -9314,8 +9319,8 @@ that feed them are executable. The polynomial subsystem includes a global root
 isolator built from checked square-free reduction, a generated Cauchy bound,
 and Sturm subdivision. When its finite search succeeds, the resulting atlas
 covers every distinct real root.</p><p>Armstrong and collaborators describe extensive model assistance under human
-supervision <span id="--bp-cite--armstrong-kempe-2026--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kempe-2026--textual-none-none" data-bp-preview-title="Bibliography: «armstrong-kempe-2026»" data-bp-preview-key="bp-cite--armstrong-kempe-2026--textual-none-none"><a href="Bibliography/#bp-bib--armstrong-kempe-2026-">Armstrong and Kempe (2026)</a></span></span>; Tau Ceti organizes assisted
-formalization around a shared library <span id="--bp-cite--tauceti-2026--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tauceti-2026--textual-none-none" data-bp-preview-title="Bibliography: «tauceti-2026»" data-bp-preview-key="bp-cite--tauceti-2026--textual-none-none"><a href="Bibliography/#bp-bib--tauceti-2026-">contributors (2026)</a></span></span>.
+supervision <span id="--bp-cite--armstrong-kempe-2026--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--armstrong-kempe-2026--textual-none-none" data-bp-preview-key="bp-cite--armstrong-kempe-2026--textual-none-none" data-bp-defer-attrs="0/a20"><a href="Bibliography/#bp-bib--armstrong-kempe-2026-">Armstrong and Kempe (2026)</a></span></span>; Tau Ceti organizes assisted
+formalization around a shared library <span id="--bp-cite--tauceti-2026--next"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-cite--tauceti-2026--textual-none-none" data-bp-preview-key="bp-cite--tauceti-2026--textual-none-none" data-bp-defer-attrs="0/a21"><a href="Bibliography/#bp-bib--tauceti-2026-">contributors (2026)</a></span></span>.
 PDEAtlas aims to make its Sobolev, weak-solution, and certified-estimate
 infrastructure reusable by other Mathlib-based PDE projects, and to prepare
-suitable components for review in Mathlib and Tau Ceti.</p></section></section><nav class="prev-next-buttons"><a class="local-button active" href="Introduction/#pde-introduction" rel="prev" title="1. Introduction"><span class="arrow">←</span><span class="where">1. Introduction</span></a><a class="local-button active" href="Foundations/#PDEAtlas--Foundations" rel="next" title="3. Foundations"><span class="where">3. Foundations</span><span class="arrow">→</span></a></nav></div></main></div></body></html>
+suitable components for review in Mathlib and Tau Ceti.</p></section></section><nav class="prev-next-buttons"><a class="local-button active" href="Introduction/#pde-introduction" rel="prev" title="1. Introduction"><span class="arrow">←</span><span class="where">1. Introduction</span></a><a class="local-button active" href="Foundations/#PDEAtlas--Foundations" rel="next" title="3. Foundations"><span class="where">3. Foundations</span><span class="arrow">→</span></a></nav></div></main></div><div class="leanpde-progress" hidden="hidden" aria-hidden="true"><div class="leanpde-progress-fill"></div></div><button type="button" class="leanpde-top" hidden="hidden" data-leanpde-shown="false" data-leanpde-clear="true" aria-label="Back to the top of the page"><span class="leanpde-top-pct" aria-hidden="true">0%</span><span class="leanpde-top-arrow" aria-hidden="true">↑</span></button></body></html>

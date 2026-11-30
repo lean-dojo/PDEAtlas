@@ -7,7 +7,7 @@
       "nodes": 1599,
       "edges": 2527,
       "clusters": 69,
-      "bytes": 3349222
+      "bytes": 3392956
     },
     {
       "key": "group",
@@ -16,7 +16,7 @@
       "nodes": 69,
       "edges": 124,
       "clusters": 0,
-      "bytes": 118838
+      "bytes": 124201
     },
     {
       "key": "parent:«fluid.axisymmetric»",
@@ -25,7 +25,7 @@
       "nodes": 4,
       "edges": 3,
       "clusters": 1,
-      "bytes": 6399
+      "bytes": 6634
     },
     {
       "key": "parent:«fluid.axisymmetric_swirl»",
@@ -34,7 +34,7 @@
       "nodes": 8,
       "edges": 8,
       "clusters": 1,
-      "bytes": 13908
+      "bytes": 14336
     },
     {
       "key": "parent:«foundations.boundary_calculus»",
@@ -43,7 +43,7 @@
       "nodes": 89,
       "edges": 126,
       "clusters": 1,
-      "bytes": 185810
+      "bytes": 190991
     },
     {
       "key": "parent:«hyperbolic.canonical_form_2d»",
@@ -52,7 +52,7 @@
       "nodes": 5,
       "edges": 5,
       "clusters": 1,
-      "bytes": 9129
+      "bytes": 9438
     },
     {
       "key": "parent:«foundations.cauchy»",
@@ -61,7 +61,7 @@
       "nodes": 12,
       "edges": 15,
       "clusters": 1,
-      "bytes": 20463
+      "bytes": 20795
     },
     {
       "key": "parent:«symbolic.cega»",
@@ -70,7 +70,7 @@
       "nodes": 106,
       "edges": 166,
       "clusters": 1,
-      "bytes": 199889
+      "bytes": 203516
     },
     {
       "key": "parent:«parabolic.classical»",
@@ -79,7 +79,7 @@
       "nodes": 34,
       "edges": 51,
       "clusters": 1,
-      "bytes": 61563
+      "bytes": 62902
     },
     {
       "key": "parent:«hyperbolic.classical_wave»",
@@ -88,7 +88,7 @@
       "nodes": 25,
       "edges": 31,
       "clusters": 1,
-      "bytes": 41726
+      "bytes": 42602
     },
     {
       "key": "parent:«foundations.coordinates»",
@@ -97,7 +97,7 @@
       "nodes": 17,
       "edges": 13,
       "clusters": 1,
-      "bytes": 24524
+      "bytes": 25165
     },
     {
       "key": "parent:«sobolev.difference_quotients»",
@@ -106,7 +106,7 @@
       "nodes": 12,
       "edges": 12,
       "clusters": 1,
-      "bytes": 20444
+      "bytes": 21096
     },
     {
       "key": "parent:«foundations.derivatives»",
@@ -115,7 +115,7 @@
       "nodes": 26,
       "edges": 35,
       "clusters": 1,
-      "bytes": 45473
+      "bytes": 46325
     },
     {
       "key": "parent:«methods.direct_method»",
@@ -124,7 +124,7 @@
       "nodes": 31,
       "edges": 31,
       "clusters": 1,
-      "bytes": 48223
+      "bytes": 49216
     },
     {
       "key": "parent:«foundations.distributions»",
@@ -133,7 +133,7 @@
       "nodes": 96,
       "edges": 161,
       "clusters": 1,
-      "bytes": 211373
+      "bytes": 215432
     },
     {
       "key": "parent:«elliptic.regularity»",
@@ -142,7 +142,7 @@
       "nodes": 22,
       "edges": 21,
       "clusters": 1,
-      "bytes": 33286
+      "bytes": 34172
     },
     {
       "key": "parent:«elliptic.solution_operators»",
@@ -151,7 +151,7 @@
       "nodes": 8,
       "edges": 7,
       "clusters": 1,
-      "bytes": 12963
+      "bytes": 13440
     },
     {
       "key": "parent:«foundations.euclidean_space»",
@@ -160,7 +160,7 @@
       "nodes": 5,
       "edges": 4,
       "clusters": 1,
-      "bytes": 7661
+      "bytes": 7920
     },
     {
       "key": "parent:«symbolic.exact»",
@@ -169,7 +169,7 @@
       "nodes": 17,
       "edges": 20,
       "clusters": 1,
-      "bytes": 26838
+      "bytes": 27394
     },
     {
       "key": "parent:«parabolic.blowup»",
@@ -178,7 +178,7 @@
       "nodes": 58,
       "edges": 57,
       "clusters": 1,
-      "bytes": 92931
+      "bytes": 95676
     },
     {
       "key": "parent:«symbolic.autodiff»",
@@ -187,7 +187,7 @@
       "nodes": 6,
       "edges": 6,
       "clusters": 1,
-      "bytes": 9028
+      "bytes": 9330
     },
     {
       "key": "parent:«sobolev.fourier»",
@@ -196,7 +196,7 @@
       "nodes": 62,
       "edges": 94,
       "clusters": 1,
-      "bytes": 115379
+      "bytes": 118133
     },
     {
       "key": "parent:«elliptic.fredholm»",
@@ -205,7 +205,7 @@
       "nodes": 18,
       "edges": 23,
       "clusters": 1,
-      "bytes": 29412
+      "bytes": 29907
     },
     {
       "key": "parent:«elliptic.representation»",
@@ -214,7 +214,7 @@
       "nodes": 58,
       "edges": 78,
       "clusters": 1,
-      "bytes": 104094
+      "bytes": 105773
     },
     {
       "key": "parent:«elliptic.green_kernels»",
@@ -223,7 +223,7 @@
       "nodes": 40,
       "edges": 48,
       "clusters": 1,
-      "bytes": 65216
+      "bytes": 66339
     },
     {
       "key": "parent:«elliptic.energy_methods»",
@@ -232,7 +232,7 @@
       "nodes": 5,
       "edges": 3,
       "clusters": 1,
-      "bytes": 7131
+      "bytes": 7408
     },
     {
       "key": "parent:«hyperbolic.hamilton_jacobi»",
@@ -241,7 +241,7 @@
       "nodes": 24,
       "edges": 33,
       "clusters": 1,
-      "bytes": 42313
+      "bytes": 42873
     },
     {
       "key": "parent:«hyperbolic.higher_regularity»",
@@ -250,7 +250,7 @@
       "nodes": 13,
       "edges": 15,
       "clusters": 1,
-      "bytes": 22517
+      "bytes": 23142
     },
     {
       "key": "parent:«methods.hilbert»",
@@ -259,7 +259,7 @@
       "nodes": 8,
       "edges": 4,
       "clusters": 1,
-      "bytes": 9291
+      "bytes": 9545
     },
     {
       "key": "parent:«sobolev.holder»",
@@ -268,7 +268,7 @@
       "nodes": 7,
       "edges": 8,
       "clusters": 1,
-      "bytes": 10784
+      "bytes": 11017
     },
     {
       "key": "parent:«fluid.euler»",
@@ -277,7 +277,7 @@
       "nodes": 20,
       "edges": 26,
       "clusters": 1,
-      "bytes": 32699
+      "bytes": 33385
     },
     {
       "key": "parent:«fluid.equations»",
@@ -286,7 +286,7 @@
       "nodes": 14,
       "edges": 17,
       "clusters": 1,
-      "bytes": 22818
+      "bytes": 23294
     },
     {
       "key": "parent:«elliptic.modified_helmholtz»",
@@ -295,7 +295,7 @@
       "nodes": 12,
       "edges": 18,
       "clusters": 1,
-      "bytes": 23775
+      "bytes": 24814
     },
     {
       "key": "parent:«fluid.navier_stokes»",
@@ -304,7 +304,7 @@
       "nodes": 22,
       "edges": 24,
       "clusters": 1,
-      "bytes": 35311
+      "bytes": 36204
     },
     {
       "key": "parent:«fluid.millennium»",
@@ -313,7 +313,7 @@
       "nodes": 3,
       "edges": 1,
       "clusters": 1,
-      "bytes": 4086
+      "bytes": 4263
     },
     {
       "key": "parent:«hyperbolic.first_order»",
@@ -322,7 +322,7 @@
       "nodes": 23,
       "edges": 33,
       "clusters": 1,
-      "bytes": 44863
+      "bytes": 46042
     },
     {
       "key": "parent:«methods.constraints»",
@@ -331,7 +331,7 @@
       "nodes": 10,
       "edges": 7,
       "clusters": 1,
-      "bytes": 13555
+      "bytes": 13946
     },
     {
       "key": "parent:«foundations.pde_problems»",
@@ -340,7 +340,7 @@
       "nodes": 10,
       "edges": 10,
       "clusters": 1,
-      "bytes": 15895
+      "bytes": 16384
     },
     {
       "key": "parent:«parabolic.maximum_principles»",
@@ -349,7 +349,7 @@
       "nodes": 18,
       "edges": 30,
       "clusters": 1,
-      "bytes": 34859
+      "bytes": 35565
     },
     {
       "key": "parent:«parabolic.regularity»",
@@ -358,7 +358,7 @@
       "nodes": 13,
       "edges": 17,
       "clusters": 1,
-      "bytes": 22882
+      "bytes": 23497
     },
     {
       "key": "parent:«methods.minimizer_regularity»",
@@ -367,7 +367,7 @@
       "nodes": 5,
       "edges": 6,
       "clusters": 1,
-      "bytes": 9851
+      "bytes": 10091
     },
     {
       "key": "parent:«methods.representations»",
@@ -376,7 +376,7 @@
       "nodes": 79,
       "edges": 72,
       "clusters": 1,
-      "bytes": 115770
+      "bytes": 118414
     },
     {
       "key": "parent:«hyperbolic.conservation»",
@@ -385,7 +385,7 @@
       "nodes": 64,
       "edges": 102,
       "clusters": 1,
-      "bytes": 132236
+      "bytes": 135116
     },
     {
       "key": "parent:«methods.second_variation»",
@@ -394,7 +394,7 @@
       "nodes": 11,
       "edges": 10,
       "clusters": 1,
-      "bytes": 20967
+      "bytes": 21569
     },
     {
       "key": "parent:«methods.semilinear_convex_regularization»",
@@ -403,7 +403,7 @@
       "nodes": 8,
       "edges": 7,
       "clusters": 1,
-      "bytes": 12642
+      "bytes": 13021
     },
     {
       "key": "parent:«methods.semilinear_nonvariational»",
@@ -412,7 +412,7 @@
       "nodes": 11,
       "edges": 7,
       "clusters": 1,
-      "bytes": 15578
+      "bytes": 16123
     },
     {
       "key": "parent:«methods.semilinear_variational»",
@@ -421,7 +421,7 @@
       "nodes": 15,
       "edges": 23,
       "clusters": 1,
-      "bytes": 29123
+      "bytes": 29513
     },
     {
       "key": "parent:«hyperbolic.nonlinear_wave»",
@@ -430,7 +430,7 @@
       "nodes": 22,
       "edges": 23,
       "clusters": 1,
-      "bytes": 35454
+      "bytes": 36132
     },
     {
       "key": "parent:«sobolev.approximation»",
@@ -439,7 +439,7 @@
       "nodes": 26,
       "edges": 33,
       "clusters": 1,
-      "bytes": 42796
+      "bytes": 43900
     },
     {
       "key": "parent:«sobolev.compactness»",
@@ -448,7 +448,7 @@
       "nodes": 19,
       "edges": 22,
       "clusters": 1,
-      "bytes": 31105
+      "bytes": 32015
     },
     {
       "key": "parent:«sobolev.extension»",
@@ -457,7 +457,7 @@
       "nodes": 11,
       "edges": 14,
       "clusters": 1,
-      "bytes": 18286
+      "bytes": 18770
     },
     {
       "key": "parent:«sobolev.inequalities»",
@@ -466,7 +466,7 @@
       "nodes": 45,
       "edges": 61,
       "clusters": 1,
-      "bytes": 79358
+      "bytes": 81074
     },
     {
       "key": "parent:«sobolev.trace»",
@@ -475,7 +475,7 @@
       "nodes": 43,
       "edges": 60,
       "clusters": 1,
-      "bytes": 77126
+      "bytes": 78472
     },
     {
       "key": "parent:«fluid.solenoidal»",
@@ -484,7 +484,7 @@
       "nodes": 5,
       "edges": 4,
       "clusters": 1,
-      "bytes": 7571
+      "bytes": 7856
     },
     {
       "key": "parent:«elliptic.compact_spectrum»",
@@ -493,7 +493,7 @@
       "nodes": 3,
       "edges": 2,
       "clusters": 1,
-      "bytes": 4878
+      "bytes": 5063
     },
     {
       "key": "parent:«methods.splines»",
@@ -502,7 +502,7 @@
       "nodes": 8,
       "edges": 10,
       "clusters": 1,
-      "bytes": 14315
+      "bytes": 14632
     },
     {
       "key": "parent:«evolution.semigroups»",
@@ -511,7 +511,7 @@
       "nodes": 15,
       "edges": 15,
       "clusters": 1,
-      "bytes": 23600
+      "bytes": 24203
     },
     {
       "key": "parent:«symbolic.theorem_api»",
@@ -520,7 +520,7 @@
       "nodes": 5,
       "edges": 0,
       "clusters": 1,
-      "bytes": 5722
+      "bytes": 6097
     },
     {
       "key": "parent:«symbolic.calculus»",
@@ -529,7 +529,7 @@
       "nodes": 7,
       "edges": 7,
       "clusters": 1,
-      "bytes": 10994
+      "bytes": 11198
     },
     {
       "key": "parent:«hyperbolic.symmetric_systems»",
@@ -538,7 +538,7 @@
       "nodes": 13,
       "edges": 14,
       "clusters": 1,
-      "bytes": 21795
+      "bytes": 22420
     },
     {
       "key": "parent:«fluid.steady_stokes»",
@@ -547,7 +547,7 @@
       "nodes": 4,
       "edges": 3,
       "clusters": 1,
-      "bytes": 5551
+      "bytes": 5782
     },
     {
       "key": "parent:«hyperbolic.transport»",
@@ -556,7 +556,7 @@
       "nodes": 12,
       "edges": 15,
       "clusters": 1,
-      "bytes": 19873
+      "bytes": 20268
     },
     {
       "key": "parent:«fluid.boussinesq»",
@@ -565,7 +565,7 @@
       "nodes": 26,
       "edges": 27,
       "clusters": 1,
-      "bytes": 41917
+      "bytes": 43137
     },
     {
       "key": "parent:«hyperbolic.viscosity»",
@@ -574,7 +574,7 @@
       "nodes": 8,
       "edges": 6,
       "clusters": 1,
-      "bytes": 11645
+      "bytes": 12009
     },
     {
       "key": "parent:«hyperbolic.energy_uniqueness»",
@@ -583,7 +583,7 @@
       "nodes": 4,
       "edges": 3,
       "clusters": 1,
-      "bytes": 6373
+      "bytes": 6597
     },
     {
       "key": "parent:«sobolev.calculus»",
@@ -592,7 +592,7 @@
       "nodes": 35,
       "edges": 36,
       "clusters": 1,
-      "bytes": 55308
+      "bytes": 57213
     },
     {
       "key": "parent:«sobolev.weak»",
@@ -601,7 +601,7 @@
       "nodes": 15,
       "edges": 30,
       "clusters": 1,
-      "bytes": 31745
+      "bytes": 32206
     },
     {
       "key": "parent:«elliptic.weak_theory»",
@@ -610,7 +610,7 @@
       "nodes": 34,
       "edges": 56,
       "clusters": 1,
-      "bytes": 66030
+      "bytes": 67014
     },
     {
       "key": "parent:«parabolic.variational»",
@@ -619,7 +619,7 @@
       "nodes": 72,
       "edges": 123,
       "clusters": 1,
-      "bytes": 144388
+      "bytes": 147358
     },
     {
       "key": "parent:«hyperbolic.weak_wave»",
@@ -628,7 +628,7 @@
       "nodes": 10,
       "edges": 12,
       "clusters": 1,
-      "bytes": 17719
+      "bytes": 18154
     },
     {
       "key": "parent:«foundations.well_posedness»",
@@ -637,7 +637,7 @@
       "nodes": 3,
       "edges": 2,
       "clusters": 1,
-      "bytes": 4641
+      "bytes": 4798
     }
   ]
 }

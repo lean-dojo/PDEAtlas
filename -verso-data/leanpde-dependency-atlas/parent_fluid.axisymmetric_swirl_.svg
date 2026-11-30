@@ -1,19 +1,19 @@
-<svg data-node-count="8" data-edge-count="8" data-cluster-count="1" data-variant-key="parent:«fluid.axisymmetric_swirl»" width="564pt" height="450pt"
- viewBox="0.00 0.00 564.00 449.79" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 445.79)">
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-445.79 560,-445.79 560,4 -4,4"/>
+<svg data-node-count="8" data-edge-count="8" data-cluster-count="1" data-variant-key="parent:«fluid.axisymmetric_swirl»" width="617pt" height="466pt"
+ viewBox="0.00 0.00 617.00 466.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 461.87)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-461.87 613,-461.87 613,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_0</title>
-<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 536,-8 536,-8 542,-8 548,-14 548,-20 548,-20 548,-421.79 548,-421.79 548,-427.79 542,-433.79 536,-433.79 536,-433.79 20,-433.79 20,-433.79 14,-433.79 8,-427.79 8,-421.79 8,-421.79 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="middle" x="278" y="-418.59" font-family="Helvetica" font-size="14.00">Axisymmetric flow with swirl</text>
+<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 589,-8 589,-8 595,-8 601,-14 601,-20 601,-20 601,-437.87 601,-437.87 601,-443.87 595,-449.87 589,-449.87 589,-449.87 20,-449.87 20,-449.87 14,-449.87 8,-443.87 8,-437.87 8,-437.87 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="304.5" y="-432.57" font-family="Helvetica,sans-Serif" font-size="14.00">Axisymmetric flow with swirl</text>
 </g>
 <!-- «fluid.axisymmetric_swirl.vorticity_transport» -->
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Evorticity&#45;005Ftransport&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.vorticity_transport»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Evorticity&#45;005Ftransport&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___vorticity_transport_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="459" cy="-107.4" rx="68.68" ry="19.6"/>
-<text text-anchor="middle" x="459" y="-110.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
-<text text-anchor="middle" x="459" y="-99.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">vorticity_transport</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="504" cy="-114.31" rx="76.03" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="504" y="-117.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
+<text xml:space="preserve" text-anchor="middle" x="504" y="-104.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">vorticity_transport</text>
 </a>
 </g>
 </g>
@@ -21,25 +21,25 @@
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Elocal&#45;005Fpressure&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.local_pressure»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Elocal&#45;005Fpressure&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___local_pressure_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="459" cy="-35.8" rx="68.68" ry="19.6"/>
-<text text-anchor="middle" x="459" y="-38.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
-<text text-anchor="middle" x="459" y="-27.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">local_pressure</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="504" cy="-38.1" rx="76.03" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="504" y="-41.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
+<text xml:space="preserve" text-anchor="middle" x="504" y="-28.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">local_pressure</text>
 </a>
 </g>
 </g>
 <!-- «fluid.axisymmetric_swirl.vorticity_transport»&#45;&gt;«fluid.axisymmetric_swirl.local_pressure» -->
 <g id="edge8" class="edge">
 <title>«fluid.axisymmetric_swirl.vorticity_transport»&#45;&gt;«fluid.axisymmetric_swirl.local_pressure»</title>
-<path fill="none" stroke="#6b7280" d="M459,-87.38C459,-79.55 459,-70.38 459,-62"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="459,-55.79 461.7,-61.79 459,-58.79 459,-61.79 459,-61.79 459,-61.79 459,-58.79 456.3,-61.79 459,-55.79 459,-55.79"/>
+<path fill="none" stroke="#6b7280" d="M504,-91.45C504,-84.12 504,-75.82 504,-68.04"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="504,-62.29 506.7,-68.29 504,-64.07 504,-68.29 504,-68.29 504,-68.29 504,-64.07 501.3,-68.29 504,-62.29"/>
 </g>
 <!-- «fluid.axisymmetric_swirl.cartesian_divergence_free» -->
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ecartesian&#45;005Fdivergence&#45;005Ffree&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.cartesian_divergence_free»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ecartesian&#45;005Fdivergence&#45;005Ffree&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___cartesian_divergence_free_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="106" cy="-246.99" rx="89.61" ry="19.6"/>
-<text text-anchor="middle" x="106" y="-249.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
-<text text-anchor="middle" x="106" y="-238.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">cartesian_divergence_free</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="115" cy="-258.52" rx="99.36" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="115" y="-261.77" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
+<text xml:space="preserve" text-anchor="middle" x="115" y="-249.02" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">cartesian_divergence_free</text>
 </a>
 </g>
 </g>
@@ -47,92 +47,92 @@
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ecartesian&#45;005Fvelocity&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.cartesian_velocity»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ecartesian&#45;005Fvelocity&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___cartesian_velocity_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="387.5,-334.79 290.5,-334.79 290.5,-298.79 387.5,-298.79 387.5,-334.79"/>
-<text text-anchor="middle" x="339" y="-319.79" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
-<text text-anchor="middle" x="339" y="-308.79" font-family="Helvetica" font-size="10.00" fill="#ffffff">cartesian_velocity</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="456.76,-348.62 349.24,-348.62 349.24,-312.62 456.76,-312.62 456.76,-348.62"/>
+<text xml:space="preserve" text-anchor="middle" x="403" y="-333.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
+<text xml:space="preserve" text-anchor="middle" x="403" y="-321.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">cartesian_velocity</text>
 </a>
 </g>
 </g>
 <!-- «fluid.axisymmetric_swirl.cartesian_velocity»&#45;&gt;«fluid.axisymmetric_swirl.cartesian_divergence_free» -->
 <g id="edge2" class="edge">
 <title>«fluid.axisymmetric_swirl.cartesian_velocity»&#45;&gt;«fluid.axisymmetric_swirl.cartesian_divergence_free»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M290.44,-301.66C253.73,-290.98 203.18,-276.27 164.28,-264.95"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="158.14,-263.17 164.66,-262.25 161.05,-263.91 163.93,-264.75 163.9,-264.84 163.87,-264.94 160.99,-264.1 163.15,-267.44 158.14,-263.17 158.14,-263.17"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M348.15,-316.27C303.04,-305.29 238.69,-289.63 189.01,-277.54"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="183.21,-276.13 189.68,-274.92 184.73,-276.39 189.07,-277.45 189.04,-277.54 189.02,-277.64 184.69,-276.59 188.41,-280.17 183.21,-276.13"/>
 </g>
 <!-- «fluid.axisymmetric_swirl.finite_energy» -->
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Efinite&#45;005Fenergy&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.finite_energy»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Efinite&#45;005Fenergy&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___finite_energy_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="289" cy="-246.99" rx="68.68" ry="19.6"/>
-<text text-anchor="middle" x="289" y="-249.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
-<text text-anchor="middle" x="289" y="-238.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">finite_energy</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="315" cy="-258.52" rx="76.03" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="315" y="-261.77" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
+<text xml:space="preserve" text-anchor="middle" x="315" y="-249.02" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">finite_energy</text>
 </a>
 </g>
 </g>
 <!-- «fluid.axisymmetric_swirl.cartesian_velocity»&#45;&gt;«fluid.axisymmetric_swirl.finite_energy» -->
 <g id="edge4" class="edge">
 <title>«fluid.axisymmetric_swirl.cartesian_velocity»&#45;&gt;«fluid.axisymmetric_swirl.finite_energy»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M326.38,-298.69C320.44,-290.63 313.25,-280.88 306.77,-272.09"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="302.84,-266.77 308.58,-269.99 304.71,-269.12 306.49,-271.54 306.41,-271.6 306.33,-271.66 304.54,-269.24 304.23,-273.2 302.84,-266.77 302.84,-266.77"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M380.34,-311.57C370.1,-303.42 357.84,-293.65 346.71,-284.78"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="342.16,-281.15 348.53,-282.78 343.42,-282.03 346.91,-284.81 346.85,-284.89 346.79,-284.97 343.3,-282.19 345.17,-287 342.16,-281.15"/>
 </g>
 <!-- «fluid.axisymmetric_swirl.curl» -->
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ecurl&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.curl»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ecurl&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___curl_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="448" cy="-246.99" rx="65.46" ry="18"/>
-<text text-anchor="middle" x="448" y="-244.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl.curl</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="491" cy="-258.52" rx="74.92" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="491" y="-255.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl.curl</text>
 </a>
 </g>
 </g>
 <!-- «fluid.axisymmetric_swirl.cartesian_velocity»&#45;&gt;«fluid.axisymmetric_swirl.curl» -->
 <g id="edge7" class="edge">
 <title>«fluid.axisymmetric_swirl.cartesian_velocity»&#45;&gt;«fluid.axisymmetric_swirl.curl»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M366.51,-298.69C382.03,-289.03 401.47,-276.94 417.46,-266.99"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="422.74,-263.7 419.08,-269.17 420.25,-265.37 417.7,-266.96 417.65,-266.87 417.6,-266.79 420.14,-265.2 416.22,-264.58 422.74,-263.7 422.74,-263.7"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M425.66,-311.57C437.22,-302.37 451.36,-291.1 463.53,-281.41"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="468.18,-277.7 465.17,-283.55 467.04,-278.74 463.55,-281.52 463.49,-281.44 463.43,-281.36 466.92,-278.58 461.81,-279.33 468.18,-277.7"/>
 </g>
 <!-- «fluid.axisymmetric_swirl.reduced_system» -->
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ereduced&#45;005Fsystem&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.reduced_system»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Ereduced&#45;005Fsystem&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___reduced_system_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="488.5,-402.79 391.5,-402.79 391.5,-366.79 488.5,-366.79 488.5,-402.79"/>
-<text text-anchor="middle" x="440" y="-387.79" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
-<text text-anchor="middle" x="440" y="-376.79" font-family="Helvetica" font-size="10.00" fill="#ffffff">reduced_system</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="524.76,-416.62 417.24,-416.62 417.24,-380.62 524.76,-380.62 524.76,-416.62"/>
+<text xml:space="preserve" text-anchor="middle" x="471" y="-401.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
+<text xml:space="preserve" text-anchor="middle" x="471" y="-389.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">reduced_system</text>
 </a>
 </g>
 </g>
 <!-- «fluid.axisymmetric_swirl.reduced_system»&#45;&gt;«fluid.axisymmetric_swirl.cartesian_velocity» -->
 <g id="edge3" class="edge">
 <title>«fluid.axisymmetric_swirl.reduced_system»&#45;&gt;«fluid.axisymmetric_swirl.cartesian_velocity»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M413.73,-366.63C400.4,-357.92 384.12,-347.28 370.17,-338.16"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="365.14,-334.88 371.64,-335.9 367.71,-336.43 370.22,-338.07 370.16,-338.16 370.11,-338.24 367.6,-336.6 368.69,-340.42 365.14,-334.88 365.14,-334.88"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M452.42,-379.59C444.47,-371.88 435.1,-362.78 426.67,-354.6"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="422.61,-350.66 428.79,-352.9 423.78,-351.66 426.98,-354.76 426.91,-354.84 426.84,-354.91 423.64,-351.8 425.03,-356.77 422.61,-350.66"/>
 </g>
 <!-- «fluid.axisymmetric_swirl.squared_radius_residuals» -->
 <g id="bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Esquared&#45;005Fradius&#45;005Fresiduals&#45;00BB" class="node">
 <title>«fluid.axisymmetric_swirl.squared_radius_residuals»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABfluid&#45;002Eaxisymmetric&#45;005Fswirl&#45;002Esquared&#45;005Fradius&#45;005Fresiduals&#45;00BB"><a xlink:href="Incompressible-Fluid-Mechanics/Axisymmetric-Flow-with-Swirl/#--informal-preview-_FLQQ_fluid___axisymmetric_swirl___squared_radius_residuals_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="520.5,-195.2 397.5,-195.2 397.5,-159.2 520.5,-159.2 520.5,-195.2"/>
-<text text-anchor="middle" x="459" y="-180.2" font-family="Helvetica" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
-<text text-anchor="middle" x="459" y="-169.2" font-family="Helvetica" font-size="10.00" fill="#ffffff">squared_radius_residuals</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="571.63,-204.42 436.37,-204.42 436.37,-168.42 571.63,-168.42 571.63,-204.42"/>
+<text xml:space="preserve" text-anchor="middle" x="504" y="-189.67" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">axisymmetric_swirl</text>
+<text xml:space="preserve" text-anchor="middle" x="504" y="-176.92" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">squared_radius_residuals</text>
 </a>
 </g>
 </g>
 <!-- «fluid.axisymmetric_swirl.reduced_system»&#45;&gt;«fluid.axisymmetric_swirl.squared_radius_residuals» -->
 <g id="edge5" class="edge">
 <title>«fluid.axisymmetric_swirl.reduced_system»&#45;&gt;«fluid.axisymmetric_swirl.squared_radius_residuals»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M458.45,-366.47C479.5,-345.3 512.72,-307.28 526,-266.79 531.48,-250.07 533.97,-242.89 526,-227.2 520.17,-215.71 510.25,-206.27 499.79,-198.85"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="494.64,-195.37 501.12,-196.49 497.18,-196.97 499.67,-198.65 499.61,-198.73 499.55,-198.81 497.07,-197.13 498.1,-200.97 494.64,-195.37 494.64,-195.37"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M495.72,-379.83C521.86,-359.33 561.56,-322.96 578,-280.62 585.11,-262.31 587.3,-253.73 578,-236.42 572.09,-225.41 562.5,-216.46 552.15,-209.37"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="547.22,-206.2 553.73,-207.17 548.57,-206.95 552.32,-209.36 552.27,-209.44 552.21,-209.53 548.46,-207.11 550.81,-211.71 547.22,-206.2"/>
 </g>
 <!-- «fluid.axisymmetric_swirl.squared_radius_residuals»&#45;&gt;«fluid.axisymmetric_swirl.vorticity_transport» -->
 <g id="edge1" class="edge">
 <title>«fluid.axisymmetric_swirl.squared_radius_residuals»&#45;&gt;«fluid.axisymmetric_swirl.vorticity_transport»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M459,-159.09C459,-151.46 459,-142.32 459,-133.91"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="459,-127.66 461.7,-133.66 459.1,-130.66 459.1,-133.66 459,-133.66 458.9,-133.66 458.9,-130.66 456.3,-133.66 459,-127.66 459,-127.66"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M504,-167.36C504,-160.34 504,-152.12 504,-144.32"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="504,-138.77 506.7,-144.77 504.1,-140.31 504.1,-144.77 504,-144.77 503.9,-144.77 503.9,-140.31 501.3,-144.77 504,-138.77"/>
 </g>
 <!-- «fluid.axisymmetric_swirl.curl»&#45;&gt;«fluid.axisymmetric_swirl.squared_radius_residuals» -->
 <g id="edge6" class="edge">
 <title>«fluid.axisymmetric_swirl.curl»&#45;&gt;«fluid.axisymmetric_swirl.squared_radius_residuals»</title>
-<path fill="none" stroke="#6b7280" d="M450.78,-228.89C452.12,-220.6 453.76,-210.52 455.21,-201.54"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="456.19,-195.53 457.89,-201.89 455.71,-198.5 455.23,-201.46 455.23,-201.46 455.23,-201.46 455.71,-198.5 452.56,-201.02 456.19,-195.53 456.19,-195.53"/>
+<path fill="none" stroke="#6b7280" d="M494.35,-239.47C495.89,-231.14 497.75,-221.13 499.42,-212.13"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="500.49,-206.36 502.05,-212.76 500.16,-208.12 499.39,-212.26 499.39,-212.26 499.39,-212.26 500.16,-208.12 496.74,-211.77 500.49,-206.36"/>
 </g>
 </g>
 </svg>

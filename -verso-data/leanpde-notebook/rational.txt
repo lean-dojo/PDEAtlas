@@ -1,0 +1,10 @@
+﻿PDEAtlas opening notebook — source excerpt
+Module: PDE/Examples/Symbolic/CAS/BasicReports.lean
+Build revision: bf55108
+Source SHA-256: d17dc52e04a67c4ca591a2cb8a8db24b09f7d9f43704f619c68189cadc5c2560
+
+These declarations are excerpts, with the imports and surrounding namespace omitted.
+Read them in the context of the source module; this is not a standalone Lean file.
+
+Lines 168–168:
+#cas [simplify] ((x ^ 4 - 1) / (x ^ 2 - 1))

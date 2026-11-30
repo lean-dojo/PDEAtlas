@@ -1,0 +1,50 @@
+﻿PDEAtlas opening notebook — source excerpt
+Module: PDE/Parabolic/Symbolic/Heat/SeparationOfVariables.lean
+Build revision: bf55108
+Source SHA-256: 4feef3f9c6bfcf8bd86a612963bd09c2740de1e729cd9768bc74719e8d32bfdb
+
+These declarations are excerpts, with the imports and surrounding namespace omitted.
+Read them in the context of the source module; this is not a standalone Lean file.
+
+Lines 46–48:
+def separatedHeatMode1DAnsatz : Verified.Expr (Fin 2) :=
+  .exp (-(x : Verified.Expr (Fin 2))) *
+    .sin (y : Verified.Expr (Fin 2))
+
+Lines 51–54:
+def separatedHeatMode1DResidual : Verified.Expr (Fin 2) :=
+  Scalar.residual
+    HeatEquation.Symbolic.Space1.heat1DEquation
+    separatedHeatMode1DAnsatz
+
+Lines 57–60:
+theorem separatedHeatMode1D_closed_residual_eq_zero :
+    Set.EqOn (Exact.exprFn separatedHeatMode1DResidual)
+      Exact.zeroFn Set.univ := by
+  cas
+
+Lines 63–69:
+private theorem separatedHeatMode1D_analytic_side_condition
+    (p : ℝ^2) (_hp : p ∈ Set.univ) :
+    DiffExpr.AnalyticSideCondition
+      (Scalar.ansatz separatedHeatMode1DAnsatz)
+      p
+      HeatEquation.Symbolic.Space1.heat1DEquation.residual := by
+  symbolic_assumptions
+
+Lines 72–86:
+theorem separatedHeatMode1D_analytic_residual_eq_zero :
+    ∀ p, p ∈ Set.univ →
+      DiffExpr.Equation.analyticResidual
+        (Scalar.ansatz separatedHeatMode1DAnsatz)
+        p
+        HeatEquation.Symbolic.Space1.heat1DEquation = 0 := by
+  intro p hp
+  have hclosed :
+      (Scalar.residual
+        HeatEquation.Symbolic.Space1.heat1DEquation
+        separatedHeatMode1DAnsatz).eval p = 0 := by
+    simpa [separatedHeatMode1DResidual, Exact.exprFn, Exact.zeroFn] using
+      separatedHeatMode1D_closed_residual_eq_zero hp
+  exact DiffExpr.Equation.analyticResidual_eq_zero_of_closedResidualVanishesAt
+    hclosed (separatedHeatMode1D_analytic_side_condition p hp)

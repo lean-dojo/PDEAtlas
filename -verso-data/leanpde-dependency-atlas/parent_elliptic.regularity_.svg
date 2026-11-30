@@ -1,18 +1,18 @@
-<svg data-node-count="22" data-edge-count="21" data-cluster-count="1" data-variant-key="parent:«elliptic.regularity»" width="904pt" height="450pt"
- viewBox="0.00 0.00 904.00 449.79" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 445.79)">
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-445.79 900,-445.79 900,4 -4,4"/>
+<svg data-node-count="22" data-edge-count="21" data-cluster-count="1" data-variant-key="parent:«elliptic.regularity»" width="993pt" height="466pt"
+ viewBox="0.00 0.00 993.00 466.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 461.87)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-461.87 989,-461.87 989,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_0</title>
-<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 876,-8 876,-8 882,-8 888,-14 888,-20 888,-20 888,-421.79 888,-421.79 888,-427.79 882,-433.79 876,-433.79 876,-433.79 20,-433.79 20,-433.79 14,-433.79 8,-427.79 8,-421.79 8,-421.79 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="middle" x="448" y="-418.59" font-family="Helvetica" font-size="14.00">Elliptic regularity</text>
+<path fill="white" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,2" d="M20,-8C20,-8 965,-8 965,-8 971,-8 977,-14 977,-20 977,-20 977,-437.87 977,-437.87 977,-443.87 971,-449.87 965,-449.87 965,-449.87 20,-449.87 20,-449.87 14,-449.87 8,-443.87 8,-437.87 8,-437.87 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="492.5" y="-432.57" font-family="Helvetica,sans-Serif" font-size="14.00">Elliptic regularity</text>
 </g>
 <!-- «elliptic.regularity.h2.principal» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eprincipal&#45;00BB" class="node">
 <title>«elliptic.regularity.h2.principal»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eprincipal&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___h2___principal_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="639" cy="-241.6" rx="35.34" ry="18"/>
-<text text-anchor="middle" x="639" y="-239.1" font-family="Helvetica" font-size="10.00" fill="#ffffff">h2.principal</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="201" cy="-246.21" rx="39.94" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="201" y="-243.08" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">h2.principal</text>
 </a>
 </g>
 </g>
@@ -20,39 +20,39 @@
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eall&#45;005Forders&#45;00BB" class="node">
 <title>«elliptic.regularity.all_orders»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eall&#45;005Forders&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___all_orders_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="639" cy="-173.6" rx="55.04" ry="18"/>
-<text text-anchor="middle" x="639" y="-171.1" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity.all_orders</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="262" cy="-178.21" rx="63.12" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="262" y="-175.08" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity.all_orders</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.h2.principal»&#45;&gt;«elliptic.regularity.all_orders» -->
 <g id="edge9" class="edge">
 <title>«elliptic.regularity.h2.principal»&#45;&gt;«elliptic.regularity.all_orders»</title>
-<path fill="none" stroke="#6b7280" d="M639,-223.26C639,-215.59 639,-206.45 639,-198.17"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="639,-192.05 641.7,-198.05 639,-195.05 639,-198.05 639,-198.05 639,-198.05 639,-195.05 636.3,-198.05 639,-192.05 639,-192.05"/>
+<path fill="none" stroke="#6b7280" d="M216.39,-228.55C223.88,-220.46 232.98,-210.61 241.08,-201.84"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="245.15,-197.44 243.06,-203.68 243.94,-198.75 241.07,-201.85 241.07,-201.85 241.07,-201.85 243.94,-198.75 239.09,-200.02 245.15,-197.44"/>
 </g>
 <!-- «elliptic.regularity.h2.global» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eglobal&#45;00BB" class="node">
 <title>«elliptic.regularity.h2.global»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eglobal&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___h2___global_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="460" cy="-173.6" rx="29.49" ry="18"/>
-<text text-anchor="middle" x="460" y="-171.1" font-family="Helvetica" font-size="10.00" fill="#ffffff">h2.global</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="141" cy="-178.21" rx="32.95" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="141" y="-175.08" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">h2.global</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.h2.principal»&#45;&gt;«elliptic.regularity.h2.global» -->
 <g id="edge17" class="edge">
 <title>«elliptic.regularity.h2.principal»&#45;&gt;«elliptic.regularity.h2.global»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M611.03,-230.29C578.22,-218.19 524.02,-198.2 490.25,-185.75"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="484.61,-183.67 491.17,-183.21 487.54,-184.38 490.36,-185.42 490.24,-185.75 490.12,-186.08 487.3,-185.04 489.3,-188.28 484.61,-183.67 484.61,-183.67"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.7" d="M185.86,-228.55C178.3,-220.24 169.06,-210.07 160.93,-201.13"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.7" points="156.91,-196.71 162.94,-199.33 157.79,-197.16 161.2,-200.91 160.94,-201.15 160.69,-201.38 157.27,-197.63 158.95,-202.96 156.91,-196.71"/>
 </g>
 <!-- «elliptic.regularity.unit_ball_boundary_cover» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eunit&#45;005Fball&#45;005Fboundary&#45;005Fcover&#45;00BB" class="node">
 <title>«elliptic.regularity.unit_ball_boundary_cover»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eunit&#45;005Fball&#45;005Fboundary&#45;005Fcover&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___unit_ball_boundary_cover_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="234.5,-329.4 111.5,-329.4 111.5,-293.4 234.5,-293.4 234.5,-329.4"/>
-<text text-anchor="middle" x="173" y="-314.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="173" y="-303.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">unit_ball_boundary_cover</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="814.38,-336.31 677.62,-336.31 677.62,-300.31 814.38,-300.31 814.38,-336.31"/>
+<text xml:space="preserve" text-anchor="middle" x="746" y="-321.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="746" y="-308.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">unit_ball_boundary_cover</text>
 </a>
 </g>
 </g>
@@ -60,39 +60,39 @@
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Econcrete&#45;005Funit&#45;005Fball&#45;005Fatlas&#45;00BB" class="node">
 <title>«elliptic.regularity.concrete_unit_ball_atlas»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Econcrete&#45;005Funit&#45;005Fball&#45;005Fatlas&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___concrete_unit_ball_atlas_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="389,-259.6 271,-259.6 271,-223.6 389,-223.6 389,-259.6"/>
-<text text-anchor="middle" x="330" y="-244.6" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="330" y="-233.6" font-family="Helvetica" font-size="10.00" fill="#ffffff">concrete_unit_ball_atlas</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="640.01,-264.21 509.99,-264.21 509.99,-228.21 640.01,-228.21 640.01,-264.21"/>
+<text xml:space="preserve" text-anchor="middle" x="575" y="-249.46" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="575" y="-236.71" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">concrete_unit_ball_atlas</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.unit_ball_boundary_cover»&#45;&gt;«elliptic.regularity.concrete_unit_ball_atlas» -->
 <g id="edge11" class="edge">
 <title>«elliptic.regularity.unit_ball_boundary_cover»&#45;&gt;«elliptic.regularity.concrete_unit_ball_atlas»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M212.62,-293.29C234.56,-283.81 261.92,-272 284.71,-262.16"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="290.39,-259.7 285.96,-264.56 287.68,-260.98 284.93,-262.17 284.89,-262.08 284.85,-261.99 287.6,-260.8 283.82,-259.6 290.39,-259.7 290.39,-259.7"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M701.96,-299.26C678.63,-289.69 649.85,-277.89 625.6,-267.95"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="620.24,-265.76 626.82,-265.53 621.7,-266.25 625.83,-267.94 625.79,-268.03 625.75,-268.12 621.63,-266.43 624.77,-270.53 620.24,-265.76"/>
 </g>
 <!-- «elliptic.regularity.h2.boundary_piece» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eboundary&#45;005Fpiece&#45;00BB" class="node">
 <title>«elliptic.regularity.h2.boundary_piece»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eboundary&#45;005Fpiece&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___h2___boundary_piece_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="639" cy="-311.4" rx="53.77" ry="18"/>
-<text text-anchor="middle" x="639" y="-308.9" font-family="Helvetica" font-size="10.00" fill="#ffffff">h2.boundary_piece</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="238" cy="-318.31" rx="60.49" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="238" y="-315.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">h2.boundary_piece</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.h2.boundary_piece»&#45;&gt;«elliptic.regularity.h2.principal» -->
 <g id="edge2" class="edge">
 <title>«elliptic.regularity.h2.boundary_piece»&#45;&gt;«elliptic.regularity.h2.principal»</title>
-<path fill="none" stroke="#6b7280" d="M639,-293.29C639,-285 639,-274.92 639,-265.94"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="639,-259.94 641.7,-265.94 639,-262.94 639,-265.94 639,-265.94 639,-265.94 639,-262.94 636.3,-265.94 639,-259.94 639,-259.94"/>
+<path fill="none" stroke="#6b7280" d="M228.66,-299.62C224.07,-290.92 218.47,-280.31 213.51,-270.92"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="210.77,-265.73 215.96,-269.77 211.61,-267.3 213.57,-271.03 213.57,-271.03 213.57,-271.03 211.61,-267.3 211.19,-272.29 210.77,-265.73"/>
 </g>
 <!-- «elliptic.regularity.higher.local» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ehigher&#45;002Elocal&#45;00BB" class="node">
 <title>«elliptic.regularity.higher.local»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ehigher&#45;002Elocal&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___higher___local_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="51" cy="-311.4" rx="35.34" ry="18"/>
-<text text-anchor="middle" x="51" y="-308.9" font-family="Helvetica" font-size="10.00" fill="#ffffff">higher.local</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="904" cy="-318.31" rx="39.51" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="904" y="-315.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">higher.local</text>
 </a>
 </g>
 </g>
@@ -100,55 +100,55 @@
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ec2&#45;005Fboundary&#45;005Fatlas&#45;00BB" class="node">
 <title>«elliptic.regularity.c2_boundary_atlas»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ec2&#45;005Fboundary&#45;005Fatlas&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___c2_boundary_atlas_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="707.5,-400.99 570.5,-400.99 570.5,-364.99 707.5,-364.99 707.5,-400.99"/>
-<text text-anchor="middle" x="639" y="-380.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity.c2_boundary_atlas</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="356.88,-412.52 205.12,-412.52 205.12,-376.52 356.88,-376.52 356.88,-412.52"/>
+<text xml:space="preserve" text-anchor="middle" x="281" y="-391.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity.c2_boundary_atlas</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.c2_boundary_atlas»&#45;&gt;«elliptic.regularity.h2.boundary_piece» -->
 <g id="edge4" class="edge">
 <title>«elliptic.regularity.c2_boundary_atlas»&#45;&gt;«elliptic.regularity.h2.boundary_piece»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M639,-364.79C639,-355.94 639,-345.03 639,-335.46"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="639,-329.4 641.7,-335.4 639.1,-332.4 639.1,-335.4 639,-335.4 638.9,-335.4 638.9,-332.4 636.3,-335.4 639,-329.4 639,-329.4"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M270.59,-375.56C264.99,-365.89 258.01,-353.85 251.95,-343.39"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="249.05,-338.38 254.39,-342.21 249.9,-339.66 252.14,-343.52 252.05,-343.57 251.97,-343.62 249.73,-339.76 249.72,-344.92 249.05,-338.38"/>
 </g>
 <!-- «elliptic.regularity.flattening_chart_constructor» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eflattening&#45;005Fchart&#45;005Fconstructor&#45;00BB" class="node">
 <title>«elliptic.regularity.flattening_chart_constructor»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eflattening&#45;005Fchart&#45;005Fconstructor&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___flattening_chart_constructor_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="560,-329.4 426,-329.4 426,-293.4 560,-293.4 560,-329.4"/>
-<text text-anchor="middle" x="493" y="-314.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="493" y="-303.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">flattening_chart_constructor</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="472.01,-336.31 323.99,-336.31 323.99,-300.31 472.01,-300.31 472.01,-336.31"/>
+<text xml:space="preserve" text-anchor="middle" x="398" y="-321.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="398" y="-308.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">flattening_chart_constructor</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.c2_boundary_atlas»&#45;&gt;«elliptic.regularity.flattening_chart_constructor» -->
 <g id="edge20" class="edge">
 <title>«elliptic.regularity.c2_boundary_atlas»&#45;&gt;«elliptic.regularity.flattening_chart_constructor»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M603.28,-364.97C582.43,-355.03 556.02,-342.44 534.27,-332.07"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="528.85,-329.49 535.43,-329.63 531.6,-330.69 534.31,-331.98 534.27,-332.07 534.23,-332.16 531.52,-330.87 533.11,-334.51 528.85,-329.49 528.85,-329.49"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M309.32,-375.56C325.59,-365.24 346.13,-352.21 363.35,-341.29"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="368.3,-338.15 364.68,-343.64 367.05,-339.06 363.28,-341.45 363.23,-341.36 363.18,-341.28 366.95,-338.89 361.79,-339.08 368.3,-338.15"/>
 </g>
 <!-- «elliptic.regularity.h2.interior_piece» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Einterior&#45;005Fpiece&#45;00BB" class="node">
 <title>«elliptic.regularity.h2.interior_piece»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Einterior&#45;005Fpiece&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___h2___interior_piece_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="786" cy="-311.4" rx="47.79" ry="18"/>
-<text text-anchor="middle" x="786" y="-308.9" font-family="Helvetica" font-size="10.00" fill="#ffffff">h2.interior_piece</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="98" cy="-318.31" rx="54.37" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="98" y="-315.19" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">h2.interior_piece</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.h2.interior_piece»&#45;&gt;«elliptic.regularity.h2.principal» -->
 <g id="edge1" class="edge">
 <title>«elliptic.regularity.h2.interior_piece»&#45;&gt;«elliptic.regularity.h2.principal»</title>
-<path fill="none" stroke="#6b7280" d="M756.96,-297C731.91,-285.45 695.83,-268.81 670.18,-256.98"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="664.55,-254.38 671.12,-254.44 667.27,-255.64 669.99,-256.89 669.99,-256.89 669.99,-256.89 667.27,-255.64 668.86,-259.34 664.55,-254.38 664.55,-254.38"/>
+<path fill="none" stroke="#6b7280" d="M121.63,-301.23C136.97,-290.79 157.03,-277.13 173.15,-266.17"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="177.88,-262.94 174.44,-268.55 176.41,-263.95 172.92,-266.32 172.92,-266.32 172.92,-266.32 176.41,-263.95 171.4,-264.09 177.88,-262.94"/>
 </g>
 <!-- «elliptic.regularity.classical_on_closure_embedding» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eclassical&#45;005Fon&#45;005Fclosure&#45;005Fembedding&#45;00BB" class="node">
 <title>«elliptic.regularity.classical_on_closure_embedding»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eclassical&#45;005Fon&#45;005Fclosure&#45;005Fembedding&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___classical_on_closure_embedding_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="607" cy="-103.8" rx="110.12" ry="19.6"/>
-<text text-anchor="middle" x="607" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="607" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">classical_on_closure_embedding</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="376" cy="-106.1" rx="121.11" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">classical_on_closure_embedding</text>
 </a>
 </g>
 </g>
@@ -156,23 +156,23 @@
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Esmooth&#45;005Fboundary&#45;00BB" class="node">
 <title>«elliptic.regularity.smooth_boundary»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Esmooth&#45;005Fboundary&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___smooth_boundary_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="706" cy="-34" rx="75.38" ry="18"/>
-<text text-anchor="middle" x="706" y="-31.5" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity.smooth_boundary</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="489" cy="-34" rx="86.29" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="489" y="-30.88" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity.smooth_boundary</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.classical_on_closure_embedding»&#45;&gt;«elliptic.regularity.smooth_boundary» -->
 <g id="edge14" class="edge">
 <title>«elliptic.regularity.classical_on_closure_embedding»&#45;&gt;«elliptic.regularity.smooth_boundary»</title>
-<path fill="none" stroke="#6b7280" d="M633.79,-84.45C647.14,-75.31 663.3,-64.25 676.94,-54.9"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="682.23,-51.28 678.8,-56.9 679.75,-52.98 677.28,-54.67 677.28,-54.67 677.28,-54.67 679.75,-52.98 675.75,-52.44 682.23,-51.28 682.23,-51.28"/>
+<path fill="none" stroke="#6b7280" d="M410.21,-83.88C424.65,-74.92 441.4,-64.53 455.73,-55.64"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="460.68,-52.57 457,-58.03 459.16,-53.51 455.58,-55.73 455.58,-55.73 455.58,-55.73 459.16,-53.51 454.15,-53.44 460.68,-52.57"/>
 </g>
 <!-- «elliptic.regularity.all_order_data» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eall&#45;005Forder&#45;005Fdata&#45;00BB" class="node">
 <title>«elliptic.regularity.all_order_data»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eall&#45;005Forder&#45;005Fdata&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___all_order_data_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="868.5,-191.6 753.5,-191.6 753.5,-155.6 868.5,-155.6 868.5,-191.6"/>
-<text text-anchor="middle" x="811" y="-171.1" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity.all_order_data</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="667.01,-196.21 536.99,-196.21 536.99,-160.21 667.01,-160.21 667.01,-196.21"/>
+<text xml:space="preserve" text-anchor="middle" x="602" y="-175.08" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity.all_order_data</text>
 </a>
 </g>
 </g>
@@ -180,40 +180,40 @@
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Einterior&#45;005Fsmooth&#45;00BB" class="node">
 <title>«elliptic.regularity.interior_smooth»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Einterior&#45;005Fsmooth&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___interior_smooth_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="811" cy="-103.8" rx="68.77" ry="18"/>
-<text text-anchor="middle" x="811" y="-101.3" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity.interior_smooth</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="602" cy="-106.1" rx="80.17" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="602" y="-102.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity.interior_smooth</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.all_order_data»&#45;&gt;«elliptic.regularity.interior_smooth» -->
 <g id="edge19" class="edge">
 <title>«elliptic.regularity.all_order_data»&#45;&gt;«elliptic.regularity.interior_smooth»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M811,-155.49C811,-147.2 811,-137.12 811,-128.14"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="811,-122.14 813.7,-128.14 811.1,-125.14 811.1,-128.14 811,-128.14 810.9,-128.14 810.9,-125.14 808.3,-128.14 811,-122.14 811,-122.14"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M602,-159.15C602,-150.91 602,-141.02 602,-132.08"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="602,-126.32 604.7,-132.32 602.1,-127.85 602.1,-132.32 602,-132.32 601.9,-132.32 601.9,-127.85 599.3,-132.32 602,-126.32"/>
 </g>
 <!-- «elliptic.regularity.global_graph_charts» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eglobal&#45;005Fgraph&#45;005Fcharts&#45;00BB" class="node">
 <title>«elliptic.regularity.global_graph_charts»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eglobal&#45;005Fgraph&#45;005Fcharts&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___global_graph_charts_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="330" cy="-311.4" rx="70.92" ry="19.6"/>
-<text text-anchor="middle" x="330" y="-314.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="330" y="-303.4" font-family="Helvetica" font-size="10.00" fill="#ffffff">global_graph_charts</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="575" cy="-318.31" rx="77.62" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="575" y="-321.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="575" y="-308.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">global_graph_charts</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.global_graph_charts»&#45;&gt;«elliptic.regularity.concrete_unit_ball_atlas» -->
 <g id="edge12" class="edge">
 <title>«elliptic.regularity.global_graph_charts»&#45;&gt;«elliptic.regularity.concrete_unit_ball_atlas»</title>
-<path fill="none" stroke="#6b7280" d="M330,-291.51C330,-283.64 330,-274.42 330,-266.12"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="330,-259.99 332.7,-265.99 330,-262.99 330,-265.99 330,-265.99 330,-265.99 330,-262.99 327.3,-265.99 330,-259.99 330,-259.99"/>
+<path fill="none" stroke="#6b7280" d="M575,-295.13C575,-287.91 575,-279.84 575,-272.42"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="575,-266.48 577.7,-272.48 575,-268.26 575,-272.48 575,-272.48 575,-272.48 575,-268.26 572.3,-272.48 575,-266.48"/>
 </g>
 <!-- «elliptic.regularity.concrete_interval_atlas» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Econcrete&#45;005Finterval&#45;005Fatlas&#45;00BB" class="node">
 <title>«elliptic.regularity.concrete_interval_atlas»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Econcrete&#45;005Finterval&#45;005Fatlas&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___concrete_interval_atlas_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="549.5,-259.6 436.5,-259.6 436.5,-223.6 549.5,-223.6 549.5,-259.6"/>
-<text text-anchor="middle" x="493" y="-244.6" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="493" y="-233.6" font-family="Helvetica" font-size="10.00" fill="#ffffff">concrete_interval_atlas</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="460.76,-264.21 335.24,-264.21 335.24,-228.21 460.76,-228.21 460.76,-264.21"/>
+<text xml:space="preserve" text-anchor="middle" x="398" y="-249.46" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="398" y="-236.71" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">concrete_interval_atlas</text>
 </a>
 </g>
 </g>
@@ -221,39 +221,39 @@
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ehigher&#45;002Ecutoff&#45;005Flocalization&#45;00BB" class="node">
 <title>«elliptic.regularity.higher.cutoff_localization»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ehigher&#45;002Ecutoff&#45;005Flocalization&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___higher___cutoff_localization_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="477" cy="-382.99" rx="68.13" ry="18"/>
-<text text-anchor="middle" x="477" y="-380.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">higher.cutoff_localization</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="808" cy="-394.52" rx="77.98" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="808" y="-391.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">higher.cutoff_localization</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.higher.cutoff_localization»&#45;&gt;«elliptic.regularity.higher.local» -->
 <g id="edge6" class="edge">
 <title>«elliptic.regularity.higher.cutoff_localization»&#45;&gt;«elliptic.regularity.higher.local»</title>
-<path fill="none" stroke="#6b7280" d="M429.82,-369.89C419.08,-367.42 407.69,-365.02 397,-363.2 265.69,-340.81 228.38,-362.88 99,-331.2 93.51,-329.85 87.81,-328.03 82.33,-326.04"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="76.5,-323.84 83.07,-323.43 79.3,-324.9 82.11,-325.96 82.11,-325.96 82.11,-325.96 79.3,-324.9 81.16,-328.48 76.5,-323.84 76.5,-323.84"/>
+<path fill="none" stroke="#6b7280" d="M830.27,-376.31C844.77,-365.1 863.72,-350.45 878.78,-338.81"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="883.17,-335.41 880.08,-341.22 881.76,-336.5 878.43,-339.08 878.43,-339.08 878.43,-339.08 881.76,-336.5 876.78,-336.94 883.17,-335.41"/>
 </g>
 <!-- «elliptic.regularity.coefficient_extension» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ecoefficient&#45;005Fextension&#45;00BB" class="node">
 <title>«elliptic.regularity.coefficient_extension»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Ecoefficient&#45;005Fextension&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___coefficient_extension_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="806" cy="-382.99" rx="73.58" ry="19.6"/>
-<text text-anchor="middle" x="806" y="-385.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="806" y="-374.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">coefficient_extension</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="98" cy="-394.52" rx="81.86" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="98" y="-397.77" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="98" y="-385.02" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">coefficient_extension</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.coefficient_extension»&#45;&gt;«elliptic.regularity.h2.interior_piece» -->
 <g id="edge7" class="edge">
 <title>«elliptic.regularity.coefficient_extension»&#45;&gt;«elliptic.regularity.h2.interior_piece»</title>
-<path fill="none" stroke="#6b7280" d="M800.53,-362.98C798.09,-354.47 795.19,-344.38 792.62,-335.45"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="790.91,-329.49 795.16,-334.51 791.74,-332.37 792.57,-335.26 792.57,-335.26 792.57,-335.26 791.74,-332.37 789.97,-336 790.91,-329.49 790.91,-329.49"/>
+<path fill="none" stroke="#6b7280" d="M98,-371.66C98,-363.11 98,-353.25 98,-344.41"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="98,-338.49 100.7,-344.49 98,-340.28 98,-344.49 98,-344.49 98,-344.49 98,-340.28 95.3,-344.49 98,-338.49"/>
 </g>
 <!-- «elliptic.regularity.h2.one_dimensional_poisson» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eone&#45;005Fdimensional&#45;005Fpoisson&#45;00BB" class="node">
 <title>«elliptic.regularity.h2.one_dimensional_poisson»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Eone&#45;005Fdimensional&#45;005Fpoisson&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___h2___one_dimensional_poisson_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="306" cy="-382.99" rx="78.06" ry="18"/>
-<text text-anchor="middle" x="306" y="-380.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">h2.one_dimensional_poisson</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="616" cy="-394.52" rx="88.91" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="616" y="-391.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">h2.one_dimensional_poisson</text>
 </a>
 </g>
 </g>
@@ -261,84 +261,84 @@
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Efull&#45;005Foperator&#45;005Fbootstrap&#45;00BB" class="node">
 <title>«elliptic.regularity.full_operator_bootstrap»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Efull&#45;005Foperator&#45;005Fbootstrap&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___full_operator_bootstrap_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="392" cy="-103.8" rx="79.39" ry="19.6"/>
-<text text-anchor="middle" x="392" y="-106.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="392" y="-95.8" font-family="Helvetica" font-size="10.00" fill="#ffffff">full_operator_bootstrap</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="141" cy="-106.1" rx="88.76" ry="22.1"/>
+<text xml:space="preserve" text-anchor="middle" x="141" y="-109.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="141" y="-96.6" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">full_operator_bootstrap</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.all_orders»&#45;&gt;«elliptic.regularity.full_operator_bootstrap» -->
 <g id="edge15" class="edge">
 <title>«elliptic.regularity.all_orders»&#45;&gt;«elliptic.regularity.full_operator_bootstrap»</title>
-<path fill="none" stroke="#6b7280" d="M598.21,-161.4C557.69,-150.28 495.19,-133.12 449.61,-120.61"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="443.58,-118.96 450.08,-117.94 446.47,-119.75 449.36,-120.54 449.36,-120.54 449.36,-120.54 446.47,-119.75 448.65,-123.15 443.58,-118.96 443.58,-118.96"/>
+<path fill="none" stroke="#6b7280" d="M234.24,-161.13C218.83,-152.2 199.36,-140.92 182.21,-130.98"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="177.06,-127.99 183.6,-128.67 178.6,-128.89 182.25,-131 182.25,-131 182.25,-131 178.6,-128.89 180.9,-133.34 177.06,-127.99"/>
 </g>
 <!-- «elliptic.regularity.all_orders»&#45;&gt;«elliptic.regularity.interior_smooth» -->
 <g id="edge18" class="edge">
 <title>«elliptic.regularity.all_orders»&#45;&gt;«elliptic.regularity.interior_smooth»</title>
-<path fill="none" stroke="#6b7280" d="M672.98,-159.2C700.52,-148.35 739.45,-133 768.95,-121.38"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="774.71,-119.1 770.12,-123.81 771.92,-120.2 769.13,-121.3 769.13,-121.3 769.13,-121.3 771.92,-120.2 768.14,-118.79 774.71,-119.1 774.71,-119.1"/>
+<path fill="none" stroke="#6b7280" d="M314.35,-167.34C364.6,-157.76 442.61,-142.59 510,-128.21 519.77,-126.12 530.1,-123.84 540.17,-121.56"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="545.9,-120.26 540.65,-124.22 544.16,-120.65 540.05,-121.59 540.05,-121.59 540.05,-121.59 544.16,-120.65 539.45,-118.95 545.9,-120.26"/>
 </g>
 <!-- «elliptic.regularity.h2.global»&#45;&gt;«elliptic.regularity.full_operator_bootstrap» -->
 <g id="edge16" class="edge">
 <title>«elliptic.regularity.h2.global»&#45;&gt;«elliptic.regularity.full_operator_bootstrap»</title>
-<path fill="none" stroke="#6b7280" d="M445.25,-157.89C436.37,-149.04 424.89,-137.59 414.86,-127.59"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="410.37,-123.11 416.52,-125.44 412.49,-125.23 414.62,-127.35 414.62,-127.35 414.62,-127.35 412.49,-125.23 412.71,-129.26 410.37,-123.11 410.37,-123.11"/>
+<path fill="none" stroke="#6b7280" d="M141,-159.15C141,-152.14 141,-143.92 141,-136.11"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="141,-130.32 143.7,-136.32 141,-132.1 141,-136.32 141,-136.32 141,-136.32 141,-132.1 138.3,-136.32 141,-130.32"/>
 </g>
 <!-- «elliptic.regularity.interior_smooth»&#45;&gt;«elliptic.regularity.smooth_boundary» -->
 <g id="edge13" class="edge">
 <title>«elliptic.regularity.interior_smooth»&#45;&gt;«elliptic.regularity.smooth_boundary»</title>
-<path fill="none" stroke="#6b7280" d="M786.38,-86.9C771.35,-77.2 752.03,-64.72 736.09,-54.43"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="730.83,-51.03 737.33,-52.02 733.35,-52.66 735.87,-54.29 735.87,-54.29 735.87,-54.29 733.35,-52.66 734.4,-56.55 730.83,-51.03 730.83,-51.03"/>
+<path fill="none" stroke="#6b7280" d="M574.65,-88.13C558.94,-78.39 539.09,-66.08 522.46,-55.76"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="517.53,-52.7 524.05,-53.57 519.04,-53.64 522.63,-55.86 522.63,-55.86 522.63,-55.86 519.04,-53.64 521.2,-58.16 517.53,-52.7"/>
 </g>
 <!-- «elliptic.regularity.h2.local» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Elocal&#45;00BB" class="node">
 <title>«elliptic.regularity.h2.local»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Eh2&#45;002Elocal&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___h2___local_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="43" cy="-382.99" rx="27" ry="18"/>
-<text text-anchor="middle" x="43" y="-380.49" font-family="Helvetica" font-size="10.00" fill="#ffffff">h2.local</text>
+<ellipse fill="#166534" stroke="#16a34a" stroke-width="2.2" cx="940" cy="-394.52" rx="29.01" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="940" y="-391.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">h2.local</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.h2.local»&#45;&gt;«elliptic.regularity.higher.local» -->
 <g id="edge5" class="edge">
 <title>«elliptic.regularity.h2.local»&#45;&gt;«elliptic.regularity.higher.local»</title>
-<path fill="none" stroke="#6b7280" d="M44.98,-364.79C45.99,-355.94 47.25,-345.03 48.35,-335.46"/>
-<polygon fill="#6b7280" stroke="#6b7280" points="49.05,-329.4 51.04,-335.67 48.7,-332.38 48.36,-335.36 48.36,-335.36 48.36,-335.36 48.7,-332.38 45.68,-335.06 49.05,-329.4 49.05,-329.4"/>
+<path fill="none" stroke="#6b7280" d="M931.65,-376.31C926.9,-366.52 920.88,-354.12 915.67,-343.38"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="913.09,-338.04 918.13,-342.26 913.86,-339.65 915.71,-343.44 915.71,-343.44 915.71,-343.44 913.86,-339.65 913.28,-344.62 913.09,-338.04"/>
 </g>
 <!-- «elliptic.regularity.finite_boundary_cover» -->
 <g id="bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Efinite&#45;005Fboundary&#45;005Fcover&#45;00BB" class="node">
 <title>«elliptic.regularity.finite_boundary_cover»</title>
 <g id="a_bp&#45;node&#45;&#45;00ABelliptic&#45;002Eregularity&#45;002Efinite&#45;005Fboundary&#45;005Fcover&#45;00BB"><a xlink:href="Elliptic-Equations/Elliptic-Regularity-and-Solution-Operators/#--informal-preview-_FLQQ_elliptic___regularity___finite_boundary_cover_FLQQ_--statement" xlink:title="Statement: formalized | Proof: locally formalized + dependencies complete" target="_self">
-<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="203,-400.99 95,-400.99 95,-364.99 203,-364.99 203,-400.99"/>
-<text text-anchor="middle" x="149" y="-385.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">regularity</text>
-<text text-anchor="middle" x="149" y="-374.99" font-family="Helvetica" font-size="10.00" fill="#ffffff">finite_boundary_cover</text>
+<polygon fill="#166534" stroke="#16a34a" stroke-width="2.2" points="501.76,-412.52 382.24,-412.52 382.24,-376.52 501.76,-376.52 501.76,-412.52"/>
+<text xml:space="preserve" text-anchor="middle" x="442" y="-397.77" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">regularity</text>
+<text xml:space="preserve" text-anchor="middle" x="442" y="-385.02" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#ffffff">finite_boundary_cover</text>
 </a>
 </g>
 </g>
 <!-- «elliptic.regularity.finite_boundary_cover»&#45;&gt;«elliptic.regularity.unit_ball_boundary_cover» -->
 <g id="edge3" class="edge">
 <title>«elliptic.regularity.finite_boundary_cover»&#45;&gt;«elliptic.regularity.unit_ball_boundary_cover»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M154.93,-364.79C158.01,-355.86 161.82,-344.82 165.14,-335.19"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="167.14,-329.4 167.73,-335.96 166.25,-332.27 165.27,-335.11 165.18,-335.08 165.09,-335.04 166.06,-332.21 162.63,-334.2 167.14,-329.4 167.14,-329.4"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M502.86,-375.58C506.96,-374.48 511.03,-373.41 515,-372.42 581.12,-355.83 598.67,-356.13 665,-340.42 666.79,-339.99 668.61,-339.56 670.44,-339.11"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="676.14,-337.72 670.95,-341.77 674.67,-338.18 670.33,-339.24 670.31,-339.15 670.28,-339.05 674.62,-337.99 669.67,-336.52 676.14,-337.72"/>
 </g>
 <!-- «elliptic.regularity.finite_boundary_cover»&#45;&gt;«elliptic.regularity.flattening_chart_constructor» -->
 <g id="edge21" class="edge">
 <title>«elliptic.regularity.finite_boundary_cover»&#45;&gt;«elliptic.regularity.flattening_chart_constructor»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M203.26,-366C207.22,-365 211.16,-364.05 215,-363.2 302.02,-343.84 325.56,-348.51 413,-331.2 415.23,-330.75 417.49,-330.29 419.78,-329.82"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="425.86,-328.54 420.54,-332.42 422.94,-329.26 420.01,-329.87 419.98,-329.78 419.96,-329.68 422.9,-329.06 419.43,-327.14 425.86,-328.54 425.86,-328.54"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M431.35,-375.56C425.66,-365.97 418.58,-354.03 412.41,-343.62"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="409.45,-338.63 414.83,-342.41 410.32,-339.9 412.6,-343.74 412.51,-343.79 412.43,-343.84 410.15,-340 410.19,-345.16 409.45,-338.63"/>
 </g>
 <!-- «elliptic.regularity.flattening_chart_constructor»&#45;&gt;«elliptic.regularity.concrete_interval_atlas» -->
 <g id="edge8" class="edge">
 <title>«elliptic.regularity.flattening_chart_constructor»&#45;&gt;«elliptic.regularity.concrete_interval_atlas»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M493,-293.29C493,-285 493,-274.92 493,-265.94"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="493,-259.94 495.7,-265.94 493.1,-262.94 493.1,-265.94 493,-265.94 492.9,-265.94 492.9,-262.94 490.3,-265.94 493,-259.94 493,-259.94"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M398,-299.26C398,-291.02 398,-281.12 398,-272.18"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="398,-266.42 400.7,-272.42 398.1,-267.96 398.1,-272.42 398,-272.42 397.9,-272.42 397.9,-267.96 395.3,-272.42 398,-266.42"/>
 </g>
 <!-- «elliptic.regularity.flattening_chart_constructor»&#45;&gt;«elliptic.regularity.concrete_unit_ball_atlas» -->
 <g id="edge10" class="edge">
 <title>«elliptic.regularity.flattening_chart_constructor»&#45;&gt;«elliptic.regularity.concrete_unit_ball_atlas»</title>
-<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M451.87,-293.29C428.99,-283.77 400.44,-271.9 376.72,-262.03"/>
-<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="371.12,-259.7 377.7,-259.51 373.93,-260.76 376.7,-261.91 376.66,-262.01 376.62,-262.1 373.85,-260.95 375.62,-264.5 371.12,-259.7 371.12,-259.7"/>
+<path fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5,2" d="M443.58,-299.26C467.84,-289.65 497.78,-277.79 522.95,-267.83"/>
+<polygon fill="#6b7280" stroke="#6b7280" stroke-width="1.2" points="528.21,-265.74 523.63,-270.46 526.82,-266.4 522.67,-268.04 522.63,-267.95 522.6,-267.86 526.75,-266.21 521.64,-265.44 528.21,-265.74"/>
 </g>
 </g>
 </svg>
