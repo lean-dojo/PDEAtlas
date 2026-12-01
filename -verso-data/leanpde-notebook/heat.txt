@@ -1,6 +1,6 @@
 ﻿PDEAtlas opening notebook — source excerpt
 Module: PDE/Parabolic/Symbolic/Heat/SeparationOfVariables.lean
-Build revision: bf55108
+Build revision: c11d50e
 Source SHA-256: 4feef3f9c6bfcf8bd86a612963bd09c2740de1e729cd9768bc74719e8d32bfdb
 
 These declarations are excerpts, with the imports and surrounding namespace omitted.
