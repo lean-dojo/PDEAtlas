@@ -39,8 +39,8 @@ namespace PDE.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
--- Evaluate the existing second chain rule on the actual event graph. This stays
--- private: the general composition and mixed-derivative APIs already have owners.
+-- The second chain rule along the event graph `μ ↦ (τ μ, μ)`. It stays private, as a
+-- special case of the general composition and mixed-derivative rules.
 private theorem hasDerivAt_deriv_event_chain
     {Q : ℝ → ℝ → E} {τ : ℝ → ℝ}
     (hQ : ContDiff ℝ 2 Q.uncurry) (hτ : ContDiffAt ℝ 2 τ 0) :
@@ -166,7 +166,7 @@ theorem exists_projected_movingEvent_secondSpeedVariation_response_of_mem_Icc
     simpa only [zero_smul, sub_zero] using (hodeF t₀ ht₀c).self_of_nhds
   have hvelG : HasDerivAt (fun s ↦ G s 0) v t₀ :=
     hvelF.congr_of_eventuallyEq hbaseNear
-  -- Reuse the level-event derivative rule, as in the existing terminal owner.
+  -- The derivative of the level event, by `PDE.Analysis.fderiv_level_event_apply`.
   have hslope {Q : ℝ → ℝ → E} {e : ℝ → ℝ}
       (hQ : ContDiff ℝ 2 Q.uncurry) (he : ContDiffAt ℝ 2 e 0) (he₀ : e 0 = t₀)
       (hsection : ∀ᶠ μ in 𝓝 (0 : ℝ), ell (Q (e μ) μ) = level)

@@ -13,10 +13,11 @@ import PDE.Analysis.Calculus.Jet.Localization
 /-!
 # Joint local cubic factorization near a compact parameter set
 
-The production divided-slope owner supplies the cubic identity and joint
-smoothness for globally smooth maps. Compact localization gives a global
-representative of a map smooth only on an open domain. The tube lemma then
-retains one product neighborhood of the entire prescribed compact zero section.
+For globally smooth maps, `eq_cube_smul_iterate_dslope_of_zero` gives the cubic identity
+and `contDiff_iterate_dslope_snd` the joint smoothness of the iterated divided slope.
+Compact localization gives a global representative of a map smooth only on an open domain.
+The tube lemma then retains one product neighborhood of the entire prescribed compact zero
+section.
 
 Zero ordinary scalar jets transfer to the representative on that neighborhood.
 They are not required away from it. The resulting factor is jointly smooth,

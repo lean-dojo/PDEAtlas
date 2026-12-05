@@ -159,8 +159,8 @@ theorem exists_common_interval_retained_flux_flows
   have heBig : e ∈ Ioo lo hi := ⟨hloOut.trans_lt he.1, he.2.trans_le hhiOut⟩
   have htStarBig : tStar ∈ Ioo lo hi :=
     ⟨hloOut.trans_lt htStar.1, (htStar.2.trans he.2).trans_le hhiOut⟩
-  -- Each constructor keeps its original anchor and section. Their new event
-  -- choices are already discarded by the single-branch extension owner.
+  -- Each extension keeps its original anchor and section. The conclusion of
+  -- `exists_retained_flux_flow_extension` does not mention the event times it chooses.
   obtain ⟨Gout, Iout, hGout, hIout, h0Iout, hIoutOld, hinitOut, hbaseOut,
       hodeOut, hagreeOut, hgermOut⟩ :=
     exists_retained_flux_flow_extension f hf q hq (Icc_subset_Icc hloOut hhiOut) hAnchorOut heBig

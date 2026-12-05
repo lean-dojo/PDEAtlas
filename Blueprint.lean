@@ -114,8 +114,11 @@ A few parts of the library we are especially excited about:
   are formalized in the companion repository
   [BlowupZoo](https://github.com/lean-dojo/BlowupZoo).
 
-* *Three of Hilbert's problems.* We've formalized the
-  {ref "hilbert-problems"}[19th, 20th and 23rd problems] on the calculus of variations. Take
+* *Three of Hilbert's problems.* We've formalized answers to the
+  {ref "hilbert-problems"}[19th, 20th and 23rd problems] on the calculus of variations, each
+  for a stated class, and each file says what stays open
+  ([19th](https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/HilbertProblems/Nineteenth.lean#L100), [20th](https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/HilbertProblems/Twentieth.lean#L109),
+  [23rd](https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/HilbertProblems/TwentyThird.lean#L159)). Take
   [Dirichlet's energy](https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/HilbertProblems/Nineteenth.lean#L342)
   on a disk. For any boundary datum in $`W^{1,2}`,
   [the first two problems together](https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/HilbertProblems/Nineteenth.lean#L324)

@@ -17,9 +17,10 @@ public import CAS.ExactTactic
 
 The checked CAS differentiates the Gaussian formula and proves its residual is
 zero for positive time. The denominator conditions of the CAS certificate all
-follow from `0 < t`. A closing example turns the coordinate calculation into the
-spacetime heat equation `HeatEquation.heatEquation` on positive time, the
-statement proved analytically in `PDE.Parabolic.Heat.Gaussian`.
+follow from `0 < t`. The closing theorem,
+`heatKernel2DAnsatz_satisfies_heatEquation_on_positiveTime`, turns the coordinate calculation
+into the spacetime heat equation `HeatEquation.heatEquation` on positive time, the statement
+proved analytically in `PDE.Parabolic.Heat.Gaussian`.
 -/
 
 @[expose] public section
@@ -205,12 +206,13 @@ theorem heatKernel2D_spacetime_coordinate_residual_zero_of_time_pos
     DiffExpr.lower, Verified.Expr.eval, DiffExpr.Equation.analyticResidual,
     DiffExpr.analyticEval, DiffExpr.Equation.residual] using h
 
-/-- The CAS route to the heat equation for the symbolic Gaussian: the coordinate residual
-above, turned into the `heatEquation` operator by the slice-Laplacian identity
-`laplacian_timeSpaceCons_slice2_eval_eq`. On positive time the expression is
-`gaussianHeatKernel`, and the analytic statement is
+/-- **The symbolic planar Gaussian solves the heat equation on positive time.** The expression
+`heatKernel2DAnsatz` satisfies the spacetime heat equation `HeatEquation.heatEquation` on the
+positive-time domain. This is the CAS route: the coordinate residual above, turned into the
+`heatEquation` operator by the slice-Laplacian identity `laplacian_timeSpaceCons_slice2_eval_eq`.
+On positive time the expression is `gaussianHeatKernel`, and the analytic statement is
 `gaussianHeatKernel_satisfies_heatResidual_on_positiveTime`. -/
-example :
+theorem heatKernel2DAnsatz_satisfies_heatEquation_on_positiveTime :
     SatisfiesPDEProblem
       (HeatEquation.heatEquation (n := 2) (positiveTimeDomain (n := 2)))
       (fun p : ℝ^3 ↦ heatKernel2DAnsatz.eval p) := by

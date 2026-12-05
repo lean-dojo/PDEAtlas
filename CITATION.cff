@@ -1,5 +1,8 @@
 cff-version: 1.2.0
-message: "If PDEAtlas is useful in your work, please cite the software version you used."
+message: >-
+  If PDEAtlas is useful in your work, please cite it with the commit you used. PDEAtlas is
+  released under the Apache License 2.0, except for the 42 modules listed in NOTICE: they are
+  included with the permission of their authors, and NOTICE grants no license for them.
 title: "PDEAtlas: Partial Differential Equations in Lean"
 abstract: >-
   PDEAtlas is a library of partial differential equations in Lean 4 and Mathlib. It follows Lawrence C.

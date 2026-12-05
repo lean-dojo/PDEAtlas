@@ -18,8 +18,9 @@ Choosing `ε` below the cap leaves the exact cubic core and zero jets intact.
 
 The uniform derivative estimate comes from Mathlib's bounds for the two fixed
 compactly supported inputs and the existing rescaled cubic cutoff estimate.
-The stronger zero-preserving constructor owns this proof; the statements below
-retain their original interfaces by projection.
+Both statements below are projections of
+`exists_localized_small_compact_cubic_correction_preserving_zeros`, which also keeps the zero
+jets.
 -/
 
 @[expose] public noncomputable section

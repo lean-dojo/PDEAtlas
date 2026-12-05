@@ -21,8 +21,8 @@ cubic polynomial. Compact support of its derivatives supplies one finite bound
 for the three scalar jets, before any rescaling parameter is chosen.
 
 The rescaled profile is exactly cubic on `|s| ≤ ε` and has topological support
-in `|s| ≤ 2 * ε`. These facts reuse the production rescaled-bump owner after a
-scalar algebraic identification; no new cutoff primitive is introduced.
+in `|s| ≤ 2 * ε`. Both facts follow from `ContDiffBump.rescaled_smul_eqOn` and
+`ContDiffBump.tsupport_rescaled_smul_subset` after a scalar algebraic identification.
 -/
 
 @[expose] public noncomputable section

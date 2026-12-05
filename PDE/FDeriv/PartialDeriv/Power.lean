@@ -31,7 +31,7 @@ vector, so the rule is Mathlib's `fderiv_fun_pow` evaluated at that vector.
 ## Relations
 
 The second result is the first at the exponent `m + 1`. `PDE.partialDeriv_sq` is the first at
-the exponent `2`, and the `example` at the end of this file derives its statement from it.
+the exponent `2`, and `PDE/Examples/FDeriv/PartialDerivPower.lean` derives its statement from it.
 `PDE.Analysis.partialDeriv_fun_pow` in `PDE.Analysis.Calculus.PowerBounds` is the first in the
 plane. `PDE.Elliptic.Regularity.Analytic.frozenOperator_pow` and
 `PDE.Elliptic.Regularity.Analytic.le_frozenOperator_ballWeight_pow_mul_sq` use the second.
@@ -61,10 +61,5 @@ theorem _root_.DifferentiableAt.partialDeriv_fun_pow (hf : DifferentiableAt ℝ 
 theorem _root_.DifferentiableAt.partialDeriv_fun_pow_succ (hf : DifferentiableAt ℝ f y) (m : ℕ)
     (k : Fin d) : (∂[k] (fun y ↦ f y ^ (m + 1))) y = (m + 1) * f y ^ m * (∂[k] f) y := by
   simpa using hf.partialDeriv_fun_pow (m + 1) k
-
-/-- The statement of `PDE.partialDeriv_sq` is the power rule at the exponent `2`. -/
-example (hf : DifferentiableAt ℝ f y) (k : Fin d) :
-    (∂[k] (fun y ↦ f y ^ 2)) y = 2 * f y * (∂[k] f) y := by
-  simpa using hf.partialDeriv_fun_pow 2 k
 
 end PDE

@@ -18,12 +18,12 @@ on which the outer branch misses the fixed closed support.
 
 The first argument outside the realized compact set uses the global zero
 implications of the amplitude and scalar cutoff. Those implications follow from
-the construction formulas; retaining them in the existential owner is separate
-work. On the realized compact set, the existing cubic identity already suffices.
+the formulas of the construction, and the theorems below take them as hypotheses. On the
+realized compact set, the cubic identity suffices.
 
 All ODE conclusions concern the supplied curve on its supplied native domain.
 Far times range over compact sets. Unbounded physical tails and the full axis
-segments belong to the separate tail-isolation and attachment owners.
+segments are not treated here.
 -/
 
 @[expose] public noncomputable section
@@ -36,7 +36,7 @@ namespace PDE.Analysis
 /-- On the realized strip, a locally constant cutoff preserves the corresponding
 actual outer branch and its differential equation, even inside the amplitude's
 support neighborhood. Both the cubic identity and the residual-zero implication
-are already outputs of the interpolation realization owner.
+are conclusions of the cubic interpolation and of its realization by a correction.
 
 This applies on its prescribed compact time set and chosen speed interval. The
 two ODE premises retain their original time and speed and assert no extension
@@ -189,8 +189,8 @@ so one speed radius handles all far times. Inside the chart, recovery and the
 constructor's zero implication give pointwise vanishing, without asserting that
 those points lie outside the topological support.
 
-The collar residual hypothesis is obtained from the interpolation owner's
-constant-cutoff conclusion on its actual parameter domain. The base-avoidance
+The collar residual hypothesis is the constant-cutoff conclusion of
+`exists_contDiffOn_cubic_interpolation_residual` on its parameter domain. The base-avoidance
 hypothesis concerns the fixed closed support set, not a nonzero-speed branch.
 The same correction is retained on both parts and for all smaller speeds. -/
 theorem exists_uniform_outer_equations_of_chart_collars

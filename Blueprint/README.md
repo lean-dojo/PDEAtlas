@@ -8,11 +8,9 @@ fluid mechanics and verified computation.
 ## Published site
 
 The published site is rendered on Lean 4.36, the Lean version of the library.
-VersoBlueprint's port to Lean 4.36 landed on its `v4.36.0` release branch
-through [leanprover/verso-blueprint#510](https://github.com/leanprover/verso-blueprint/pull/510).
-`lakefile.lean` still pins 74b2c9e, the head of the earlier pull request #504,
-which was closed without merging. We'll move the pin to the release branch
-after a site build on it.
+`lakefile.lean` pins VersoBlueprint at 7f28c4a, where its port to Lean 4.36
+([leanprover/verso-blueprint#510](https://github.com/leanprover/verso-blueprint/pull/510))
+was merged into its `v4.36.0` release branch.
 
 ## Build scripts
 
@@ -189,12 +187,3 @@ interactive examples and reading routes. Edit their explanations in
 `Tools/learning.mjs`, their controls in `Tools/learning.js`, and their appearance
 in `Tools/learning.css`. The heat and wave plots sample the displayed explicit
 solutions. Formulas remain readable with JavaScript disabled or when printed.
-
-For an optional GIF export of an existing animated figure:
-
-```bash
-node Blueprint/Tools/export-figure-gif.mjs PAGE_URL FIGURE_ID _out/figure-exports
-```
-
-The exporter needs Chrome, Node with WebSocket support, and Python with Pillow.
-It captures the existing SVG timeline rather than computing another solution.

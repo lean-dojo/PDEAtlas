@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# The quantities that README.md and TRUST.md state, counted on the sources of this checkout, and
-# four checks of the layout of the library that must print 0. The script exits with status 1 when
+# Counts of the sources of this checkout, among them the two that README.md and TRUST.md state
+# (the modules of NOTICE and the modules that turn on the missingDocs linter), and four checks of
+# the layout of the library that must print 0. The script exits with status 1 when
 # one of the four prints another number, and with status 2 when it cannot read an import.
 # Run from the repository root: bash scripts/counts.sh
 # The number of declarations and the axioms come from scripts/Audit.lean, which reads the
@@ -90,6 +91,8 @@ fi
 notice_files=$(nomatch grep -rl '^set_option linter.style.header false' PDE --include='*.lean' |
   sort)
 notice=$(printf '%s\n' "$notice_files" | count)
+# the modules that turn on Lean's missingDocs linter
+missingdocs=$(nomatch grep -rl '^set_option linter.missingDocs true' PDE --include='*.lean' | count)
 notice_modules=$(printf '%s\n' "$notice_files" | sed 's/\.lean$//; s#/#.#g')
 importers=$(printf '%s\n' "$table" |
   awk -F'\t' 'NR == FNR { if ($0 != "") notice[$0] = 1; next }
@@ -109,6 +112,7 @@ printf 'library modules (files under PDE/ outside PDE/Examples, and PDE.lean): %
 printf 'example modules (files under PDE/Examples): %s\n' "$examples"
 printf 'library modules with a References section: %s\n' "$references"
 printf 'modules that turn off the header linter (the modules of NOTICE): %s\n' "$notice"
+printf 'modules under PDE/ that turn on the missingDocs linter: %s\n' "$missingdocs"
 printf 'modules under PDE/ without a module doc (must be 0): %s\n' "$moduledocs"
 printf 'modules under PDE/ whose module doc is a title only (must be 0): %s\n' "$titleonly"
 printf 'modules outside NOTICE that import a module of NOTICE, PDE.lean apart (must be 0): %s\n' "$importers"

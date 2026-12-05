@@ -35,8 +35,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Extend the actual retained branches and align their original moving events.
 
 The field is fixed throughout. Matching derivatives refer to outgoing minus
-incoming at the supplied events; the phase owner uses the opposite sign, handled
-by negating that entire mismatch. The output preserves both full initial
+incoming at the supplied events; `exists_phase_aligned_cubic_strip_containing_gate` uses
+the opposite sign, handled by negating that entire mismatch. The output preserves both full initial
 sections, agreement on the native intervals, and their speed germs.
 
 The cubic factor is exact on a compact interval containing the gate and the

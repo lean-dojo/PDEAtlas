@@ -49,15 +49,16 @@ sources:
       Graduate Studies in Mathematics 19, American Mathematical Society, Providence, RI, 2010; https://www.ams.org/bookpages/gsm-19-r
     relationship: formalizes
     note: >-
-      Principal reference. We contacted Evans about following his book, and he was excited about the
-      project. The Blueprint records the hypotheses and conclusions of each
-      cited formal statement. Selected results are formalized. In Chapter 12, the energy of a
-      semilinear wave u_tt - Δu + V'(u) = 0 is conserved when V(0) = 0 and each slice u(t, ·) has
-      compact support: for V in C2 and u in C2 in every dimension n ≥ 1; for V in C1 and u in C3 when
-      n = 1 or C4 when n = 2; and for V in C1 with V(z) ≥ -Cz² near 0 and u in C2 in every dimension.
-      At a finite maximal lifespan the displacement is unbounded on every terminal strip.
+      Principal reference. We contacted Evans about following his book, and he gave us his full
+      support and was excited about the project. The Blueprint records the hypotheses and
+      conclusions of each cited formal statement. Selected results are formalized. In Chapter 12,
+      the energy of a semilinear wave u_tt - Δu + V'(u) = 0 is conserved when V(0) = 0 and each
+      slice u(t, ·) has compact support: for V in C2 and u in C2 in every dimension n ≥ 1; for V in
+      C1 and u in C3 when n = 1 or C4 when n = 2; and for V in C1 with V(z) ≥ -Cz² near 0 and u in
+      C2 in every dimension. At a finite maximal lifespan the displacement is unbounded on every
+      terminal strip.
     license: Copyright 2010 American Mathematical Society; all rights reserved
-    author_endorsement: contacted
+    author_endorsement: endorsed
     license_reference: https://www.ams.org/bookpages/gsm-19-r
     license_note: >-
       Systematic copying or republication of the book requires AMS permission.
@@ -235,7 +236,7 @@ sources:
       construction. They came through the companion repository BlowupZoo
       (https://github.com/lean-dojo/BlowupZoo), where the package is the library NavierStokes/Unforced.
     license: none stated; the repository has no license file
-    author_endorsement: contacted
+    author_endorsement: permission-granted
     license_reference: https://github.com/tristanbuckmaster/navier-stokes
     license_note: >-
       The lemmas were included in BlowupZoo with the permission of the authors (20 November 2026) and
@@ -367,7 +368,7 @@ related_formalizations:
     note: >-
       Tau Ceti and its PDE roadmap
       (https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/PDE/README.md),
-      compared lane by lane with PDEAtlas's coverage.
+      compared layer by layer with PDEAtlas's coverage.
   - id: https://github.com/alejandro-soto-franco/EllipticPDE
     relationship: related
     note: Soto Franco and Marshall-Stevens's linear divergence-form Dirichlet theory.

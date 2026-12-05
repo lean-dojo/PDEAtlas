@@ -21,10 +21,10 @@ zero section give one injective open neighborhood of that entire section.
 Mathlib's compact injectivity theorem supplies the global step between the
 pointwise inverse function theorems.
 
-The existing compact localization owner extends the inverse near the whole base
-image. A uniform closed box then remains inside the inverse agreement region.
-Its time set contains the prescribed compact set; only the two transverse widths
-are chosen afterwards. All witnesses precede any later cutoff width.
+The cutoff localization `exists_smooth_cutoff_localization` extends the inverse to a smooth
+map that agrees with it near the whole base image. A uniform closed box then remains inside
+the inverse agreement region. Its time set contains the prescribed compact set; only the two
+transverse widths are chosen afterwards. All witnesses precede any later cutoff width.
 -/
 
 @[expose] public noncomputable section

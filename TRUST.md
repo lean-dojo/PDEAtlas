@@ -97,5 +97,5 @@ docs explain differences from it. Many modules include a References section.
 Every public theorem, definition, instance, type and structure field written in the library's
 sources has a docstring. Review keeps this. No script checks it, and Lean's `missingDocs` linter,
 on in 322 modules, does not cover theorems or instances. `bash scripts/counts.sh` takes its counts
-from the sources (lines, theorems, modules, References sections, the modules of `NOTICE`) and fails
-when a module has no doc.
+from the sources (lines, theorems, modules, References sections, the modules of `NOTICE`, the
+modules that turn on `missingDocs`) and fails when a module has no doc.

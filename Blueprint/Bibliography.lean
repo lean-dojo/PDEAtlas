@@ -401,7 +401,7 @@ def tauCeti2026 : Verso.Genre.Manual.Bibliography.Citable := .article
 def tauCetiPdeRoadmap2026 : Verso.Genre.Manual.Bibliography.Citable := .article
   { title := inlines!"Tau Ceti Roadmap: Partial Differential Equations"
   , authors := #[inlines!"Tau Ceti Roadmap contributors"]
-  , journal := inlines!"Project roadmap, inspected 4 October 2026"
+  , journal := inlines!"Project roadmap, inspected 5 December 2026"
   , year := 2026
   , month := none
   , volume := inlines!""
@@ -409,7 +409,7 @@ def tauCetiPdeRoadmap2026 : Verso.Genre.Manual.Bibliography.Citable := .article
   , pages := none
   , url := some <|
       "https://github.com/TauCetiProject/TauCetiRoadmap/blob/" ++
-      "ce57cca0e3bb6a449a7e320b0844bf750b20969c/TauCetiRoadmap/PDE/README.md"
+      "a26bbf0b13d96ce7c37f1675f9fb4b0e506a5778/TauCetiRoadmap/PDE/README.md"
   }
 
 /-- The De Giorgi–Nash–Moser formalization and its analytic scope. -/

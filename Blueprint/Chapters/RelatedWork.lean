@@ -68,13 +68,16 @@ Tau Ceti explores another way to extend that shared library. Its human-written
 roadmaps direct AI contributors, with adversarial review aimed at reusable
 mathematics; the project explicitly defers to Mathlib's design decisions
 {Informal.citet "tauceti-2026"}[]. Its PDE roadmap organizes the analysis needed for elliptic and parabolic
-research into six dependency lanes {Informal.citet "tauceti-pde-roadmap-2026"}[],
-rows A to F of the table below. The last two rows are areas of PDEAtlas outside
-the roadmap.
+research into nine dependency layers {Informal.citet "tauceti-pde-roadmap-2026"}[],
+the first nine rows of the table below. Layers 1 to 6 carry the labels A to F, and
+Layers 7 to 9 are the extension programmes X0 to X2. The last two rows are areas of
+PDEAtlas outside the roadmap.
 A ✓ marks implemented coverage of the named area, under the hypotheses of
 PDEAtlas's theorems. It is not a claim that every milestone or every domain
-regularity in that lane is covered. “Compare” marks a lane whose full scope
-still needs a statement-level comparison.
+regularity in that layer is covered. “Compare” marks a layer whose full scope
+still needs a statement-level comparison, and “Partial” one of which PDEAtlas
+has only the special case named in the row. “None” marks a layer that PDEAtlas
+does not develop.
 
 :::table +header (align := left) (tag := "pde-coverage")
 *
@@ -82,35 +85,52 @@ still needs a statement-level comparison.
   * PDEAtlas coverage
   * Corresponding PDEAtlas development
 *
-  * A: domain function spaces
+  * Layer 1 (A): function spaces on a domain
   * ✓
   * Weak-derivative Sobolev spaces, density, embeddings, traces, extension and compactness in
     `PDE/Spaces/Sobolev/`.
 *
-  * B: harmonic-analysis estimates
+  * Layer 2 (B): harmonic-analysis estimates
   * Compare
   * `PDE/Analysis/` contains reusable estimate infrastructure; the full proposed
     singular-integral and interpolation program needs a separate statement-level comparison.
 *
-  * C: maximum principles and potential theory
+  * Layer 3 (C): maximum principles and potential theory
   * ✓
   * Classical harmonic analysis and ball/half-space kernels in `PDE/Elliptic/Classical/` and
     `PotentialTheory/`.
 *
-  * D: linear elliptic existence
+  * Layer 4 (D): linear elliptic existence by the energy method
   * ✓
   * Weak Dirichlet problems, Fredholm alternatives and spectral constructions in
     `PDE/Elliptic/Variational/`.
 *
-  * E: elliptic regularity
+  * Layer 5 (E): elliptic regularity
   * ✓
   * Interior, boundary and higher-order results in `PDE/Elliptic/Regularity/`, with coefficient
     and boundary hypotheses in each theorem.
 *
-  * F: parabolic evolution
+  * Layer 6 (F): parabolic and evolution equations
   * ✓
   * Weak evolution, heat constructions, energy estimates and Dirichlet semigroups in
     `PDE/Analysis/Evolution/` and `PDE/Parabolic/`.
+*
+  * Layer 7 (X0): dyadic analysis, Besov spaces and paraproducts
+  * None
+  * No Littlewood–Paley blocks, Besov spaces or paraproducts.
+*
+  * Layer 8 (X1): Strichartz estimates
+  * Partial
+  * The three-dimensional wave estimate in `L⁴(L¹²)` of Evans, §12.4, in
+    `PDE/Hyperbolic/Models/Wave/Strichartz/`; no Schrödinger propagator and no general
+    `TT*` argument.
+*
+  * Layer 9 (X2): quasilinear elliptic existence by a compact map
+  * Compare
+  * Schauder's and Schaefer's fixed-point theorems in `PDE/Analysis/FixedPoint/` and
+    interior De Giorgi estimates in `PDE/Elliptic/Regularity/Interior/DeGiorgi/`; the
+    global Hölder estimate and the existence theorem of the layer need a statement-level
+    comparison.
 *
   * Symbolic calculus and certified numerics
   * ✓

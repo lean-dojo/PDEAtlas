@@ -108,12 +108,13 @@ typed projection; `cega` never changes the proposition being proved.
 
 *Certificate example: cosine near the origin.*
 
-`PDE/Examples/Numerics/CosineEnclosure.lean` compiles a complete enclosure of
-`Real.cos` on
+SymLean's example
+[`CAS/Examples/Numerics/CosineEnclosure.lean`](https://github.com/lean-dojo/SymLean/blob/main/CAS/Examples/Numerics/CosineEnclosure.lean)
+compiles a complete enclosure of `Real.cos` on
 
 $$`D=\left[-\frac1{10},\frac1{10}\right].`
 
-CEGA certifies $`[199/200,1]` on $`D`. The interval and its proof are stored as
+CEGA certifies $`[199/200,1]` on $`D`. The interval and its proof are stored in SymLean as
 `CAS.Examples.Numerics.CosineEnclosure.cosineEnclosure`, an `EnclosureCert ℝ D`
 whose fields have the following meaning:
 

@@ -42,11 +42,12 @@ package LeanPDEBlueprint where
 require LeanPDE from ".."
   with NameMap.empty.insert `certificates certificatesMode
 
--- The head of leanprover/verso-blueprint#504, closed unmerged on 2026-11-29. The port landed on the
--- v4.36.0 branch through #510. Move the pin there after a site build on it.
+-- The merge of leanprover/verso-blueprint#510, VersoBlueprint's port to Lean 4.36, into its
+-- `v4.36.0` release branch. The head of that branch warns about the v4.37 migration, and the
+-- Blueprint treats warnings as errors.
 require VersoBlueprint from git
   "https://github.com/leanprover/verso-blueprint.git" @
-    "74b2c9e6784b88778e3482bbd9d5c67bd26a5c0e"
+    "7f28c4a5e36e43ae2b07ca3acd837565d5c61b10"
 
 -- Verso v4.36.0, the revision that the port pins and that the auxiliary-name patch checks.
 require verso from git

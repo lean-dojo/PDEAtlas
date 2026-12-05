@@ -13,8 +13,8 @@ hand: `Blueprint/Tools/build.sh` regenerates this file before it builds the
 Blueprint package, and `Blueprint.Commands.TextbookMap` decodes the JSON below
 into the rendered coverage map.
 
-891 citations on 860 cards across
-10 source documents; 47 of
+893 citations on 862 cards across
+10 source documents; 54 of
 65 sections of Evans have at least one card.
 -/
 
@@ -27,20 +27,20 @@ def json : String := r####"
   "generator": "Blueprint/Tools/build-textbook-map.mjs",
   "sourceRoot": "Blueprint/Chapters",
   "summary": {
-    "citations": 891,
-    "cards": 860,
+    "citations": 893,
+    "cards": 862,
     "documents": 10,
     "evansSections": 65,
-    "evansCoveredSections": 47,
-    "evansUnplaced": 118
+    "evansCoveredSections": 54,
+    "evansUnplaced": 13
   },
   "documents": [
     {
       "id": "evans-pde",
       "title": "Partial Differential Equations, Second Edition",
       "layout": "toc",
-      "citations": 828,
-      "cards": 797,
+      "citations": 830,
+      "cards": 799,
       "units": [
         {
           "number": "1",
@@ -144,7 +144,7 @@ def json : String := r####"
                   "page": "18",
                   "citation": null,
                   "file": "Blueprint/Chapters/Foundations/DifferentialOperators.lean",
-                  "line": 774
+                  "line": 777
                 },
                 {
                   "label": "foundations.operators.scalar_advection_coordinates",
@@ -152,7 +152,7 @@ def json : String := r####"
                   "page": "18",
                   "citation": null,
                   "file": "Blueprint/Chapters/Foundations/DifferentialOperators.lean",
-                  "line": 791
+                  "line": 794
                 },
                 {
                   "label": "hyperbolic.transport.characteristic_solution",
@@ -354,7 +354,7 @@ def json : String := r####"
                   "page": "21-24",
                   "citation": null,
                   "file": "Blueprint/Chapters/Foundations/DifferentialOperators.lean",
-                  "line": 484
+                  "line": 487
                 },
                 {
                   "label": "symbolic.fundamental_solution_examples",
@@ -907,6 +907,46 @@ def json : String := r####"
                   "citation": "§2.2.5(b), Theorem 17, with the energy read as a real number",
                   "file": "Blueprint/Chapters/Elliptic/EnergyIdentities.lean",
                   "line": 192
+                },
+                {
+                  "label": "elliptic.fundamental_solution.distributional_newtonian",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.2.1, the Newtonian fundamental-solution normalization",
+                  "file": "Blueprint/Chapters/Elliptic/FundamentalSolutions/Newtonian.lean",
+                  "line": 33
+                },
+                {
+                  "label": "elliptic.green.domain.corrector",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.2.4",
+                  "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
+                  "line": 558
+                },
+                {
+                  "label": "elliptic.green.domain.kernel",
+                  "kind": "definition",
+                  "page": null,
+                  "citation": "§2.2.4",
+                  "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
+                  "line": 538
+                },
+                {
+                  "label": "elliptic.green.domain.representation",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.2.4",
+                  "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
+                  "line": 591
+                },
+                {
+                  "label": "elliptic.green.domain.symmetry",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.2.4",
+                  "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
+                  "line": 635
                 }
               ]
             },
@@ -1165,6 +1205,78 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
                   "line": 75
+                },
+                {
+                  "label": "parabolic.backward_uniqueness",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.4",
+                  "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
+                  "line": 120
+                },
+                {
+                  "label": "parabolic.energy_decay",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.4",
+                  "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
+                  "line": 53
+                },
+                {
+                  "label": "parabolic.energy_log_convexity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.4",
+                  "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
+                  "line": 87
+                },
+                {
+                  "label": "parabolic.heat_positivity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.3",
+                  "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
+                  "line": 530
+                },
+                {
+                  "label": "parabolic.heat_strong_maximum_principle",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.3",
+                  "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
+                  "line": 497
+                },
+                {
+                  "label": "parabolic.interior_smoothness",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.3",
+                  "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
+                  "line": 166
+                },
+                {
+                  "label": "parabolic.local_derivative_estimate",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.3",
+                  "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
+                  "line": 214
+                },
+                {
+                  "label": "parabolic.whole_space_maximum_principle",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.3",
+                  "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
+                  "line": 363
+                },
+                {
+                  "label": "parabolic.whole_space_uniqueness",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.3.3",
+                  "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
+                  "line": 401
                 }
               ]
             },
@@ -1383,6 +1495,14 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Hyperbolic/ClassicalWave.lean",
                   "line": 747
+                },
+                {
+                  "label": "hyperbolic.wave.duhamel_solution",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§2.4.2",
+                  "file": "Blueprint/Chapters/Hyperbolic/ClassicalWave.lean",
+                  "line": 920
                 }
               ]
             },
@@ -1897,6 +2017,22 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/Representations/Similarity.lean",
                   "line": 511
+                },
+                {
+                  "label": "hyperbolic.conservation.curved_entropy_shock",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§3.4 (shocks and entropy)",
+                  "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/WeakSolutions.lean",
+                  "line": 448
+                },
+                {
+                  "label": "hyperbolic.conservation.scalar_shock_onset",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§3.4.1",
+                  "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/ScalarCharacteristics.lean",
+                  "line": 170
                 }
               ]
             },
@@ -2030,6 +2166,14 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/Representations/Separation.lean",
                   "line": 244
+                },
+                {
+                  "label": "parabolic.turing_instability",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§4.1 (Turing instability)",
+                  "file": "Blueprint/Chapters/Parabolic.lean",
+                  "line": 351
                 }
               ]
             },
@@ -2112,6 +2256,22 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/Representations/Similarity.lean",
                   "line": 140
+                },
+                {
+                  "label": "methods.similarity.barenblatt",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§4.2.2",
+                  "file": "Blueprint/Chapters/Variational/Representations/Similarity.lean",
+                  "line": 367
+                },
+                {
+                  "label": "methods.similarity.kdv_soliton",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§4.2.1",
+                  "file": "Blueprint/Chapters/Variational/Representations/Similarity.lean",
+                  "line": 101
                 }
               ]
             },
@@ -2186,6 +2346,30 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/Representations/Fourier.lean",
                   "line": 256
+                },
+                {
+                  "label": "methods.fourier.heat_cauchy",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "Chapter 4, §4.3.1, Fourier transform",
+                  "file": "Blueprint/Chapters/Variational/Representations/Fourier.lean",
+                  "line": 374
+                },
+                {
+                  "label": "methods.fourier.wave_cauchy",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "Chapter 4, §4.3.1, Fourier transform",
+                  "file": "Blueprint/Chapters/Variational/Representations/Fourier.lean",
+                  "line": 413
+                },
+                {
+                  "label": "methods.fourier.wave_schwartz",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "Chapter 4, §4.3.1, Fourier transform",
+                  "file": "Blueprint/Chapters/Variational/Representations/Fourier.lean",
+                  "line": 459
                 }
               ]
             },
@@ -2260,6 +2444,14 @@ def json : String := r####"
                   "citation": "§4.4.3(b), equations (24)–(30), Legendre transform and the minimal-surface equation",
                   "file": "Blueprint/Chapters/Variational/Representations/Hodograph.lean",
                   "line": 314
+                },
+                {
+                  "label": "fluid.hodograph.potential",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§4.4.3(a) (Hodograph transformation)",
+                  "file": "Blueprint/Chapters/Variational/Representations/Hodograph.lean",
+                  "line": 133
                 }
               ]
             },
@@ -2318,6 +2510,30 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/Representations/Asymptotics.lean",
                   "line": 738
+                },
+                {
+                  "label": "methods.asymptotics.boundary_layer",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "Chapter 4, §4.5.1, boundary layers",
+                  "file": "Blueprint/Chapters/Variational/Representations/Asymptotics.lean",
+                  "line": 529
+                },
+                {
+                  "label": "methods.asymptotics.variable_boundary_layer",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§4.5.1, boundary layers",
+                  "file": "Blueprint/Chapters/Variational/Representations/Asymptotics.lean",
+                  "line": 615
+                },
+                {
+                  "label": "methods.asymptotics.wkb_residual",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§4.5.3, Example 3, geometric optics",
+                  "file": "Blueprint/Chapters/Variational/Representations/Asymptotics.lean",
+                  "line": 408
                 }
               ]
             },
@@ -3182,7 +3398,7 @@ def json : String := r####"
                   "page": "280-284",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 309
+                  "line": 315
                 },
                 {
                   "label": "sobolev.morrey_embedding_global",
@@ -3190,7 +3406,7 @@ def json : String := r####"
                   "page": "280-284",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 242
+                  "line": 248
                 },
                 {
                   "label": "sobolev.morrey_exponent",
@@ -3198,7 +3414,7 @@ def json : String := r####"
                   "page": "280-284",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 64
+                  "line": 70
                 },
                 {
                   "label": "sobolev.morrey_holder_bundle",
@@ -3206,7 +3422,7 @@ def json : String := r####"
                   "page": "280-284",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 216
+                  "line": 222
                 },
                 {
                   "label": "sobolev.morrey_infinite_exponent",
@@ -3214,7 +3430,7 @@ def json : String := r####"
                   "page": "280-284",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 128
+                  "line": 134
                 },
                 {
                   "label": "sobolev.morrey_multidimensional",
@@ -3222,7 +3438,7 @@ def json : String := r####"
                   "page": "280-284",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 169
+                  "line": 175
                 },
                 {
                   "label": "sobolev.morrey_one_dimensional",
@@ -3230,7 +3446,7 @@ def json : String := r####"
                   "page": "280-284",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 91
+                  "line": 97
                 },
                 {
                   "label": "sobolev.critical_one_dimensional_domain",
@@ -3238,7 +3454,7 @@ def json : String := r####"
                   "page": "280-286",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 543
+                  "line": 549
                 },
                 {
                   "label": "sobolev.critical_one_dimensional_global",
@@ -3246,7 +3462,7 @@ def json : String := r####"
                   "page": "280-286",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 510
+                  "line": 516
                 },
                 {
                   "label": "sobolev.higher_order_embedding",
@@ -3334,7 +3550,7 @@ def json : String := r####"
                   "page": "284-286",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 367
+                  "line": 373
                 },
                 {
                   "label": "sobolev.morrey_jet_embedding",
@@ -3342,7 +3558,7 @@ def json : String := r####"
                   "page": "284-286",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 400
+                  "line": 406
                 },
                 {
                   "label": "sobolev.morrey_weak_to_classical",
@@ -3350,7 +3566,7 @@ def json : String := r####"
                   "page": "284-286",
                   "citation": null,
                   "file": "Blueprint/Chapters/Sobolev/Inequalities/MorreyEmbeddings.lean",
-                  "line": 430
+                  "line": 436
                 }
               ]
             },
@@ -4188,6 +4404,14 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
                   "line": 476
+                },
+                {
+                  "label": "hyperbolic.regularity.nonsymmetric_garding",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.2",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 259
                 }
               ]
             },
@@ -4344,7 +4568,56 @@ def json : String := r####"
               "pageEnd": 353,
               "approx": false,
               "role": "section",
-              "cards": []
+              "cards": [
+                {
+                  "label": "elliptic.harnack.contact_measure",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.4.3",
+                  "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
+                  "line": 491
+                },
+                {
+                  "label": "elliptic.harnack.level_decay",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.4.3",
+                  "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
+                  "line": 529
+                },
+                {
+                  "label": "elliptic.harnack.variable_coefficients",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.4.3",
+                  "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
+                  "line": 563
+                },
+                {
+                  "label": "elliptic.maximum.hopf",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.4.2",
+                  "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
+                  "line": 317
+                },
+                {
+                  "label": "elliptic.maximum.matrix_strong",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.4.2",
+                  "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
+                  "line": 358
+                },
+                {
+                  "label": "elliptic.maximum.matrix_weak",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.4.1",
+                  "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
+                  "line": 266
+                }
+              ]
             },
             {
               "number": "6.5",
@@ -4353,7 +4626,40 @@ def json : String := r####"
               "pageEnd": 364,
               "approx": false,
               "role": "section",
-              "cards": []
+              "cards": [
+                {
+                  "label": "elliptic.spectrum.first_dirichlet",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.5.1",
+                  "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
+                  "line": 812
+                },
+                {
+                  "label": "elliptic.spectrum.first_divergence",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.5.1",
+                  "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
+                  "line": 855
+                },
+                {
+                  "label": "elliptic.spectrum.ordered_basis",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.5.1",
+                  "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
+                  "line": 730
+                },
+                {
+                  "label": "elliptic.spectrum.principal_eigenpair",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§6.5.2",
+                  "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
+                  "line": 890
+                }
+              ]
             },
             {
               "number": "6.6",
@@ -4789,6 +5095,134 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
                   "line": 215
+                },
+                {
+                  "label": "parabolic.all_order_regularity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 663
+                },
+                {
+                  "label": "parabolic.autonomous_h2_bootstrap",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 462
+                },
+                {
+                  "label": "parabolic.differentiated_galerkin_construction",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 205
+                },
+                {
+                  "label": "parabolic.harnack",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.4",
+                  "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
+                  "line": 566
+                },
+                {
+                  "label": "parabolic.improved_galerkin_energy",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 92
+                },
+                {
+                  "label": "parabolic.improved_spatial_regularity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 552
+                },
+                {
+                  "label": "parabolic.improved_time_regularity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 148
+                },
+                {
+                  "label": "parabolic.matrix_operator",
+                  "kind": "definition",
+                  "page": null,
+                  "citation": "§7.1.4",
+                  "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
+                  "line": 436
+                },
+                {
+                  "label": "parabolic.paired_l2_differentiation",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 291
+                },
+                {
+                  "label": "parabolic.ritz_initial_compatibility",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 245
+                },
+                {
+                  "label": "parabolic.ritz_l2_differentiation",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 338
+                },
+                {
+                  "label": "parabolic.smooth_classical_solution",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 721
+                },
+                {
+                  "label": "parabolic.spatial_h2_bochner",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 425
+                },
+                {
+                  "label": "parabolic.spatial_h2_data_bounds",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 500
+                },
+                {
+                  "label": "parabolic.spatial_h2_order_one",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.3",
+                  "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
+                  "line": 384
+                },
+                {
+                  "label": "parabolic.strong_maximum_principle",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.1.4",
+                  "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
+                  "line": 454
                 }
               ]
             },
@@ -4886,6 +5320,134 @@ def json : String := r####"
                   "page": "420",
                   "citation": null,
                   "file": "Blueprint/Chapters/Hyperbolic/CanonicalForm.lean",
+                  "line": 118
+                },
+                {
+                  "label": "hyperbolic.regularity.compatible_initial_chain",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 136
+                },
+                {
+                  "label": "hyperbolic.regularity.data",
+                  "kind": "definition",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 62
+                },
+                {
+                  "label": "hyperbolic.regularity.estimate64_assembly",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 475
+                },
+                {
+                  "label": "hyperbolic.regularity.estimate64_nonsymmetric_recurrence",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 508
+                },
+                {
+                  "label": "hyperbolic.regularity.forcing_chain",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 98
+                },
+                {
+                  "label": "hyperbolic.regularity.galerkin_limit_chain",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 172
+                },
+                {
+                  "label": "hyperbolic.regularity.galerkin_limit_chain_nonsymmetric",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 208
+                },
+                {
+                  "label": "hyperbolic.regularity.nonsymmetric_h2",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 298
+                },
+                {
+                  "label": "hyperbolic.regularity.nonsymmetric_higher",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 339
+                },
+                {
+                  "label": "hyperbolic.regularity.paired_weak_limits",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 375
+                },
+                {
+                  "label": "hyperbolic.regularity.regular_weak_wave",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 441
+                },
+                {
+                  "label": "hyperbolic.regularity.spatial_h2",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.3",
+                  "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
+                  "line": 409
+                },
+                {
+                  "label": "hyperbolic.weak_wave.backward_estimate",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.2",
+                  "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
+                  "line": 43
+                },
+                {
+                  "label": "hyperbolic.weak_wave.finite_partition_uniqueness",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.2",
+                  "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
+                  "line": 86
+                },
+                {
+                  "label": "hyperbolic.weak_wave.uniqueness",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.2",
+                  "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
+                  "line": 154
+                },
+                {
+                  "label": "hyperbolic.weak_wave.uniqueness_reduction",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§7.2.2",
+                  "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
                   "line": 118
                 }
               ]
@@ -5207,7 +5769,7 @@ def json : String := r####"
                   "page": "454-456",
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/DirectMethod/IntegralFunctionals.lean",
-                  "line": 446
+                  "line": 463
                 },
                 {
                   "label": "methods.semilinear.energy_derivative",
@@ -5368,6 +5930,62 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/SecondVariation.lean",
                   "line": 295
+                },
+                {
+                  "label": "methods.euler_lagrange.classical_local_minimum",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.1.2",
+                  "file": "Blueprint/Chapters/Variational/DirectMethod/IntegralFunctionals.lean",
+                  "line": 658
+                },
+                {
+                  "label": "methods.null_lagrangian",
+                  "kind": "definition",
+                  "page": null,
+                  "citation": "§8.1.4",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 73
+                },
+                {
+                  "label": "methods.null_lagrangian.boundary_action",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.1.4",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 120
+                },
+                {
+                  "label": "methods.null_lagrangian.determinant",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.1.4",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 90
+                },
+                {
+                  "label": "methods.second_variation.legendre_hadamard",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.1.3",
+                  "file": "Blueprint/Chapters/Variational/SecondVariation.lean",
+                  "line": 124
+                },
+                {
+                  "label": "sobolev.jacobian_minor_divergence",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.1.4",
+                  "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
+                  "line": 1313
+                },
+                {
+                  "label": "sobolev.weak_jacobian_minor",
+                  "kind": "definition",
+                  "page": null,
+                  "citation": "§8.1.4",
+                  "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
+                  "line": 1284
                 }
               ]
             },
@@ -5473,7 +6091,7 @@ def json : String := r####"
                   "page": "465-472",
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/DirectMethod/IntegralFunctionals.lean",
-                  "line": 320
+                  "line": 337
                 },
                 {
                   "label": "methods.semilinear.energy",
@@ -5529,7 +6147,7 @@ def json : String := r####"
                   "page": "470-471",
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/DirectMethod/IntegralFunctionals.lean",
-                  "line": 229
+                  "line": 246
                 },
                 {
                   "label": "methods.l2.quadratic_unique",
@@ -5586,6 +6204,46 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/Semilinear.lean",
                   "line": 197
+                },
+                {
+                  "label": "methods.polyconvex.lower_semicontinuity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.2.4",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 171
+                },
+                {
+                  "label": "methods.polyconvex.minimizer",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.2.4",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 203
+                },
+                {
+                  "label": "sobolev.jacobian_determinant_fibers",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.2.4",
+                  "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
+                  "line": 1449
+                },
+                {
+                  "label": "sobolev.jacobian_determinant_weak_continuity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.2.4",
+                  "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
+                  "line": 1413
+                },
+                {
+                  "label": "sobolev.jacobian_minor_weak_continuity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.2.4",
+                  "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
+                  "line": 1366
                 }
               ]
             },
@@ -5596,7 +6254,24 @@ def json : String := r####"
               "pageEnd": 487,
               "approx": false,
               "role": "section",
-              "cards": []
+              "cards": [
+                {
+                  "label": "methods.minimizer_regularity.holder_gradient",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.3",
+                  "file": "Blueprint/Chapters/Variational/Regularity.lean",
+                  "line": 81
+                },
+                {
+                  "label": "methods.minimizer_regularity.smooth",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.3",
+                  "file": "Blueprint/Chapters/Variational/Regularity.lean",
+                  "line": 108
+                }
+              ]
             },
             {
               "number": "8.4",
@@ -5605,7 +6280,56 @@ def json : String := r####"
               "pageEnd": 500,
               "approx": false,
               "role": "section",
-              "cards": []
+              "cards": [
+                {
+                  "label": "fluid.steady_stokes.energy",
+                  "kind": "definition",
+                  "page": null,
+                  "citation": "§8.4.4",
+                  "file": "Blueprint/Chapters/Fluid/SteadyStokes.lean",
+                  "line": 56
+                },
+                {
+                  "label": "methods.constraints.det_one",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.4.4",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 274
+                },
+                {
+                  "label": "methods.constraints.harmonic_map",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.4.3",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 352
+                },
+                {
+                  "label": "methods.constraints.multiplier",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.4.1",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 245
+                },
+                {
+                  "label": "methods.constraints.obstacle_regularity",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.4 (obstacle problem)",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 413
+                },
+                {
+                  "label": "methods.constraints.sphere_variation",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§8.4.3",
+                  "file": "Blueprint/Chapters/Variational/Constraints.lean",
+                  "line": 313
+                }
+              ]
             },
             {
               "number": "8.5",
@@ -5700,6 +6424,14 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Variational/FixedPoint.lean",
                   "line": 134
+                },
+                {
+                  "label": "parabolic.reaction_diffusion",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.2.1",
+                  "file": "Blueprint/Chapters/Parabolic/DivergenceForm.lean",
+                  "line": 272
                 }
               ]
             },
@@ -5744,6 +6476,30 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Parabolic/FiniteTime/Core.lean",
                   "line": 473
+                },
+                {
+                  "label": "foundations.boundary_calculus.pohozaev_boundary",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.4.2",
+                  "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
+                  "line": 2323
+                },
+                {
+                  "label": "foundations.boundary_calculus.supercritical_nonexistence",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.4.2",
+                  "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
+                  "line": 2366
+                },
+                {
+                  "label": "foundations.distributions.pohozaev_compact",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.4.2",
+                  "file": "Blueprint/Chapters/Foundations/Distributions.lean",
+                  "line": 871
                 }
               ]
             },
@@ -5754,7 +6510,32 @@ def json : String := r####"
               "pageEnd": 559,
               "approx": false,
               "role": "section",
-              "cards": []
+              "cards": [
+                {
+                  "label": "elliptic.moving_planes.continuation",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.5.2",
+                  "file": "Blueprint/Chapters/Elliptic/MovingPlanes.lean",
+                  "line": 103
+                },
+                {
+                  "label": "elliptic.moving_planes.radial_symmetry",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.5.2",
+                  "file": "Blueprint/Chapters/Elliptic/MovingPlanes.lean",
+                  "line": 137
+                },
+                {
+                  "label": "elliptic.moving_planes.strict_comparison",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.5.2",
+                  "file": "Blueprint/Chapters/Elliptic/MovingPlanes.lean",
+                  "line": 68
+                }
+              ]
             },
             {
               "number": "9.6",
@@ -5763,7 +6544,24 @@ def json : String := r####"
               "pageEnd": 572,
               "approx": false,
               "role": "section",
-              "cards": []
+              "cards": [
+                {
+                  "label": "evolution.semigroup.subgradient_closure",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.6",
+                  "file": "Blueprint/Chapters/Hyperbolic/Semigroups.lean",
+                  "line": 422
+                },
+                {
+                  "label": "parabolic.gradient_diffusion",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§9.6.3",
+                  "file": "Blueprint/Chapters/Parabolic.lean",
+                  "line": 295
+                }
+              ]
             },
             {
               "number": "9.7",
@@ -6139,6 +6937,14 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/Systems.lean",
                   "line": 681
+                },
+                {
+                  "label": "hyperbolic.conservation.gradient_blowup",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§11.3.2",
+                  "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/SystemLimits.lean",
+                  "line": 43
                 }
               ]
             },
@@ -6197,6 +7003,14 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/Systems.lean",
                   "line": 542
+                },
+                {
+                  "label": "hyperbolic.conservation.viscous_profile",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§11.4.1",
+                  "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/SystemLimits.lean",
+                  "line": 83
                 }
               ]
             },
@@ -6290,6 +7104,30 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
                   "line": 638
+                },
+                {
+                  "label": "hyperbolic.semiwave.compact_slice_energy",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§12.1.1, Theorem 1, with a C¹ reaction",
+                  "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
+                  "line": 504
+                },
+                {
+                  "label": "hyperbolic.semiwave.continuous_reaction_energy_low_dimensions",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§12.1.1, Theorem 1, in dimensions one and two",
+                  "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
+                  "line": 536
+                },
+                {
+                  "label": "hyperbolic.semiwave.quadratic_lower_energy",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§12.1.1, Theorem 1, with a quadratic lower bound near zero",
+                  "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
+                  "line": 570
                 }
               ]
             },
@@ -6309,7 +7147,16 @@ def json : String := r####"
               "pageEnd": 678,
               "approx": false,
               "role": "section",
-              "cards": []
+              "cards": [
+                {
+                  "label": "hyperbolic.semiwave.maximal_smooth_wave",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "§12.3.2, Theorem 2: maximal construction and terminal unboundedness",
+                  "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
+                  "line": 289
+                }
+              ]
             },
             {
               "number": "12.4",
@@ -6386,7 +7233,7 @@ def json : String := r####"
                   "page": "701",
                   "citation": null,
                   "file": "Blueprint/Chapters/Foundations/DifferentialOperators.lean",
-                  "line": 744
+                  "line": 747
                 },
                 {
                   "label": "foundations.operators.gradient",
@@ -6402,7 +7249,7 @@ def json : String := r####"
                   "page": "701",
                   "citation": null,
                   "file": "Blueprint/Chapters/Foundations/DifferentialOperators.lean",
-                  "line": 433
+                  "line": 436
                 },
                 {
                   "label": "foundations.operators.divergence",
@@ -6410,7 +7257,7 @@ def json : String := r####"
                   "page": "703",
                   "citation": null,
                   "file": "Blueprint/Chapters/Foundations/DifferentialOperators.lean",
-                  "line": 408
+                  "line": 411
                 }
               ]
             },
@@ -6502,6 +7349,22 @@ def json : String := r####"
                   "citation": null,
                   "file": "Blueprint/Chapters/Foundations/Coordinates.lean",
                   "line": 718
+                },
+                {
+                  "label": "foundations.boundary_calculus.gauss_green_c1",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "Appendix C.2",
+                  "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
+                  "line": 2065
+                },
+                {
+                  "label": "foundations.boundary_calculus.green_first_c1",
+                  "kind": "theorem",
+                  "page": null,
+                  "citation": "Appendix C.2",
+                  "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
+                  "line": 2126
                 }
               ]
             },
@@ -6698,214 +7561,6 @@ def json : String := r####"
           "line": 490
         },
         {
-          "label": "elliptic.fundamental_solution.distributional_newtonian",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.2.1, the Newtonian fundamental-solution normalization",
-          "file": "Blueprint/Chapters/Elliptic/FundamentalSolutions/Newtonian.lean",
-          "line": 33
-        },
-        {
-          "label": "elliptic.green.domain.corrector",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.2.4",
-          "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
-          "line": 558
-        },
-        {
-          "label": "elliptic.green.domain.kernel",
-          "kind": "definition",
-          "page": null,
-          "citation": "§2.2.4",
-          "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
-          "line": 538
-        },
-        {
-          "label": "elliptic.green.domain.representation",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.2.4",
-          "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
-          "line": 591
-        },
-        {
-          "label": "elliptic.green.domain.symmetry",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.2.4",
-          "file": "Blueprint/Chapters/Elliptic/GreenRepresentation.lean",
-          "line": 635
-        },
-        {
-          "label": "elliptic.harnack.contact_measure",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.4.3",
-          "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
-          "line": 491
-        },
-        {
-          "label": "elliptic.harnack.level_decay",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.4.3",
-          "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
-          "line": 529
-        },
-        {
-          "label": "elliptic.harnack.variable_coefficients",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.4.3",
-          "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
-          "line": 563
-        },
-        {
-          "label": "elliptic.maximum.hopf",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.4.2",
-          "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
-          "line": 317
-        },
-        {
-          "label": "elliptic.maximum.matrix_strong",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.4.2",
-          "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
-          "line": 358
-        },
-        {
-          "label": "elliptic.maximum.matrix_weak",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.4.1",
-          "file": "Blueprint/Chapters/Elliptic/MaximumPrinciples.lean",
-          "line": 266
-        },
-        {
-          "label": "elliptic.moving_planes.continuation",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.5.2",
-          "file": "Blueprint/Chapters/Elliptic/MovingPlanes.lean",
-          "line": 103
-        },
-        {
-          "label": "elliptic.moving_planes.radial_symmetry",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.5.2",
-          "file": "Blueprint/Chapters/Elliptic/MovingPlanes.lean",
-          "line": 137
-        },
-        {
-          "label": "elliptic.moving_planes.strict_comparison",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.5.2",
-          "file": "Blueprint/Chapters/Elliptic/MovingPlanes.lean",
-          "line": 68
-        },
-        {
-          "label": "elliptic.spectrum.first_dirichlet",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.5.1",
-          "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
-          "line": 812
-        },
-        {
-          "label": "elliptic.spectrum.first_divergence",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.5.1",
-          "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
-          "line": 855
-        },
-        {
-          "label": "elliptic.spectrum.ordered_basis",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.5.1",
-          "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
-          "line": 730
-        },
-        {
-          "label": "elliptic.spectrum.principal_eigenpair",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.5.2",
-          "file": "Blueprint/Chapters/Elliptic/FredholmSpectrum.lean",
-          "line": 890
-        },
-        {
-          "label": "evolution.semigroup.subgradient_closure",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.6",
-          "file": "Blueprint/Chapters/Hyperbolic/Semigroups.lean",
-          "line": 422
-        },
-        {
-          "label": "fluid.hodograph.potential",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§4.4.3(a) (Hodograph transformation)",
-          "file": "Blueprint/Chapters/Variational/Representations/Hodograph.lean",
-          "line": 133
-        },
-        {
-          "label": "fluid.steady_stokes.energy",
-          "kind": "definition",
-          "page": null,
-          "citation": "§8.4.4",
-          "file": "Blueprint/Chapters/Fluid/SteadyStokes.lean",
-          "line": 56
-        },
-        {
-          "label": "foundations.boundary_calculus.gauss_green_c1",
-          "kind": "theorem",
-          "page": null,
-          "citation": "Appendix C.2",
-          "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
-          "line": 2065
-        },
-        {
-          "label": "foundations.boundary_calculus.green_first_c1",
-          "kind": "theorem",
-          "page": null,
-          "citation": "Appendix C.2",
-          "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
-          "line": 2126
-        },
-        {
-          "label": "foundations.boundary_calculus.pohozaev_boundary",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.4.2",
-          "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
-          "line": 2323
-        },
-        {
-          "label": "foundations.boundary_calculus.supercritical_nonexistence",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.4.2",
-          "file": "Blueprint/Chapters/Foundations/BoundaryCalculus.lean",
-          "line": 2366
-        },
-        {
-          "label": "foundations.distributions.pohozaev_compact",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.4.2",
-          "file": "Blueprint/Chapters/Foundations/Distributions.lean",
-          "line": 871
-        },
-        {
           "label": "hyperbolic.canonical_form_2d.full_wave_change",
           "kind": "theorem",
           "page": null,
@@ -6920,38 +7575,6 @@ def json : String := r####"
           "citation": "Chapter 7, two-variable hyperbolic canonical form",
           "file": "Blueprint/Chapters/Hyperbolic/CanonicalForm.lean",
           "line": 161
-        },
-        {
-          "label": "hyperbolic.conservation.curved_entropy_shock",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§3.4 (shocks and entropy)",
-          "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/WeakSolutions.lean",
-          "line": 448
-        },
-        {
-          "label": "hyperbolic.conservation.gradient_blowup",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§11.3.2",
-          "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/SystemLimits.lean",
-          "line": 43
-        },
-        {
-          "label": "hyperbolic.conservation.scalar_shock_onset",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§3.4.1",
-          "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/ScalarCharacteristics.lean",
-          "line": 170
-        },
-        {
-          "label": "hyperbolic.conservation.viscous_profile",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§11.4.1",
-          "file": "Blueprint/Chapters/Hyperbolic/ConservationLaws/SystemLimits.lean",
-          "line": 83
         },
         {
           "label": "hyperbolic.first_order.clairaut_envelope",
@@ -6978,196 +7601,12 @@ def json : String := r####"
           "line": 782
         },
         {
-          "label": "hyperbolic.regularity.compatible_initial_chain",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 136
-        },
-        {
-          "label": "hyperbolic.regularity.data",
-          "kind": "definition",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 62
-        },
-        {
-          "label": "hyperbolic.regularity.estimate64_assembly",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 475
-        },
-        {
-          "label": "hyperbolic.regularity.estimate64_nonsymmetric_recurrence",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 508
-        },
-        {
-          "label": "hyperbolic.regularity.forcing_chain",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 98
-        },
-        {
-          "label": "hyperbolic.regularity.galerkin_limit_chain",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 172
-        },
-        {
-          "label": "hyperbolic.regularity.galerkin_limit_chain_nonsymmetric",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 208
-        },
-        {
-          "label": "hyperbolic.regularity.nonsymmetric_garding",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§6.2",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 259
-        },
-        {
-          "label": "hyperbolic.regularity.nonsymmetric_h2",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 298
-        },
-        {
-          "label": "hyperbolic.regularity.nonsymmetric_higher",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 339
-        },
-        {
-          "label": "hyperbolic.regularity.paired_weak_limits",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 375
-        },
-        {
-          "label": "hyperbolic.regularity.regular_weak_wave",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 441
-        },
-        {
-          "label": "hyperbolic.regularity.spatial_h2",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.3",
-          "file": "Blueprint/Chapters/Hyperbolic/HigherRegularity.lean",
-          "line": 409
-        },
-        {
-          "label": "hyperbolic.semiwave.compact_slice_energy",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§12.1.1, Theorem 1, with a C¹ reaction",
-          "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
-          "line": 504
-        },
-        {
-          "label": "hyperbolic.semiwave.continuous_reaction_energy_low_dimensions",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§12.1.1, Theorem 1, in dimensions one and two",
-          "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
-          "line": 536
-        },
-        {
-          "label": "hyperbolic.semiwave.maximal_smooth_wave",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§12.3.2, Theorem 2: maximal construction and terminal unboundedness",
-          "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
-          "line": 289
-        },
-        {
-          "label": "hyperbolic.semiwave.quadratic_lower_energy",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§12.1.1, Theorem 1, with a quadratic lower bound near zero",
-          "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
-          "line": 570
-        },
-        {
           "label": "hyperbolic.semiwave.whole_space_cauchy",
           "kind": "theorem",
           "page": null,
           "citation": "Chapter 12 (nonlinear wave equations)",
           "file": "Blueprint/Chapters/Hyperbolic/NonlinearWaves.lean",
           "line": 111
-        },
-        {
-          "label": "hyperbolic.wave.duhamel_solution",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.4.2",
-          "file": "Blueprint/Chapters/Hyperbolic/ClassicalWave.lean",
-          "line": 920
-        },
-        {
-          "label": "hyperbolic.weak_wave.backward_estimate",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.2",
-          "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
-          "line": 43
-        },
-        {
-          "label": "hyperbolic.weak_wave.finite_partition_uniqueness",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.2",
-          "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
-          "line": 86
-        },
-        {
-          "label": "hyperbolic.weak_wave.uniqueness",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.2",
-          "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
-          "line": 154
-        },
-        {
-          "label": "hyperbolic.weak_wave.uniqueness_reduction",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.2.2",
-          "file": "Blueprint/Chapters/Hyperbolic/EnergyUniqueness.lean",
-          "line": 118
-        },
-        {
-          "label": "methods.asymptotics.boundary_layer",
-          "kind": "theorem",
-          "page": null,
-          "citation": "Chapter 4, §4.5.1, boundary layers",
-          "file": "Blueprint/Chapters/Variational/Representations/Asymptotics.lean",
-          "line": 529
         },
         {
           "label": "methods.asymptotics.laplace_euclidean",
@@ -7186,22 +7625,6 @@ def json : String := r####"
           "line": 121
         },
         {
-          "label": "methods.asymptotics.variable_boundary_layer",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§4.5.1, boundary layers",
-          "file": "Blueprint/Chapters/Variational/Representations/Asymptotics.lean",
-          "line": 615
-        },
-        {
-          "label": "methods.asymptotics.wkb_residual",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§4.5.3, Example 3, geometric optics",
-          "file": "Blueprint/Chapters/Variational/Representations/Asymptotics.lean",
-          "line": 408
-        },
-        {
           "label": "methods.cole_hopf.cauchy",
           "kind": "theorem",
           "page": null,
@@ -7210,84 +7633,12 @@ def json : String := r####"
           "line": 185
         },
         {
-          "label": "methods.constraints.det_one",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.4.4",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 274
-        },
-        {
-          "label": "methods.constraints.harmonic_map",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.4.3",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 352
-        },
-        {
-          "label": "methods.constraints.multiplier",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.4.1",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 245
-        },
-        {
-          "label": "methods.constraints.obstacle_regularity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.4 (obstacle problem)",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 413
-        },
-        {
-          "label": "methods.constraints.sphere_variation",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.4.3",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 313
-        },
-        {
-          "label": "methods.euler_lagrange.classical_local_minimum",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.1.2",
-          "file": "Blueprint/Chapters/Variational/DirectMethod/IntegralFunctionals.lean",
-          "line": 641
-        },
-        {
           "label": "methods.euler_lagrange.noether",
           "kind": "theorem",
           "page": null,
           "citation": "Chapter 8 (invariant variational problems)",
           "file": "Blueprint/Chapters/Variational/DirectMethod/IntegralFunctionals.lean",
-          "line": 698
-        },
-        {
-          "label": "methods.fourier.heat_cauchy",
-          "kind": "theorem",
-          "page": null,
-          "citation": "Chapter 4, §4.3.1, Fourier transform",
-          "file": "Blueprint/Chapters/Variational/Representations/Fourier.lean",
-          "line": 374
-        },
-        {
-          "label": "methods.fourier.wave_cauchy",
-          "kind": "theorem",
-          "page": null,
-          "citation": "Chapter 4, §4.3.1, Fourier transform",
-          "file": "Blueprint/Chapters/Variational/Representations/Fourier.lean",
-          "line": 413
-        },
-        {
-          "label": "methods.fourier.wave_schwartz",
-          "kind": "theorem",
-          "page": null,
-          "citation": "Chapter 4, §4.3.1, Fourier transform",
-          "file": "Blueprint/Chapters/Variational/Representations/Fourier.lean",
-          "line": 459
+          "line": 715
         },
         {
           "label": "methods.laplace.vertical_inversion",
@@ -7298,340 +7649,12 @@ def json : String := r####"
           "line": 515
         },
         {
-          "label": "methods.null_lagrangian",
-          "kind": "definition",
-          "page": null,
-          "citation": "§8.1.4",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 73
-        },
-        {
-          "label": "methods.null_lagrangian.boundary_action",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.1.4",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 120
-        },
-        {
-          "label": "methods.null_lagrangian.determinant",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.1.4",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 90
-        },
-        {
-          "label": "methods.polyconvex.lower_semicontinuity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.2.4",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 171
-        },
-        {
-          "label": "methods.polyconvex.minimizer",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.2.4",
-          "file": "Blueprint/Chapters/Variational/Constraints.lean",
-          "line": 203
-        },
-        {
-          "label": "methods.second_variation.legendre_hadamard",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.1.3",
-          "file": "Blueprint/Chapters/Variational/SecondVariation.lean",
-          "line": 124
-        },
-        {
-          "label": "methods.similarity.barenblatt",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§4.2.2",
-          "file": "Blueprint/Chapters/Variational/Representations/Similarity.lean",
-          "line": 367
-        },
-        {
-          "label": "methods.similarity.kdv_soliton",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§4.2.1",
-          "file": "Blueprint/Chapters/Variational/Representations/Similarity.lean",
-          "line": 101
-        },
-        {
-          "label": "parabolic.all_order_regularity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 663
-        },
-        {
-          "label": "parabolic.autonomous_h2_bootstrap",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 462
-        },
-        {
-          "label": "parabolic.backward_uniqueness",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.4",
-          "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
-          "line": 120
-        },
-        {
-          "label": "parabolic.differentiated_galerkin_construction",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 205
-        },
-        {
-          "label": "parabolic.energy_decay",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.4",
-          "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
-          "line": 53
-        },
-        {
-          "label": "parabolic.energy_log_convexity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.4",
-          "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
-          "line": 87
-        },
-        {
-          "label": "parabolic.gradient_diffusion",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.6.3",
-          "file": "Blueprint/Chapters/Parabolic.lean",
-          "line": 296
-        },
-        {
-          "label": "parabolic.harnack",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.4",
-          "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
-          "line": 566
-        },
-        {
-          "label": "parabolic.heat_positivity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.3",
-          "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
-          "line": 530
-        },
-        {
-          "label": "parabolic.heat_strong_maximum_principle",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.3",
-          "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
-          "line": 497
-        },
-        {
-          "label": "parabolic.improved_galerkin_energy",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 92
-        },
-        {
-          "label": "parabolic.improved_spatial_regularity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 552
-        },
-        {
-          "label": "parabolic.improved_time_regularity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 148
-        },
-        {
-          "label": "parabolic.interior_smoothness",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.3",
-          "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
-          "line": 166
-        },
-        {
-          "label": "parabolic.local_derivative_estimate",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.3",
-          "file": "Blueprint/Chapters/Parabolic/Smoothing.lean",
-          "line": 214
-        },
-        {
-          "label": "parabolic.matrix_operator",
-          "kind": "definition",
-          "page": null,
-          "citation": "§7.1.4",
-          "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
-          "line": 436
-        },
-        {
           "label": "parabolic.nonlinear_heat_large_data",
           "kind": "theorem",
           "page": null,
           "citation": "Chapter 9 (nonlinear heat equation)",
           "file": "Blueprint/Chapters/Parabolic/FiniteTime/NonlinearHeat.lean",
           "line": 45
-        },
-        {
-          "label": "parabolic.paired_l2_differentiation",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 291
-        },
-        {
-          "label": "parabolic.reaction_diffusion",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§9.2.1",
-          "file": "Blueprint/Chapters/Parabolic/DivergenceForm.lean",
-          "line": 272
-        },
-        {
-          "label": "parabolic.ritz_initial_compatibility",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 245
-        },
-        {
-          "label": "parabolic.ritz_l2_differentiation",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 338
-        },
-        {
-          "label": "parabolic.smooth_classical_solution",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 721
-        },
-        {
-          "label": "parabolic.spatial_h2_bochner",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 425
-        },
-        {
-          "label": "parabolic.spatial_h2_data_bounds",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 500
-        },
-        {
-          "label": "parabolic.spatial_h2_order_one",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.3",
-          "file": "Blueprint/Chapters/Parabolic/Regularity.lean",
-          "line": 384
-        },
-        {
-          "label": "parabolic.strong_maximum_principle",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§7.1.4",
-          "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
-          "line": 454
-        },
-        {
-          "label": "parabolic.turing_instability",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§4.1 (Turing instability)",
-          "file": "Blueprint/Chapters/Parabolic.lean",
-          "line": 352
-        },
-        {
-          "label": "parabolic.whole_space_maximum_principle",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.3",
-          "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
-          "line": 363
-        },
-        {
-          "label": "parabolic.whole_space_uniqueness",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§2.3.3",
-          "file": "Blueprint/Chapters/Parabolic/MaximumPrinciples.lean",
-          "line": 401
-        },
-        {
-          "label": "sobolev.jacobian_determinant_fibers",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.2.4",
-          "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
-          "line": 1449
-        },
-        {
-          "label": "sobolev.jacobian_determinant_weak_continuity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.2.4",
-          "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
-          "line": 1413
-        },
-        {
-          "label": "sobolev.jacobian_minor_divergence",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.1.4",
-          "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
-          "line": 1313
-        },
-        {
-          "label": "sobolev.jacobian_minor_weak_continuity",
-          "kind": "theorem",
-          "page": null,
-          "citation": "§8.2.4",
-          "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
-          "line": 1366
-        },
-        {
-          "label": "sobolev.weak_jacobian_minor",
-          "kind": "definition",
-          "page": null,
-          "citation": "§8.1.4",
-          "file": "Blueprint/Chapters/Sobolev/WeakCalculus.lean",
-          "line": 1284
         }
       ],
       "locations": []

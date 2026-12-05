@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 PDEAtlas Team. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Robert Joseph George, Peicong Song, Anima Anandkumar
+Authors: PDEAtlas Team
 -/
 
 import Blueprint.Bibliography

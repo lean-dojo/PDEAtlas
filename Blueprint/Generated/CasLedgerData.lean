@@ -12319,7 +12319,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Fluid.Axisymmetric.ReducedNavierStokes",
       "path": "PDE/Fluid/Axisymmetric/ReducedNavierStokes.lean",
-      "line": 602,
+      "line": 601,
       "tactic": "cas",
       "form": "cas",
       "statement": "(∂[(1 : Fin 2)] (streamfunctionRadialLift φ)) x = (x (0 : Fin 2)) ^ 2 * (∂[(1 : Fin 2)] φ) x",
@@ -12327,7 +12327,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "partialDeriv_streamfunctionRadialLift_axial",
         "fullName": "AxisymmetricFlow.partialDeriv_streamfunctionRadialLift_axial",
-        "line": 592,
+        "line": 591,
         "binders": "(φ : ℝ^2 → ℝ) (hφ : Differentiable ℝ φ) (x : ℝ^2)"
       }
     },
@@ -12336,7 +12336,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Fluid.Axisymmetric.ReducedNavierStokes",
       "path": "PDE/Fluid/Axisymmetric/ReducedNavierStokes.lean",
-      "line": 606,
+      "line": 605,
       "tactic": "cas",
       "form": "cas",
       "statement": "(∂[(1 : Fin 2)] (streamfunctionRadialLift φ)) x = (x (0 : Fin 2)) ^ 2 * (∂[(1 : Fin 2)] φ) x",
@@ -12344,7 +12344,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "partialDeriv_streamfunctionRadialLift_axial",
         "fullName": "AxisymmetricFlow.partialDeriv_streamfunctionRadialLift_axial",
-        "line": 592,
+        "line": 591,
         "binders": "(φ : ℝ^2 → ℝ) (hφ : Differentiable ℝ φ) (x : ℝ^2)"
       }
     },
@@ -12353,7 +12353,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Fluid.Axisymmetric.ReducedNavierStokes",
       "path": "PDE/Fluid/Axisymmetric/ReducedNavierStokes.lean",
-      "line": 625,
+      "line": 624,
       "tactic": "cas",
       "form": "cas",
       "statement": "(∂[(0 : Fin 2)] (streamfunctionRadialLift φ)) x = 2 * x (0 : Fin 2) * φ x + (x (0 : Fin 2)) ^ 2 * (∂[(0 : Fin 2)] φ) x",
@@ -12361,7 +12361,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "partialDeriv_streamfunctionRadialLift_radial",
         "fullName": "AxisymmetricFlow.partialDeriv_streamfunctionRadialLift_radial",
-        "line": 614,
+        "line": 613,
         "binders": "(φ : ℝ^2 → ℝ) (hφ : Differentiable ℝ φ) (x : ℝ^2)"
       }
     },
@@ -12370,7 +12370,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Fluid.Axisymmetric.ReducedNavierStokes",
       "path": "PDE/Fluid/Axisymmetric/ReducedNavierStokes.lean",
-      "line": 632,
+      "line": 631,
       "tactic": "cas",
       "form": "cas",
       "statement": "(∂[(0 : Fin 2)] (streamfunctionRadialLift φ)) x = 2 * x (0 : Fin 2) * φ x + (x (0 : Fin 2)) ^ 2 * (∂[(0 : Fin 2)] φ) x",
@@ -12378,7 +12378,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "partialDeriv_streamfunctionRadialLift_radial",
         "fullName": "AxisymmetricFlow.partialDeriv_streamfunctionRadialLift_radial",
-        "line": 614,
+        "line": 613,
         "binders": "(φ : ℝ^2 → ℝ) (hφ : Differentiable ℝ φ) (x : ℝ^2)"
       }
     },
@@ -12404,7 +12404,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Fluid.Axisymmetric.ReducedNavierStokes.TimeProfile",
       "path": "PDE/Fluid/Axisymmetric/ReducedNavierStokes/TimeProfile.lean",
-      "line": 44,
+      "line": 43,
       "tactic": "cas",
       "form": "cas",
       "statement": "axisymmetricTimeLaplacian classicalAxisymmetricTimeDifferential f x t = axisExtendedRadialFourAxialLaplacian (fun y ↦ f y t) x",
@@ -12412,7 +12412,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "axisymmetricTimeLaplacian_classical_eq_axisExtended",
         "fullName": "AxisymmetricFlow.axisymmetricTimeLaplacian_classical_eq_axisExtended",
-        "line": 35,
+        "line": 34,
         "binders": "(f : TimeProfile) (x : ℝ^2) (t : ℝ)"
       }
     },
@@ -12421,7 +12421,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Fluid.Axisymmetric.ReducedNavierStokes.TimeProfile",
       "path": "PDE/Fluid/Axisymmetric/ReducedNavierStokes/TimeProfile.lean",
-      "line": 48,
+      "line": 47,
       "tactic": "cas using",
       "form": "cas using hx",
       "statement": "axisymmetricTimeLaplacian classicalAxisymmetricTimeDifferential f x t = axisExtendedRadialFourAxialLaplacian (fun y ↦ f y t) x",
@@ -12429,7 +12429,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "axisymmetricTimeLaplacian_classical_eq_axisExtended",
         "fullName": "AxisymmetricFlow.axisymmetricTimeLaplacian_classical_eq_axisExtended",
-        "line": 35,
+        "line": 34,
         "binders": "(f : TimeProfile) (x : ℝ^2) (t : ℝ)"
       }
     },
@@ -25953,7 +25953,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Parabolic.Symbolic.Heat.Gaussian",
       "path": "PDE/Parabolic/Symbolic/Heat/Gaussian.lean",
-      "line": 116,
+      "line": 117,
       "tactic": "cas using",
       "form": "cas using (heatKernel2D_cas_side_conditions Ω hΩ)",
       "statement": "Set.EqOn (Exact.exprFn heatKernel2DResidual) Exact.zeroFn Ω",
@@ -25961,7 +25961,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "gaussianHeatKernel_symbolicResidual_eq_zero_on",
         "fullName": "HeatEquation.Symbolic.Space2.gaussianHeatKernel_symbolicResidual_eq_zero_on",
-        "line": 109,
+        "line": 110,
         "binders": "(Ω : Set (ℝ^3)) (hΩ : ∀ p ∈ Ω, 0 < p 0)"
       }
     },

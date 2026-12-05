@@ -37,7 +37,8 @@ namespace PDE.Analysis.ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Evaluate the production parameter-variation formula for affine damping. -/
+/-- If `F s μ` solves `∂ₛ F = f F - μ F` for `μ` near `0`, the variation `∂_μ F` at `μ = 0`
+has time derivative `Df(F) ∂_μ F - F`, the variational equation of affine damping. -/
 private theorem hasDerivAt_firstSpeedVariation_sub_smul_of_contDiffAt
     {F : ℝ → ℝ → E} {f : E → E} {t : ℝ}
     (hF : ContDiffAt ℝ 2 F.uncurry (t, 0)) (hf : ContDiff ℝ 2 f)

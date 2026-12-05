@@ -4258,7 +4258,11 @@ public import PDE.LinearAlgebra.QuotientProjection
 public import PDE.Notation.Divergence
 public import PDE.Notation.PartialDerivative
 public import PDE.Notation.PowerSeries
-public import PDE.Numerics.Certificates
+public import CAS.Numerics.Finite
+public import CAS.Numerics.SignedPolynomial
+public import CAS.Numerics.Sums
+public import CAS.Numerics.Tactic
+public import CAS.Numerics.Json
 public import PDE.Numerics.Certificates.LinearSystem
 public import CAS.Numerics.PackedRowMaps
 public import PDE.Parabolic.ComparisonPrinciple
@@ -5702,10 +5706,10 @@ analytic subject, and a theorem about one equation sits under that equation.
 
 ## Scope
 
-The library contains selected results across the subjects of Evans's *Partial Differential
-Equations*, second edition, not every chapter. A definition of an equation, a conditional
-estimate and a constructed solution establish different things, and the hypotheses of each
-theorem say which one it is. For example, the weighted jet completion is a Hilbert space for
+The library contains selected results from every section of chapters 2 to 12 of Evans's *Partial
+Differential Equations*, second edition, not every result of the book. A definition of an equation,
+a conditional estimate and a constructed solution establish different things, and the hypotheses of
+each theorem say which one it is. For example, the weighted jet completion is a Hilbert space for
 any densities, but representing its elements by functions assumes that the weighted derivative
 operator is closable (`PDE.Spaces.Sobolev.Weighted.Representation`), spatial `H²` recovery for
 parabolic equations assumes a `C²` boundary atlas, and the generic solver for systems of

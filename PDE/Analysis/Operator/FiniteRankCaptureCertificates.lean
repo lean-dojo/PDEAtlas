@@ -15,7 +15,7 @@ import Mathlib.Algebra.BigOperators.Field
 
 The capture lemma of [FiniteRankCapture](FiniteRankCapture.lean) takes its constants through
 form statements. Here they follow from positivity of explicit matrices, which the exact checks
-of `PDE.Numerics.Certificates` certify.
+in `PDE/Numerics/Certificates/` certify.
 
 - `capture_matrix_of_quadForm_nonneg`: the hypothesis of `capture_bound_of_matrix` (paper
   (4.17)) from positive semidefiniteness of `K₆ B - A + (A C) Λ⁻¹ (A C)ᵀ`.

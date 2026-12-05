@@ -223,7 +223,7 @@ Output (order 2, characteristic roots: -1, -2): y(x) = exp(x)*1/6 + c₁*exp(-x)
 
 /--
 info: #cas [pdesolve u t x, u 0 x = sin x, u t 0 = 0, u t pi = 0]
-Domain: x ∈ [0, L], Dirichlet boundary values
+Domain: x ∈ [0, π], Dirichlet boundary values
 Input (heat equation): (u_t = u_xx)
 Output (separation of variables): u(t, x) = Real.exp (-t) * Real.sin x
 

@@ -36,8 +36,8 @@ evaluator `sphericalBesselGridInterval p l K x` and the Rayleigh evaluator
 `sphericalBesselRayleighInterval l x` are available separately. Since `j_l` is `1`-Lipschitz,
 `sphericalBesselIntervalOn l c r` encloses `j_l` on `[c - r, c + r]`.
 
-Checked comparisons of these endpoints are closed finite propositions, proved with
-`cega [fast]`; the kernel profile checks the same propositions by kernel computation.
+Checked comparisons of these endpoints are closed finite propositions. `Values.lean` proves
+them with `cega`, which checks them in the kernel.
 
 ## Main definitions
 

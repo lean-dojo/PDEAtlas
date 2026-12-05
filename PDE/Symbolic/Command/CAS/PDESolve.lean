@@ -67,6 +67,13 @@ partial def piConst : Verified.Expr (Fin 1) → Option (ℚ × Nat)
       if q₂ = 0 || k₂ > k₁ then none else some (q₁ / q₂, k₁ - k₂)
   | _ => none
 
+/-- The number `q π ^ k`, `k ≤ 1`, as the report prints it: `3/2`, `π`, `2π` or `π/2`. -/
+def piConstText : ℚ × Nat → String
+  | (q, 0) => toString q
+  | (q, _) =>
+    let num := if q.num = 1 then "π" else s!"{q.num}π"
+    if q.den = 1 then num else s!"{num}/{q.den}"
+
 /-- Read the coefficient of `x` as `(q, k)` for the supported products and quotients `q π^k x`. -/
 partial def linearCoefficient : Verified.Expr (Fin 1) → Option (ℚ × Nat)
   | .var _ => some (1, 0)
@@ -540,9 +547,9 @@ def logPDE (ref : Syntax) (u t x : TSyntax `ident) (conditions : Array (TSyntax 
     evidenceReportMessage
       #[← CAS.Tactic.Explanation.UncheckedExplanationStep.ofProof
         (if kind = "transport" then "The solution, and every differentiable solution has this form"
-          else if interval.isSome then
-            "The formula solves the problem, and every solution that is C² on the plane equals \
-              it on [0, ∞) × [0, L]"
+          else if let some b := interval then
+            s!"The formula solves the problem, and every solution that is C² on the plane equals \
+              it on [0, ∞) × [0, {piConstText b}]"
           else "The formula solves the problem") proof]
   let answer ← liftTermElabM do
     let some rhs ← formulaRhs (← inferType proof) | pure "see the statement"
@@ -550,7 +557,7 @@ def logPDE (ref : Syntax) (u t x : TSyntax `ident) (conditions : Array (TSyntax 
   logReport ref {
     domain := match interval with
       | none => s!"{t.getId}, {x.getId} ∈ ℝ"
-      | some _ => s!"{x.getId} ∈ [0, L], Dirichlet boundary values"
+      | some b => s!"{x.getId} ∈ [0, {piConstText b}], Dirichlet boundary values"
     input := CAS.Command.surfaceText input
     inputType := s!"{kind} equation"
     output := answer

@@ -36,8 +36,8 @@ namespace PDE.Analysis
 one pilot radius before the logarithmic parameters. The explicit extension uses
 only the radial logarithmic cutoff and an indicator of the open chart domain.
 
-The coordinate premises are outputs of the existing transverse-curve chart
-owner, with `S = ell.ker`. The complete curve `q` agrees with `γ` on `J` and visits
+The coordinate premises are conclusions of `exists_smooth_transverse_curve_chart`, with
+`S = ell.ker`. The complete curve `q` agrees with `γ` on `J` and visits
 `U` only at times in `J`. No smoothness or jet of the quadratic expression, and no
 compactness or smoothness of its extension, is assumed. The target needs neither
 finite dimension nor completeness. -/

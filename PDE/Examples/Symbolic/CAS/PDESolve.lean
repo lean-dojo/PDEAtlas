@@ -81,7 +81,7 @@ Output (characteristics): u(t, x) = Real.exp (-t) * Real.exp (x + t)
 
 /--
 info: #cas [pdesolve u t x, u 0 x = sin x + 3 * sin (2 * x), u t 0 = 0, u t pi = 0]
-Domain: x ∈ [0, L], Dirichlet boundary values
+Domain: x ∈ [0, π], Dirichlet boundary values
 Input (heat equation): (u_t = 2 * u_xx)
 Output (separation of variables): u(t, x) = Real.exp (-(2 * t)) * Real.sin x + 3 * Real.exp (-(8 *
 t)) * Real.sin (2 * x)
@@ -93,7 +93,7 @@ t)) * Real.sin (2 * x)
 
 /--
 info: #cas [pdesolve u t x, u 0 x = 2 * sin (pi * x) - sin (3 * pi * x), u t 0 = 0, u t 1 = 0]
-Domain: x ∈ [0, L], Dirichlet boundary values
+Domain: x ∈ [0, 1], Dirichlet boundary values
 Input (heat equation): (u_t = u_xx)
 Output (separation of variables): u(t, x) = 2 * Real.exp (-(Real.pi ^ 2 * t)) * Real.sin (Real.pi *
 x) -
@@ -107,7 +107,7 @@ x) -
 
 /--
 info: #cas [pdesolve u t x, u 0 x = sin (pi * x), u_t 0 x = 0, u t 0 = 0, u t 1 = 0]
-Domain: x ∈ [0, L], Dirichlet boundary values
+Domain: x ∈ [0, 1], Dirichlet boundary values
 Input (wave equation): (u_tt = 4 * u_xx)
 Output (separation of variables): u(t, x) = Real.cos (2 * Real.pi * t) * Real.sin (Real.pi * x)
 
@@ -118,7 +118,7 @@ Output (separation of variables): u(t, x) = Real.cos (2 * Real.pi * t) * Real.si
 
 /--
 info: #cas [pdesolve u t x, u 0 x = sin x, u_t 0 x = sin (2 * x), u t 0 = 0, u t pi = 0]
-Domain: x ∈ [0, L], Dirichlet boundary values
+Domain: x ∈ [0, π], Dirichlet boundary values
 Input (wave equation): (u_tt = u_xx)
 Output (separation of variables): u(t, x) = Real.cos t * Real.sin x + 1 / 2 * Real.sin (2 * t) *
 Real.sin (2 * x)

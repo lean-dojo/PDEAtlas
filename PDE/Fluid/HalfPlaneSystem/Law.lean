@@ -101,9 +101,9 @@ everywhere.
 Two instances of the hypotheses are proved. In this library: the half-plane Biot-Savart law
 (`isVelocityLaw_halfPlaneVelocity` in `BiotSavartLaw.lean`) with a constant coefficient
 (`isForcingCoefficient_const` in `BoussinesqInstance.lean`). In BlowupZoo: the velocity law of the
-wall (`isVelocityLaw_wall` in `Euler/BoundaryBlowup/LocalTheory/WallLawRegularity.lean`) with the
+wall (`isVelocityLaw_wall` in `EulerBlowup/Boundary/LocalTheory/WallLawRegularity.lean`) with the
 coefficient `r⁻⁴` (`isForcingCoefficient_wallCoefficient` in `LocalTheory/WallCoefficient.lean`).
-There `wallWellPosedness` (`Euler/BoundaryBlowup/LocalTheory/WellPosedness.lean`), the local theory
+There `wallWellPosedness` (`EulerBlowup/Boundary/LocalTheory/WellPosedness.lean`), the local theory
 of the Euler equations near the wall of the cylinder in the boundary blowup (question `bb-steps` of
 BlowupZoo), is proved from `exists_maximalSolutionOf`, and the estimates of the velocity near the
 wall use the fields of `IsVelocityLaw` for the Biot-Savart law.
