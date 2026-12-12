@@ -33,7 +33,7 @@ def pdeLeanArgs : Array String := #[
   "-DwarningAsError=true"
 ]
 
-package LeanPDE where
+package PDEAtlas where
   fixedToolchain := true
   version := v!"1.0.0"
   buildDir := if certificatesMode == "fast" then ".lake/build-fast" else ".lake/build"

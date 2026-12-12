@@ -159,10 +159,10 @@ trusts, how to repeat these checks and what they can't see.
 PDEAtlas builds with Lean v4.36.0 and Mathlib v4.36.0. Add it to your `lakefile.lean`:
 
 ```lean
-require LeanPDE from git "https://github.com/lean-dojo/PDEAtlas.git" @ "main"
+require PDEAtlas from git "https://github.com/lean-dojo/PDEAtlas.git" @ "main"
 ```
 
-The Lake package is `LeanPDE` and its modules live under `PDE`. Run `lake update LeanPDE` and
+The Lake package is `PDEAtlas` and its modules live under `PDE`. Run `lake update PDEAtlas` and
 `lake exe cache get`, and SymLean and FloatLib come along. Then start a file with `import PDE`, or
 import a single module for a smaller load. Mathlib comes from its cache, and Lake compiles
 SymLean, FloatLib and the library modules of PDEAtlas.

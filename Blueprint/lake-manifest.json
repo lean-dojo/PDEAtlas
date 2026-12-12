@@ -65,7 +65,7 @@
     {
       "type": "path",
       "scope": "",
-      "name": "LeanPDE",
+      "name": "PDEAtlas",
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "dir": "..",
@@ -229,7 +229,7 @@
       "configFile": "lakefile.lean"
     }
   ],
-  "name": "LeanPDEBlueprint",
+  "name": "PDEAtlasBlueprint",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

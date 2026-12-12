@@ -3,9 +3,9 @@ import Lake
 open Lake DSL
 
 /-!
-# LeanPDE Blueprint package
+# PDEAtlas Blueprint package
 
-The mathematical Blueprint is a documentation package layered over LeanPDE.
+The mathematical Blueprint is a documentation package layered over PDEAtlas.
 Keeping its Verso dependency here prevents documentation tooling from entering
 the dependency graph of the exact `PDE` library.
 
@@ -16,7 +16,7 @@ and its `Blueprint.Chapters.*` modules.
 /-- The checking profile of the numerical certificates, set with `-Kcertificates`. The default
 `kernel` checks every `cega [fast]` certificate in the kernel and builds into `.lake/build`;
 `fast` (alias `native`) evaluates them with compiled code, which also trusts Lean's compiler,
-and builds into `.lake/build-fast`. The profile is forwarded to LeanPDE. -/
+and builds into `.lake/build-fast`. The profile is forwarded to PDEAtlas. -/
 def certificatesMode : String := run_io do
   match (get_config? certificates).getD "kernel" with
   | "kernel" => return "kernel"
@@ -25,7 +25,7 @@ def certificatesMode : String := run_io do
     throw <| .userError <|
       s!"unknown certificates profile '{value}': use kernel, fast or native, with lake -R"
 
-package LeanPDEBlueprint where
+package PDEAtlasBlueprint where
   version := v!"1.0.0"
   buildDir := if certificatesMode == "fast" then ".lake/build-fast" else ".lake/build"
   description := "Mathematical blueprint and dependency maps for PDEAtlas"
@@ -39,7 +39,7 @@ package LeanPDEBlueprint where
     ⟨`weak.verso.blueprint.foldCodeBlocks, true⟩
   ] ++ #[⟨`weak.cega.nativeCertificates, certificatesMode == "fast"⟩]
 
-require LeanPDE from ".."
+require PDEAtlas from ".."
   with NameMap.empty.insert `certificates certificatesMode
 
 -- The merge of leanprover/verso-blueprint#510, VersoBlueprint's port to Lean 4.36, into its
