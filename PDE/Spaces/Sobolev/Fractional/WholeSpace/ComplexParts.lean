@@ -75,8 +75,8 @@ theorem reHs_add_I_smul_imHs (u : H^{s}(ℝ^n)) :
   simp only [toLp_add, toLp_smul]
   apply Lp.ext
   filter_upwards
-    [Lp.coeFn_add (toLp (reHs u).1) (Complex.I • toLp (imHs u).1),
-      Lp.coeFn_smul Complex.I (toLp (imHs u).1),
+    [Lp.coeFn_add (toLp (reHs u).val) (Complex.I • toLp (imHs u).val),
+      Lp.coeFn_smul Complex.I (toLp (imHs u).val),
       Complex.ofRealCLM.coeFn_compLpL (Complex.reCLM.compLpL 2 volume (toLp u)),
       Complex.ofRealCLM.coeFn_compLpL (Complex.imCLM.compLpL 2 volume (toLp u)),
       Complex.reCLM.coeFn_compLpL (toLp u),
@@ -90,16 +90,16 @@ theorem reHs_add_I_smul_imHs (u : H^{s}(ℝ^n)) :
 
 /-- The physical real and imaginary representatives agree almost everywhere with their names. -/
 theorem toL2Fun_reHs_imHs (hs : 0 ≤ s) (u : H^{s}(ℝ^n)) :
-    (∀ᵐ x ∂volume, (toL2Fun hs (reHs u).1 x).re = (toL2Fun hs u x).re) ∧
-      (∀ᵐ x ∂volume, (toL2Fun hs (imHs u).1 x).re = (toL2Fun hs u x).im) := by
+    (∀ᵐ x ∂volume, (toL2Fun hs (reHs u).val x).re = (toL2Fun hs u x).re) ∧
+      (∀ᵐ x ∂volume, (toL2Fun hs (imHs u).val x).re = (toL2Fun hs u x).im) := by
   have heq := congrArg (toL2Fun hs) (reHs_add_I_smul_imHs u)
   rw [toL2Fun_add, toL2Fun_smul] at heq
   have hae : ∀ᵐ x ∂volume,
-      toL2Fun hs (reHs u).1 x + Complex.I * toL2Fun hs (imHs u).1 x =
+      toL2Fun hs (reHs u).val x + Complex.I * toL2Fun hs (imHs u).val x =
         toL2Fun hs u x := by
-    filter_upwards [Lp.coeFn_add (toL2Fun hs (reHs u).1)
-        (Complex.I • toL2Fun hs (imHs u).1),
-      Lp.coeFn_smul Complex.I (toL2Fun hs (imHs u).1)] with x ha hm
+    filter_upwards [Lp.coeFn_add (toL2Fun hs (reHs u).val)
+        (Complex.I • toL2Fun hs (imHs u).val),
+      Lp.coeFn_smul Complex.I (toL2Fun hs (imHs u).val)] with x ha hm
     simpa only [heq, hm, Pi.add_apply, Pi.smul_apply, smul_eq_mul] using ha.symm
   have hr := HsSpaceReal.isRealL2_toL2Fun hs (reHs u)
   have hi := HsSpaceReal.isRealL2_toL2Fun hs (imHs u)

@@ -46,7 +46,7 @@ theorem exists_trace_fractional_bound (n : ℕ) (p : ℝ)
   obtain ⟨C, hC⟩ := exists_lintegral_smoothBoundaryValue_enorm_div_le (F := ℝ) n hp
   refine ⟨C, fun u ↦ ?_⟩
   have hsmooth (φ : GlobalTestFunction n) :=
-    hC φ.1.toFun (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport
+    hC φ.val.toFun (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport
   simpa only [GraphSpace.enorm_partialDeriv_eq_wkpCoordinateCLM] using
     lintegral_traceLp_sub_rpow_div_le_of_smooth n p hp C hsmooth u
 

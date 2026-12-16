@@ -36,11 +36,11 @@ def complexFullDivergenceForm
     (a : Fin n → Fin n → DerivLp n ∞ Ω)
     (b : Fin n → DerivLp n ∞ Ω) (c : DerivLp n ∞ Ω)
     (U : ComplexWkSpaceOn n 1 Ω) (v : H¹₀(Ω)) : ℂ :=
-  (∑ i, ∑ j, ∫ x, (a i j x : ℂ) * U.1 (singleDerivIndex n j) x *
+  (∑ i, ∑ j, ∫ x, (a i j x : ℂ) * U.val (singleDerivIndex n j) x *
     (derivCoordCLM i v x : ℂ) ∂domainMeasure n Ω) +
-  (∑ i, ∫ x, (b i x : ℂ) * U.1 (singleDerivIndex n i) x *
+  (∑ i, ∫ x, (b i x : ℂ) * U.val (singleDerivIndex n i) x *
     (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) +
-  ∫ x, (c x : ℂ) * U.1 (baseIndex n 1) x *
+  ∫ x, (c x : ℂ) * U.val (baseIndex n 1) x *
     (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω
 
 /-- Real and imaginary splitting of the full complex integral form agrees
@@ -75,7 +75,7 @@ theorem parts_of_complexFullDivergenceForm_eq
     (hUi : U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω))
     (lambda : ℂ) (v : H¹₀(Ω))
     (heq : complexFullDivergenceForm a b c U v =
-      lambda * ∫ x, U.1 (baseIndex n 1) x *
+      lambda * ∫ x, U.val (baseIndex n 1) x *
         (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) :
     fullDivergenceForm (multiplicationCoefficientOperator a)
         (fun i ↦ mulLpLeft (b i)) (mulLpLeft c) ⟨U.re, hUr⟩ v =

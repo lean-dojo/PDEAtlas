@@ -209,7 +209,7 @@ theorem memLp_four_H1 (U : H¹(ℝ^3)) : MemLp (baseRepresentative U) 4 volume :
   have hne : eLpNorm (baseRepresentative U) 4 volume ≠ ⊤ := fun htop ↦ by
     rw [htop, ENNReal.top_pow four_ne_zero] at h
     exact lt_irrefl _ h
-  exact lt_top_iff_ne_top.mpr hne
+  exact (memLp_iff_eLpNorm_of_ne_zero four_ne_zero).mpr (lt_top_iff_ne_top.mpr hne)
 
 /-- Ladyzhenskaya's inequality on `H¹(ℝ³)` with real norms. -/
 theorem toReal_eLpNorm_four_pow_four_le_H1 (U : H¹(ℝ^3)) :

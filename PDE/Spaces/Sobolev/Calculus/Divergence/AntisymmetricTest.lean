@@ -88,6 +88,6 @@ theorem ZeroBoundaryVectorSpace.divergence_antisymmetricTest
   filter_upwards [derivCoordCLM_testFunction_apply_ae j (φ.iteratedPartialDeriv [i]),
     derivCoordCLM_testFunction_apply_ae i (φ.iteratedPartialDeriv [j])] with x hx hy
   rw [hx, hy]
-  exact PDE.partialDeriv_partialDeriv_comm j i (φ.1.contDiff.of_le (by simp)) x
+  exact PDE.partialDeriv_partialDeriv_comm j i (φ.val.contDiff.of_le (by simp)) x
 
 end SobolevSpace.GraphSpace

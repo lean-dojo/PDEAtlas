@@ -38,7 +38,7 @@ noncomputable def compactTensorLpLinearMap :
       {f : 𝓢(E, F) // HasCompactSupport (f : E → F)}) →₀ ℝ) →ₗ[ℝ]
         Lp (Lp F q ν) p μ :=
   Finsupp.linearCombination ℝ fun z ↦
-    ((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.1.toLp q ν)).compLp (z.1.1.toLp p μ)
+    ((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.val.toLp q ν)).compLp (z.1.val.toLp p μ)
 
 /-- Compact Schwartz tensors have dense span at all finite normed mixed exponents. -/
 theorem denseRange_compactTensorLpLinearMap (hp : p ≠ ∞) (hq : q ≠ ∞) :
@@ -58,7 +58,7 @@ theorem denseRange_compactTensorLpLinearMap (hp : p ≠ ∞) (hq : q ≠ ∞) :
   have he : Set.range (fun z :
       {w : 𝓢(D, ℝ) // HasCompactSupport (w : D → ℝ)} ×
       {f : 𝓢(E, F) // HasCompactSupport (f : E → F)} ↦
-      ((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.1.toLp q ν)).compLp (z.1.1.toLp p μ)) =
+      ((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.val.toLp q ν)).compLp (z.1.val.toLp p μ)) =
       {u : Lp (Lp F q ν) p μ | ∃ v ∈ (fun f : 𝓢(E, F) ↦ f.toLp q ν) ''
         {f : 𝓢(E, F) | HasCompactSupport (f : E → F)},
         ∃ a ∈ (fun w : 𝓢(D, ℝ) ↦ w.toLp p μ) ''
@@ -67,7 +67,8 @@ theorem denseRange_compactTensorLpLinearMap (hp : p ≠ ∞) (hq : q ≠ ∞) :
     ext u
     constructor
     · rintro ⟨⟨w, f⟩, rfl⟩
-      exact ⟨f.1.toLp q ν, ⟨f.1, f.2, rfl⟩, w.1.toLp p μ, ⟨w.1, w.2, rfl⟩, rfl⟩
+      exact ⟨f.val.toLp q ν, ⟨f.val, f.property, rfl⟩, w.val.toLp p μ,
+        ⟨w.val, w.property, rfl⟩, rfl⟩
     · rintro ⟨v, ⟨f, hf, rfl⟩, a, ⟨w, hw, rfl⟩, rfl⟩
       exact ⟨(⟨w, hw⟩, ⟨f, hf⟩), rfl⟩
   simpa only [he] using h
@@ -77,27 +78,26 @@ noncomputable def compactTensorSchwartzLinearMap :
     (({w : 𝓢(D, ℝ) // HasCompactSupport (w : D → ℝ)} ×
       {f : 𝓢(E, F) // HasCompactSupport (f : E → F)}) →₀ ℝ) →ₗ[ℝ]
         (D → 𝓢(E, F)) :=
-  Finsupp.linearCombination ℝ fun z t ↦ z.1.1 t • z.2.1
+  Finsupp.linearCombination ℝ fun z t ↦ z.1.val t • z.2.val
 
 omit [FiniteDimensional ℝ D] [Fact (1 ≤ p)]
   [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν] in
-/-- The finite tensor quotient map has the actual Schwartz section almost everywhere. -/
-theorem compactTensorLpLinearMap_ae_eq
+private theorem compactTensorLpLinearMap_ae_eq_of_ne_zero (hp : p ≠ 0)
     (a : ({w : 𝓢(D, ℝ) // HasCompactSupport (w : D → ℝ)} ×
       {f : 𝓢(E, F) // HasCompactSupport (f : E → F)}) →₀ ℝ) :
     (compactTensorLpLinearMap (F := F) p q μ ν a : D → Lp F q ν) =ᵐ[μ]
       fun t ↦ (compactTensorSchwartzLinearMap a t).toLp q ν := by
   let T := fun z : {w : 𝓢(D, ℝ) // HasCompactSupport (w : D → ℝ)} ×
       {f : 𝓢(E, F) // HasCompactSupport (f : E → F)} ↦
-    ((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.1.toLp q ν)).compLp (z.1.1.toLp p μ)
+    ((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.val.toLp q ν)).compLp (z.1.val.toLp p μ)
   have htensor (z) : (T z : D → Lp F q ν) =ᵐ[μ]
-      fun t ↦ z.1.1 t • z.2.1.toLp q ν := by
-    filter_upwards [((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.1.toLp q ν)).coeFn_compLp
-      (z.1.1.toLp p μ), z.1.1.coeFn_toLp p μ] with t hT hw
+      fun t ↦ z.1.val t • z.2.val.toLp q ν := by
+    filter_upwards [((ContinuousLinearMap.lsmul ℝ ℝ).flip (z.2.val.toLp q ν)).coeFn_compLp
+      (z.1.val.toLp p μ), z.1.val.coeFn_toLp hp μ] with t hT hw
     simpa only [T, hw, ContinuousLinearMap.flip_apply,
       ContinuousLinearMap.lsmul_apply] using hT
   have hsum : (Finsupp.linearCombination ℝ T a : D → Lp F q ν) =ᵐ[μ]
-      Finsupp.linearCombination ℝ (fun z t ↦ z.1.1 t • z.2.1.toLp q ν) a :=
+      Finsupp.linearCombination ℝ (fun z t ↦ z.1.val t • z.2.val.toLp q ν) a :=
     (Lp.coeFn_linearCombination a T).trans <|
       eventuallyEq_sum fun z _ ↦ (htensor z).const_smul (a z)
   apply hsum.trans
@@ -105,9 +105,19 @@ theorem compactTensorLpLinearMap_ae_eq
   let L := toLpCLM ℝ F q ν
   simp only [compactTensorSchwartzLinearMap, Finsupp.linearCombination_apply,
     Finsupp.sum, Finset.sum_apply, Pi.smul_apply]
-  change (∑ z ∈ a.support, a z • (z.1.1 t • L z.2.1)) =
-    L (∑ z ∈ a.support, a z • (z.1.1 t • z.2.1))
+  change (∑ z ∈ a.support, a z • (z.1.val t • L z.2.val)) =
+    L (∑ z ∈ a.support, a z • (z.1.val t • z.2.val))
   simp only [map_sum, map_smul]
+
+omit [FiniteDimensional ℝ D]
+  [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν] in
+/-- The finite tensor quotient map has the actual Schwartz section almost everywhere. -/
+theorem compactTensorLpLinearMap_ae_eq
+    (a : ({w : 𝓢(D, ℝ) // HasCompactSupport (w : D → ℝ)} ×
+      {f : 𝓢(E, F) // HasCompactSupport (f : E → F)}) →₀ ℝ) :
+    (compactTensorLpLinearMap (F := F) p q μ ν a : D → Lp F q ν) =ᵐ[μ]
+      fun t ↦ (compactTensorSchwartzLinearMap a t).toLp q ν :=
+  compactTensorLpLinearMap_ae_eq_of_ne_zero p q μ ν (zero_lt_one.trans_le Fact.out).ne' a
 
 omit [FiniteDimensional ℝ D] [Fact (1 ≤ p)]
   [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν] in
@@ -118,11 +128,15 @@ theorem norm_compactTensorLpLinearMap
     ‖compactTensorLpLinearMap (F := F) p q μ ν a‖ =
       (eLpNorm (fun t ↦ eLpNorm (compactTensorSchwartzLinearMap a t) q ν) p μ).toReal := by
   rw [Lp.norm_def]
+  rcases eq_or_ne p 0 with rfl | hp
+  · rw [eLpNorm_exponent_zero (Lp.aestronglyMeasurable _), eLpNorm]
+    split_ifs <;> simp_all
   congr 1
   rw [← eLpNorm_eNorm _ (Lp.aestronglyMeasurable _)]
   apply eLpNorm_congr_ae
-  filter_upwards [compactTensorLpLinearMap_ae_eq p q μ ν a] with t ht
+  filter_upwards [compactTensorLpLinearMap_ae_eq_of_ne_zero p q μ ν hp a] with t ht
   rw [ht, Lp.eNorm_def]
-  exact eLpNorm_congr_ae ((compactTensorSchwartzLinearMap a t).coeFn_toLp q ν)
+  exact eLpNorm_congr_ae
+    ((compactTensorSchwartzLinearMap a t).coeFn_toLp (zero_lt_one.trans_le Fact.out).ne' ν)
 
 end SchwartzMap

@@ -90,7 +90,7 @@ theorem eventually_abs_iteratedPartialDeriv_mollify_sub_le {m : ℕ} {G : ℝ^n 
     intro k v
     have hu := iteratedPartialDeriv_mollify_tendstoUniformly
       (standardMollifier n) hG hGc ε hεpos hεle hε0 (List.ofFn v)
-      (by simpa using Nat.lt_succ_iff.1 k.2)
+      (by simpa using Nat.lt_succ_iff.1 k.isLt)
     filter_upwards [Metric.tendstoUniformly_iff.1 hu η hη] with j hj x
     have := hj x
     rw [Real.dist_eq, abs_sub_comm] at this

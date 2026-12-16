@@ -77,7 +77,7 @@ theorem isBoundedUniformContinuousOnSlabs_controlInitialValue (f : E → A → E
         abs_control_value_le f hf K M hK hM h C hC g D hg
           (a := -max z.2 0) (b := 0) (neg_nonpos.mpr (le_max_right _ _)) z.1
     rw [Real.norm_eq_abs]
-    exact hb.trans (add_le_add (mul_le_mul_of_nonneg_left hz.2 C.property) (le_refl _))
+    exact hb.trans (add_le_add (mul_le_mul_of_nonneg_left hz.2 C.val_nonneg) (le_refl _))
   · let k : NNReal := Real.toNNReal ((1 + (M : ℝ)) * ((L : ℝ) * (0 - -T) + (G : ℝ)) *
         Real.exp ((K : ℝ) * (0 - -T)) + (C : ℝ))
     have hlip := lipschitzWith_control_value_slab f hf K M hK hM

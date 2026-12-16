@@ -40,7 +40,8 @@ theorem memLp_signedPower {p q : ℝ≥0∞} {r : ℝ}
     MemLp (fun x ↦ Real.signedPower r (u x)) q μ := by
   have hpow : MemLp (fun x ↦ ‖u x‖ ^ r) q μ := by
     simpa only [ENNReal.toReal_ofReal hr.le, hq] using
-      (Lp.memLp u).norm_rpow_div (ENNReal.ofReal r)
+      (Lp.memLp u).norm_rpow_div (q := ENNReal.ofReal r)
+        (Or.inr (ENNReal.ofReal_pos.2 hr).ne') ENNReal.ofReal_ne_top
   exact hpow.mono'
     ((Real.continuous_signedPower hr).comp_aestronglyMeasurable
       (Lp.memLp u).aestronglyMeasurable)
@@ -61,7 +62,7 @@ theorem norm_superposition_signedPower {p q : ℝ≥0∞} {r : ℝ}
     refine eLpNorm_congr_norm_ae (Lp.aestronglyMeasurable _)
       (Lp.aestronglyMeasurable _) ?_
     filter_upwards [coeFn_superposition (fun _ ↦ Real.signedPower r)
-      (memLp_signedPower hr rfl) u, coeFn_normRpow hr.le u] with x hu hv
+      (memLp_signedPower hr rfl) u, coeFn_normRpow hr u] with x hu hv
     rw [hu, hv, Real.norm_signedPower hr,
       Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
   rw [heq, norm_normRpow hr]

@@ -73,7 +73,7 @@ theorem hasDerivWithinAt_spatial_deriv_of_continuous_transport
       apply continuousOn_iff_continuous_domRestrict.mpr
       exact (hg.comp (continuous_const.prodMk continuous_id)).sub
         ((Differentiable.continuous fun a ↦ (hprimitive y a).differentiableAt).comp
-          continuous_subtype_val)
+          continuous_subtypeVal)
     have hz (a : ℝ) (ha : a ∈ Ioo 0 T) :
         HasDerivAt (fun s ↦ g y s - ∫ b in 0..s, R y b) 0 a := by
       have hp := (htime y a ha).fun_sub (hprimitive y a)

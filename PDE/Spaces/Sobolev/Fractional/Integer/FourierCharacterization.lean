@@ -44,7 +44,7 @@ variable {n k : ℕ}
 complex `H^k(ℝ^n)` if and only if `(1 + ‖ξ‖^k) 𝓕u` lies in `L²`. -/
 theorem exists_complexWkSpace_iff_memLp_integerWeightedFourier
     (u : Lp ℂ 2 (volume : Measure (ℝ^n))) :
-    (∃ U : ComplexWkSpaceOn n k Set.univ, U.1 (baseIndex n k) =ᵐ[volume] u) ↔
+    (∃ U : ComplexWkSpaceOn n k Set.univ, U.val (baseIndex n k) =ᵐ[volume] u) ↔
       MemLp (integerWeightedFourier k u) 2 volume :=
   (exists_complexWkSpace_iff_memSobolev u).trans
     (memSobolev_iff_memLp_integerWeightedFourier k u)
@@ -65,7 +65,7 @@ def weightedFourier (U : ComplexWkSpaceOn n k Set.univ) :
 /-- The weighted transform represents `(1 + ‖ξ‖^k) 𝓕u` for the base function. -/
 theorem coeFn_weightedFourier (U : ComplexWkSpaceOn n k Set.univ)
     (u : Lp ℂ 2 (volume : Measure (ℝ^n)))
-    (hu : U.1 (baseIndex n k) =ᵐ[volume] u) :
+    (hu : U.val (baseIndex n k) =ᵐ[volume] u) :
     (U.weightedFourier : ℝ^n → ℂ) =ᵐ[volume] integerWeightedFourier k u := by
   have heq : toL2Fun (Nat.cast_nonneg k) (ofComplexWkSpace U) = u :=
     Lp.ext ((coeFn_toL2Fun_ofComplexWkSpace U).trans hu)

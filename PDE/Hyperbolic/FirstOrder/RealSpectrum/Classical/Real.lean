@@ -88,7 +88,7 @@ theorem exists_jointC1_realSpectrumSolution (B : Fin n → Matrix (Fin m) (Fin m
       ∀ x : ℝ^n, U (0, x) = realSpectrumInitialData hs f x := by
   let A (j : Fin n) := (B j).map Complex.ofReal
   let F : H^{s}(ℝ^n, EuclideanSpace ℂ (Fin m)) :=
-    BesselPotentialSpace.euclideanTuple fun i ↦ (f i).1
+    BesselPotentialSpace.euclideanTuple fun i ↦ (f i).val
   obtain ⟨g, _, hV, heq, hinit⟩ :=
     exists_jointC1_realSpectrumEvolution_of_memSobolev A hB hs F.memSobolev_toDistr
   let V (p : ℝ × ℝ^n) := realSpectrumFourierEvolution A g p.1 p.2
@@ -120,7 +120,7 @@ theorem exists_jointC1_realSpectrumSolution (B : Fin n → Matrix (Fin m) (Fin m
     change (realSpectrumFourierEvolution A g 0 x i).re = realSpectrumInitialData hs f x i
     rw [hzero, realSpectrumInitialData_apply hs hs1]
     change (BesselPotentialSpace.c1Representative hs'
-      (BesselPotentialSpace.euclideanTuple fun j ↦ (f j).1) x i).re = _
+      (BesselPotentialSpace.euclideanTuple fun j ↦ (f j).val) x i).re = _
     rw [BesselPotentialSpace.c1Representative_euclideanTuple_apply]
     rfl
 

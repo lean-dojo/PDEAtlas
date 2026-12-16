@@ -373,24 +373,24 @@ theorem exists_solution_map_of_dense_le_inner {V W Y : Type*} [NormedAddCommGrou
   have hbd : ∀ f (hf : f ∈ D), ‖s (U f hf)‖ ^ 2 + (1 / 4 : ℝ) * ‖g (U f hf)‖ ^ 2
       ≤ ‖f‖ ^ 2 ∧ ‖s (U f hf)‖ ≤ ‖f‖ ∧ ‖g (U f hf)‖ ≤ 2 * ‖f‖ := fun f hf ↦
     sq_add_le_sq_of_le_mul (norm_nonneg _) _ (real_inner_le_norm _ _) (hUb f hf)
-  have hUeq : ∀ (f : D) (w : W), g w = A f → U f f.2 = w := fun f w hw ↦
-    hg ((hU f f.2).trans hw.symm)
+  have hUeq : ∀ (f : D) (w : W), g w = A f → U f f.property = w := fun f w hw ↦
+    hg ((hU f f.property).trans hw.symm)
   let Φ : D →ₗ[ℝ] W :=
-    { toFun := fun f ↦ U f f.2
-      map_add' := fun f f' ↦ hUeq (f + f') (U f f.2 + U f' f'.2) (by
+    { toFun := fun f ↦ U f f.property
+      map_add' := fun f f' ↦ hUeq (f + f') (U f f.property + U f' f'.property) (by
         rw [map_add, hU, hU, Submodule.coe_add, map_add])
-      map_smul' := fun c f ↦ hUeq (c • f) (c • U f f.2) (by
+      map_smul' := fun c f ↦ hUeq (c • f) (c • U f f.property) (by
         rw [map_smul, hU, Submodule.coe_smul, map_smul]) }
   have hΦ : ∀ f : D, ‖Φ f‖ ≤ 3 * ‖f‖ := fun f ↦ by
-    have h := hbd f f.2
-    have := hn (U f f.2)
-    change ‖U f f.2‖ ≤ 3 * ‖(f : V)‖
+    have h := hbd f f.property
+    have := hn (U f f.property)
+    change ‖U f f.property‖ ≤ 3 * ‖(f : V)‖
     linarith [h.2.1, h.2.2]
   let Φc : D →L[ℝ] W := Φ.mkContinuous 3 hΦ
-  have hdense : DenseRange D.subtypeL := hD.denseRange_val
-  have hind : IsUniformInducing D.subtypeL := isUniformEmbedding_subtype_val.isUniformInducing
+  have hdense : DenseRange D.subtypeL := hD.denseRange_subtypeVal
+  have hind : IsUniformInducing D.subtypeL := isUniformEmbedding_subtypeVal.isUniformInducing
   let T : V →L[ℝ] W := Φc.extend D.subtypeL
-  have hT : ∀ f : D, T f = U f f.2 := fun f ↦
+  have hT : ∀ f : D, T f = U f f.property := fun f ↦
     ContinuousLinearMap.extend_eq Φc hdense hind f
   have hspec : ∀ f, g (T f) = A f := by
     have heq : (fun f ↦ g (T f)) = fun f ↦ A f := by
@@ -398,7 +398,7 @@ theorem exists_solution_map_of_dense_le_inner {V W Y : Type*} [NormedAddCommGrou
       funext f
       change g (T f) = A f
       rw [hT]
-      exact hU f f.2
+      exact hU f f.property
     exact fun f ↦ congrFun heq f
   refine ⟨T, hspec, ?_⟩
   have hcl : IsClosed {f : V | ‖s (T f)‖ ^ 2 + (1 / 4 : ℝ) * ‖g (T f)‖ ^ 2 ≤ ‖f‖ ^ 2} := by
@@ -421,7 +421,8 @@ theorem extend_subtypeL_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace 
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] (s : Submodule ℝ E)
     (hs : Dense (s : Set E)) (T : s →L[ℝ] F) (x : E) (hx : x ∈ s) :
     T.extend s.subtypeL x = T ⟨x, hx⟩ :=
-  ContinuousLinearMap.extend_eq T hs.denseRange_val (isUniformInducing_val (s : Set E)) ⟨x, hx⟩
+  ContinuousLinearMap.extend_eq T hs.denseRange_subtypeVal (isUniformInducing_val (s : Set E))
+    ⟨x, hx⟩
 
 /-- The multiplication map `ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ` is symmetric: it is
 equal to its flip. -/
@@ -1041,11 +1042,11 @@ theorem exists_eq_add_bilin_self_of_small {Y : Type*} [NormedAddCommGroup Y] [No
       _ ≤ 2 * ‖y‖ := by nlinarith
   let S := Metric.closedBall (0 : Y) (2 * ‖y‖)
   have memS : ∀ v : Y, v ∈ S ↔ ‖v‖ ≤ 2 * ‖y‖ := fun v ↦ mem_closedBall_zero_iff
-  let f : S → S := fun v ↦ ⟨y + B v v, (memS _).2 (maps v ((memS _).1 v.2))⟩
+  let f : S → S := fun v ↦ ⟨y + B v v, (memS _).2 (maps v ((memS _).1 v.property))⟩
   have hf : ContractingWith 2⁻¹ f := by
     refine ⟨two_inv_lt_one, LipschitzWith.of_dist_le_mul fun a b ↦ ?_⟩
-    have ha := (memS _).1 a.2
-    have hb := (memS _).1 b.2
+    have ha := (memS _).1 a.property
+    have hb := (memS _).1 b.property
     have key := norm_bilin_self_sub_self_le_mul B a b ha hb
     have hab : dist a b = ‖(a : Y) - b‖ := by rw [Subtype.dist_eq, dist_eq_norm]
     have hfab : dist (f a) (f b) = ‖B a a - B b b‖ := by
@@ -1060,7 +1061,7 @@ theorem exists_eq_add_bilin_self_of_small {Y : Type*} [NormedAddCommGroup Y] [No
   have : CompleteSpace S := Metric.isClosed_closedBall.completeSpace_coe
   let vfix : S := ContractingWith.fixedPoint (α := S) f hf
   have hfix : f vfix = vfix := hf.fixedPoint_isFixedPt
-  exact ⟨vfix, (memS _).1 vfix.2, (congrArg Subtype.val hfix).symm⟩
+  exact ⟨vfix, (memS _).1 vfix.property, (congrArg Subtype.val hfix).symm⟩
 
 /-- For a continuous linear map `T` on a real Banach space with `‖T‖ < 1`,
 `Ring.inverse (1 - T) (x - T x) = x` for every `x`. -/
@@ -1107,8 +1108,7 @@ theorem lp_comp_eq_id_of_recurrence {W Y : Type} [NormedAddCommGroup W] [NormedS
   refine ContinuousLinearMap.ext fun g ↦ lp.ext (funext fun n ↦ ?_)
   have h := hR g n
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, sub_apply,
-    lp.coeFn_sub, Pi.sub_apply, ContinuousLinearMap.coe_snd', ContinuousLinearMap.coe_fst',
-    hOp, hSh, hSd]
+    ContinuousLinearMap.coe_snd', ContinuousLinearMap.coe_fst', hOp, hSh, hSd]
   rw [← h]
   by_cases hn : n = 0
   · simp only [hn, ite_true]

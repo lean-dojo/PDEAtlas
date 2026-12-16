@@ -119,7 +119,7 @@ theorem image_closedBall_prod_Icc_space_time_dilation
         rw [smul_closedBall' hr.ne', smul_zero, Real.norm_of_nonneg hr.le, mul_one]
       _ = closedBall x r := by simp [image_add_left]
   have ht : (fun s : ℝ ↦ t + r ^ 2 * s) '' Icc (-1) 0 = Icc (t - r ^ 2) t := by
-    simpa [add_comm, sub_eq_add_neg] using image_affine_Icc' (sq_pos_of_pos hr) t (-1) 0
+    simpa [add_comm, sub_eq_add_neg] using image_affine_Icc (sq_pos_of_pos hr) t (-1) 0
   change (Prod.map (fun y : E ↦ x + r • y) (fun s : ℝ ↦ t + r ^ 2 * s)) '' _ = _
   rw [prodMap_image_prod, hx, ht]
 

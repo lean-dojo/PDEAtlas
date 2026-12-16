@@ -136,7 +136,7 @@ theorem exists_finiteWeakWaveChain_of_compatibleData {m : ℕ} {V H : Type*} [No
   obtain ⟨u, velocity, acceleration, hwave, hdisplacementLink, haccelerationLink, huTop,
       hvelocityTop, -, -⟩ :=
     exists_finiteWeakWaveChain_of_bounded_finiteTimeDerivativeFamily T (fun _ : ℝ ↦ A + 0)
-      hAmeasIoc (MA : ℝ) MA.2 hAboundIoc P
+      hAmeasIoc (MA : ℝ) MA.val_nonneg hAboundIoc P
       (StableTrialProjection.tendsto_energyProjection_of_eventually_approximable P hdenseEnergy)
       dualForcing ell hEll q0 p0 U hab q p
       (fun r ↦ (StableTrialProjection.tendsto_energyProjection_of_eventually_approximable P
@@ -149,9 +149,10 @@ theorem exists_finiteWeakWaveChain_of_compatibleData {m : ℕ} {V H : Type*} [No
         (by positivity) fun k ↦ (huniform k).2.2.2.2 r)
       (fun r ↦ isBounded_iff_forall_norm_le.2 ⟨K * (‖ell r‖ + MA * Real.sqrt displacementSqBound),
         Set.forall_mem_range.2 fun k ↦
-        ((U k r).norm_accelerationLp_le_stable (P k) hab.le (ell r) hAmeasIoc MA.2
+        ((U k r).norm_accelerationLp_le_stable (P k) hab.le (ell r) hAmeasIoc MA.val_nonneg
           hAboundIoc).trans (mul_le_mul_of_nonneg_left
-            (add_le_add le_rfl (mul_le_mul_of_nonneg_left (huNorm r k) MA.2)) K.2)⟩)
+            (add_le_add le_rfl (mul_le_mul_of_nonneg_left (huNorm r k) MA.val_nonneg))
+            K.val_nonneg)⟩)
       (fun _ ↦ Real.sqrt displacementSqBound) huNorm (Real.sqrt ((2 / c) * energyBound))
       (Real.sqrt (2 * energyBound)) (fun k ↦ (huniform k).2.1 0)
       (fun k ↦ (huniform k).2.2.1 0) (fun r k ↦ (hderivative k r).2.2.2.1)

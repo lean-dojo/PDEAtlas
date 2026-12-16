@@ -88,8 +88,8 @@ theorem exists_zero_mode_eigenvector (C : Coefficients) (μ : ℝ)
   · rw [Module.End.mem_eigenspace_iff]
     ext i
     fin_cases i <;>
-      simp only [Matrix.toLin'_apply, Coefficients.modeMatrix, Matrix.mulVec,
-        dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Coefficients.modeMatrix,
+        Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Pi.smul_apply, smul_eq_mul] <;> cas using hroot
   · intro hz
     exact hb (congrFun hz 0)
@@ -129,7 +129,7 @@ theorem dirichletMode_isSolution {C : Coefficients} {μ rate : ℝ}
   have heq := Module.End.mem_eigenspace_iff.mp hv.1
   have h0 := congrFun heq 0
   have h1 := congrFun heq 1
-  simp only [Matrix.toLin'_apply, Coefficients.modeMatrix, Matrix.mulVec,
+  simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Coefficients.modeMatrix, Matrix.mulVec,
     dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul] at h0 h1
   constructor
   · intro t i

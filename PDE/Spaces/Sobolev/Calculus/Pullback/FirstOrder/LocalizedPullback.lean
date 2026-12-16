@@ -269,8 +269,9 @@ theorem memLp_comp_partialHomeomorph_of_bounded_target
   rcases eLpNorm_comp_partialHomeomorph_le_of_bounded_target
       (n := n) (p := p) hp (E := E) hEsymm hTarget with
     ⟨C, hC, hbound⟩
-  exact lt_of_le_of_lt (hbound f)
-    (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hC) hfLp.eLpNorm_lt_top)
+  exact (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero
+    (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne').mpr (lt_of_le_of_lt (hbound f)
+      (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hC) hfLp.eLpNorm_lt_top))
 
 /-- A compactly supported `Lᵖ` function remains in `Lᵖ` after pullback by a `C¹` partial
 homeomorphism with `C¹` inverse.  The statement includes `p = ∞`: finite exponents use the
@@ -317,7 +318,7 @@ theorem memLp_comp_partialHomeomorph_of_compact_support
         using hfLp.eLpNorm_lt_top
     have hle := MeasureTheory.eLpNormEssSup_le_of_ae_eNorm_bound hcompBound
     simpa only [MeasureTheory.memLp_iff, hpTop,
-      MeasureTheory.eLpNorm_exponent_top hcompMeas] using hle.trans_lt hfEssTop
+      MeasureTheory.inhmgELpNorm_exponent_top hcompMeas] using hle.trans_lt hfEssTop
   · -- For finite `p`, use a measurable representative and the compact Jacobian estimate.
     let f' : ℝ^n → ℝ := hfLp.aemeasurable.mk f
     have hff' : f =ᵐ[domainMeasure n E.target] f' :=

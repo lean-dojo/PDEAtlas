@@ -45,7 +45,7 @@ theorem coeff_sum_monomial_sym (f : (ι →₀ ℕ) → R) (n : ℕ) (a : ι →
         apply (Sym.equivNatSum ι n).injective
         apply Subtype.ext
         exact h.trans hs.symm
-      simp [coeff_monomial, hba]
+      simp [coeff_monomial, hba.symm]
     · simp
   · rw [ite_eq_right ha]
     apply Finset.sum_eq_zero
@@ -55,7 +55,7 @@ theorem coeff_sum_monomial_sym (f : (ι →₀ ℕ) → R) (n : ℕ) (a : ι →
       apply ha
       rw [← h]
       simp
-    simp [coeff_monomial, hsa]
+    simp [coeff_monomial, hsa.symm]
 
 end MvPolynomial
 

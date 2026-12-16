@@ -32,10 +32,10 @@ theorem aestronglyMeasurable_of_forall_apply
   let b := Module.finBasis ℝ E
   let c := fun i ↦ (ContinuousLinearMap.proj i).comp b.equivFunL.toContinuousLinearMap
   have hsum : AEStronglyMeasurable
-      (fun t ↦ ∑ i, ContinuousLinearMap.smulRightL ℝ E F (c i) (A t (b i))) μ := by
+      (fun t ↦ ∑ i, StrongDual.smulRightL ℝ E F (c i) (A t (b i))) μ := by
     simpa only [Finset.sum_fn] using
       Finset.aestronglyMeasurable_sum Finset.univ fun i _ ↦
-      (ContinuousLinearMap.smulRightL ℝ E F (c i)).continuous.comp_aestronglyMeasurable
+      (StrongDual.smulRightL ℝ E F (c i)).continuous.comp_aestronglyMeasurable
         (hA (b i))
   apply hsum.congr
   filter_upwards with t

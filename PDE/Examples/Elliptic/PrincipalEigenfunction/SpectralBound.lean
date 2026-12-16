@@ -85,10 +85,10 @@ theorem two_le_re_of_complex_eigenfunction
     (lambda : ℂ) (U : ComplexWkSpaceOn 1 1 domain)
     (hUr : U.re ∈ h10SubmoduleOn (n := 1) (Ω := domain))
     (hUi : U.im ∈ h10SubmoduleOn (n := 1) (Ω := domain))
-    (hUne : U.1 (baseIndex 1 1) ≠ 0)
+    (hUne : U.val (baseIndex 1 1) ≠ 0)
     (hUeq : ∀ v : H¹₀(domain),
       coefficients.complexForm domain_open domain_bounded U v =
-        lambda * ∫ x, U.1 (baseIndex 1 1) x *
+        lambda * ∫ x, U.val (baseIndex 1 1) x *
           (baseCoordCLM v x : ℂ) ∂domainMeasure 1 domain) :
     2 ≤ lambda.re := by
   obtain ⟨r, u, _, z, _, hnorm, _, _, _, _, hzae, _, hzpos, _, hueq, _, hbound, _⟩ :=

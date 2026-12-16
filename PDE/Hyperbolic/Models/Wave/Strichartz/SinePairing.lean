@@ -37,7 +37,7 @@ theorem sineEnergyDatum_eq_sinePropagator (F : 𝓢(ℝ^3, ℂ)) (t : ℝ) :
   filter_upwards [sineEnergyDatum_ae_eq F t,
     sinePropagator_coeFn (ω := fun ξ : ℝ^3 ↦ 2 * Real.pi * ‖ξ‖)
       (continuous_const.mul continuous_norm).measurable t (F.toLp 2 volume),
-    F.coeFn_toLp 2 volume, volume.ae_ne (0 : ℝ^3)] with ξ he hs hf hξ
+    F.coeFn_toLp (p := 2) (by norm_num) volume, volume.ae_ne (0 : ℝ^3)] with ξ he hs hf hξ
   rw [he, hs, hf, smul_smul, smul_smul, Real.rpow_neg (norm_nonneg ξ), Real.rpow_one]
   rw [sineKernel_eq_div (mul_ne_zero
     (mul_ne_zero (by norm_num) Real.pi_ne_zero) (norm_ne_zero_iff.mpr hξ))]

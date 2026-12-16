@@ -197,17 +197,17 @@ theorem exists_smoothTransition_deriv_bound :
 /-- A global test function read as a function of the single real coordinate is smooth and
 compactly supported. -/
 private theorem testFunction_comp_symm (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) :
-    ContDiff ℝ (⊤ : ℕ∞) (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) ∧
-      HasCompactSupport (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) :=
-  ⟨φ.1.contDiff.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.contDiff,
-    φ.1.hasCompactSupport.comp_homeomorph
+    ContDiff ℝ (⊤ : ℕ∞) (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) ∧
+      HasCompactSupport (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) :=
+  ⟨φ.val.contDiff.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.contDiff,
+    φ.val.hasCompactSupport.comp_homeomorph
       (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.toHomeomorph⟩
 
 /-- A smooth global test function which vanishes at the endpoint grows at
 most linearly in the distance to that endpoint. -/
 theorem abs_globalTestFunction_le_mul_abs_coord_of_zero
-    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.1.toFun 0 = 0) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : ℝ^1, |φ.1.toFun x| ≤ C * |x 0| := by
+    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.val.toFun 0 = 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : ℝ^1, |φ.val.toFun x| ≤ C * |x 0| := by
   obtain ⟨hf, hfc⟩ := testFunction_comp_symm φ
   obtain ⟨C, hC⟩ := (hf.continuous_deriv (by simp)).bounded_above_of_compact_support hfc.deriv
   refine ⟨max C 0, le_max_right _ _, fun x ↦ ?_⟩
@@ -236,24 +236,24 @@ test function compactly supported in `(0,∞)`. -/
 noncomputable def boundaryCutoffTestFunction (n : ℕ)
     (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) :
     GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1) := by
-  let g : ℝ^1 → ℝ := fun x ↦ boundaryCutoff n x * φ.1.toFun x
+  let g : ℝ^1 → ℝ := fun x ↦ boundaryCutoff n x * φ.val.toFun x
   have hgSmooth : ContDiff ℝ (⊤ : ℕ∞) g :=
-    (boundaryCutoff_contDiff n).mul φ.1.contDiff
+    (boundaryCutoff_contDiff n).mul φ.val.contDiff
   have hgCompact : HasCompactSupport g := by
-    exact φ.1.hasCompactSupport.mul_left (f := boundaryCutoff n)
+    exact φ.val.hasCompactSupport.mul_left (f := boundaryCutoff n)
   let ψ : 𝓓((⊤ : Opens (ℝ^1)), ℝ) :=
     _root_.TestFunction.mk g hgSmooth hgCompact (Set.subset_univ _)
   refine ⟨ψ, ?_⟩
   change tsupport g ⊆ (HalfSpace.upper 1)
   exact (tsupport_mul_subset_left
-    (f := boundaryCutoff n) (g := φ.1.toFun)).trans
+    (f := boundaryCutoff n) (g := φ.val.toFun)).trans
     (boundaryCutoff_tsupport_subset_positiveHalfLine n)
 
 /-- Pointwise formula for the cut-off test function. -/
 @[simp] theorem boundaryCutoffTestFunction_toFun (n : ℕ)
     (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (x : ℝ^1) :
-    (boundaryCutoffTestFunction n φ).1.toFun x =
-      boundaryCutoff n x * φ.1.toFun x :=
+    (boundaryCutoffTestFunction n φ).val.toFun x =
+      boundaryCutoff n x * φ.val.toFun x :=
   rfl
 
 /-- The one-sided boundary cutoff read as a function of the real coordinate. -/
@@ -317,8 +317,8 @@ private theorem boundaryCutoffReal_deriv_eventually_zero {t : ℝ} (ht : 0 < t) 
 boundary layer tends to zero.  The transition derivative is controlled by the
 linear endpoint growth of the data. -/
 theorem boundaryCutoff_derivEnergy_tendsto_zero
-    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.1.toFun 0 = 0) :
-    let f : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.val.toFun 0 = 0) :
+    let f : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
     Filter.Tendsto
       (fun n ↦ ∫ t in Ioi (0 : ℝ),
         (deriv (fun s ↦ (boundaryCutoffReal n s - 1) * f s) t) ^ 2)
@@ -382,14 +382,14 @@ theorem boundaryCutoff_derivEnergy_tendsto_zero
 /-- The one-sided cutoff test functions converge in the full half-line `H¹`
 norm to the restriction of endpoint-zero global smooth data. -/
 theorem boundaryCutoffTestFunction_tendsto_H1
-    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.1.toFun 0 = 0) :
+    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.val.toFun 0 = 0) :
     Filter.Tendsto
       (fun n ↦ GraphSpace.testFunctionToH1
         (n := 1) (Ω := (HalfSpace.upper 1))
         (boundaryCutoffTestFunction n φ))
       Filter.atTop (nhds (globalTestFunctionToHalfLineH1Linear φ)) := by
   let ψ : ℕ → GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1)) := fun n ↦
-    ⟨(boundaryCutoffTestFunction n φ).1, Set.subset_univ _⟩
+    ⟨(boundaryCutoffTestFunction n φ).val, Set.subset_univ _⟩
   let δ : ℕ → GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1)) := fun n ↦ ψ n - φ
   have hcut (n : ℕ) :
       GraphSpace.testFunctionToH1 (n := 1) (Ω := (HalfSpace.upper 1))
@@ -402,12 +402,12 @@ theorem boundaryCutoffTestFunction_tendsto_H1
         globalTestFunctionToHalfLineH1Linear (δ n) := by
     simp [δ]
   -- `δ n` read on the real line is `(χ_n - 1) f`
-  have hfun (n : ℕ) : (δ n).1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm =
+  have hfun (n : ℕ) : (δ n).val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm =
       fun s ↦ (boundaryCutoffReal n s - 1) *
-        (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) s := by
+        (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) s := by
     funext s
-    change boundaryCutoffReal n s * φ.1.toFun _ - φ.1.toFun _ =
-      (boundaryCutoffReal n s - 1) * φ.1.toFun _
+    change boundaryCutoffReal n s * φ.val.toFun _ - φ.val.toFun _ =
+      (boundaryCutoffReal n s - 1) * φ.val.toFun _
     ring
   have hsq : Filter.Tendsto
       (fun n ↦ ‖globalTestFunctionToHalfLineH1Linear (δ n)‖ ^ 2)
@@ -434,7 +434,7 @@ theorem boundaryCutoffTestFunction_tendsto_H1
 /-- A globally smooth compactly supported function whose endpoint value is
 zero restricts to an element of `H¹₀(0,∞)`. -/
 theorem globalTestFunctionToHalfLineH1_mem_H10_of_endpoint_eq_zero
-    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.1.toFun 0 = 0) :
+    (φ : GraphSpace.TestFunctionOn 1 (Set.univ : Set (ℝ^1))) (hφ0 : φ.val.toFun 0 = 0) :
     globalTestFunctionToHalfLineH1Linear φ ∈
       (GraphSpace.h10SubmoduleOn
         (n := 1) (Ω := (HalfSpace.upper 1))).toSubmodule := by
@@ -459,7 +459,7 @@ noncomputable def endpointUnitTestFunction : GraphSpace.TestFunctionOn 1 (Set.un
 
 /-- The unit endpoint bump takes the value one at the origin. -/
 @[simp] theorem endpointUnitTestFunction_zero :
-    endpointUnitTestFunction.1.toFun 0 = 1 := by
+    endpointUnitTestFunction.val.toFun 0 = 1 := by
   change standardBump 1 (0 : ℝ^1) = 1
   apply ContDiffBump.one_of_mem_closedBall
   simp [standardBump]
@@ -489,8 +489,8 @@ theorem endpointTrace_zero_mem_H10
       (globalTestFunctionToHalfLineH1Linear endpointUnitTestFunction))
   refine GraphSpace.instIsClosed_h10SubmoduleOn_toSubmodule.mem_of_tendsto hψlim
     (.of_forall fun n ↦ globalTestFunctionToHalfLineH1_mem_H10_of_endpoint_eq_zero _ ?_)
-  change (φ n).1.toFun 0 - c n * endpointUnitTestFunction.1.toFun 0 = 0
-  rw [endpointUnitTestFunction_zero, mul_one, show c n = (φ n).1.toFun 0 from
+  change (φ n).val.toFun 0 - c n * endpointUnitTestFunction.val.toFun 0 = 0
+  rw [endpointUnitTestFunction_zero, mul_one, show c n = (φ n).val.toFun 0 from
     endpointTrace_smooth (φ n), sub_self]
 
 /-- The completed endpoint trace kernel on the positive half-line is exactly

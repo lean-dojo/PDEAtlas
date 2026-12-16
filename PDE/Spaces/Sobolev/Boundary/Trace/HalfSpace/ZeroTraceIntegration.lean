@@ -109,41 +109,41 @@ theorem integral_upper_normal_green (p : ℝ) [Fact (1 ≤ ENNReal.ofReal p)]
     (u : W^{1,ENNReal.ofReal p}(HalfSpace.upper (n + 1)))
     (φ : GlobalTestFunction n) :
     (∫ x in HalfSpace.upper (n + 1), GraphSpace.baseRepresentative u x *
-        (∂[Fin.last n] φ.1.toFun) x) +
+        (∂[Fin.last n] φ.val.toFun) x) +
       (∫ x in HalfSpace.upper (n + 1),
         GraphSpace.wkpCoordinateCLM (GraphSpace.singleDerivIndex (n + 1) (Fin.last n)) u x *
-          φ.1.toFun x) =
-      -(∫ y : ℝ^n, traceLp n p hp u y * smoothBoundaryValue φ.1.toFun y) := by
+          φ.val.toFun x) =
+      -(∫ y : ℝ^n, traceLp n p hp u y * smoothBoundaryValue φ.val.toFun y) := by
   let L := fun v : W^{1,ENNReal.ofReal p}(HalfSpace.upper (n + 1)) ↦
     (∫ x in HalfSpace.upper (n + 1), GraphSpace.baseRepresentative v x *
-        (∂[Fin.last n] φ.1.toFun) x) +
+        (∂[Fin.last n] φ.val.toFun) x) +
       (∫ x in HalfSpace.upper (n + 1),
         GraphSpace.wkpCoordinateCLM (GraphSpace.singleDerivIndex (n + 1) (Fin.last n)) v x *
-          φ.1.toFun x)
+          φ.val.toFun x)
   let R := fun v : W^{1,ENNReal.ofReal p}(HalfSpace.upper (n + 1)) ↦
-    -(∫ y : ℝ^n, traceLp n p hp v y * smoothBoundaryValue φ.1.toFun y)
+    -(∫ y : ℝ^n, traceLp n p hp v y * smoothBoundaryValue φ.val.toFun y)
   have hL : Continuous L := by
     apply Continuous.add
     · exact (continuous_integral_mul_lp
-        ((φ.1.contDiff.continuous_fderiv (by simp)).clm_apply continuous_const)
-        (φ.1.hasCompactSupport.fderiv_apply (𝕜 := ℝ)
+        ((φ.val.contDiff.continuous_fderiv (by simp)).clm_apply continuous_const)
+        (φ.val.hasCompactSupport.fderiv_apply (𝕜 := ℝ)
           (v := EuclideanSpace.single (Fin.last n) 1))).comp
           GraphSpace.wkpBaseCoordinateCLM.continuous
-    · exact (continuous_integral_mul_lp φ.1.contDiff.continuous φ.1.hasCompactSupport).comp
+    · exact (continuous_integral_mul_lp φ.val.contDiff.continuous φ.val.hasCompactSupport).comp
         (GraphSpace.wkpCoordinateCLM _).continuous
   have hR : Continuous R :=
-    ((continuous_integral_mul_lp (smoothBoundaryValue_continuous φ.1.contDiff.continuous)
-      (smoothBoundaryValue_hasCompactSupport φ.1.hasCompactSupport)).comp
+    ((continuous_integral_mul_lp (smoothBoundaryValue_continuous φ.val.contDiff.continuous)
+      (smoothBoundaryValue_hasCompactSupport φ.val.hasCompactSupport)).comp
       (traceLp n p hp).continuous).neg
   suffices heq : L = R from congrFun heq u
   apply (denseRange_globalTestFunctionToUpperW1pLinear n p).equalizer hL hR
   funext ψ
   have hbase := GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
     (n := n + 1) (k := 1) (p := ENNReal.ofReal p) (Ω := HalfSpace.upper (n + 1))
-    ψ.1.toFun ψ.1.contDiff ψ.1.hasCompactSupport (GraphSpace.baseIndex (n + 1) 1)
+    ψ.val.toFun ψ.val.contDiff ψ.val.hasCompactSupport (GraphSpace.baseIndex (n + 1) 1)
   have hderiv := GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
     (n := n + 1) (k := 1) (p := ENNReal.ofReal p) (Ω := HalfSpace.upper (n + 1))
-    ψ.1.toFun ψ.1.contDiff ψ.1.hasCompactSupport
+    ψ.val.toFun ψ.val.contDiff ψ.val.hasCompactSupport
     (GraphSpace.singleDerivIndex (n + 1) (Fin.last n))
   have hbdy := (smoothBoundaryValue_memLp_ofReal n p ψ).coeFn_toLp
   change L (globalTestFunctionToUpperW1pLinear n p ψ) =
@@ -154,33 +154,33 @@ theorem integral_upper_normal_green (p : ℝ) [Fact (1 ≤ ENNReal.ofReal p)]
       GraphSpace.baseRepresentative
         (GraphSpace.mkWkpSpaceOnOfContDiff (k := 1) (p := ENNReal.ofReal p)
           (Ω := HalfSpace.upper (n + 1))
-          ψ.1.toFun ψ.1.contDiff ψ.1.hasCompactSupport) x *
-          (∂[Fin.last n] φ.1.toFun) x) =
-      ∫ x in HalfSpace.upper (n + 1), ψ.1.toFun x * (∂[Fin.last n] φ.1.toFun) x := by
+          ψ.val.toFun ψ.val.contDiff ψ.val.hasCompactSupport) x *
+          (∂[Fin.last n] φ.val.toFun) x) =
+      ∫ x in HalfSpace.upper (n + 1), ψ.val.toFun x * (∂[Fin.last n] φ.val.toFun) x := by
     apply integral_congr_ae
     filter_upwards [hbase] with x hx
     simpa [GraphSpace.baseRepresentative, iteratedPartialDeriv] using
-      congrArg (fun a ↦ a * (∂[Fin.last n] φ.1.toFun) x) hx
+      congrArg (fun a ↦ a * (∂[Fin.last n] φ.val.toFun) x) hx
   have h₂ : (∫ x in HalfSpace.upper (n + 1),
       GraphSpace.wkpCoordinateCLM (GraphSpace.singleDerivIndex (n + 1) (Fin.last n))
         (GraphSpace.mkWkpSpaceOnOfContDiff (k := 1) (p := ENNReal.ofReal p)
           (Ω := HalfSpace.upper (n + 1))
-          ψ.1.toFun ψ.1.contDiff ψ.1.hasCompactSupport) x *
-          φ.1.toFun x) =
-      ∫ x in HalfSpace.upper (n + 1), (∂[Fin.last n] ψ.1.toFun) x * φ.1.toFun x := by
+          ψ.val.toFun ψ.val.contDiff ψ.val.hasCompactSupport) x *
+          φ.val.toFun x) =
+      ∫ x in HalfSpace.upper (n + 1), (∂[Fin.last n] ψ.val.toFun) x * φ.val.toFun x := by
     apply integral_congr_ae
     filter_upwards [hderiv] with x hx
     simpa [GraphSpace.wkpCoordinateCLM, iteratedPartialDeriv] using
-      congrArg (fun a ↦ a * φ.1.toFun x) hx
+      congrArg (fun a ↦ a * φ.val.toFun x) hx
   have h₃ : (∫ y : ℝ^n, globalTestFunctionBoundaryLpLinear n p ψ y *
-      smoothBoundaryValue φ.1.toFun y) =
-      ∫ y : ℝ^n, smoothBoundaryValue ψ.1.toFun y * smoothBoundaryValue φ.1.toFun y := by
+      smoothBoundaryValue φ.val.toFun y) =
+      ∫ y : ℝ^n, smoothBoundaryValue ψ.val.toFun y * smoothBoundaryValue φ.val.toFun y := by
     apply integral_congr_ae
     filter_upwards [hbdy] with y hy
-    exact congrArg (fun a ↦ a * smoothBoundaryValue φ.1.toFun y) hy
+    exact congrArg (fun a ↦ a * smoothBoundaryValue φ.val.toFun y) hy
   rw [h₁, h₂, h₃]
   exact integral_upper_mul_partialDeriv_add
-    (ψ.1.contDiff.of_le (by simp)) (φ.1.contDiff.of_le (by simp))
-    ψ.1.hasCompactSupport φ.1.hasCompactSupport
+    (ψ.val.contDiff.of_le (by simp)) (φ.val.contDiff.of_le (by simp))
+    ψ.val.hasCompactSupport φ.val.hasCompactSupport
 
 end SobolevSpace.Trace.HalfSpace

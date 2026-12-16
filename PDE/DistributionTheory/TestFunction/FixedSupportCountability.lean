@@ -111,7 +111,7 @@ theorem exists_dense_sequence_uniform_derivatives
     simpa only [ha] using ht
   refine ⟨a, hseq, fun j i hi ↦ ?_⟩
   have hrow : Tendsto (fun m ↦ (d (a m)).val j) atTop (𝓝 (f.val j)) :=
-    ((continuous_apply j).comp continuous_subtype_val).tendsto f |>.comp hseq
+    ((continuous_apply j).comp continuous_subtypeVal).tendsto f |>.comp hseq
   have hderiv := (structureMapCLM ℝ n i).continuous.tendsto (f.val j) |>.comp hrow
   simpa only [Function.comp_def, structureMapCLM_apply, ite_eq_left hi] using
     (BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp hderiv)

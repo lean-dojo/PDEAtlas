@@ -34,9 +34,9 @@ Only the state and its weak Laplacian are Sobolev/L² data. -/
 theorem tendsto_collar_flux
     (P : InwardPartition Ω) (z : H¹(Ω)) (f : DerivLp (m + 1) 2 Ω)
     (hweak : ∀ v : TestFunctionOn (m + 1) Ω,
-      (∫ x, baseRepresentative z x * PDE.laplacian v.1.toFun x
+      (∫ x, baseRepresentative z x * PDE.laplacian v.val.toFun x
         ∂domainMeasure (m + 1) Ω) =
-      ∫ x, (f : ℝ^(m + 1) → ℝ) x * v.1.toFun x ∂domainMeasure (m + 1) Ω)
+      ∫ x, (f : ℝ^(m + 1) → ℝ) x * v.val.toFun x ∂domainMeasure (m + 1) Ω)
     {φ d : ℝ^(m + 1) → ℝ} {χ : ℝ → ℝ} {C : ℝ}
     (hφ : ContDiff ℝ 1 φ) (hd : ContDiff ℝ 1 d) (hχ : ContDiff ℝ 1 χ)
     (hχ0 : χ 0 = 1) (hbound : ∀ s, ‖χ s‖ ≤ C)

@@ -8,6 +8,7 @@ module
 public import PDE.Analysis.Analytic.PowerSeries.Majorization
 public import PDE.Analysis.Analytic.PowerSeries.Multiindex
 public import Mathlib.Data.Sym.Card
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # Native convergence from formal coefficient majorants

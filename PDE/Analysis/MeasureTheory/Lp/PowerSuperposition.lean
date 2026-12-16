@@ -69,10 +69,11 @@ theorem UnifIntegrable.norm_rpow {ι : Type*} {f : ι → α → E}
   have hbound : eLpNorm (s.indicator (f i)) p μ ≤ ε ^ (1 / r) := by
     rw [eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
     exact hfδ i s hs hμs
-  have hmem : MemLp (s.indicator (f i)) p μ :=
-    hbound.trans_lt (ENNReal.rpow_lt_top_of_nonneg hrinv hεtop.ne)
+  have hmeas : AEStronglyMeasurable (s.indicator (f i)) μ :=
+    aestronglyMeasurable_of_eLpNorm_lt_top
+      (hbound.trans_lt (ENNReal.rpow_lt_top_of_nonneg hrinv hεtop.ne))
   rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet,
-    eLpNorm_indicator_norm_rpow hr s (f i) hmem.aestronglyMeasurable]
+    eLpNorm_indicator_norm_rpow hr s (f i) hmeas]
   calc
     _ ≤ (ε ^ (1 / r)) ^ r := ENNReal.rpow_le_rpow hbound hr.le
     _ = ε := by
@@ -88,9 +89,9 @@ theorem UnifTight.norm_rpow {ι : Type*} {f : ι → α → E}
   intro ε hε
   obtain ⟨s, hμs, hfs⟩ := hf (ε ^ (1 / r)) (Real.rpow_pos_of_pos hε (1 / r))
   refine ⟨s, hμs, fun i ↦ ?_⟩
-  have hmem : MemLp (sᶜ.indicator (f i)) p μ :=
-    (hfs i).trans_lt ENNReal.ofReal_lt_top
-  rw [eLpNorm_indicator_norm_rpow hr sᶜ (f i) hmem.aestronglyMeasurable]
+  have hmeas : AEStronglyMeasurable (sᶜ.indicator (f i)) μ :=
+    aestronglyMeasurable_of_eLpNorm_lt_top ((hfs i).trans_lt ENNReal.ofReal_lt_top)
+  rw [eLpNorm_indicator_norm_rpow hr sᶜ (f i) hmeas]
   calc
     _ ≤ (ENNReal.ofReal (ε ^ (1 / r))) ^ r :=
       ENNReal.rpow_le_rpow (hfs i) hr.le
@@ -103,21 +104,34 @@ namespace Lp
 /-- The norm power of an `Lᵖ` function, in its natural target space. -/
 def normRpow {p : ℝ≥0∞} {s : ℝ} (hs : 0 ≤ s) (u : Lp ℝ p μ) :
     Lp ℝ (p / ENNReal.ofReal s) μ :=
-  (show MemLp (fun x ↦ ‖u x‖ ^ s) (p / ENNReal.ofReal s) μ by
-    simpa only [ENNReal.toReal_ofReal hs] using
-      (Lp.memLp u).norm_rpow_div (ENNReal.ofReal s)).toLp _
+  if h : p ≠ 0 ∨ ENNReal.ofReal s ≠ 0 then
+    (show MemLp (fun x ↦ ‖u x‖ ^ s) (p / ENNReal.ofReal s) μ by
+      simpa only [ENNReal.toReal_ofReal hs] using
+        (Lp.memLp u).norm_rpow_div h ENNReal.ofReal_ne_top).toLp _
+  else 0
 
-/-- The bundled norm power has the expected almost-everywhere representative. -/
-theorem coeFn_normRpow {p : ℝ≥0∞} {s : ℝ} (hs : 0 ≤ s) (u : Lp ℝ p μ) :
-    normRpow hs u =ᵐ[μ] fun x ↦ ‖u x‖ ^ s :=
-  MemLp.coeFn_toLp _
+/-- Away from the corner `p = 0`, `s = 0`, the bundled norm power has the expected
+almost-everywhere representative. -/
+private theorem coeFn_normRpow_of_ne {p : ℝ≥0∞} {s : ℝ} (hs : 0 ≤ s) (u : Lp ℝ p μ)
+    (h : p ≠ 0 ∨ ENNReal.ofReal s ≠ 0) :
+    normRpow hs u =ᵐ[μ] fun x ↦ ‖u x‖ ^ s := by
+  rw [normRpow, dite_eq_left h]
+  exact MemLp.coeFn_toLp _
+
+/-- The bundled norm power has the expected almost-everywhere representative, for a positive
+power `s`. (At `s = 0` and `p = 0` the target space is `L⁰`, whose elements have support of finite
+measure since Mathlib v4.37, while `‖u x‖ ^ 0 = 1`.) -/
+theorem coeFn_normRpow {p : ℝ≥0∞} {s : ℝ} (hs : 0 < s) (u : Lp ℝ p μ) :
+    normRpow hs.le u =ᵐ[μ] fun x ↦ ‖u x‖ ^ s :=
+  coeFn_normRpow_of_ne hs.le u (Or.inr (ENNReal.ofReal_pos.2 hs).ne')
 
 /-- Raising a function's norm to a positive power raises its `Lᵖ` norm
 to that power when the target exponent is divided by the same number. -/
 theorem norm_normRpow {p : ℝ≥0∞} {s : ℝ} (hs : 0 < s) (u : Lp ℝ p μ) :
     ‖normRpow hs.le u‖ = ‖u‖ ^ s := by
-  rw [normRpow, Lp.norm_toLp, eLpNorm_norm_rpow _ (Lp.aestronglyMeasurable u) hs]
   have hs0 : ENNReal.ofReal s ≠ 0 := by positivity
+  rw [normRpow, dite_eq_left (Or.inr hs0), Lp.norm_toLp,
+    eLpNorm_norm_rpow _ (Lp.aestronglyMeasurable u) hs]
   rw [div_eq_mul_inv, mul_assoc,
     ENNReal.inv_mul_cancel hs0 ENNReal.ofReal_ne_top, mul_one,
     ← ENNReal.toReal_rpow, Lp.norm_def]
@@ -131,10 +145,14 @@ theorem continuous_normRpow [Fact (1 ≤ p)]
   let q := p / ENNReal.ofReal r
   have hq : q ≠ ∞ :=
     ENNReal.div_ne_top hp (by positivity : ENNReal.ofReal r ≠ 0)
+  have hr0 : ENNReal.ofReal r ≠ 0 := by positivity
   have hmem (u : Lp ℝ p μ) : MemLp (fun x ↦ ‖u x‖ ^ r) q μ := by
     simpa only [ENNReal.toReal_ofReal hr.le] using
-      (Lp.memLp u).norm_rpow_div (ENNReal.ofReal r)
-  rw [continuous_iff_seqContinuous]
+      (Lp.memLp u).norm_rpow_div (Or.inr hr0) ENNReal.ofReal_ne_top
+  have hnr : normRpow (μ := μ) (p := p) hr.le = fun u ↦ (hmem u).toLp _ := by
+    funext u
+    rw [normRpow, dite_eq_left (Or.inr hr0)]
+  rw [hnr, continuous_iff_seqContinuous]
   intro u v huv
   apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' _
     (fun n ↦ hmem (u n)) _ (hmem v)).mpr
@@ -176,7 +194,7 @@ theorem continuous_superposition_of_rpow_growth
   have hB (u : Lp E p μ) : B u =ᵐ[μ] fun x ↦ a x + C * ‖u x‖ ^ r := by
     filter_upwards [Lp.coeFn_add (ha.toLp a) (C • normRpow hr.le (N u)),
       ha.coeFn_toLp, Lp.coeFn_smul C (normRpow hr.le (N u)),
-      coeFn_normRpow hr.le (N u),
+      coeFn_normRpow_of_ne hr.le (N u) (Or.inr (by positivity)),
       lipschitzWith_one_norm.coeFn_compLp (_root_.norm_zero) u]
       with x hadd ha' hsmul hrpow hnorm
     simp only [B, hadd, Pi.add_apply, ha', hsmul, Pi.smul_apply, smul_eq_mul]

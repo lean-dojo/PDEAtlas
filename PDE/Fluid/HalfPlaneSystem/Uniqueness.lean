@@ -181,7 +181,7 @@ theorem abs_vorticity_sub_le_of_le (hU : IsVelocityLaw U R₀ C) (hκ : IsForcin
     (le_add_of_nonneg_right (norm_nonneg _)).trans (hE q hqq a' ha')
   -- the labels differ by at most `e^{K₀ b} E`
   have hexp₀ : Real.exp (K₀ * |0 - q|) ≤ Real.exp (K₀ * b) := by
-    refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ?_ K₀.2)
+    refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ?_ K₀.val_nonneg)
     rw [zero_sub, abs_neg, abs_of_nonneg hq.1]; exact hq.2
   have hlab : ‖a - a'‖ ≤ Real.exp (K₀ * b) * E := by
     have h1 := hL.norm_flowOn_sub_flowOn_le_of_inverse hL' (s := q) (t := 0) hq h0 x
@@ -311,6 +311,31 @@ theorem abs_vorticity_sub_le_of_le (hU : IsVelocityLaw U R₀ C) (hκ : IsForcin
         exact hlip.trans (mul_le_mul_of_nonneg_left hlab (by positivity))
     _ = _ := by ring
 
+/-- Two solutions with the same initial temperature whose trajectories agree at time `t` on the
+closed half-plane have the same temperature at time `t` on the closed half-plane. -/
+private theorem temperature_eq_of_norm_trajectory_sub_le_zero (hU : IsVelocityLaw U R₀ C)
+    (h : IsSolutionOn U κ R₀ sol I) (h' : IsSolutionOn U κ R₀ sol' I)
+    (hb : 0 < b) (hI : Icc 0 b ⊆ I)
+    (hv : IsC1FieldOn (velocityField U sol) (velocityFieldDeriv U sol) 0 b K₀)
+    (hv' : IsC1FieldOn (velocityField U sol') (velocityFieldDeriv U sol') 0 b K₀')
+    (hdata : ∀ x : ℝ^2, 0 ≤ x 1 →
+      sol.vorticity x 0 = sol'.vorticity x 0 ∧ sol.temperature x 0 = sol'.temperature x 0)
+    {t : ℝ} (ht : t ∈ Icc 0 b) {x : ℝ^2} (hx : 0 ≤ x 1)
+    (hX : ∀ a : ℝ^2, 0 ≤ a 1 → ‖trajectory U sol b t a - trajectory U sol' b t a‖ ≤ 0) :
+    sol.temperature x t = sol'.temperature x t := by
+  have hL := hv.isLipschitzFieldOn
+  have hL' := hv'.isLipschitzFieldOn
+  have h0 : (0 : ℝ) ∈ Icc 0 b := ⟨le_rfl, hb.le⟩
+  set a' := label U sol' b x t with ha'def
+  have ha' : 0 ≤ a' 1 := h'.label_mem hU hI hL' hb.le ht hx
+  have hlab := hL.norm_flowOn_sub_flowOn_le_of_inverse hL' (s := t) (t := 0) ht h0 x
+  have hlab0 : label U sol b x t = a' := by
+    have h2 : ‖label U sol b x t - a'‖ ≤ 0 := hlab.trans
+      (mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le (hX a' ha'))
+    exact sub_eq_zero.mp (norm_le_zero_iff.mp h2)
+  rw [h.temperature_eq_label hU hb hI hv ht hx, h'.temperature_eq_label hU hb hI hv' ht hx,
+    hlab0, (hdata a' ha').2]
+
 /-- **Uniqueness.** Two solutions on `I ⊇ [0, b]`, `0 < b`, with the same vorticity and
 temperature at time `0` on the closed half-plane agree on the closed half-plane at every time of
 `[0, b]`. So the data determine the solution, which the gluing of local solutions and the
@@ -403,56 +428,14 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (hU : IsVelocityLaw U R₀ C)
     ‖variationOn (velocityField U sol) (velocityFieldDeriv U sol) 0 b r 0 a -
       variationOn (velocityField U sol') (velocityFieldDeriv U sol') 0 b r 0 a‖ with hGdef
   set A₀ := (V + V') * b + Real.exp (K₁ * b) + Real.exp (K₁' * b) with hA₀def
-  have hGA : ∀ r ∈ Icc 0 b, ∀ a ∈ H̄, G r a ≤ A₀ := by
-    intro r hr a ha
-    have hexp (K : ℝ) (hK : 0 ≤ K) : Real.exp (K * |r - 0|) ≤ Real.exp (K * b) := by
-      refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ?_ hK)
-      rw [sub_zero, abs_of_nonneg hr.1]; exact hr.2
-    have hr0 : |r - 0| ≤ b := by rw [sub_zero, abs_of_nonneg hr.1]; exact hr.2
-    have hX := IsLipschitzFieldOn.norm_flowOn_sub_self_le_of_invariant hS hV hr h0 ha
-    have hX' := IsLipschitzFieldOn.norm_flowOn_sub_self_le_of_invariant hS' hV' hr h0 ha
-    have hJ := hv.norm_variationOn_le_of_invariant hS hK₁ hr h0 ha
-    have hJ' := hv'.norm_variationOn_le_of_invariant hS' hK₁' hr h0 ha
-    have hV0 : 0 ≤ V := (norm_nonneg _).trans (hV 0 h0 0 h0H)
-    have hV0' : 0 ≤ V' := (norm_nonneg _).trans (hV' 0 h0 0 h0H)
-    have h1 : ‖trajectory U sol b r a - trajectory U sol' b r a‖ ≤ (V + V') * b := by
-      calc ‖trajectory U sol b r a - trajectory U sol' b r a‖
-          = ‖(flowOn (velocityField U sol) 0 b r 0 a - a) -
-            (flowOn (velocityField U sol') 0 b r 0 a - a)‖ := by
-              rw [sub_sub_sub_cancel_right]; rfl
-        _ ≤ V * |r - 0| + V' * |r - 0| := (norm_sub_le _ _).trans (add_le_add hX hX')
-        _ ≤ (V + V') * b := by nlinarith
-    have h2 := norm_sub_le
-      (variationOn (velocityField U sol) (velocityFieldDeriv U sol) 0 b r 0 a)
-      (variationOn (velocityField U sol') (velocityFieldDeriv U sol') 0 b r 0 a)
-    have := hexp K₁ hK₁0
-    have := hexp K₁' hK₁0'
-    simp only [hGdef, hA₀def]
-    linarith
+  have hV0 : 0 ≤ V := mul_nonneg hC00 hB0
+  have hV0' : 0 ≤ V' := mul_nonneg hC00 hB0'
+  have hGA : ∀ r ∈ Icc 0 b, ∀ a ∈ H̄, G r a ≤ A₀ :=
+    norm_flowOn_sub_add_norm_variationOn_sub_le hv hv' hS hS' hV hV' hK₁ hK₁' hK₁0 hK₁0'
+      hV0 hV0' hb
   set E : ℝ → ℝ := fun s ↦ sSup ((fun p : ℝ × ℝ^2 ↦ G p.1 p.2) '' (Icc 0 s ×ˢ H̄)) with hEdef
-  have hbdd {s : ℝ} (hs : s ≤ b) :
-      BddAbove ((fun p : ℝ × ℝ^2 ↦ G p.1 p.2) '' (Icc 0 s ×ˢ H̄)) := by
-    refine ⟨A₀, ?_⟩
-    rintro _ ⟨⟨r, a⟩, ⟨hr, ha⟩, rfl⟩
-    exact hGA r ⟨hr.1, hr.2.trans hs⟩ a ha
-  have hne {s : ℝ} (hs : 0 ≤ s) :
-      ((fun p : ℝ × ℝ^2 ↦ G p.1 p.2) '' (Icc 0 s ×ˢ H̄)).Nonempty :=
-    ⟨_, ⟨(0, 0), ⟨⟨le_rfl, hs⟩, h0H⟩, rfl⟩⟩
-  have hGE {s : ℝ} (hs : s ∈ Icc 0 b) : ∀ r ∈ Icc 0 s, ∀ a ∈ H̄, G r a ≤ E s :=
-    fun r hr a ha ↦ le_csSup (hbdd hs.2) ⟨(r, a), ⟨hr, ha⟩, rfl⟩
-  have hEle {s c : ℝ} (hs : 0 ≤ s) (hc : ∀ r ∈ Icc 0 s, ∀ a ∈ H̄, G r a ≤ c) : E s ≤ c := by
-    refine csSup_le (hne hs) ?_
-    rintro _ ⟨⟨r, a⟩, ⟨hr, ha⟩, rfl⟩
-    exact hc r hr a ha
-  have hEmono : MonotoneOn E (Icc 0 b) := fun s hs s' hs' hss' ↦
-    csSup_le_csSup (hbdd hs'.2) (hne hs.1)
-      (image_mono (prod_mono (Icc_subset_Icc_right hss') subset_rfl))
   have hG0 (r : ℝ) (a : ℝ^2) : 0 ≤ G r a := add_nonneg (norm_nonneg _) (norm_nonneg _)
-  have hE0 : ∀ s ∈ Icc 0 b, 0 ≤ E s := fun s hs ↦
-    (hG0 0 0).trans (hGE hs 0 ⟨le_rfl, hs.1⟩ 0 h0H)
-  have hEA : ∀ s ∈ Icc 0 b, E s ≤ A₀ := fun s hs ↦
-    hEle hs.1 fun r hr a ha ↦ hGA r ⟨hr.1, hr.2.trans hs.2⟩ a ha
-  have hA₀0 : 0 ≤ A₀ := (hE0 0 h0).trans (hEA 0 h0)
+  obtain ⟨hGE, hEle, hEmono, hE0, hEA⟩ := runningSup_spec h0H hG0 hGA hEdef
   -- step 1: the vorticities differ by `c₃ E`
   set C₃ := B₁ * Real.exp (K₀ * b) * Real.exp (K₀ * b) +
     b * (Bκ 0 * (N₀ * Real.exp (K₁ * b) * Real.exp (K₁' * b)) +
@@ -466,14 +449,7 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (hU : IsVelocityLaw U R₀ C)
       (fun a ha ↦ hN₀ 0 h0 a ha) hK₁ hK₁' hq (E := E q) (fun r hr a ha ↦ hGE hq r hr a ha) hy
     exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hE0 q hq))
   -- the Osgood parameter
-  have hV0 : 0 ≤ V := mul_nonneg hC00 hB0
-  have hV0' : 0 ≤ V' := mul_nonneg hC00 hB0'
-  have hA₀pos : 0 < A₀ := by
-    have := Real.exp_pos (K₁ * b)
-    have := Real.exp_pos (K₁' * b)
-    have : 0 ≤ (V + V') * b := mul_nonneg (add_nonneg hV0 hV0') hb.le
-    simp only [hA₀def]
-    linarith
+  have hA₀pos : 0 < A₀ := by rw [hA₀def]; positivity
   have hc₃0 : 0 ≤ c₃ := zero_le_one.trans hc₃
   set A₁ := 2 * (c₃ * A₀) + (M + M') with hA₁def
   set A := max (max A₁ 1) (max A₀ (c₃ * A₀)) with hAdef
@@ -539,12 +515,6 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (hU : IsVelocityLaw U R₀ C)
     exact hB₁ r hr w hw
   -- monotone majorants
   set Φ : ℝ → ℝ := fun q ↦ PDE.Analysis.osgoodModulus A (E q) with hΦdef
-  have hΦmono : MonotoneOn Φ (Icc 0 b) := fun q hq q' hq' hqq' ↦
-    PDE.Analysis.monotoneOn_osgoodModulus hA0 (hEmemA hq) (hEmemA hq') (hEmono hq hq' hqq')
-  have hΦ0 : ∀ q ∈ Icc 0 b, 0 ≤ Φ q := fun q hq ↦
-    PDE.Analysis.osgoodModulus_nonneg (hEmemA hq).1 (hEmemA hq).2
-  have hEΦ : ∀ q ∈ Icc 0 b, E q ≤ Φ q := fun q hq ↦
-    PDE.Analysis.le_osgoodModulus (hEmemA hq).1 (hEmemA hq).2
   have hε₀mono : MonotoneOn (fun q ↦ C 0 0 * (c₃ * E q)) (Icc 0 b) :=
     fun q hq q' hq' hqq' ↦ mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_left (hEmono hq hq' hqq') hc₃0) hC00
@@ -552,11 +522,6 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (hU : IsVelocityLaw U R₀ C)
       (Icc 0 b) := fun q hq q' hq' hqq' ↦ mul_le_mul_of_nonneg_left
     (PDE.Analysis.monotoneOn_osgoodModulus hA0 (hcEmemA hq) (hcEmemA hq')
       (mul_le_mul_of_nonneg_left (hEmono hq hq' hqq') hc₃0)) hCκ0
-  have hmonoSub {u : ℝ → ℝ} (hu : MonotoneOn u (Icc 0 b)) {r : ℝ} (hr : r ∈ Icc 0 b) :
-      IntervalIntegrable u volume 0 r := by
-    refine MonotoneOn.intervalIntegrable (hu.mono ?_)
-    rw [uIcc_of_le hr.1]
-    exact Icc_subset_Icc_right hr.2
   set Ctot := Real.exp (K₁ * b) * (C 0 0 * c₃) +
     Real.exp ((K₁ + K₁') * b) * (Cψ + Cκ * c₃) with hCtotdef
   have hCtot0 : 0 ≤ Ctot := by positivity
@@ -576,89 +541,16 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (hU : IsVelocityLaw U R₀ C)
       (fun q hq ↦ mul_nonneg hCκ0
         (PDE.Analysis.osgoodModulus_nonneg (hcEmemA hq).1 (hcEmemA hq).2))
       hDvd ha hEmono hDflow hrb
-    have hΦi := hmonoSub hΦmono hrb
-    have hI₁ : ∫ q in (0)..r, C 0 0 * (c₃ * E q) ≤ C 0 0 * c₃ * ∫ q in (0)..r, Φ q := by
-      rw [← intervalIntegral.integral_const_mul]
-      refine intervalIntegral.integral_mono_on hr.1 (hmonoSub hε₀mono hrb)
-        (hΦi.const_mul _) fun q hq ↦ ?_
-      have hqb : q ∈ Icc 0 b := ⟨hq.1, hq.2.trans hrb.2⟩
-      have hle := hEΦ q hqb
-      have hpos : 0 ≤ C 0 0 * c₃ := mul_nonneg hC00 hc₃0
-      calc C 0 0 * (c₃ * E q) = C 0 0 * c₃ * E q := by ring
-        _ ≤ C 0 0 * c₃ * Φ q := mul_le_mul_of_nonneg_left hle hpos
-    have hI₂ : ∫ q in (0)..r, (Cψ * PDE.Analysis.osgoodModulus A (min (E q) A) +
-          Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q)) ≤
-        (Cψ + Cκ * c₃) * ∫ q in (0)..r, Φ q := by
-      rw [← intervalIntegral.integral_const_mul]
-      have hmono2 : MonotoneOn (fun q ↦ Cψ * PDE.Analysis.osgoodModulus A (min (E q) A) +
-          Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q)) (Icc 0 b) := by
-        refine fun q hq q' hq' hqq' ↦ add_le_add ?_ (hε₁mono hq hq' hqq')
-        exact monotoneOn_osgoodModulus_min hA0 hCψ0 (hE0 q hq) (hE0 q' hq')
-          (hEmono hq hq' hqq')
-      refine intervalIntegral.integral_mono_on hr.1 (hmonoSub hmono2 hrb)
-        (hΦi.const_mul _) fun q hq ↦ ?_
-      have hqb : q ∈ Icc 0 b := ⟨hq.1, hq.2.trans hrb.2⟩
-      rw [min_eq_left (hEmemA hqb).2]
-      have hm := PDE.Analysis.osgoodModulus_mul_le hA0 hc₃ (hE0 q hqb)
-      have : Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q) ≤ Cκ * (c₃ * Φ q) :=
-        mul_le_mul_of_nonneg_left hm hCκ0
-      calc Cψ * PDE.Analysis.osgoodModulus A (E q) +
-            Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q) ≤ Cψ * Φ q + Cκ * (c₃ * Φ q) :=
-            add_le_add le_rfl this
-        _ = (Cψ + Cκ * c₃) * Φ q := by ring
-    have hrs : ∫ q in (0)..r, Φ q ≤ ∫ q in (0)..s, Φ q :=
-      intervalIntegral.integral_mono_interval le_rfl hr.1 hr.2
-        (by
-          filter_upwards [ae_restrict_mem measurableSet_Ioc] with q hq
-          exact hΦ0 q ⟨hq.1.le, hq.2.trans hs.2⟩)
-        (hmonoSub hΦmono hs)
-    have he₁ : Real.exp (K₁ * (r - 0)) ≤ Real.exp (K₁ * b) :=
-      Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith [hrb.2]) hK₁0)
-    have he₂ : Real.exp ((K₁ + K₁') * (r - 0)) ≤ Real.exp ((K₁ + K₁') * b) :=
-      Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith [hrb.2]) (by linarith))
-    have hX' : ‖trajectory U sol b r a - trajectory U sol' b r a‖ ≤
-        Real.exp (K₁ * b) * (C 0 0 * c₃ * ∫ q in (0)..r, Φ q) :=
-      hX.trans (mul_le_mul he₁ hI₁ (intervalIntegral.integral_nonneg hr.1 fun q hq ↦
-        mul_nonneg hC00 (mul_nonneg hc₃0 (hE0 q ⟨hq.1, hq.2.trans hrb.2⟩)))
-        (Real.exp_pos _).le)
-    have hJ' : ‖variationOn (velocityField U sol) (velocityFieldDeriv U sol) 0 b r 0 a -
-          variationOn (velocityField U sol') (velocityFieldDeriv U sol') 0 b r 0 a‖ ≤
-        Real.exp ((K₁ + K₁') * b) * ((Cψ + Cκ * c₃) * ∫ q in (0)..r, Φ q) :=
-      hJ.trans (mul_le_mul he₂ hI₂ (intervalIntegral.integral_nonneg hr.1 fun q hq ↦
-        add_nonneg (osgoodModulus_min_nonneg hA0 hCψ0 (hE0 q ⟨hq.1, hq.2.trans hrb.2⟩))
-          (mul_nonneg hCκ0 (PDE.Analysis.osgoodModulus_nonneg
-            (hcEmemA ⟨hq.1, hq.2.trans hrb.2⟩).1 (hcEmemA ⟨hq.1, hq.2.trans hrb.2⟩).2)))
-        (Real.exp_pos _).le)
-    have hsum : G r a ≤ Ctot * ∫ q in (0)..r, Φ q := by
-      calc G r a = ‖trajectory U sol b r a - trajectory U sol' b r a‖ +
-          ‖variationOn (velocityField U sol) (velocityFieldDeriv U sol) 0 b r 0 a -
-            variationOn (velocityField U sol') (velocityFieldDeriv U sol') 0 b r 0 a‖ := rfl
-        _ ≤ Real.exp (K₁ * b) * (C 0 0 * c₃ * ∫ q in (0)..r, Φ q) +
-            Real.exp ((K₁ + K₁') * b) * ((Cψ + Cκ * c₃) * ∫ q in (0)..r, Φ q) :=
-          add_le_add hX' hJ'
-        _ = Ctot * ∫ q in (0)..r, Φ q := by simp only [hCtotdef]; ring
-    exact hsum.trans (mul_le_mul_of_nonneg_left hrs hCtot0)
+    exact le_mul_integral_osgoodModulus_of_le hA0 hC00 hc₃ hCψ0 hCκ0 hK₁0 hK₁0' hEmono
+      (fun q hq ↦ hEmemA hq) (fun q hq ↦ hcEmemA hq) hs hr hX hJ
   -- the Osgood lemma
   have hEz := PDE.Analysis.eq_zero_of_le_integral_osgoodModulus hA0 hCtot0 hEmono hE0
     (fun s hs ↦ (hEA s hs).trans hA₀A) (fun s hs ↦ hEle hs.1 (hGbound s hs))
   intro t ht x hx
   have hEt := hEz t ht
-  refine ⟨?_, ?_⟩
-  · have h1 := hstep₁ t ht x hx
-    rw [hEt, mul_zero] at h1
-    exact sub_eq_zero.mp (abs_nonpos_iff.mp h1)
-  · set a' := label U sol' b x t with ha'def
-    have ha' : 0 ≤ a' 1 := h'.label_mem hU hI hL' hb.le ht hx
-    have hXE : ‖trajectory U sol b t a' - trajectory U sol' b t a'‖ ≤ 0 := by
-      rw [← hEt]
-      exact (le_add_of_nonneg_right (norm_nonneg _)).trans (hGE ht t ⟨ht.1, le_rfl⟩ a' ha')
-    have hlab := hL.norm_flowOn_sub_flowOn_le_of_inverse hL' (s := t) (t := 0) ht h0 x
-    have hlab0 : label U sol b x t = a' := by
-      have h2 : ‖label U sol b x t - a'‖ ≤ 0 := hlab.trans
-        (mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le hXE)
-      exact sub_eq_zero.mp (norm_le_zero_iff.mp h2)
-    rw [h.temperature_eq_label hU hb hI hv ht hx, h'.temperature_eq_label hU hb hI hv' ht hx,
-      hlab0, (hdata a' ha').2]
+  refine ⟨by simpa [hEt, sub_eq_zero] using hstep₁ t ht x hx, ?_⟩
+  exact temperature_eq_of_norm_trajectory_sub_le_zero hU h h' hb hI hv hv' hdata ht hx
+    fun a ha ↦ hEt ▸ (le_add_of_nonneg_right (norm_nonneg _)).trans (hGE ht t ⟨ht.1, le_rfl⟩ a ha)
 
 /-- **Uniqueness on an interval.** Two solutions on an order-connected set of times `I ∋ 0` with
 the same vorticity and temperature at time `0` on the closed half-plane agree on the closed

@@ -90,7 +90,7 @@ theorem continuous_hkCurveHilbertVelocity
     exact (continuous_l2Primitive_apply x).comp
       (realHilbertTransformL2.continuous.comp
         (oneDimensionalPushforwardL2.continuous.comp
-          (continuous_subtype_val.comp (f.continuous.comp continuous_projIcc))))
+          (continuous_subtypeVal.comp (f.continuous.comp continuous_projIcc))))
   · exact lipschitzWith_hkCurveHilbertVelocity hT f
 
 /-- Every curve in the complete H² class generates a position flow on the
@@ -147,7 +147,7 @@ theorem exists_hkCurve_hilbert_flow
   · apply continuous_prod_of_continuous_lipschitzWith _
       ⟨Real.exp (2 * (B : ℝ) * T), (Real.exp_pos _).le⟩
     · intro x
-      exact (hX x).comp continuous_subtype_val
+      exact (hX x).comp continuous_subtypeVal
     · intro t
       apply LipschitzWith.of_dist_le_mul
       intro x y

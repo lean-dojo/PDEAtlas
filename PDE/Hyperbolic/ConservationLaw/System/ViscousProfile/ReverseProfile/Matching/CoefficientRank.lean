@@ -141,8 +141,8 @@ theorem hasFDerivAt_prescribed_clock_physical_coefficient_residual {F : ℝ × (
     (eventually_of_mem (hV.mem_nhds hcStar) haffine)
   have hAdet : A_G.det = -4 * d * z (0, 0) := by simp [A_G, Matrix.det_fin_three]
   have hJdet : J.det = -4 * d * z (0, 0) * M.det := by
-    change LinearMap.det (Matrix.toLin' (A_G * M)) = -4 * d * z (0, 0) * M.det
-    rw [LinearMap.det_toLin', Matrix.det_mul, hAdet]
+    change LinearMap.det (A_G * M).mulVecLin = -4 * d * z (0, 0) * M.det
+    rw [Matrix.det_mulVecLin, Matrix.det_mul, hAdet]
   have hJne : J.det ≠ 0 := by
     rw [hJdet]
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) hdpos.ne') hzpos.ne') hdet

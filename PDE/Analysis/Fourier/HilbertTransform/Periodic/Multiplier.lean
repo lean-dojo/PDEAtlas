@@ -67,7 +67,7 @@ integration by parts turns this integral into `-(1 / (2 n)) ∫₀^π cot s sin 
 Mathlib's `Real.sin_mul_sum_cos`, with integral `π` (`integral_cos_mul_sum_cos`). `cas` computes
 the derivative of `log (sin s) sin (2 n s) / (2 n)` and the integral of `cos (2 j s)`. For the
 derivative of the potential, the coefficients of `f'` are `2 π i n / L` times those of `f`, by
-Mathlib's `fourierCoeffOn_of_hasDerivAt`. The `L²` bounds are
+Mathlib's `AddCircle.fourierCoeffOn_of_hasDerivAt`. The `L²` bounds are
 `integral_sq_le_of_norm_fourierCoeffOn_le` with the bounds `L log 2 / π` and `1` of the two
 multipliers; the first uses `1 / 2 ≤ log 2`, which `cega` checks.
 
@@ -236,7 +236,7 @@ theorem integral_sin_mul_log_abs_sin (hL : 0 < L) (n : ℤ) :
 on a period `[0, L]` of the kernel `log |sin (π z / L)|` are `-log 2` for `n = 0` and
 `-1 / (2 |n|)` for `n ≠ 0`. -/
 theorem fourierCoeffOn_log_abs_sin (hL : 0 < L) (n : ℤ) :
-    fourierCoeffOn hL (fun z ↦ ((log |sin (π * z / L)| : ℝ) : ℂ)) n =
+    AddCircle.fourierCoeffOn hL (fun z ↦ ((log |sin (π * z / L)| : ℝ) : ℂ)) n =
       ((if n = 0 then -log 2 else -(1 / (2 * |(n : ℝ)|)) : ℝ) : ℂ) := by
   have hk := intervalIntegrable_log_abs_sin_zero L 0 L
   have hcR : IntervalIntegrable
@@ -251,17 +251,18 @@ theorem fourierCoeffOn_log_abs_sin (hL : 0 < L) (n : ℤ) :
   have hsC : IntervalIntegrable
       (fun z ↦ ((sin (2 * π * n * z / L) * log |sin (π * z / L)| : ℝ) : ℂ)) volume 0 L :=
     hsR.ofReal
-  have hpt : ∀ z : ℝ, fourier (-n) (z : AddCircle (L - 0)) • ((log |sin (π * z / L)| : ℝ) : ℂ) =
+  have hpt : ∀ z : ℝ,
+      AddCircle.fourier (-n) (z : AddCircle (L - 0)) • ((log |sin (π * z / L)| : ℝ) : ℂ) =
       ((cos (2 * π * n * z / L) * log |sin (π * z / L)| : ℝ) : ℂ) -
         ((sin (2 * π * n * z / L) * log |sin (π * z / L)| : ℝ) : ℂ) * Complex.I := by
     intro z
-    rw [fourier_coe_apply, smul_eq_mul,
+    rw [AddCircle.fourier_coe_apply, smul_eq_mul,
       show 2 * (π : ℂ) * Complex.I * ((-n : ℤ) : ℂ) * (z : ℂ) / ((L - 0 : ℝ) : ℂ) =
         ((-(2 * π * n * z / L) : ℝ) : ℂ) * Complex.I by push_cast; cas,
       Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_neg, Real.sin_neg,
       Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_neg]
     cas
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   simp only [hpt]
   rw [intervalIntegral.integral_sub hcC (hsC.mul_const Complex.I),
     intervalIntegral.integral_mul_const, intervalIntegral.integral_ofReal,
@@ -278,9 +279,9 @@ the `n`-th coefficient of `f` times `-L log 2 / π` for `n = 0` and times `-L / 
 `n ≠ 0`. -/
 theorem fourierCoeffOn_logSinePotential (hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L)
     (n : ℤ) :
-    fourierCoeffOn hL (fun x ↦ (logSinePotential L f x : ℂ)) n =
+    AddCircle.fourierCoeffOn hL (fun x ↦ (logSinePotential L f x : ℂ)) n =
       ((if n = 0 then -(L * log 2 / π) else -(L / (2 * π * |(n : ℝ)|)) : ℝ) : ℂ) *
-        fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n := by
+        AddCircle.fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n := by
   have hfC : Continuous fun x ↦ (f x : ℂ) := Complex.continuous_ofReal.comp hf
   have hperC : (fun x ↦ (f x : ℂ)).Periodic (L - 0) := fun x ↦ by
     change ((f (x + (L - 0)) : ℝ) : ℂ) = f x
@@ -294,7 +295,7 @@ theorem fourierCoeffOn_logSinePotential (hL : 0 < L) (hf : Continuous f) (hper :
     rw [logSinePotential_eq_integral_sub hper x, Complex.ofReal_mul, Complex.ofReal_inv,
       ← intervalIntegral.integral_ofReal]
     simp only [Complex.ofReal_mul]
-  rw [hpot, fourierCoeffOn.const_mul, hconv, fourierCoeffOn_log_abs_sin hL n]
+  rw [hpot, AddCircle.fourierCoeffOn_const_mul, hconv, fourierCoeffOn_log_abs_sin hL n]
   split_ifs <;> push_cast <;> cas
 
 /-- **The derivative of the log-sine potential is the periodic Hilbert transform.** For a
@@ -305,25 +306,26 @@ potential as velocity and `f` as vorticity this is the Biot–Savart law (1.1) o
 Kiselev, Luo, Šverák and Yao. -/
 theorem fourierCoeffOn_logSinePotential_deriv (hL : 0 < L) (hf : ContDiff ℝ 1 f)
     (hper : f.Periodic L) (n : ℤ) :
-    fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n =
-      -Complex.I * (n.sign : ℂ) * fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n := by
+    AddCircle.fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n =
+      -Complex.I * (n.sign : ℂ) * AddCircle.fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n := by
   have hf' : Continuous (deriv f) := hf.continuous_deriv_one
   have hper' : (deriv f).Periodic L := hper.deriv
   have hfL : f L = f 0 := by simpa using hper 0
   rw [fourierCoeffOn_logSinePotential hL hf' hper']
   rcases eq_or_ne n 0 with rfl | hn
-  · have h0 : fourierCoeffOn hL (fun x ↦ ((deriv f x : ℝ) : ℂ)) 0 = 0 := by
+  · have h0 : AddCircle.fourierCoeffOn hL (fun x ↦ ((deriv f x : ℝ) : ℂ)) 0 = 0 := by
       have hi : ∫ x in (0 : ℝ)..L, deriv f x = 0 := by
         rw [intervalIntegral.integral_deriv_eq_sub (fun x _ ↦ hf.differentiable one_ne_zero x)
           (hf'.intervalIntegrable 0 L), hfL, sub_self]
-      rw [fourierCoeffOn_eq_integral]
-      simp only [neg_zero, fourier_zero, one_smul, intervalIntegral.integral_ofReal, hi,
+      rw [AddCircle.fourierCoeffOn_eq_integral]
+      simp only [neg_zero, AddCircle.fourier_zero, one_smul, intervalIntegral.integral_ofReal, hi,
         Complex.ofReal_zero, smul_zero]
     simp [h0]
   · have hderiv : ∀ x, x ∈ Set.uIcc 0 L →
         HasDerivAt (fun x ↦ (f x : ℂ)) ((deriv f x : ℝ) : ℂ) x :=
       fun x _ ↦ (hf.differentiable one_ne_zero x).hasDerivAt.ofReal_comp
-    have hd := fourierCoeffOn_of_hasDerivAt hL hn hderiv (hf'.intervalIntegrable 0 L).ofReal
+    have hd := AddCircle.fourierCoeffOn_of_hasDerivAt hL hn hderiv
+      (hf'.intervalIntegrable 0 L).ofReal
     have hnC : (n : ℂ) ≠ 0 := Int.cast_ne_zero.mpr hn
     have hπC : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr pi_ne_zero
     rw [ite_eq_right hn, hd, hfL, sub_self, mul_zero, zero_sub]

@@ -293,11 +293,11 @@ private theorem seminorm_iteratedLineDerivSupportedCLM_le
 /-- The first-coordinate projection of a compact subset of the product. -/
 def leftProjectionCompact
     (K : Compacts (E × F)) : Compacts E :=
-  ⟨Prod.fst '' (K : Set (E × F)), K.2.image continuous_fst⟩
+  ⟨Prod.fst '' (K : Set (E × F)), K.isCompact'.image continuous_fst⟩
 
 private def rightProjectionCompact
     (K : Compacts (E × F)) : Compacts F :=
-  ⟨Prod.snd '' (K : Set (E × F)), K.2.image continuous_snd⟩
+  ⟨Prod.snd '' (K : Set (E × F)), K.isCompact'.image continuous_snd⟩
 
 private def sliceRightSupportedInProjection
     (K : Compacts (E × F)) (x : E)

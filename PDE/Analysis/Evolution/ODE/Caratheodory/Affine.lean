@@ -109,7 +109,7 @@ theorem AffineCaratheodorySolutionOn.exists
   let g : ℝ → E := affineIntegrandOn hab A f u
   have hg : Integrable g volume := integrable_affineIntegrandOn hab hA hf MA hA_bound u
   let U : ℝ → E := fun t ↦ x₀ + ∫ s in a..t, g s
-  have hUu (t : Set.Icc a b) : U t.1 = u t := by
+  have hUu (t : Set.Icc a b) : U t.val = u t := by
     simpa only [U, g, affinePicardMap_apply] using congrArg (fun w : C(Set.Icc a b, E) ↦ w t) hu
   have hUac : AbsolutelyContinuousOnInterval U a b :=
     ((LipschitzWith.const x₀).lipschitzOnWith.absolutelyContinuousOnInterval.add
@@ -157,7 +157,7 @@ theorem AffineCaratheodorySolutionOn.rhsMemLp_of_memLp
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
     exact ((A t).le_opNorm _).trans
       (mul_le_mul (hA_bound t (Ioc_subset_Icc_self ht))
-        (hR t (Ioc_subset_Icc_self ht)) (norm_nonneg _) MA.2)
+        (hR t (Ioc_subset_Icc_self ht)) (norm_nonneg _) MA.val_nonneg)
   exact hAu.add hf
 
 /--

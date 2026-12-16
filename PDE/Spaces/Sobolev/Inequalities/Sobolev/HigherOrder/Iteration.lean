@@ -428,7 +428,7 @@ noncomputable def toCriticalFirstOrder
       hk hp0 hcrit
   have : Fact
       (1 ≤ (Inequalities.higherOrderExponent n (k - 1) p : ℝ≥0∞)) :=
-    ⟨by rw [hexponent]; exact hnOne.1⟩
+    ⟨by rw [hexponent]; exact hnOne.out⟩
   have horder : 1 + (k - 1) ≤ k := by omega
   let U' : W^{1 + (k - 1),(p : ℝ≥0∞)}(Ω) :=
     lowerOrderCLM (n := n) (p := (p : ℝ≥0∞))
@@ -475,7 +475,7 @@ theorem toCriticalFirstOrder_base_ae
       hk hp0 hcrit
   have : Fact
       (1 ≤ (Inequalities.higherOrderExponent n (k - 1) p : ℝ≥0∞)) :=
-    ⟨by rw [hexponent]; exact hnOne.1⟩
+    ⟨by rw [hexponent]; exact hnOne.out⟩
   have horder : 1 + (k - 1) ≤ k := by omega
   let U' : W^{1 + (k - 1),(p : ℝ≥0∞)}(Ω) :=
     lowerOrderCLM (n := n) (p := (p : ℝ≥0∞))

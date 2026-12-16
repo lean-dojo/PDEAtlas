@@ -57,9 +57,9 @@ theorem exists_pos_eigenpair_spectral_bound
       ∀ (lambda : ℂ) (U : ComplexWkSpaceOn n 1 Ω),
         U.re ∈ h10SubmoduleOn (n := n) (Ω := Ω) →
         U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω) →
-        U.1 (baseIndex n 1) ≠ 0 →
+        U.val (baseIndex n 1) ≠ 0 →
         (∀ v : H¹₀(Ω), P.complexForm hopen hbounded U v =
-          lambda * ∫ x, U.1 (baseIndex n 1) x *
+          lambda * ∫ x, U.val (baseIndex n 1) x *
             (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) →
         r ≤ lambda.re := by
   obtain ⟨r, u, z, hr, hnorm, hz, hzraw, hzae, hboundary, hzpos, hload, heq⟩ :=

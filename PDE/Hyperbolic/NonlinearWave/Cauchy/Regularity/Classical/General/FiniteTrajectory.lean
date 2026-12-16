@@ -77,9 +77,9 @@ theorem exists_lipschitz_truncation_higherSmooth_trajectory (hk : (n : ℝ) < 2 
   congr 1
   apply (higherLinearSemigroup n k).duhamel_congr t.property.1
   intro s hst
-  change higherSmoothMap hk hs hf0 (IccExtend τ.property U s) =
-    higherSmoothMap hk hFs hF0 (IccExtend τ.property U s)
-  rw [IccExtend_of_mem τ.property U ⟨hst.1, hst.2.trans t.property.2⟩]
+  change higherSmoothMap hk hs hf0 (IccExtend τ.val_nonneg U s) =
+    higherSmoothMap hk hFs hF0 (IccExtend τ.val_nonneg U s)
+  rw [IccExtend_of_mem τ.val_nonneg U ⟨hst.1, hst.2.trans t.property.2⟩]
   exact (hmap ⟨s, ⟨hst.1, hst.2.trans t.property.2⟩⟩).symm
 
 /-- The mild equation of a finite higher Sobolev trajectory gives its two strong
@@ -91,7 +91,7 @@ theorem hasDerivWithinAt_higherSmooth_trajectory (hk : (n : ℝ) < 2 * ((k : ℝ
     (V : C(Icc (0 : ℝ) (τ : ℝ), W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)))
     (hV : (higherLinearSemigroup n (k + 1)).IsMildSolutionOn (higherSmoothMap hv hs hf0) x τ V)
     {t : ℝ} (ht : t ∈ Icc 0 (τ : ℝ)) :
-    let U := IccExtend τ.property V
+    let U := IccExtend τ.val_nonneg V
     HasDerivWithinAt (fun s ↦ lowerOrderCLM (Nat.le_succ (k + 1)) (U s).1)
         (U t).2 (Icc 0 (τ : ℝ)) t ∧
       HasDerivWithinAt (fun s ↦ lowerOrderCLM (Nat.le_succ k) (U s).2)
@@ -104,8 +104,9 @@ theorem hasDerivWithinAt_higherSmooth_trajectory (hk : (n : ℝ) < 2 * ((k : ℝ
   obtain ⟨e, he⟩ := exists_energySolution hF hF0
     (lowerOrderCLM (by omega : 1 ≤ k + 2) x.1, wkpBaseCoordinateCLM x.2)
   let U : C(ℝ, W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)) :=
-    ⟨IccExtend τ.property V, V.continuous.Icc_extend'⟩
-  have hU₀ : U 0 = x := (IccExtend_of_mem τ.property V ⟨le_rfl, τ.property⟩).trans hV.initial_value
+    ⟨IccExtend τ.val_nonneg V, V.continuous.Icc_extend'⟩
+  have hU₀ : U 0 = x :=
+    (IccExtend_of_mem τ.val_nonneg V ⟨le_rfl, τ.val_nonneg⟩).trans hV.initial_value
   have hproj := he.eq_higherSmooth_mild_projection hv hFs hF hF0 x V hVF
   have hd := he.hasDerivWithinAt_higherOrder_smoothReaction hk hFs hF hF0 x U hU₀ hproj ht
   refine ⟨hd.1, ?_⟩
@@ -117,9 +118,9 @@ theorem hasDerivWithinAt_higherSmooth_trajectory (hk : (n : ℝ) < 2 * ((k : ℝ
     rw [classicalRepresentative_higherSmoothAcceleration hk hFs hF0 hq,
       classicalRepresentative_higherSmoothAcceleration hk hs hf0 hq]
     congr 1
-    change F (classicalRepresentativeCLM hq (IccExtend τ.property V t).1 y) =
-      f (classicalRepresentativeCLM hq (IccExtend τ.property V t).1 y)
-    rw [IccExtend_of_mem τ.property V ht]
+    change F (classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V t).1 y) =
+      f (classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V t).1 y)
+    rw [IccExtend_of_mem τ.val_nonneg V ht]
     exact hFeq ⟨t, ht⟩ y
   rw [hacc] at hd
   exact hd.2
@@ -131,10 +132,10 @@ theorem contDiffOn_two_higherSmooth_trajectory (hk : (n : ℝ) < 2 * ((k : ℝ) 
     (hs : ContDiff ℝ (⊤ : ℕ∞) f) (hf0 : f 0 = 0) {τ : ℝ≥0} {x : W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)}
     (V : C(Icc (0 : ℝ) (τ : ℝ), W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)))
     (hV : (higherLinearSemigroup n (k + 1)).IsMildSolutionOn (higherSmoothMap hv hs hf0) x τ V) :
-    ContDiffOn ℝ 2 (fun p : ℝ × ℝ^n ↦ classicalRepresentativeCLM hq (IccExtend τ.property V p.1).1
+    ContDiffOn ℝ 2 (fun p : ℝ × ℝ^n ↦ classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V p.1).1
       p.2) (Ioo 0 (τ : ℝ) ×ˢ univ) := by
   let U : C(ℝ, W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)) :=
-    ⟨IccExtend τ.property V, V.continuous.Icc_extend'⟩
+    ⟨IccExtend τ.val_nonneg V, V.continuous.Icc_extend'⟩
   apply contDiffOn_two_higherWave hk hv hq U
     ⟨_, (continuous_higherSmoothAcceleration hk hs hf0).comp U.continuous.fst⟩ isOpen_Ioo
   · intro t ht
@@ -152,7 +153,7 @@ theorem hasDerivWithinAt_classical_higherSmooth_trajectory (hk : (n : ℝ) < 2 *
     (V : C(Icc (0 : ℝ) (τ : ℝ), W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)))
     (hV : (higherLinearSemigroup n (k + 1)).IsMildSolutionOn (higherSmoothMap hv hs hf0) x τ V)
     {t : ℝ} (ht : t ∈ Icc 0 (τ : ℝ)) (y : ℝ^n) :
-    let U := IccExtend τ.property V
+    let U := IccExtend τ.val_nonneg V
     let q := fun s z ↦ classicalRepresentativeCLM hq (U s).1 z
     let v := fun s z ↦ classicalRepresentativeCLM hv (U s).2 z
     HasDerivWithinAt (fun s ↦ q s y) (v t y) (Icc 0 (τ : ℝ)) t ∧
@@ -171,10 +172,10 @@ theorem higherSmooth_trajectory_wave_equation (hk : (n : ℝ) < 2 * ((k : ℝ) -
     (V : C(Icc (0 : ℝ) (τ : ℝ), W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)))
     (hV : (higherLinearSemigroup n (k + 1)).IsMildSolutionOn (higherSmoothMap hv hs hf0) x τ V)
     {t : ℝ} (ht : t ∈ Ioo 0 (τ : ℝ)) (y : ℝ^n) :
-    let q := fun s z ↦ classicalRepresentativeCLM hq (IccExtend τ.property V s).1 z; deriv
+    let q := fun s z ↦ classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V s).1 z; deriv
       (fun s ↦ deriv (fun r ↦ q r y) s) t - Δ (q t) y + f (q t y) = 0 := by
-  let q := fun s z ↦ classicalRepresentativeCLM hq (IccExtend τ.property V s).1 z
-  let v := fun s z ↦ classicalRepresentativeCLM hv (IccExtend τ.property V s).2 z
+  let q := fun s z ↦ classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V s).1 z
+  let v := fun s z ↦ classicalRepresentativeCLM hv (IccExtend τ.val_nonneg V s).2 z
   have hd (s : ℝ) (hs' : s ∈ Icc 0 (τ : ℝ)) :=
     hasDerivWithinAt_classical_higherSmooth_trajectory hk hv hq hs hf0 V hV hs' y
   have hv' : HasDerivAt (fun s ↦ v s y) (Δ (q t) y - f (q t y)) t :=

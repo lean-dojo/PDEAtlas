@@ -135,7 +135,7 @@ theorem biotSavart_opNorm_le
       mul_le_mul velocity.reconstruct_opNorm_le
         streamfunction.solve_opNorm_le
         streamfunction.solve.opNorm_nonneg
-        velocity.velocityConstant.property
+        velocity.velocityConstant.val_nonneg
     _ = biotSavartConstant streamfunction velocity := rfl
 
 /-- Explicit source-to-velocity Biot–Savart estimate. -/

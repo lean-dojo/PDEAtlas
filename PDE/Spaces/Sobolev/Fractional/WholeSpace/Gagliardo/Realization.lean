@@ -155,7 +155,7 @@ theorem toHsSpaceReal_surjective (hs0 : 0 < s) (hs1 : s < 1) :
   have hu : MemGagliardo n s Set.univ (HsSpaceReal.toL2FunCLM n hs0.le u) := by
     rw [memGagliardo_univ_iff_memSobolev hs0 hs1,
       HsSpaceReal.ofReal_toL2FunCLM, ← toDistr_eq_toL2Fun]
-    exact u.1.memSobolev_toDistr
+    exact u.val.memSobolev_toDistr
   refine ⟨ofFunction _ hu, ?_⟩
   apply HsSpaceReal.toL2FunCLM_injective hs0.le
   rw [toL2FunCLM_toHsSpaceReal, toL2CLM_ofFunction]

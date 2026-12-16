@@ -72,8 +72,8 @@ whole-space `L²` norm; the forcing pairs only with the restricted base defect. 
 theorem half_norm_gradient_zeroExtend_sub_translate_sq_eq
     (hΩ : MeasurableSet Ω) (z : H¹₀(Ω)) (f : DerivLp n 2 Ω)
     (hweak : ∀ φ : TestFunctionOn n Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.1.toFun x
-        ∂domainMeasure n Ω) = ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω)
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.val.toFun x
+        ∂domainMeasure n Ω) = ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω)
     (a : ℝ^n)
     (hadmissible : restrictCLM hΩ (subset_univ Ω)
       (translateH1 a (zeroExtendH10 hΩ z)) ∈ h10Submodule (Ω := Ω)) :
@@ -132,8 +132,8 @@ translation estimate, without assuming any translation modulus for the gradient.
 theorem norm_gradient_zeroExtend_sub_translate_sq_le
     (hΩ : MeasurableSet Ω) (z : H¹₀(Ω)) (f : DerivLp n 2 Ω)
     (hweak : ∀ φ : TestFunctionOn n Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.1.toFun x
-        ∂domainMeasure n Ω) = ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω)
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.val.toFun x
+        ∂domainMeasure n Ω) = ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω)
     (a : ℝ^n)
     (hadmissible : restrictCLM hΩ (subset_univ Ω)
       (translateH1 a (zeroExtendH10 hΩ z)) ∈ h10Submodule (Ω := Ω)) :
@@ -154,8 +154,8 @@ translation defect is bounded linearly in `t`, including the zero step. -/
 theorem norm_gradient_zeroExtend_sub_inward_translate_sq_le
     (hΩ : MeasurableSet Ω) (z : H¹₀(Ω)) (f : DerivLp n 2 Ω)
     (hweak : ∀ φ : TestFunctionOn n Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.1.toFun x
-        ∂domainMeasure n Ω) = ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω)
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.val.toFun x
+        ∂domainMeasure n Ω) = ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω)
     (v : ℝ^n) {t : ℝ} (ht : 0 ≤ t)
     (hadmissible : restrictCLM hΩ (subset_univ Ω)
       (translateH1 (-(t • v)) (zeroExtendH10 hΩ z)) ∈ h10Submodule (Ω := Ω)) :

@@ -49,7 +49,7 @@ theorem IsHkFrozenOutput.exists_measurable_h2_graph
   have hW : StronglyMeasurable W := by
     apply stronglyMeasurable_of_wkpBaseCoordinateCLM isOpen_univ
     simpa only [hWbase, Function.comp_def] using
-      (continuous_subtype_val.comp f.continuous).stronglyMeasurable
+      (continuous_subtypeVal.comp f.continuous).stronglyMeasurable
   refine ⟨W, hW, hWnorm, hWbase, fun t ↦ ?_⟩
   apply (Continuous.ae_eq_iff_eq volume (continuous_realLineRepresentative _)
     (h.continuous.comp (continuous_id.prodMk (continuous_const (y := t))))).mp

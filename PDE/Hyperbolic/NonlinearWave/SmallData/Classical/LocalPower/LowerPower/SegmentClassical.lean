@@ -83,9 +83,9 @@ theorem exists_classical_weighted_segment {f : ℝ → ℝ} (hf : ContDiff ℝ 1
     rw [hfree, dAlembertDuhamelSolution_eq_segment F hq.1]
     congr 3 with s
     congr 2 with z
-    have hs0 := mul_nonneg hq.1 s.2.1
+    have hs0 := mul_nonneg hq.1 s.property.1
     have hsle : q 0 * (s : ℝ) ≤ q 0 := by
-      simpa only [mul_one] using mul_le_mul_of_nonneg_left s.2.2 hq.1
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left s.property.2 hq.1
     have hs : q 0 * (s : ℝ) < T / 4 := hsle.trans_lt hq.2
     change a (q 1 + q 0 * ((1 - (s : ℝ)) * (2 * (z : ℝ) - 1))) *
       f (V (q 0 * (s : ℝ), q 1 + q 0 * ((1 - (s : ℝ)) * (2 * (z : ℝ) - 1)))) = _

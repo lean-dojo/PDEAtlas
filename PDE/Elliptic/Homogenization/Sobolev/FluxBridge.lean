@@ -47,16 +47,16 @@ theorem exists_weakSolution_of_flux {b f u : ℝ → ℝ} (hb : Continuous b)
     (0 : Fin 1)
   change HasWeakDerivativeOn unitInterval [0] (fun x : ℝ^1 ↦ q (x 0))
     (∂[0] (fun x : ℝ^1 ↦ q (x 0))) at hweak
-  have h := hweak.integral_identity φ.1 φ.2
+  have h := hweak.integral_identity φ.val φ.property
   have hdq (x : ℝ^1) : (∂[0] (fun y : ℝ^1 ↦ q (y 0))) x = -f (x 0) := by
     rw [partialDeriv_lift (hq.differentiable one_ne_zero), (hflux (x 0)).deriv]
   simp only [Fin.sum_univ_one]
   calc
-    _ = ∫ x, q (x 0) * (∂[0] φ.1.toFun) x ∂domainMeasure 1 unitInterval := by
+    _ = ∫ x, q (x 0) * (∂[0] φ.val.toFun) x ∂domainMeasure 1 unitInterval := by
       apply integral_congr_ae
       filter_upwards [continuousLiftLp_ae hb ∞, hdU 0] with x hb' hu'
       rw [hb', hu']
-    _ = ∫ x, f (x 0) * φ.1.toFun x ∂domainMeasure 1 unitInterval := by
+    _ = ∫ x, f (x 0) * φ.val.toFun x ∂domainMeasure 1 unitInterval := by
       simpa only [iteratedPartialDeriv, List.length_singleton, pow_one, neg_one_mul,
         hdq, neg_mul, integral_neg, neg_neg, one_mul] using h
     _ = _ := by

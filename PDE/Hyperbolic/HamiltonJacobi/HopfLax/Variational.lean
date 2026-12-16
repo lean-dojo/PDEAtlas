@@ -85,7 +85,7 @@ theorem cost_lower_of_norm_lower_bound {L g : E → ℝ} {K : NNReal} {A B D t :
     -A - (K : ℝ) * ‖x‖ + t * ((D - K) * ‖q‖ - B) ≤ cost L g t x q := by
   have hn : ‖x - t • q‖ ≤ ‖x‖ + t * ‖q‖ := by
     simpa only [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht] using norm_sub_le x (t • q)
-  have hKn := mul_le_mul_of_nonneg_left hn K.2
+  have hKn := mul_le_mul_of_nonneg_left hn K.val_nonneg
   have hdatum := hg (x - t • q)
   have hcost := mul_le_mul_of_nonneg_left (hB q) ht
   calc

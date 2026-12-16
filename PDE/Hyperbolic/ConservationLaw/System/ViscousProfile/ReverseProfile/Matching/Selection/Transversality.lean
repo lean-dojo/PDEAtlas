@@ -146,6 +146,72 @@ private theorem exists_isOpen_prod_subset_slice {E C P : Type*} [TopologicalSpac
   exact ⟨V', U', hV', hc', hU', hp', fun c hc ↦ (hsub (mk_mem_prod hc hp')).1.1,
     fun p hp ↦ (hsub (mk_mem_prod hc' hp)).1.2, fun p hp c hc ↦ (hsub (mk_mem_prod hc hp)).2⟩
 
+/-- Restrict an open event domain to parameters whose coefficient pair lies in `S`, whose
+event follows `t` and whose middle velocity is below `-4`. Physical parameters and
+coefficients then shrink together around the base point, keeping a common property `Q`. -/
+private theorem exists_isOpen_event_velocity_slice
+    {Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3} {T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ}
+    {N : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ))} {S : Set (ℝ × (Fin 3 → ℝ))} {U : Set (ℝ × ℝ)}
+    {V : Set (Fin 3 → ℝ)} {Q : ℝ × ℝ → (Fin 3 → ℝ) → Prop} {cStar : Fin 3 → ℝ} {t : ℝ}
+    (hΨ : ContDiff ℝ ∞ Ψ) (hN : IsOpen N) (hT : ContDiffOn ℝ ∞ T N) (hS : IsOpen S)
+    (hU : IsOpen U) (hV : IsOpen V) (h0 : ((0 : ℝ), (0 : ℝ)) ∈ U) (hc : cStar ∈ V)
+    (hbaseS : ((0 : ℝ), cStar) ∈ S) (ht : t < T ((0, cStar), (0, 0)))
+    (hvel : eventMiddleVelocity Ψ T ((0, cStar), (0, 0)) < -4)
+    (hcommon : ∀ p ∈ U, ∀ c ∈ V, ((0, c), p) ∈ N ∧ Q p c) :
+    ∃ N' U' V', IsOpen N' ∧ ((0, cStar), (0, 0)) ∈ N' ∧ N' ⊆ N ∧
+      (∀ θ ∈ N', θ.1 ∈ S ∧ t < T θ ∧ eventMiddleVelocity Ψ T θ < -4) ∧
+      IsOpen U' ∧ (0, 0) ∈ U' ∧ U' ⊆ U ∧ IsOpen V' ∧ cStar ∈ V' ∧
+      ∀ p ∈ U', ∀ c ∈ V', ((0, c), p) ∈ N' ∧ Q p c := by
+  let N' := ((N ∩ Prod.fst ⁻¹' S) ∩ T ⁻¹' Ioi t) ∩ eventMiddleVelocity Ψ T ⁻¹' Iio (-4 : ℝ)
+  have hsub : (N ∩ Prod.fst ⁻¹' S) ∩ T ⁻¹' Ioi t ⊆ N := fun _ hθ ↦ hθ.1.1
+  have hN' : IsOpen N' :=
+    (continuousOn_eventMiddleVelocity hΨ (hT.mono hsub)).isOpen_inter_preimage
+      ((hT.mono inter_subset_left).continuousOn.isOpen_inter_preimage
+        (hN.inter (hS.preimage continuous_fst)) isOpen_Ioi) isOpen_Iio
+  have hbase : ((0, cStar), (0, 0)) ∈ N' := ⟨⟨⟨(hcommon _ h0 _ hc).1, hbaseS⟩, ht⟩, hvel⟩
+  obtain ⟨V', U', hV', hc', hU', h0', hV'V, hU'U, hmem⟩ :=
+    exists_isOpen_prod_subset_slice hN' hV hU hc h0 hbase
+  exact ⟨N', U', V', hN', hbase, fun _ hθ ↦ hθ.1.1.1, fun _ hθ ↦ ⟨hθ.1.1.2, hθ.1.2, hθ.2⟩,
+    hU', h0', hU'U, hV', hc', fun p hp c hc ↦
+      ⟨hmem p hp c hc, (hcommon p (hU'U hp) c (hV'V hc)).2⟩⟩
+
+/-- At the base parameter the event-defined passages are the clock gate passages, the upward
+gate passages are hit by `X`, and the upward event lies in the flow window. Only passage
+functions are identified; the event-defined normalizer stays fixed. -/
+private theorem parameterizedClockPassageData_zero_gate {X Y : ℝ → ℝ} {L Bhit : ℝ × ℝ → ℝ}
+    {Tclock τ205 τ0 upBaseTime κ : ℝ} (hTclock : 1 ≤ Tclock) (hτ205 : Tclock + 1 / 2 < τ205)
+    (hhit205 : Y τ205 = 205) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0)
+    (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0)
+    (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hLbase : L (0, 0) = τ0)
+    (hBhitbase : Bhit (0, 0) = upBaseTime)
+    (hgate : ∀ y ∈ Icc (205 : ℝ) (2051 / 10),
+      (clockGatePassageData upBaseTime τ205 κ).tPlus y ∈ Ioo 1 Tclock ∧
+        Y ((clockGatePassageData upBaseTime τ205 κ).tPlus y) = y) :
+    (parameterizedClockPassageData L Bhit (0, 0)).tPlus =
+        (clockGatePassageData upBaseTime τ205 κ).tPlus ∧
+      (parameterizedClockPassageData L Bhit (0, 0)).tMinus =
+        (clockGatePassageData upBaseTime τ205 κ).tMinus ∧
+      (clockGatePassageData upBaseTime τ205 κ).tPlus 205 = upBaseTime ∧
+      (∀ y ∈ Icc (205 : ℝ) (2051 / 10), (parameterizedClockPassageData L Bhit (0, 0)).tPlus y ∈
+        Ioo 1 Tclock ∧ X ((parameterizedClockPassageData L Bhit (0, 0)).tPlus y) = y) ∧
+      Bhit (0, 0) ∈ Icc (0 : ℝ) (τ0 + 1) := by
+  have hT0 : 0 ≤ Tclock := zero_le_one.trans hTclock
+  have hS0 : 0 ≤ Tclock + 1 / 2 := by cas using [hT0]
+  have hT205 : Tclock < τ205 := by cas using [hτ205]
+  have hPlus := parameterizedClockPassageData_zero_tPlus (L := L) (downBaseTime := τ205)
+    (κ := κ) hBhitbase
+  have hupBase := clockGatePassageData_tPlus_base upBaseTime τ205 κ
+  refine ⟨hPlus, parameterizedClockPassageData_zero_tMinus
+    ((prescribed_lower_return_integral_identification hτ0 (fun t ht ↦ hpost t (hτ205.le.trans ht.1))
+      ((heqXY ⟨hS0.trans hτ205.le, le_rfl⟩).trans hhit205) hzero hantiX upBaseTime κ).1.trans
+      hLbase.symm), hupBase, fun y hy ↦ ?_, ?_⟩
+  · obtain ⟨hp, hyp⟩ := hgate y hy
+    rw [hPlus]
+    exact ⟨hp, (heqXY ⟨zero_le_one.trans hp.1.le, (hp.2.trans hT205).le⟩).trans hyp⟩
+  · obtain ⟨h1, h2⟩ := hupBase ▸ (hgate 205 ⟨le_rfl, by cas⟩).1
+    rw [hBhitbase]
+    constructor <;> linarith
+
 /-- Select moments and a positive matching parameter once, retaining the full
 flow, terminal event, two nonzero gate determinants, and the all-nonzero tangent
 expansion in the same normalized eigenvectors for that same flux. The middle
@@ -273,20 +339,9 @@ theorem exists_prescribed_clock_selected_positive_rank_transverse {Y Z X : ℝ �
   have hT0 : 0 ≤ Tclock := zero_le_one.trans hTclock
   have hS0 : 0 ≤ Tclock + 1 / 2 := by cas using [hT0]
   have hT205 : Tclock < τ205 := by cas using [hτ205]
-  have hTτ : Tclock < τ0 := hT205.trans_le hτ0
-  -- Only passage functions are identified; the event-defined normalizer stays fixed.
-  have hPlus : D0.tPlus = D.tPlus := parameterizedClockPassageData_zero_tPlus hBhitbase
-  have hMinus : D0.tMinus = D.tMinus := parameterizedClockPassageData_zero_tMinus
-    ((prescribed_lower_return_integral_identification hτ0 (fun t ht ↦ hpost t (hτ205.le.trans ht.1))
-      ((heqXY ⟨hS0.trans hτ205.le, le_rfl⟩).trans hhit205) hzero hantiX upBaseTime κ).1.trans
-      hLbase.symm)
-  have hupBase : D.tPlus 205 = upBaseTime := clockGatePassageData_tPlus_base upBaseTime τ205 κ
-  have hgateX : ∀ y ∈ Icc (205 : ℝ) (2051 / 10),
-      D0.tPlus y ∈ Ioo 1 Tclock ∧ X (D0.tPlus y) = y := by
-    intro y hy
-    obtain ⟨hp, _, hyp, _, _⟩ := hgate y hy
-    rw [hPlus]
-    exact ⟨hp, (heqXY ⟨zero_le_one.trans hp.1.le, (hp.2.trans hT205).le⟩).trans hyp⟩
+  obtain ⟨hPlus, hMinus, hupBase, hgateX, hBmem⟩ := parameterizedClockPassageData_zero_gate
+    (L := L) (κ := κ) hTclock hτ205 hhit205 heqXY hτ0 hpost hzero hantiX hLbase hBhitbase
+    fun y hy ↦ ⟨(hgate y hy).1, (hgate y hy).2.2.1⟩
   have hItinerary := prescribed_clock_reference_itinerary
     (D := D) (upBaseTime := upBaseTime) hZlinear hZlower hTclock hY hYzero hYT
     hτ205 hhit205 hbefore205 heqXY hτ0 hzero hantiX hupBase
@@ -294,15 +349,10 @@ theorem exists_prescribed_clock_selected_positive_rank_transverse {Y Z X : ℝ �
   have hZmono := strictMonoOn_fast_clock_sq hδ hZfast hZlower
   have hAB : A ^ 2 < B ^ 2 := by rw [hA, hB]; exact hZmono hT0 hS0 (by cas)
   have hBnonneg : 0 ≤ B := by linarith [hZlower _ hS0]
-  have hBmem : Bhit (0, 0) ∈ Icc (0 : ℝ) (τ0 + 1) := by
-    obtain ⟨h1, h2⟩ := hupBase ▸ (hgate 205 ⟨le_rfl, by cas⟩).1
-    rw [hBhitbase]
-    constructor <;> linarith
   -- This is the only moment selection and the only full-flow/event construction.
-  obtain ⟨β, cStar, H, U, V, hβ, hdisjoint, _, _, hb, hbsupport,
-    hH, hU, h0U, hUN, hV, hcV, hzpos, _, hGold, hJUnit, hGoldzero,
-    Ψ, T, Nfull, U0, V0, hNfull, hbaseFull, hΨ, hΨzero, hodeFull,
-    hT, hTbase, hThit, _, hU0, h0U0, hU0U, hV0, hcV0, hV0V, hcommon⟩ :=
+  obtain ⟨β, cStar, H, U, V, hβ, hdisjoint, _, _, hb, hbsupport, hH, hU, h0U, hUN, hV, hcV,
+    hzpos, _, hGold, hJUnit, hGoldzero, Ψ, T, Nfull, U0, V0, hNfull, hbaseFull, hΨ, hΨzero,
+    hodeFull, hT, hTbase, hThit, _, hU0, h0U0, hU0U, hV0, hcV0, hV0V, hcommon⟩ :=
     exists_prescribed_clock_selected_full_terminal
       hF hN hbase hL hBhit hLbase (hS0.trans (hgate (41001 / 200) ⟨by cas, by cas⟩).2.1.1.le)
       hItinerary.1.2.2.2.2.2 hHmax hHslab hAB hBnonneg
@@ -316,34 +366,22 @@ theorem exists_prescribed_clock_selected_positive_rank_transverse {Y Z X : ℝ �
     (hbsupport c).2.2.trans (Ioo_subset_Ioo (by cas) (by cas))
   obtain ⟨t, htH, htBranch, hy, hz, hzA, i, j, hij, hi, hj, a0, ha0, hdecomp0⟩ :=
     exists_prescribed_clock_full_gate_det_ne_zero
-      (F := F) (L := L) (b := b) (cStar := cStar) (Ψ := Ψ)
-      (N := Nfull) (U0 := U0) (V0 := V0) (X := X) (Z := Z) (tPlus := D0.tPlus)
-      (A := A) (B := B) (T := Tclock) (τ0 := τ0) (H := H)
+      (F := F) (L := L) (b := b) (cStar := cStar) (Ψ := Ψ) (N := Nfull) (U0 := U0) (V0 := V0)
+      (X := X) (Z := Z) (tPlus := D0.tPlus) (A := A) (B := B) (T := Tclock) (τ0 := τ0) (H := H)
       hF.continuous hb hΨ hNfull hbaseFull hodeFull (hbsupport cStar).2.2
-      h0U0 hcV0 hLbase (hzpos (0, 0) h0U) href hTτ hH.1
+      h0U0 hcV0 hLbase (hzpos (0, 0) h0U) href (hT205.trans_le hτ0) hH.1
       (hasDerivAt_g_add_one_of_eqOn heqXY hT205 (clock_gate_branch_properties hδ hZfast
         hZlower hTclock hY hYzero hYT hhit205 hbefore205).1)
       hgateX (by rw [hPlus]; exact fun t ht ↦ (hItinerary.2.1 t ht).1.2) (fun t _ ↦ hZlinear t)
       (fun t ht ↦ hZlower t (zero_le_one.trans ht.1))
       (fun t ht ↦ hA ▸ hZmono (zero_le_one.trans ht.1.le) hT0 ht.2) hAB hGoldzero
       (fun p hp c hc ↦ (hcommon p hp c hc).2.2.1)
-  have hvBase : deriv (fun s ↦ Ψ (s, ((0, cStar), (0, 0)))) t =
-      concreteGatedFlux 0 (clockFeedback A B) (fun y ↦ b (cStar, y))
-        (Ψ (t, ((0, cStar), (0, 0)))) := by
-    simpa only [zero_smul, sub_zero] using
-      (hodeFull ((0, cStar), (0, 0)) hbaseFull t ⟨htH.1.le, htH.2.le⟩).deriv
+  have hvBase := (hodeFull ((0, cStar), (0, 0)) hbaseFull t ⟨htH.1.le, htH.2.le⟩).deriv
+  simp only [zero_smul, sub_zero] at hvBase
   obtain ⟨S, hS, hbaseS, _, _, hpersist⟩ :=
     exists_prescribed_clock_gate_determinants_ne_zero_nhds hΨ hb hbsupp cStar
       hAB hy hz hzA i j hij (by simpa only [hvBase] using hi) (by simpa only [hvBase] using hj)
       ⟨a0, ha0, hvBase.symm.trans hdecomp0⟩
-  -- Restrict the same event domain and coefficient neighborhood, including t < T.
-  let NRank := (Nfull ∩ Prod.fst ⁻¹' S) ∩ T ⁻¹' Ioi t
-  let VRank := V0 ∩ (fun c : Fin 3 → ℝ ↦ ((0 : ℝ), c)) ⁻¹' S
-  have hNRank : IsOpen NRank := (hT.mono inter_subset_left).continuousOn.isOpen_inter_preimage
-    (hNfull.inter (hS.preimage continuous_fst)) isOpen_Ioi
-  have hNRankSub : NRank ⊆ Nfull := fun _ hθ ↦ hθ.1.1
-  have hbaseRank : ((0, cStar), (0, 0)) ∈ NRank := ⟨⟨hbaseFull, hbaseS⟩, show t < T _ by
-    rw [hTbase]; linarith [htBranch.2, (hgateX (2051 / 10) ⟨by cas, le_rfl⟩).1.2]⟩
   -- At the reference event the full flow has middle velocity -8.
   -- Agreement on a time neighborhood transfers the derivative, not just its value.
   have hmiddleBase : eventMiddleVelocity Ψ T ((0, cStar), (0, 0)) = -8 :=
@@ -351,24 +389,14 @@ theorem exists_prescribed_clock_selected_positive_rank_transverse {Y Z X : ℝ �
       (fun _ hs ↦ congrArg (fun u : ℝ^3 ↦ u 1) ((hcommon (0, 0) h0U0 cStar hcV0).2.2.1 hs))
       (by rw [hTbase]; exact ⟨hS0.trans_lt (hτ205.trans_le hτ0), hH.1⟩)
       (by rw [hTbase, ← hLbase]; exact hLtime)
-  -- Keep a strict margin inside the rank neighborhood before selecting delta.
-  let NGood := NRank ∩ eventMiddleVelocity Ψ T ⁻¹' Iio (-4 : ℝ)
-  have hNGood : IsOpen NGood :=
-    (continuousOn_eventMiddleVelocity hΨ (hT.mono hNRankSub)).isOpen_inter_preimage
-      hNRank isOpen_Iio
-  have hNGoodSub : NGood ⊆ Nfull := fun _ hθ ↦ hNRankSub hθ.1
-  have hbaseGood : ((0, cStar), (0, 0)) ∈ NGood :=
-    ⟨hbaseRank, hmiddleBase.trans_lt (by norm_num : (-8 : ℝ) < -4)⟩
-  -- Both physical parameters and coefficients must shrink together. The full
-  -- zero-delta candidate agreement then remains available to the matching selector.
-  obtain ⟨VGood, UGood, hVGood, hcGood, hUGood, h0UGood, hVGoodSub, hUGoodSub, hGoodMem⟩ :=
-    exists_isOpen_prod_subset_slice hNGood
-      (hV0.inter (hS.preimage (continuous_const.prodMk continuous_id))) hU0 ⟨hcV0, hbaseS⟩ h0U0
-      hbaseGood
-  have hcommonGood : ∀ p ∈ UGood, ∀ c ∈ VGood, ((0, c), p) ∈ NGood ∧ T ((0, c), p) = L p ∧
-      EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧
-      Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p) := fun p hp c hc ↦
-    ⟨hGoodMem p hp c hc, (hcommon p (hUGoodSub hp) c (hVGoodSub hc).1).2⟩
+  -- Restrict the same event domain to the rank neighborhood, t < T and a strict velocity
+  -- margin before selecting delta. Physical parameters and coefficients shrink together;
+  -- the full zero-delta candidate agreement remains available to the matching selector.
+  obtain ⟨NGood, UGood, VGood, hNGood, hbaseGood, hNGoodSub, hgood, hUGood, h0UGood, hUGoodSub,
+      hVGood, hcGood, hcommonGood⟩ :=
+    exists_isOpen_event_velocity_slice (t := t) hΨ hNfull hT hS hU0 hV0 h0U0 hcV0 hbaseS
+      (by rw [hTbase]; linarith [htBranch.2, (hgateX (2051 / 10) ⟨by cas, le_rfl⟩).1.2])
+      (hmiddleBase.trans_lt (by norm_num)) hcommon
   -- The selector performs the only positive-delta implicit-function step.
   obtain ⟨N1, U1, V1, _, _, hN1sub, _, _, hzN1, _, _, _, _, _, hV1sub, _, δPos, cPos, Ω,
     hδpos, hδsmall, hcPos, hθPos, hρ, hρa, hjet, hΩ, h0Ω, hpaths⟩ :=
@@ -378,11 +406,10 @@ theorem exists_prescribed_clock_selected_positive_rank_transverse {Y Z X : ℝ �
       (hzpos (0, 0) h0U) hε hcommonGood hGold hJUnit hGoldzero
   have hθGood : ((δPos, cPos), (0, 0)) ∈ NGood := hN1sub hθPos
   obtain ⟨hyPos, hzPos, hzAPos, _, _, _, hiPos, hjPos, aPos, haPos, hdecompPos⟩ :=
-    hpersist (δPos, cPos) hθGood.1.1.2
+    hpersist (δPos, cPos) (hgood _ hθGood).1
   have hglobal := concreteGatedFlux_smooth_strictlyHyperbolic_genuinelyNonlinear
     hδpos (hδsmall.trans_le (min_le_right _ _)) (contDiff_clockFeedback A B)
-    (fun s ↦ clockFeedback_mem_Icc A B s)
-    (hb.comp (contDiff_const.prodMk contDiff_id)) (hbsupp cPos)
+    (clockFeedback_mem_Icc A B) (hb.comp (contDiff_const.prodMk contDiff_id)) (hbsupp cPos)
   refine ⟨cStar, H, Ψ, T, NGood, UGood, VGood, S, δPos, cPos, t, i, j, Ω, ?_⟩
   intro x z ρ f γ v W r
   have hvPos : v t = f (γ t) := by
@@ -393,18 +420,15 @@ theorem exists_prescribed_clock_selected_positive_rank_transverse {Y Z X : ℝ �
     simpa only [zero_smul, sub_zero] using hodeFull _ (hNGoodSub hθGood) _
       ⟨(hThit _ (hNGoodSub hθGood)).1.1.le, (hThit _ (hNGoodSub hθGood)).1.2.le⟩
   refine ⟨fun k ↦ ⟨(hβ k).1, (hβ k).2.1, (hβ k).2.2.1, (hβ k).2.2.2.1, (hβ k).2.2.2.2.1⟩,
-    hdisjoint, hb, hbsupport, hH, hΨ, hΨzero, hNGood, hbaseGood,
-    hS, hbaseS, hθGood.1.1.2, (fun _ hθ ↦ hθ.1.1.2),
-    (fun θ hθ s hs ↦ hodeFull θ (hNGoodSub hθ) s hs), hT.mono hNGoodSub,
-    hTbase, (fun θ hθ ↦ hThit θ (hNGoodSub hθ)), hUGood, h0UGood,
+    hdisjoint, hb, hbsupport, hH, hΨ, hΨzero, hNGood, hbaseGood, hS, hbaseS, (hgood _ hθGood).1,
+    (fun θ hθ ↦ (hgood θ hθ).1), (fun θ hθ s hs ↦ hodeFull θ (hNGoodSub hθ) s hs),
+    hT.mono hNGoodSub, hTbase, (fun θ hθ ↦ hThit θ (hNGoodSub hθ)), hUGood, h0UGood,
     (fun _ hp ↦ hUN (hU0U (hUGoodSub hp))), hVGood, hcGood, hV1sub hcPos, hcommonGood,
-    hδpos, hδsmall, hθGood, htBranch, ⟨htH.1, hθGood.1.2⟩,
-    hyPos, hzPos, hzAPos, hij, hvPos ▸ hiPos, hvPos ▸ hjPos, ⟨aPos, haPos, hvPos.trans hdecompPos⟩,
-    hzN1 _ hθPos, hρ, hρa, hjet,
-    hglobal.1, hglobal.2.1, hglobal.2.2, hΩ, h0Ω, hpaths, fun _ hθ ↦ hθ.2, ?_⟩
-  rw [← eventMiddleVelocity_eq_field_middle (Ψ := Ψ) (T := T)
-    (θ := ((δPos, cPos), (0, 0))) (f := f) hterminalODE]
-  exact hθGood.2
+    hδpos, hδsmall, hθGood, htBranch, ⟨htH.1, (hgood _ hθGood).2.1⟩, hyPos, hzPos, hzAPos, hij,
+    hvPos ▸ hiPos, hvPos ▸ hjPos, ⟨aPos, haPos, hvPos.trans hdecompPos⟩, hzN1 _ hθPos, hρ, hρa,
+    hjet, hglobal.1, hglobal.2.1, hglobal.2.2, hΩ, h0Ω, hpaths, fun θ hθ ↦ (hgood θ hθ).2.2, ?_⟩
+  rw [← eventMiddleVelocity_eq_field_middle (θ := ((δPos, cPos), (0, 0))) (f := f) hterminalODE]
+  exact (hgood _ hθGood).2.2
 
 end PrescribedClockLowerDescent
 end PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile

@@ -242,7 +242,7 @@ def vectorHarmonicIndices : Set (ℕ × Fin 3) :=
 
 /-- The squared norm of a nonzero vector harmonic is positive. -/
 theorem vectorHarmonicNormSq_pos (i : vectorHarmonicIndices) :
-    0 < vectorHarmonicNormSq i.1.1 i.1.2 := by
+    0 < vectorHarmonicNormSq i.val.1 i.val.2 := by
   obtain ⟨⟨l, k⟩, hi⟩ := i
   rcases hi with hk | hl
   · have hk' : k = 0 := hk
@@ -257,8 +257,8 @@ theorem vectorHarmonicNormSq_pos (i : vectorHarmonicIndices) :
 
 /-- The nonzero vector harmonics are orthogonal with squared norms `vectorHarmonicNormSq`. -/
 theorem inner_vectorHarmonicLp_indices (i j : vectorHarmonicIndices) :
-    ⟪vectorHarmonicLp i.1.1 i.1.2, vectorHarmonicLp j.1.1 j.1.2⟫ =
-      if i = j then vectorHarmonicNormSq i.1.1 i.1.2 else 0 := by
+    ⟪vectorHarmonicLp i.val.1 i.val.2, vectorHarmonicLp j.val.1 j.val.2⟫ =
+      if i = j then vectorHarmonicNormSq i.val.1 i.val.2 else 0 := by
   rw [inner_vectorHarmonicLp_vectorHarmonicLp]
   congr 1
   rw [← Subtype.coe_inj, Prod.ext_iff]
@@ -267,7 +267,7 @@ theorem inner_vectorHarmonicLp_indices (i j : vectorHarmonicIndices) :
 subspace of `L²((0, π), sin θ dθ; ℝ³)`. -/
 theorem vectorHarmonic_complete :
     (Submodule.span ℝ (range fun i : vectorHarmonicIndices ↦
-      vectorHarmonicLp i.1.1 i.1.2)).topologicalClosure = ⊤ := by
+      vectorHarmonicLp i.val.1 i.val.2)).topologicalClosure = ⊤ := by
   rw [Submodule.topologicalClosure_eq_top_iff, Submodule.eq_bot_iff]
   intro v hv
   rw [Submodule.mem_orthogonal] at hv
@@ -289,7 +289,7 @@ def vectorHarmonicBasis : HilbertBasis vectorHarmonicIndices ℝ (Lp (ℝ^3) 2 p
 /-- The elements of the vector harmonic Hilbert basis. -/
 theorem vectorHarmonicBasis_apply (i : vectorHarmonicIndices) :
     vectorHarmonicBasis i =
-      (Real.sqrt (vectorHarmonicNormSq i.1.1 i.1.2))⁻¹ • vectorHarmonicLp i.1.1 i.1.2 :=
+      (Real.sqrt (vectorHarmonicNormSq i.val.1 i.val.2))⁻¹ • vectorHarmonicLp i.val.1 i.val.2 :=
   hilbertBasisOfOrthogonal_apply _ _ _ i
 
 /-- The coefficient `⟪Y, v⟫ / ‖Y‖²` of a field `v` on the vector harmonic `Y = Y_l, X_l, Z_l`;

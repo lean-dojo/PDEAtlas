@@ -41,9 +41,9 @@ theorem continuous_iteratedFDeriv_unitSphereAverage_family
       (ContinuousLinearMap.snd ℝ (ℝ^n) ℝ).smulRight (a.2 : ℝ^n)
   have hL : Continuous L :=
     continuous_const.add
-      (((ContinuousLinearMap.smulRightL ℝ (ℝ^n × ℝ) (ℝ^n))
+      (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ^n × ℝ) (ℝ^n))
         (ContinuousLinearMap.snd ℝ (ℝ^n) ℝ)).continuous.comp
-          (continuous_subtype_val.comp continuous_snd))
+          (continuous_subtypeVal.comp continuous_snd))
   let F (a : A) (p : ℝ^n × ℝ) (ω : S) := f a (p.1 + p.2 • (ω : ℝ^n))
   have hF (a : A) (ω : S) : ContDiff ℝ k (fun p ↦ F a p ω) :=
     (hf a).comp (contDiff_fst.add (contDiff_snd.smul contDiff_const))

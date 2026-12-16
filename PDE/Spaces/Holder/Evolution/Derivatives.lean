@@ -49,16 +49,16 @@ theorem continuousOn_mixedField
     (j : Fin (k + 1)) (α : MultiIndex n k) :
     ContinuousOn (mixedField R j α) (closure Ω ×ˢ Icc a b) := by
   rw [continuousOn_iff_continuous_domRestrict]
-  have ht : Continuous (fun p : closure Ω ×ˢ Icc a b ↦ R j p.1.2) :=
-    (hR j).comp_continuous (continuous_snd.comp continuous_subtype_val)
-      (fun p ↦ p.2.2)
+  have ht : Continuous (fun p : closure Ω ×ˢ Icc a b ↦ R j p.val.2) :=
+    (hR j).comp_continuous (continuous_snd.comp continuous_subtypeVal)
+      (fun p ↦ p.property.2)
   have hx : Continuous (fun p : closure Ω ×ˢ Icc a b ↦
-      (⟨p.1.1, p.2.1⟩ : closure Ω)) :=
-    (continuous_fst.comp continuous_subtype_val).subtype_mk _
+      (⟨p.val.1, p.property.1⟩ : closure Ω)) :=
+    (continuous_fst.comp continuous_subtypeVal).subtype_mk _
   have he := ((derivativeCLM α).continuous.comp ht).eval hx
   convert he using 1
   funext p
-  exact interiorDerivative_apply _ _ p.2.1
+  exact interiorDerivative_apply _ _ p.property.1
 
 /-- If `R j.succ t` is the derivative of `R j.castSucc` within `[a, b]` at every `t ∈ [a, b]`, then
 for `x ∈ closure Ω` and `t ∈ [a, b]`, endpoints included, `s ↦ mixedField R j.castSucc α (x, s)` has

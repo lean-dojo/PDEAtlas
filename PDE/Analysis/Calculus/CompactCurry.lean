@@ -57,7 +57,7 @@ def compactCurry (K : Compacts F) (f : E → F → G)
     (hf : Continuous f.uncurry) (x : E) : K →ᵇ G :=
   mkOfCompact
     { toFun := fun y ↦ f x y
-      continuous_toFun := hf.comp (continuous_const.prodMk continuous_subtype_val) }
+      continuous_toFun := hf.comp (continuous_const.prodMk continuous_subtypeVal) }
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] [NormedSpace ℝ G] in
 /-- Evaluating the curried family at `y ∈ K` recovers `f x y`. -/
@@ -74,14 +74,14 @@ theorem continuous_compactCurry (K : Compacts F) (f : E → F → G)
     Continuous (compactCurry K f hf) := by
   apply (ContinuousMap.isometryEquivBoundedOfCompact K G).continuous.comp
   apply ContinuousMap.continuous_of_continuous_uncurry
-  exact hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  exact hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
 
 /-- A continuous operator-valued family restricted to a compact fiber. -/
 def compactCurryOperator (K : Compacts F) (D : E → F → E →L[ℝ] G)
     (hD : Continuous D.uncurry) (x : E) : K →ᵇ (E →L[ℝ] G) :=
   mkOfCompact
     { toFun := fun y ↦ D x y
-      continuous_toFun := hD.comp (continuous_const.prodMk continuous_subtype_val) }
+      continuous_toFun := hD.comp (continuous_const.prodMk continuous_subtypeVal) }
 
 /-- Apply a continuous operator-valued family on a compact fiber to one vector. -/
 def compactCurryOperatorApply (K : Compacts F) (D : E → F → E →L[ℝ] G)
@@ -89,7 +89,7 @@ def compactCurryOperatorApply (K : Compacts F) (D : E → F → E →L[ℝ] G)
   mkOfCompact
     { toFun := fun y ↦ D x y h
       continuous_toFun :=
-        (hD.comp (continuous_const.prodMk continuous_subtype_val)).clm_apply continuous_const }
+        (hD.comp (continuous_const.prodMk continuous_subtypeVal)).clm_apply continuous_const }
 
 omit [NormedSpace ℝ F] in
 /-- Evaluating the applied operator family at `y ∈ K` gives `D x y h`. -/
@@ -148,7 +148,7 @@ theorem hasFDerivAt_compactCurry_of_eventually
   apply isLittleO_iff.2
   intro ε hε
   obtain ⟨v, hv, hclose⟩ :=
-    K.2.mem_uniformity_of_prod
+    K.isCompact'.mem_uniformity_of_prod
       (s := (univ : Set E)) (k := (K : Set F)) (f := D)
       hD.continuousOn (mem_univ x) (Metric.dist_mem_uniformity hε)
   have hv' : v ∈ nhds x := by simpa using hv
@@ -164,7 +164,7 @@ theorem hasFDerivAt_compactCurry_of_eventually
   have hbound : ∀ z ∈ Metric.ball x δ, ‖D z y - D x y‖ ≤ ε := by
     intro z hz
     have hzv : z ∈ v := (hδv hz).1
-    have hyK : (y : F) ∈ K := y.2
+    have hyK : (y : F) ∈ K := y.property
     have hdist : dist (D z y) (D x y) < ε := hclose z hzv y hyK
     simpa [dist_eq_norm] using hdist.le
   have hmvt :=

@@ -78,12 +78,12 @@ theorem sphereIntegral_coneCurrentNormalFlux {P : ℝ^(n + 1) → ℝ}
           NormedSpace.normalize (x - c)⟫) c r := by
   let X (ω : Metric.sphere (0 : ℝ^n) 1) := timeSpaceCons t (c + r • (ω : ℝ^n))
   have hX : Continuous X := (contDiff_timeSpaceCons_spatial n t (m := 1)).continuous.comp
-    (continuous_const.add (continuous_subtype_val.const_smul r))
+    (continuous_const.add (continuous_subtypeVal.const_smul r))
   have hpi : Integrable (fun ω ↦ P (X ω)) ((volume : Measure (ℝ^n)).toSphere) :=
     (hP.comp hX).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hqi : Integrable (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ ⟪Q (X ω), (ω : ℝ^n)⟫)
       ((volume : Measure (ℝ^n)).toSphere) :=
-    ((hQ.comp hX).inner continuous_subtype_val).integrable_of_hasCompactSupport
+    ((hQ.comp hX).inner continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hnormal (ω : Metric.sphere (0 : ℝ^n) 1) :
       NormedSpace.normalize (c + r • (ω : ℝ^n) - c) = (ω : ℝ^n) := by

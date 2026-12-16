@@ -88,7 +88,8 @@ theorem exists_wkpSpace_of_besselEnergy_lt_top (g : Lp ℂ 2 (volume : Measure (
     rw [not_lt, top_le_iff] at hc
     rw [hc] at h
     simp at h
-  obtain ⟨V, hV, hnorm⟩ := exists_wkpSpace_of_isRealL2_of_memLp_besselWeight g hg hfin
+  obtain ⟨V, hV, hnorm⟩ := exists_wkpSpace_of_isRealL2_of_memLp_besselWeight g hg
+    ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hfin)
   refine ⟨V, hV, ?_⟩
   refine (ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (norm_nonneg _) hnorm 2)).trans_eq ?_
   rw [mul_pow, ENNReal.ofReal_mul (sq_nonneg _), ← ENNReal.toReal_pow,

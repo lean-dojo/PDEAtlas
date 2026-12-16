@@ -36,18 +36,15 @@ def traceSpaceEquiv :
   let forward := (trace (Ω := Ω)).ker.liftQL (fractionalTrace (Ω := Ω))
     (le_of_eq (ker_fractionalTrace (Ω := Ω)).symm)
   let backward := (Trace.C1.traceClass (Ω := Ω)).comp (lifting (Ω := Ω))
-  ContinuousLinearEquiv.equivOfInverse forward backward
-    (by
-      intro q
+  ContinuousLinearEquiv.ofContinuousLinearMap forward backward
+    (ContinuousLinearMap.ext fun g ↦ fractionalTrace_lifting g)
+    (ContinuousLinearMap.ext fun q ↦ by
       obtain ⟨u, rfl⟩ := (trace (Ω := Ω)).ker.mkQ_surjective q
       change Submodule.Quotient.mk (lifting (fractionalTrace u)) =
         (Submodule.Quotient.mk u : Trace.C1.HilbertTraceSpace (Ω := Ω))
       rw [Submodule.Quotient.eq, ← ker_fractionalTrace (Ω := Ω)]
       change fractionalTrace (lifting (fractionalTrace u) - u) = 0
       rw [map_sub, fractionalTrace_lifting, sub_self])
-    (by
-      intro g
-      exact fractionalTrace_lifting g)
 
 /-- The equivalence sends a trace class to the fractional trace of its representative. -/
 @[simp]

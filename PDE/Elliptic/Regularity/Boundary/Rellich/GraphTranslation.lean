@@ -126,8 +126,8 @@ theorem exists_gradient_inward_translation_bound_of_graph
     (hpatch : tsupport (Ω.indicator u) ⊆ cover.boundaryPatch i)
     (f : DerivLp (m + 1) 2 Ω)
     (hweak : ∀ φ : TestFunctionOn (m + 1) Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.1.toFun x
-        ∂domainMeasure (m + 1) Ω) = ∫ x, f x * φ.1.toFun x ∂domainMeasure (m + 1) Ω) :
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.val.toFun x
+        ∂domainMeasure (m + 1) Ω) = ∫ x, f x * φ.val.toFun x ∂domainMeasure (m + 1) Ω) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Ioo 0 δ,
       ‖∇ (zeroExtendH10 cover.isOpen.measurableSet z) -
         ∇ (translateH1 (-(t • (cover.coordinates i).symm (0, 1)))

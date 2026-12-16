@@ -94,7 +94,7 @@ theorem memLp_two_axisymmetricVelocity_of_integrable_meridian_energy
     (hU : Continuous U) (hΨ : ContDiff ℝ 1 Ψ)
     (henergy : Integrable
       (fun q : MeridianHalfPlane ↦
-        axisymmetricVelocityEnergyDensity U Ψ q.1.1 q.2)
+        axisymmetricVelocityEnergyDensity U Ψ q.1.val q.2)
       axisymmetricMeridianMeasure) :
     MemLp (axisymmetricVelocity U Ψ) 2 volume := by
   have hvelocityContinuous : Continuous (axisymmetricVelocity U Ψ) :=
@@ -125,24 +125,24 @@ private theorem meridian_poloidal_energy
     (hc : Continuous (Function.uncurry ψ))
     (hcr : Continuous (Function.uncurry ψr))
     (hd : ∀ r z, deriv (fun s ↦ ψ s z) r = ψr r z)
-    (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψ q.1.1 q.2 ^ 2)
+    (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψ q.1.val q.2 ^ 2)
       axisymmetricMeridianMeasure)
-    (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2)
+    (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψr q.1.val q.2 ^ 2)
       axisymmetricMeridianMeasure) :
-    Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2)
+    Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2)
       axisymmetricMeridianMeasure ∧
-      (∫ q : MeridianHalfPlane, (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2
+      (∫ q : MeridianHalfPlane, (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2
         ∂axisymmetricMeridianMeasure) =
-      ∫ q : MeridianHalfPlane, q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2
+      ∫ q : MeridianHalfPlane, q.1.val ^ 2 * ψr q.1.val q.2 ^ 2
         ∂axisymmetricMeridianMeasure := by
   have h0' : Integrable _ ((Measure.volumeIoiPow 1).prod volume) := h0
   have h1' : Integrable _ ((Measure.volumeIoiPow 1).prod volume) := h1
   have hslices : ∀ᵐ z : ℝ,
-      Integrable (fun r : Set.Ioi (0 : ℝ) ↦ (2 * ψ r.1 z + r.1 * ψr r.1 z) ^ 2)
+      Integrable (fun r : Set.Ioi (0 : ℝ) ↦ (2 * ψ r.val z + r.val * ψr r.val z) ^ 2)
         (Measure.volumeIoiPow 1) ∧
-      (∫ r : Set.Ioi (0 : ℝ), (2 * ψ r.1 z + r.1 * ψr r.1 z) ^ 2
+      (∫ r : Set.Ioi (0 : ℝ), (2 * ψ r.val z + r.val * ψr r.val z) ^ 2
         ∂Measure.volumeIoiPow 1) =
-      ∫ r : Set.Ioi (0 : ℝ), r.1 ^ 2 * ψr r.1 z ^ 2 ∂Measure.volumeIoiPow 1 := by
+      ∫ r : Set.Ioi (0 : ℝ), r.val ^ 2 * ψr r.val z ^ 2 ∂Measure.volumeIoiPow 1 := by
     filter_upwards [h0'.prod_left_ae, h1'.prod_left_ae] with z h0z h1z
     have hz0 : IntegrableOn (fun r ↦ r ^ 3 * ψ r z ^ 2) (Set.Ioi 0) := by
       convert (integrable_volumeIoiPow_one_iff (fun r ↦ r ^ 2 * ψ r z ^ 2)).mp h0z using 1
@@ -163,23 +163,23 @@ private theorem meridian_poloidal_energy
       (fun r : ℝ ↦ (2 * ψ r z + r * ψr r z) ^ 2),
       integral_volumeIoiPow_one (fun r : ℝ ↦ r ^ 2 * ψr r z ^ 2), heq]
     exact integral_congr_ae (.of_forall fun r ↦ by cas)
-  have hp : Continuous (fun q : MeridianHalfPlane ↦ (q.1.1, q.2)) := by fun_prop
+  have hp : Continuous (fun q : MeridianHalfPlane ↦ (q.1.val, q.2)) := by fun_prop
   have hmeas : AEStronglyMeasurable
-      (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2)
+      (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2)
       ((Measure.volumeIoiPow 1).prod volume) :=
     (((continuous_const.mul (hc.comp hp)).add
-      ((continuous_subtype_val.comp continuous_fst).mul (hcr.comp hp))).pow 2).aestronglyMeasurable
+      ((continuous_subtypeVal.comp continuous_fst).mul (hcr.comp hp))).pow 2).aestronglyMeasurable
   -- the outer integrals of the norms are those of the slices
   have hnormeq (z : ℝ) :
-      (∫ r : Set.Ioi (0 : ℝ), ‖(2 * ψ r.1 z + r.1 * ψr r.1 z) ^ 2‖ ∂Measure.volumeIoiPow 1) =
-        ∫ r : Set.Ioi (0 : ℝ), (2 * ψ r.1 z + r.1 * ψr r.1 z) ^ 2 ∂Measure.volumeIoiPow 1 :=
+      (∫ r : Set.Ioi (0 : ℝ), ‖(2 * ψ r.val z + r.val * ψr r.val z) ^ 2‖ ∂Measure.volumeIoiPow 1) =
+        ∫ r : Set.Ioi (0 : ℝ), (2 * ψ r.val z + r.val * ψr r.val z) ^ 2 ∂Measure.volumeIoiPow 1 :=
     integral_congr_ae (.of_forall fun r ↦ Real.norm_of_nonneg (sq_nonneg _))
   have hnormeq' (z : ℝ) :
-      (∫ r : Set.Ioi (0 : ℝ), ‖r.1 ^ 2 * ψr r.1 z ^ 2‖ ∂Measure.volumeIoiPow 1) =
-        ∫ r : Set.Ioi (0 : ℝ), r.1 ^ 2 * ψr r.1 z ^ 2 ∂Measure.volumeIoiPow 1 :=
+      (∫ r : Set.Ioi (0 : ℝ), ‖r.val ^ 2 * ψr r.val z ^ 2‖ ∂Measure.volumeIoiPow 1) =
+        ∫ r : Set.Ioi (0 : ℝ), r.val ^ 2 * ψr r.val z ^ 2 ∂Measure.volumeIoiPow 1 :=
     integral_congr_ae (.of_forall fun r ↦ Real.norm_of_nonneg (by positivity))
   have hint : Integrable
-      (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2)
+      (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2)
       ((Measure.volumeIoiPow 1).prod volume) := by
     refine (integrable_prod_iff' hmeas).mpr ⟨hslices.mono fun _ hz ↦ hz.1, ?_⟩
     refine h1'.integral_norm_prod_right.congr ?_
@@ -228,28 +228,28 @@ infinity or integrability of the velocity is an input. -/
 theorem finite_energy_axisymmetricVelocity_of_weighted_moments
     {U Ψ : ℝ^2 → ℝ} (hU : Continuous U) (hΨ : ContDiff ℝ 1 Ψ)
     (hU0 : Integrable (fun q : MeridianHalfPlane ↦
-      q.1.1 ^ 2 * U (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2)
+      q.1.val ^ 2 * U (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2)
       axisymmetricMeridianMeasure)
     (hΨ0 : Integrable (fun q : MeridianHalfPlane ↦
-      q.1.1 ^ 2 * Ψ (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2)
+      q.1.val ^ 2 * Ψ (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2)
       axisymmetricMeridianMeasure)
     (hΨr : Integrable (fun q : MeridianHalfPlane ↦
-      q.1.1 ^ 2 *
-        (2 * q.1.1 * (∂[(0 : Fin 2)] Ψ)
-          (WithLp.toLp 2 ![q.1.1 ^ 2, q.2])) ^ 2)
+      q.1.val ^ 2 *
+        (2 * q.1.val * (∂[(0 : Fin 2)] Ψ)
+          (WithLp.toLp 2 ![q.1.val ^ 2, q.2])) ^ 2)
       axisymmetricMeridianMeasure)
     (hΨz : Integrable (fun q : MeridianHalfPlane ↦
-      q.1.1 ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2)
+      q.1.val ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2)
       axisymmetricMeridianMeasure) :
     MemLp (axisymmetricVelocity U Ψ) 2 volume ∧
       (∫ x : ℝ^3, ‖axisymmetricVelocity U Ψ x‖ ^ 2) =
         2 * Real.pi * ∫ q : MeridianHalfPlane,
-          q.1.1 ^ 2 * U (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2 +
-            q.1.1 ^ 2 *
-              (2 * q.1.1 * (∂[(0 : Fin 2)] Ψ)
-                (WithLp.toLp 2 ![q.1.1 ^ 2, q.2])) ^ 2 +
-            q.1.1 ^ 2 *
-              (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2
+          q.1.val ^ 2 * U (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2 +
+            q.1.val ^ 2 *
+              (2 * q.1.val * (∂[(0 : Fin 2)] Ψ)
+                (WithLp.toLp 2 ![q.1.val ^ 2, q.2])) ^ 2 +
+            q.1.val ^ 2 *
+              (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2
           ∂axisymmetricMeridianMeasure := by
   let ψ : ℝ → ℝ → ℝ := fun r z ↦ Ψ (WithLp.toLp 2 ![r ^ 2, z])
   let ψr : ℝ → ℝ → ℝ := fun r z ↦
@@ -269,15 +269,15 @@ theorem finite_energy_axisymmetricVelocity_of_weighted_moments
     (fun r z ↦ deriv_squared_radius_profile hΨ r z) hΨ0 hΨr
   dsimp only [ψ, ψr] at hpol hpolEq
   -- the meridian energy density splits into the swirl, axial and poloidal parts
-  have hsplit (q : MeridianHalfPlane) : axisymmetricVelocityEnergyDensity U Ψ q.1.1 q.2 =
-      q.1.1 ^ 2 * U (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2 +
-        (2 * Ψ (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) +
-          q.1.1 * (2 * q.1.1 * (∂[(0 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]))) ^ 2 +
-        q.1.1 ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2 := by
+  have hsplit (q : MeridianHalfPlane) : axisymmetricVelocityEnergyDensity U Ψ q.1.val q.2 =
+      q.1.val ^ 2 * U (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2 +
+        (2 * Ψ (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) +
+          q.1.val * (2 * q.1.val * (∂[(0 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2]))) ^ 2 +
+        q.1.val ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2 := by
     dsimp only [axisymmetricVelocityEnergyDensity]
     cas
   have he : Integrable (fun q : MeridianHalfPlane ↦
-      axisymmetricVelocityEnergyDensity U Ψ q.1.1 q.2) axisymmetricMeridianMeasure :=
+      axisymmetricVelocityEnergyDensity U Ψ q.1.val q.2) axisymmetricMeridianMeasure :=
     ((hU0.add hpol).add hΨz).congr (.of_forall fun q ↦ (hsplit q).symm)
   have hmem := memLp_two_axisymmetricVelocity_of_integrable_meridian_energy hU hΨ he
   refine ⟨hmem, ?_⟩
@@ -289,7 +289,7 @@ theorem finite_energy_axisymmetricVelocity_of_weighted_moments
       integral_congr_ae (.of_forall
         (norm_sq_axisymmetricVelocity_eq_cylindricalLift_energyDensity U Ψ))
     _ = 2 * Real.pi * ∫ q : MeridianHalfPlane,
-        axisymmetricVelocityEnergyDensity U Ψ q.1.1 q.2
+        axisymmetricVelocityEnergyDensity U Ψ q.1.val q.2
           ∂axisymmetricMeridianMeasure :=
       integral_cylindricalLift _ hcart he
     _ = _ := by
@@ -308,19 +308,19 @@ radial potential in a higher-dimensional Cartesian space. -/
 theorem finite_energy_meridionalVelocityOfScalar_of_weighted_moments
     {ψ : ℝ^2 → ℝ} (hψ : ContDiff ℝ 1 ψ)
     (hlift : ContDiff ℝ 1 (meridianLift ψ))
-    (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 *
-      ψ (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2) axisymmetricMeridianMeasure)
-    (hr : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 *
-      (∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2)
+    (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 *
+      ψ (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2) axisymmetricMeridianMeasure)
+    (hr : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 *
+      (∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2)
       axisymmetricMeridianMeasure)
-    (hz : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 *
-      (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2)
+    (hz : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 *
+      (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2)
       axisymmetricMeridianMeasure) :
     MemLp (meridionalVelocityOfScalar (meridianLift ψ)) 2 volume ∧
       (∫ x : ℝ^3, ‖meridionalVelocityOfScalar (meridianLift ψ) x‖ ^ 2) =
-        2 * Real.pi * ∫ q : MeridianHalfPlane, q.1.1 ^ 2 *
-          ((∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2 +
-            (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2)
+        2 * Real.pi * ∫ q : MeridianHalfPlane, q.1.val ^ 2 *
+          ((∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2 +
+            (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2)
           ∂axisymmetricMeridianMeasure := by
   let p : ℝ → ℝ → ℝ^2 := fun r z ↦ WithLp.toLp 2 ![r, z]
   let f : ℝ → ℝ → ℝ := fun r z ↦ ψ (p r z)
@@ -348,7 +348,7 @@ theorem finite_energy_meridionalVelocityOfScalar_of_weighted_moments
     (fun z ↦ hψ.comp (hp z)) hc hfr hd h0 hr
   let e : ℝ → ℝ → ℝ := fun r z ↦
     r ^ 2 * (∂[(1 : Fin 2)] ψ) (p r z) ^ 2 + (2 * f r z + r * fr r z) ^ 2
-  have he : Integrable (fun q : MeridianHalfPlane ↦ e q.1.1 q.2)
+  have he : Integrable (fun q : MeridianHalfPlane ↦ e q.1.val q.2)
       axisymmetricMeridianMeasure := hz.add hpol
   have hec : Continuous (fun q : ℝ^2 × ℝ ↦ e ‖q.1‖ q.2) := by
     dsimp [e, f, fr, p]
@@ -366,7 +366,7 @@ theorem finite_energy_meridionalVelocityOfScalar_of_weighted_moments
   refine ⟨hmem, ?_⟩
   calc
     _ = ∫ x : ℝ^3, cylindricalLift e x := integral_congr_ae (.of_forall hnorm)
-    _ = 2 * Real.pi * ∫ q : MeridianHalfPlane, e q.1.1 q.2
+    _ = 2 * Real.pi * ∫ q : MeridianHalfPlane, e q.1.val q.2
         ∂axisymmetricMeridianMeasure := integral_cylindricalLift e hi he
     _ = _ := by
       dsimp only [e, f, fr, p, Function.comp_apply] at hpol hpolEq ⊢

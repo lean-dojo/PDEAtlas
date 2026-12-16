@@ -556,7 +556,7 @@ theorem mul_norm_sq_le_of_integral_inner_eq_zero {R η cut : ℝ} (hR : 0 < R) (
   · rw [sectorEnergyForm_apply, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at key
     exact key
   intro lam w hlam hw
-  obtain ⟨hdivW, hsecW⟩ := mem_sectorSubmodule_iff.mp w.2
+  obtain ⟨hdivW, hsecW⟩ := mem_sectorSubmodule_iff.mp w.property
   have heig : ∀ v : Fin 3 → H¹(Metric.ball (0 : ℝ^3) R),
       (∀ᵐ x ∂(volume.restrict (Metric.ball (0 : ℝ^3) R)),
         ∑ i, ∇ v x (finProdFinEquiv (i, i)) = 0) →

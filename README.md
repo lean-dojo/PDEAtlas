@@ -156,7 +156,7 @@ trusts, how to repeat these checks and what they can't see.
 
 ## Using PDEAtlas
 
-PDEAtlas builds with Lean v4.36.0 and Mathlib v4.36.0. Add it to your `lakefile.lean`:
+PDEAtlas builds with Lean v4.37.0 and Mathlib v4.37.0. Add it to your `lakefile.lean`:
 
 ```lean
 require PDEAtlas from git "https://github.com/lean-dojo/PDEAtlas.git" @ "main"
@@ -192,7 +192,7 @@ verified numerics. We coordinate work on general PDE lemmas with the
   title        = {{PDEAtlas}: Partial differential equations in {Lean}},
   year         = {2026},
   howpublished = {\url{https://github.com/lean-dojo/PDEAtlas}},
-  note         = {Lean v4.36.0}
+  note         = {Lean v4.37.0}
 }
 ```
 

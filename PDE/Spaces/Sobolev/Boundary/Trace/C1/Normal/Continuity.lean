@@ -51,9 +51,9 @@ theorem continuous_outwardUnitNormal :
   obtain ⟨i, hi⟩ := exists_chart_source_of_mem_frontier
     (n := n) (Ω := Ω) x.property
   have hc := (continuousAt_chartOutwardUnitNormal i hi).comp
-    continuous_subtype_val.continuousAt
+    continuous_subtypeVal.continuousAt
   apply hc.congr
-  filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
+  filter_upwards [continuous_subtypeVal.continuousAt.preimage_mem_nhds
     ((hΩ.chart i).open_source.mem_nhds hi)] with y hy
   exact (outwardUnitNormal_eq_chart y i hy).symm
 

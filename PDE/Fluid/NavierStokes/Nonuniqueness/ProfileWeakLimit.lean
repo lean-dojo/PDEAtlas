@@ -139,9 +139,9 @@ theorem exists_weakProfileEquation_of_ball_tests_tendsto_weak {ι : Type*} (l : 
       WeakProfileEquation (B + Stationary.representative (R w)) := by
   let T := {φ : ℝ^3 → ℝ^3 // IsSolenoidalTestField φ ∧ IsEvenAxisymmetric φ}
   obtain ⟨w, F, hle, hweak, hweq⟩ := exists_tested_weakProfile_tendsto_weak l hBm hB2 R U
-    hbounded (fun t : T ↦ t.1) (fun t ↦ t.2.1.1) (fun t ↦ t.2.1.2.1)
-    (fun t ↦ (eventually_tsupport_subset_ball hρ t.2.1.2.1).mono fun i hi ↦
-      hequation i t.1 t.2.1 t.2.2 hi)
+    hbounded (fun t : T ↦ t.val) (fun t ↦ t.property.1.1) (fun t ↦ t.property.1.2.1)
+    (fun t ↦ (eventually_tsupport_subset_ball hρ t.property.1.2.1).mono fun i hi ↦
+      hequation i t.val t.property.1 t.property.2 hi)
   have hwS : w ∈ evenSectorH1 :=
     Symmetry.mem_evenSectorH1_iff_sectorConstraint.mpr
       (PDE.Analysis.constraints_eq_zero_of_tendsto_weak (Symmetry.sectorConstraint false) hweak
@@ -256,7 +256,7 @@ theorem exists_weakProfileEquation_of_ball_corrections_of_bound {B E : ℝ^3 →
       (ContinuousLinearMap.id ℝ H + finiteRankCorrection q Φ)
       (fun w hw ↦ add_mem hw (finiteRankCorrection_mem_evenSectorH1 hΦe w)) U
       (fun n ↦ zeroExtendBall_mem_evenSectorH1 (hu n)) hbounded
-      (fun n ↦ divergenceCLM_zeroExtendBall (u n).2)
+      (fun n ↦ divergenceCLM_zeroExtendBall (u n).property)
       (fun n φ hφ he hsupp ↦ by
         have hv := hueq n (ballTest hφ hsupp) (ballTest_mem_evenSector hφ hsupp he)
         rw [hprofile _ (hρ n)] at hv

@@ -89,7 +89,7 @@ theorem lintegral_enorm_exteriorNewtonKernel {R : ℝ} (hR : 0 < R) :
 /-- The exterior Newtonian kernel belongs to L⁶ for every positive radius. -/
 theorem memLp_exteriorNewtonKernel {R : ℝ} (hR : 0 < R) :
     MemLp (exteriorNewtonKernel R) 6 := by
-  change eLpNorm (exteriorNewtonKernel R) 6 volume < ⊤
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
     (measurable_exteriorNewtonKernel R).aestronglyMeasurable]
   norm_num only [ENNReal.toReal_ofNat]

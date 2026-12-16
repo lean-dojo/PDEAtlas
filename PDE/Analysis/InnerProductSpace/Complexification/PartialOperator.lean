@@ -54,16 +54,17 @@ def complexify (B : H →ₗ.[ℝ] H) : Complexification H →ₗ.[ℂ] Complexi
         ⟨B.domain.sub_mem (B.domain.smul_mem c.re hz.1) (B.domain.smul_mem c.im hz.2),
           B.domain.add_mem (B.domain.smul_mem c.re hz.2) (B.domain.smul_mem c.im hz.1)⟩ }
   toFun :=
-    { toFun := fun z ↦ Complexification.mk (B ⟨z.1.re, z.2.1⟩) (B ⟨z.1.im, z.2.2⟩)
+    { toFun := fun z ↦ Complexification.mk (B ⟨z.val.re, z.property.1⟩) (B ⟨z.val.im, z.property.2⟩)
       map_add' := fun z w ↦ Complexification.ext
-        (B.map_add ⟨z.1.re, z.2.1⟩ ⟨w.1.re, w.2.1⟩) (B.map_add ⟨z.1.im, z.2.2⟩ ⟨w.1.im, w.2.2⟩)
+        (B.map_add ⟨z.val.re, z.property.1⟩ ⟨w.val.re, w.property.1⟩)
+        (B.map_add ⟨z.val.im, z.property.2⟩ ⟨w.val.im, w.property.2⟩)
       map_smul' := fun c z ↦ by
-        have hre : B ⟨(c • z).1.re, (c • z).2.1⟩ =
-            c.re • B ⟨z.1.re, z.2.1⟩ - c.im • B ⟨z.1.im, z.2.2⟩ := by
+        have hre : B ⟨(c • z).val.re, (c • z).property.1⟩ =
+            c.re • B ⟨z.val.re, z.property.1⟩ - c.im • B ⟨z.val.im, z.property.2⟩ := by
           rw [← B.map_smul, ← B.map_smul, ← B.map_sub]
           rfl
-        have him : B ⟨(c • z).1.im, (c • z).2.2⟩ =
-            c.re • B ⟨z.1.im, z.2.2⟩ + c.im • B ⟨z.1.re, z.2.1⟩ := by
+        have him : B ⟨(c • z).val.im, (c • z).property.2⟩ =
+            c.re • B ⟨z.val.im, z.property.2⟩ + c.im • B ⟨z.val.re, z.property.1⟩ := by
           rw [← B.map_smul, ← B.map_smul, ← B.map_add]
           rfl
         exact Complexification.ext hre him }
@@ -80,8 +81,8 @@ theorem mem_graph_complexify_iff {B : H →ₗ.[ℝ] H} {z w : Complexification 
   constructor
   · intro h
     obtain ⟨u, rfl, rfl⟩ := (mem_graph_iff _).mp h
-    have hu := mem_domain_complexify_iff.mp u.2
-    exact ⟨B.mem_graph ⟨u.1.re, hu.1⟩, B.mem_graph ⟨u.1.im, hu.2⟩⟩
+    have hu := mem_domain_complexify_iff.mp u.property
+    exact ⟨B.mem_graph ⟨u.val.re, hu.1⟩, B.mem_graph ⟨u.val.im, hu.2⟩⟩
   · rintro ⟨hre, him⟩
     have hx₁ := mem_domain_of_mem_graph hre
     have hx₂ := mem_domain_of_mem_graph him

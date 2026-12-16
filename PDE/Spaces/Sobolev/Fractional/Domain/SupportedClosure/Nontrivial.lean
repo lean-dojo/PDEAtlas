@@ -37,7 +37,7 @@ variable {n : ℕ} {s : ℝ} {Ω : Set (ℝ^n)}
 theorem schwartz_coe_dist_injective :
     Function.Injective (fun φ : 𝓢(ℝ^n, ℂ) ↦ (φ : 𝓢'(ℝ^n, ℂ))) := by
   intro φ ψ h
-  apply SchwartzMap.injective_toLp 2 (volume : Measure (ℝ^n))
+  apply SchwartzMap.injective_toLp (p := 2) two_ne_zero (volume : Measure (ℝ^n))
   apply LinearMap.ker_eq_bot.mp Lp.ker_toTemperedDistributionCLM_eq_bot
   simpa only [ContinuousLinearMap.coe_coe, Lp.toTemperedDistributionCLM_apply,
     Lp.toTemperedDistribution_toLp_eq] using h

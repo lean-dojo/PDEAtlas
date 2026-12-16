@@ -43,7 +43,7 @@ theorem contDiff_averagedDerivative {f : E → ℝ} (hf : ContDiff ℝ (⊤ : �
     (μ := volume.comap (Subtype.val : Icc (0 : ℝ) 1 → ℝ))
     (((hD.of_le (by simp)).comp
       ((hb 1).add (contDiff_snd.smul ((hb 0).sub (hb 1))))).clm_apply (hb 2))
-    continuous_subtype_val
+    continuous_subtypeVal
 
 /-- A zero direction gives zero averaged derivative. -/
 theorem averagedDerivative_zero (f : E → ℝ) (a b : E) :

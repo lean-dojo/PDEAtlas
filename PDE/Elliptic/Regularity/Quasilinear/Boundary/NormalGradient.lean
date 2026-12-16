@@ -133,13 +133,13 @@ theorem exists_localized_gradient_H1_of_normal_flux
       (u : H¹(HalfSpace.upper n))).trans hu
   have ht (i : {i : Fin n // i ≠ normal}) :
       ∃ W : H¹(HalfSpace.upper n), W.val (baseIndex n 1) =
-        a • derivCoordCLM i.1 u :=
+        a • derivCoordCLM i.val u :=
     exists_localized_tangential_gradient_H1 η u
-      (fun k hk j ↦ (hderiv k hk j).imp fun _ h ↦ h.2) i.1 i.2
+      (fun k hk j ↦ (hderiv k hk j).imp fun _ h ↦ h.2) i.val i.property
   choose W hW using ht
   have hWnorm (i : {i : Fin n // i ≠ normal}) : ‖W i‖ ≤ T * N := by
     refine (norm_localized_transverse_derivative_H1_le (HalfSpace.isOpen_upper n) η
-      (u : H¹(HalfSpace.upper n)) normal i.1 i.2 hderiv (W i) (hW i)).trans ?_
+      (u : H¹(HalfSpace.upper n)) normal i.val i.property hderiv (W i) (hW i)).trans ?_
     dsimp only [T]
     linarith [mul_le_mul_of_nonneg_left (show ‖(u : H¹(HalfSpace.upper n))‖ ≤ N from hu) hcut]
   let P (i : Fin n) : DerivLp n 2 (HalfSpace.upper n) :=

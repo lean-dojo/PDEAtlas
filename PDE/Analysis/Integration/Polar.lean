@@ -119,30 +119,30 @@ theorem integral_polar_addHaar
     (μ : Measure E) [μ.IsAddHaarMeasure] (g : E → F) :
     (∫ x : E, g x ∂μ) =
       ∫ z : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ),
-        g (z.2.1 • (z.1.1 : E))
+        g (z.2.val • (z.1.val : E))
         ∂(μ.toSphere.prod
           (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
   calc
     (∫ x : E, g x ∂μ) =
-        ∫ x : (({(0 : E)}ᶜ) : Set E), g x.1 ∂(μ.comap (↑)) := by
+        ∫ x : (({(0 : E)}ᶜ) : Set E), g x.val ∂(μ.comap (↑)) := by
       rw [integral_subtype_comap (measurableSet_singleton _).compl
         (fun x ↦ g x), restrict_compl_singleton]
     _ = ∫ z : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ),
-        g (z.2.1 • (z.1.1 : E))
+        g (z.2.val • (z.1.val : E))
         ∂(μ.toSphere.prod
           (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
       let h : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ) → F :=
-        fun z ↦ g (z.2.1 • (z.1.1 : E))
+        fun z ↦ g (z.2.val • (z.1.val : E))
       have hp := μ.measurePreserving_homeomorphUnitSphereProd.integral_comp
         (Homeomorph.measurableEmbedding (homeomorphUnitSphereProd E)) h
       have heq :
           (fun x : (({(0 : E)}ᶜ) : Set E) ↦
             h ((homeomorphUnitSphereProd E) x)) =
-          fun x : (({(0 : E)}ᶜ) : Set E) ↦ g x.1 := by
+          fun x : (({(0 : E)}ᶜ) : Set E) ↦ g x.val := by
         funext x
         simp [h, homeomorphUnitSphereProd_apply_fst_coe,
           homeomorphUnitSphereProd_apply_snd_coe,
-          smul_inv_smul₀ (norm_ne_zero_iff.2 x.2)]
+          smul_inv_smul₀ (norm_ne_zero_iff.2 x.property)]
       change (∫ x : (({(0 : E)}ᶜ) : Set E),
           h ((homeomorphUnitSphereProd E) x) ∂(μ.comap (↑))) =
         ∫ z, h z ∂(μ.toSphere.prod
@@ -158,11 +158,11 @@ theorem integrable_polar_addHaar
     (hg : Integrable g μ) :
     Integrable
       (fun z : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ) ↦
-        g (z.2.1 • (z.1.1 : E)))
+        g (z.2.val • (z.1.val : E)))
       (μ.toSphere.prod
         (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
   let H : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ) → F :=
-    fun z ↦ g (z.2.1 • (z.1.1 : E))
+    fun z ↦ g (z.2.val • (z.1.val : E))
   have hgComap : Integrable
       (g ∘ (Subtype.val : (({(0 : E)}ᶜ) : Set E) → E))
       (μ.comap Subtype.val) := by
@@ -175,7 +175,7 @@ theorem integrable_polar_addHaar
     funext x
     simp [H, homeomorphUnitSphereProd_apply_fst_coe,
       homeomorphUnitSphereProd_apply_snd_coe,
-      smul_inv_smul₀ (norm_ne_zero_iff.2 x.2)]
+      smul_inv_smul₀ (norm_ne_zero_iff.2 x.property)]
   have hp := μ.measurePreserving_homeomorphUnitSphereProd
   have he := Homeomorph.measurableEmbedding (homeomorphUnitSphereProd E)
   apply (MeasurePreserving.integrable_comp_emb hp he (g := H)).1
@@ -192,7 +192,7 @@ theorem integral_polar_addHaar_iterated_sphereFirst
           r ^ (Module.finrank ℝ E - 1) • g (r • (ω : E)))
         ∂μ.toSphere := by
   let H : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ) → F :=
-    fun z ↦ g (z.2.1 • (z.1.1 : E))
+    fun z ↦ g (z.2.val • (z.1.val : E))
   have hH : Integrable H
       (μ.toSphere.prod
         (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
@@ -216,7 +216,7 @@ theorem integral_polar_addHaar_iterated_sphereFirst
       filter_upwards with ω
       simp only [Measure.volumeIoiPow, ENNReal.ofReal]
       rw [integral_withDensity_eq_integral_smul
-        ((measurable_subtype_coe.pow_const
+        ((measurable_subtypeVal.pow_const
           (Module.finrank ℝ E - 1)).real_toNNReal)
         (fun r : Set.Ioi (0 : ℝ) ↦ H (ω, r))]
       have hSub :
@@ -250,7 +250,7 @@ theorem integral_polar_addHaar_iterated
         r ^ (Module.finrank ℝ E - 1) •
           ∫ ω : Metric.sphere (0 : E) 1, g (r • (ω : E)) ∂μ.toSphere := by
   let H : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ) → F :=
-    fun z ↦ g (z.2.1 • (z.1.1 : E))
+    fun z ↦ g (z.2.val • (z.1.val : E))
   have hgComap : Integrable
       (g ∘ (Subtype.val : (({(0 : E)}ᶜ) : Set E) → E))
       (μ.comap Subtype.val) := by
@@ -263,7 +263,7 @@ theorem integral_polar_addHaar_iterated
     funext x
     simp [H, homeomorphUnitSphereProd_apply_fst_coe,
       homeomorphUnitSphereProd_apply_snd_coe,
-      smul_inv_smul₀ (norm_ne_zero_iff.2 x.2)]
+      smul_inv_smul₀ (norm_ne_zero_iff.2 x.property)]
   have hH : Integrable H
       (μ.toSphere.prod
         (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
@@ -287,12 +287,12 @@ theorem integral_polar_addHaar_iterated
         ∫ ω : Metric.sphere (0 : E) 1, g (r • (ω : E)) ∂μ.toSphere
       simp only [Measure.volumeIoiPow, ENNReal.ofReal]
       rw [integral_withDensity_eq_integral_smul
-        ((measurable_subtype_coe.pow_const
+        ((measurable_subtypeVal.pow_const
           (Module.finrank ℝ E - 1)).real_toNNReal)
-        (fun r : Set.Ioi (0 : ℝ) ↦ inner r.1)]
+        (fun r : Set.Ioi (0 : ℝ) ↦ inner r.val)]
       have hSub :
           (∫ r : Set.Ioi (0 : ℝ),
-              (Real.toNNReal ((r : ℝ) ^ (Module.finrank ℝ E - 1))) • inner r.1
+              (Real.toNNReal ((r : ℝ) ^ (Module.finrank ℝ E - 1))) • inner r.val
               ∂Measure.comap Subtype.val volume) =
             ∫ r in Set.Ioi (0 : ℝ),
               (Real.toNNReal (r ^ (Module.finrank ℝ E - 1))) • inner r := by
@@ -319,7 +319,7 @@ theorem integrableOn_polar_angular
         ∫ ω : Metric.sphere (0 : E) 1, g (r • (ω : E)) ∂μ.toSphere)
       (Set.Ioi 0) volume := by
   let H : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ) → ℝ :=
-    fun z ↦ g (z.2.1 • (z.1.1 : E))
+    fun z ↦ g (z.2.val • (z.1.val : E))
   let inner : ℝ → ℝ := fun r ↦
     ∫ ω : Metric.sphere (0 : E) 1, g (r • (ω : E)) ∂μ.toSphere
   have hgComap : Integrable
@@ -333,7 +333,7 @@ theorem integrableOn_polar_angular
     funext x
     simp [H, homeomorphUnitSphereProd_apply_fst_coe,
       homeomorphUnitSphereProd_apply_snd_coe,
-      smul_inv_smul₀ (norm_ne_zero_iff.2 x.2)]
+      smul_inv_smul₀ (norm_ne_zero_iff.2 x.property)]
   have hH : Integrable H
       (μ.toSphere.prod
         (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
@@ -341,17 +341,17 @@ theorem integrableOn_polar_angular
     have he := Homeomorph.measurableEmbedding (homeomorphUnitSphereProd E)
     apply (MeasurePreserving.integrable_comp_emb hp he (g := H)).1
     simpa [hcomp] using hgComap
-  have hinner : Integrable (fun r : Set.Ioi (0 : ℝ) ↦ inner r.1)
+  have hinner : Integrable (fun r : Set.Ioi (0 : ℝ) ↦ inner r.val)
       (Measure.volumeIoiPow (Module.finrank ℝ E - 1)) := by
     simpa [H, inner] using hH.integral_prod_right
   rw [Measure.volumeIoiPow] at hinner
   have hdensity : Measurable
       (fun r : Set.Ioi (0 : ℝ) ↦
-        ENNReal.ofReal (r.1 ^ (Module.finrank ℝ E - 1))) := by
+        ENNReal.ofReal (r.val ^ (Module.finrank ℝ E - 1))) := by
     fun_prop
   have hfinite : ∀ᵐ r : Set.Ioi (0 : ℝ)
       ∂Measure.comap Subtype.val volume,
-      ENNReal.ofReal (r.1 ^ (Module.finrank ℝ E - 1)) < ⊤ := by
+      ENNReal.ofReal (r.val ^ (Module.finrank ℝ E - 1)) < ⊤ := by
     filter_upwards [] with r
     exact ENNReal.ofReal_lt_top
   have hweighted :=
@@ -360,8 +360,8 @@ theorem integrableOn_polar_angular
     (μ := volume) (s := Set.Ioi (0 : ℝ)) measurableSet_Ioi).2
   apply hweighted.congr
   filter_upwards [] with r
-  have hr0 : 0 ≤ r.1 ^ (Module.finrank ℝ E - 1) :=
-    pow_nonneg r.2.le _
+  have hr0 : 0 ≤ r.val ^ (Module.finrank ℝ E - 1) :=
+    pow_nonneg r.property.le _
   simp [inner, ENNReal.toReal_ofReal hr0, mul_comm]
 
 /-- Polar change of variables on the upper half-plane, with angular range

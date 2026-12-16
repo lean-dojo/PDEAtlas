@@ -37,7 +37,7 @@ def negativeTestLaplacian (φ : TestFunctionOn n Ω) : TestFunctionOn n Ω :=
 
 /-- The test-function operation computes the classical negative Laplacian. -/
 theorem negativeTestLaplacian_apply (φ : TestFunctionOn n Ω) (x : ℝ^n) :
-    (negativeTestLaplacian φ).1.toFun x = -PDE.laplacian φ.1.toFun x := by
+    (negativeTestLaplacian φ).val.toFun x = -PDE.laplacian φ.val.toFun x := by
   simp [negativeTestLaplacian, TestFunction.toFun_eq_coe, PDE.laplacian,
     iteratedPartialDeriv]
 
@@ -50,9 +50,9 @@ theorem isWeakPoissonSolution_negativeTestLaplacian (hopen : IsOpen Ω)
   apply (isWeakSolution_iff_isWeakPoissonSolution hopen _ _).1
   intro v
   rw [dirichletForm_symm, dirichletForm_apply]
-  have h := sum_inner_deriv_test_eq_neg_integral_laplacian v.1 φ
+  have h := sum_inner_deriv_test_eq_neg_integral_laplacian v.val φ
   change (∑ i, ⟪derivCoordCLM i v, derivCoordCLM i (testFunctionToH10 φ)⟫_ℝ) =
-    -(∫ x, baseCoordCLM v x * PDE.laplacian φ.1.toFun x ∂domainMeasure n Ω) at h
+    -(∫ x, baseCoordCLM v x * PDE.laplacian φ.val.toFun x ∂domainMeasure n Ω) at h
   rw [h, loadFunctional_apply, L2.inner_def, ← integral_neg]
   apply integral_congr_ae
   filter_upwards [baseCoordCLM_testFunction_apply_ae (negativeTestLaplacian φ)] with x hx
@@ -135,7 +135,7 @@ theorem testHeat_of_pos (j : ℕ) (φ : TestFunctionOn n Ω) {t : ℝ} (ht : 0 <
 /-- The initial Hölder representative agrees almost everywhere with the original test. -/
 theorem testHeat_zero_ae (j : ℕ) (φ : TestFunctionOn n Ω) :
     (S.testHeat hopen hbounded hgraph hγ j φ 0).interiorDerivative 0
-      =ᵐ[domainMeasure n Ω] φ.1.toFun := by
+      =ᵐ[domainMeasure n Ω] φ.val.toFun := by
   unfold testHeat
   rw [Real.toNNReal_zero, spectralHeatEvolution_zero]
   have h := dirichletHolderLiftCLM_ae hopen hbounded hgraph hγ j
@@ -148,12 +148,12 @@ theorem testHeat_zero_ae (j : ℕ) (φ : TestFunctionOn n Ω) :
 
 /-- The initial representative equals the prescribed test at every point of the closure. -/
 theorem testHeat_zero (j : ℕ) (φ : TestFunctionOn n Ω) {x : ℝ^n} (hx : x ∈ closure Ω) :
-    (S.testHeat hopen hbounded hgraph hγ j φ 0).interiorDerivative 0 x = φ.1.toFun x := by
+    (S.testHeat hopen hbounded hgraph hγ j φ 0).interiorDerivative 0 x = φ.val.toFun x := by
   have hc := (S.testHeat hopen hbounded hgraph hγ j φ 0).derivative 0
     |>.continuousOn_extend_zero
   exact (Measure.eqOn_open_of_ae_eq (S.testHeat_zero_ae hopen hbounded hgraph hγ j φ)
-    hopen (hc.mono subset_closure) φ.1.continuous.continuousOn).of_subset_closure
-      hc φ.1.continuous.continuousOn subset_closure Subset.rfl hx
+    hopen (hc.mono subset_closure) φ.val.continuous.continuousOn).of_subset_closure
+      hc φ.val.continuous.continuousOn subset_closure Subset.rfl hx
 
 end DirichletHeatSpectrum
 

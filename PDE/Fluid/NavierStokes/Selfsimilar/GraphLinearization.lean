@@ -227,8 +227,8 @@ theorem eq_of_linearization_add_eq (b : Fin n → DerivLp n ∞ univ)
 the closed span of the test fields, for all real `κ` and `c`. -/
 theorem continuous_weightedEnergy (κ c : ℝ) :
     Continuous fun v : T.space ↦ κ * (‖gradientCLM (v : H)‖ ^ 2 + c * ‖massCLM (v : H)‖ ^ 2) :=
-  continuous_const.mul (((gradientCLM.continuous.comp continuous_subtype_val).norm.pow 2).add
-    (continuous_const.mul ((massCLM.continuous.comp continuous_subtype_val).norm.pow 2)))
+  continuous_const.mul (((gradientCLM.continuous.comp continuous_subtypeVal).norm.pow 2).add
+    (continuous_const.mul ((massCLM.continuous.comp continuous_subtypeVal).norm.pow 2)))
 
 /-- The energy norm `‖Dv‖² + c ‖v‖²` dominates `min 1 c` times the squared `H¹` norm. -/
 theorem mul_min_mul_norm_sq_le {κ : ℝ} (hκ : 0 ≤ κ) (c : ℝ) (v : T.space) :

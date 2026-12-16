@@ -160,7 +160,7 @@ theorem transportGain_add {t : ℝ} (ht : 0 < t) {s : ℝ≥0} (hs : 0 < (s : �
       vectorSelfsimilarHeatGainPath 3 k (transportWeight T) (lt_transportWeight T)
         (transportEvolution T s u) := by
     refine BoundedContinuousFunction.ext fun τ ↦ ?_
-    have hτ : (0 : ℝ) < τ := τ.2
+    have hτ : (0 : ℝ) < τ := τ.property
     have hdec : ∀ r ∈ uIoc (0 : ℝ) τ,
         transportKernel T (τ - r)
             (forwardDecode (transportWeight T) (transportGainPathShift T hs u) r) =

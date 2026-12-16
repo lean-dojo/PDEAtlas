@@ -191,13 +191,13 @@ noncomputable def toWkpSpaceCLM (n k : ℕ) :
       →L[ℝ] W^{k,2}((Set.univ : Set (ℝ^n))) :=
   LinearMap.mkContinuous (toWkpSpaceLinear n k) (toWkpSpaceNormBound n k)
     fun u ↦
-      norm_toWkpSpace_le u.1
+      norm_toWkpSpace_le u.val
         (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) u)
 
 /-- The continuous bridge evaluates to `toWkpSpace` on the underlying `H^k` element. -/
 @[simp] theorem toWkpSpaceCLM_apply (u : HsSpaceReal n (k : ℝ)) :
     toWkpSpaceCLM n k u =
-      toWkpSpace (Nat.cast_nonneg k) u.1
+      toWkpSpace (Nat.cast_nonneg k) u.val
         (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) u) := rfl
 
 /-- Operator-norm form of the forward bound: `‖toWkpSpaceCLM n k‖ ≤ √card · (2π)^k`. -/

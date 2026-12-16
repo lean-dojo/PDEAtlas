@@ -164,7 +164,7 @@ theorem abs_kernel_mul_sub_le (hK : ∀ y, K y = y 0 * y 1 / ‖y‖ ^ 4) {S : S
     rw [Real.dist_eq, verticalReflection_zero,
       show y 0 - (2 * x 0 - y 0) = -(2 * (x 0 - y 0)) by ring, abs_neg] at h
     exact h.trans (mul_le_mul (ENNReal.toReal_le_coe_of_le_coe hC) (le_of_eq (by norm_num))
-      (by positivity) C.2)
+      (by positivity) C.val_nonneg)
   set v := x - y
   have hv0 : v 0 = x 0 - y 0 := by simp [v]
   by_cases hv : v = 0

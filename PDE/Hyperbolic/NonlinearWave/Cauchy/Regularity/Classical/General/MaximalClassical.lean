@@ -95,7 +95,7 @@ theorem higherSmoothMaximalField_wave_equation (hk : (n : ℝ) < 2 * ((k : ℝ) 
     (higherLinearSemigroup n (k + 1)).exists_mildSolutionOn_eqOn_maximalMildSolution
       (F := higherSmoothMap hv hs hf0) hF x hτ
   let u := higherSmoothMaximalField hv hq hs hf0 x
-  let q := fun s z ↦ classicalRepresentativeCLM hq (IccExtend τ.property V s).1 z
+  let q := fun s z ↦ classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V s).1 z
   have heval (s : ℝ) (hs' : s ∈ Icc 0 (τ : ℝ)) (z : ℝ^n) :
       u (timeSpaceCons s z) = q s z := by
     dsimp only [u, q]

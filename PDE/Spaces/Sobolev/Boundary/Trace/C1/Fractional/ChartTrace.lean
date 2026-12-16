@@ -81,29 +81,29 @@ private theorem trace_chartTransport_testFunction (i : Fin hΩ.N)
           (HalfSpace.measurableSet_upper (n := m + 1)) (subset_univ _)
             (GraphSpace.testFunctionToH1Linear φ)))) := by
   have hφ : GraphSpace.baseRepresentative (GraphSpace.testFunctionToH1Linear φ)
-      =ᵐ[domainMeasure (m + 1) univ] φ.1.toFun := by
+      =ᵐ[domainMeasure (m + 1) univ] φ.val.toFun := by
     simpa only [GraphSpace.testFunctionToH1Linear_apply, GraphSpace.testFunctionToH1,
       GraphSpace.baseRepresentative, GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := m + 1) (k := 1) (p := (2 : ℝ≥0∞)) (Ω := univ)
-        (f := φ.1.toFun) φ.1.contDiff φ.1.hasCompactSupport
+        (f := φ.val.toFun) φ.val.contDiff φ.val.hasCompactSupport
         (GraphSpace.baseIndex (m + 1) 1))
   have htrace := trace_apply_ae_of_contDiff
     (chartTransport i (GraphSpace.testFunctionToH1Linear φ))
-    (chartTransportRepresentative_contDiff i (φ.1.contDiff.of_le (by simp)))
+    (chartTransportRepresentative_contDiff i (φ.val.contDiff.of_le (by simp)))
     (chartTransport_base_apply_ae i _ hφ)
   let v := flatTrace (n := m) (GraphSpace.restrictCLM
     (HalfSpace.measurableSet_upper (n := m + 1)) (subset_univ _)
       (GraphSpace.testFunctionToH1Linear φ))
-  have hv : (v : ℝ^(m + 1) → ℝ) =ᵐ[flatSurfaceMeasure (n := m)] φ.1.toFun := by
+  have hv : (v : ℝ^(m + 1) → ℝ) =ᵐ[flatSurfaceMeasure (n := m)] φ.val.toFun := by
     change (flatTrace (HalfSpace.globalTestFunctionToUpperH1Linear m φ) :
-      ℝ^(m + 1) → ℝ) =ᵐ[flatSurfaceMeasure (n := m)] φ.1.toFun
+      ℝ^(m + 1) → ℝ) =ᵐ[flatSurfaceMeasure (n := m)] φ.val.toFun
     rw [← HalfSpace.CompactSupport.toUpperH1_ofGlobalTestFunction φ]
     exact HalfSpace.CompactSupport.flatTrace_c1_apply_ae
       (HalfSpace.CompactSupport.ofGlobalTestFunction φ)
   have hcut : (flatTargetCutoff i v : ℝ^(m + 1) → ℝ)
       =ᵐ[flatSurfaceMeasure (n := m)]
-        fun y ↦ (targetSupportCutoff (Ω := Ω) i).toFun y * φ.1.toFun y := by
+        fun y ↦ (targetSupportCutoff (Ω := Ω) i).toFun y * φ.val.toFun y := by
     filter_upwards [flatTargetCutoff_apply_ae i v, hv] with y hy hφy
     exact hy.trans (congrArg ((targetSupportCutoff (Ω := Ω) i).toFun y * ·) hφy)
   have hphysical := chartPhysicalization_apply_ae_of_ae 2 i hcut
@@ -112,7 +112,7 @@ private theorem trace_chartTransport_testFunction (i : Fin hΩ.N)
   apply Lp.ext
   filter_upwards [htrace, hphysical, hfrontier] with x hx hp hxFrontier
   rw [hx, hp]
-  exact chartTransportRepresentative_eq_on_frontier i φ.1.toFun hxFrontier
+  exact chartTransportRepresentative_eq_on_frontier i φ.val.toFun hxFrontier
 
 /-- Prepared chart transport commutes with the physical traces of arbitrary whole-space H¹ data. -/
 theorem trace_chartTransport (i : Fin hΩ.N)

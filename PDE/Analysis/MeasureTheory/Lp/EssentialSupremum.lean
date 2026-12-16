@@ -26,14 +26,6 @@ open scoped ENNReal NNReal
 variable {α E : Type*} [MeasurableSpace α] {μ : Measure α}
 variable [NormedAddCommGroup E]
 
-/-- An essential bound controls the L∞ norm without a finite-measure
-assumption. The nonnegative bound also covers the zero measure. -/
-theorem norm_top_le_of_ae_bound {u : Lp E ∞ μ} {C : ℝ} (hC : 0 ≤ C)
-    (hu : ∀ᵐ x ∂μ, ‖u x‖ ≤ C) : ‖u‖ ≤ C := by
-  rw [Lp.norm_def, eLpNorm_exponent_top (Lp.aestronglyMeasurable u)]
-  exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top
-    (eLpNormEssSup_le_of_ae_bound hu)).trans_eq (ENNReal.toReal_ofReal hC)
-
 /-- Uniform almost-everywhere bounds for differences of representatives
 give a Lipschitz L∞-valued parameter map. -/
 theorem lipschitzOnWith_top_of_ae_norm_sub_le
@@ -46,7 +38,7 @@ theorem lipschitzOnWith_top_of_ae_norm_sub_le
   apply LipschitzOnWith.of_dist_le_mul
   intro s hs t ht
   rw [_root_.dist_eq_norm]
-  apply norm_top_le_of_ae_bound (mul_nonneg K.coe_nonneg dist_nonneg)
+  apply Lp.norm_le_of_ae_bound_top (mul_nonneg K.coe_nonneg dist_nonneg)
   filter_upwards [Lp.coeFn_sub (U s) (U t), hrep s hs, hrep t ht, hbound s hs t ht]
     with x hx hsx htx hxt
   simpa only [hx, Pi.sub_apply, hsx, htx] using hxt

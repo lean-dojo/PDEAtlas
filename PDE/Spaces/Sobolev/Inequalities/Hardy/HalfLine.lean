@@ -60,33 +60,33 @@ topological support inside `(0,∞)`. -/
 theorem testFunctionOn_positiveHalfLine_comp_tsupport
     (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
     tsupport
-        (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) ⊆
+        (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) ⊆
       Set.Ioi (0 : ℝ) := by
   intro t ht
-  have htpre := tsupport_comp_subset_preimage φ.1.toFun
+  have htpre := tsupport_comp_subset_preimage φ.val.toFun
     (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.continuous ht
-  have htΩ := φ.2 htpre
+  have htΩ := φ.property htpre
   exact htΩ
 
 /-- The pullback of a half-line test function to `ℝ` is smooth. -/
 theorem testFunctionOn_positiveHalfLine_comp_contDiff
     (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
-    ContDiff ℝ (⊤ : ℕ∞) (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) :=
-  φ.1.contDiff.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.contDiff
+    ContDiff ℝ (⊤ : ℕ∞) (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) :=
+  φ.val.contDiff.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.contDiff
 
 /-- The pullback of a half-line test function to `ℝ` has compact support, because
 `PiLp.equivOfUnique` is a homeomorphism. -/
 theorem testFunctionOn_positiveHalfLine_comp_hasCompactSupport
     (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
-    HasCompactSupport (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) :=
-  φ.1.hasCompactSupport.comp_homeomorph
+    HasCompactSupport (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) :=
+  φ.val.hasCompactSupport.comp_homeomorph
     (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.toHomeomorph
 
 /-- The order-`j` Hardy quotient on the positive-half-line test core. -/
 noncomputable def iteratedHardyTestQuotientLp
     (j : ℕ) (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
     Lp ℝ 2 (volume : Measure ℝ) :=
-  let u : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+  let u : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
   (memLp_div_pow_of_hasCompactSupport j
     (testFunctionOn_positiveHalfLine_comp_contDiff φ).continuous
     (testFunctionOn_positiveHalfLine_comp_hasCompactSupport φ)
@@ -99,7 +99,7 @@ theorem iteratedHardyTestQuotientLp_apply_ae
     (j : ℕ) (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
     ((iteratedHardyTestQuotientLp j φ : Lp ℝ 2
       (volume : Measure ℝ)) : ℝ → ℝ) =ᵐ[volume]
-        fun r ↦ φ.1.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r) / r ^ j := by
+        fun r ↦ φ.val.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r) / r ^ j := by
   exact (memLp_div_pow_of_hasCompactSupport j
     (testFunctionOn_positiveHalfLine_comp_contDiff φ).continuous
     (testFunctionOn_positiveHalfLine_comp_hasCompactSupport φ)
@@ -122,8 +122,8 @@ noncomputable def iteratedHardyTestQuotientLinear (j : ℕ) :
     simp only [Pi.add_apply]
     rw [hrφ, hrψ]
     change
-      (φ.1.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r) +
-          ψ.1.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r)) / r ^ j = _
+      (φ.val.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r) +
+          ψ.val.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r)) / r ^ j = _
     ring
   map_smul' := by
     intro c φ
@@ -135,7 +135,7 @@ noncomputable def iteratedHardyTestQuotientLinear (j : ℕ) :
     rw [hrs, hrsmul]
     simp only [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]
     rw [hrφ]
-    change (c * φ.1.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r)) / r ^ j = _
+    change (c * φ.val.toFun ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm r)) / r ^ j = _
     ring
 
 private theorem div_pow_sq_eq_mul_rpow (j : ℕ) (u x : ℝ) (hx : 0 < x) :
@@ -151,7 +151,7 @@ private theorem div_pow_sq_eq_mul_rpow (j : ℕ) (u x : ℝ) (hx : 0 < x) :
 left and the ordinary top derivative norm on the right. -/
 theorem iteratedHardyTestQuotientLinear_bound_sq
     (j : ℕ) (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
-    let u : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+    let u : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
     let hd : MemLp (iteratedDeriv j u) 2 volume :=
       ((testFunctionOn_positiveHalfLine_comp_contDiff φ).continuous_iteratedDeriv
         j (WithTop.coe_le_coe.mpr le_top)).memLp_of_hasCompactSupport
@@ -162,7 +162,7 @@ theorem iteratedHardyTestQuotientLinear_bound_sq
         ‖iteratedHardyTestQuotientLinear j φ‖ ^ 2 ≤
       (4 : ℝ) ^ j * ‖hd.toLp (iteratedDeriv j u)‖ ^ 2 := by
   dsimp only
-  let u : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+  let u : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
   let hq := memLp_div_pow_of_hasCompactSupport j
     (testFunctionOn_positiveHalfLine_comp_contDiff φ).continuous
     (testFunctionOn_positiveHalfLine_comp_hasCompactSupport φ)
@@ -214,7 +214,7 @@ theorem iteratedHardyTestQuotientLinear_bound_sq
 the norm of the top coordinate in the smooth `W^{j,2}` bundle. -/
 theorem norm_iteratedDeriv_pullback_eq_testFunctionToWk_top_coordinate
     (j : ℕ) (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
-    let u : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+    let u : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
     let hd : MemLp (iteratedDeriv j u) 2 volume :=
       ((testFunctionOn_positiveHalfLine_comp_contDiff φ).continuous_iteratedDeriv
         j (WithTop.coe_le_coe.mpr le_top)).memLp_of_hasCompactSupport
@@ -227,30 +227,30 @@ theorem norm_iteratedDeriv_pullback_eq_testFunctionToWk_top_coordinate
         (GraphSpace.topDerivIndexOne j))‖ := by
   dsimp only
   let d : ℝ^1 → ℝ := fun x ↦ iteratedPartialDeriv (n := 1)
-    (List.replicate j (0 : Fin 1)) φ.1.toFun x
+    (List.replicate j (0 : Fin 1)) φ.val.toFun x
   have hdcont : Continuous d :=
-    (PDE.contDiff_top_iteratedPartialDeriv (n := 1) φ.1.contDiff
+    (PDE.contDiff_top_iteratedPartialDeriv (n := 1) φ.val.contDiff
       (List.replicate j (0 : Fin 1))).continuous
   have hdsupp : Function.support d ⊆ (HalfSpace.upper 1) :=
     (subset_tsupport d).trans
       ((tsupport_iteratedPartialDeriv_subset_tsupport
         (n := 1) (α := List.replicate j (0 : Fin 1))
-        (f := φ.1.toFun)).trans φ.2)
+        (f := φ.val.toFun)).trans φ.property)
   have heLp :
       eLpNorm (iteratedDeriv j
-          (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm)) 2
+          (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm)) 2
           (volume : Measure ℝ) =
         eLpNorm d 2 (domainMeasure 1 (HalfSpace.upper 1)) := by
     calc
       eLpNorm (iteratedDeriv j
-          (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm)) 2
+          (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm)) 2
           (volume : Measure ℝ) =
           eLpNorm (d ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) 2
             (volume : Measure ℝ) := by
         apply eLpNorm_congr_ae
         filter_upwards [] with t
         exact PDE.iteratedDeriv_comp_equivOfUnique_symm
-          j φ.1.toFun (φ.1.contDiff.of_le (by exact_mod_cast le_top)) t
+          j φ.val.toFun (φ.val.contDiff.of_le (by exact_mod_cast le_top)) t
       _ = eLpNorm d 2 (volume : Measure (ℝ^1)) :=
         eLpNorm_comp_measurePreserving hdcont.aestronglyMeasurable
           ((PiLp.volume_preserving_toLp (Fin 1)).comp
@@ -272,7 +272,7 @@ theorem iteratedHardyTestQuotientLinear_bound
       (2 : ℝ) ^ j *
         ‖GraphSpace.testFunctionToWk0 (n := 1) (k := j)
           (Ω := (HalfSpace.upper 1)) φ‖ := by
-  let u : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+  let u : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
   let hd : MemLp (iteratedDeriv j u) 2 volume :=
     ((testFunctionOn_positiveHalfLine_comp_contDiff φ).continuous_iteratedDeriv
       j (WithTop.coe_le_coe.mpr le_top)).memLp_of_hasCompactSupport

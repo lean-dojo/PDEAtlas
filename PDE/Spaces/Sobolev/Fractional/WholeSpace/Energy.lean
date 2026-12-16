@@ -234,7 +234,8 @@ theorem exists_toL2Fun_eq_of_besselEnergy_lt_top {σ : ℝ} (hσ : 0 ≤ σ)
     rw [hc] at h
     simp at h
   have hs : MemSobolev σ 2 ((g : Lp ℂ 2 volume) : 𝓢'(ℝ^n, ℂ)) :=
-    (memSobolev_iff_memLp_besselWeight σ g).mpr hfin
+    (memSobolev_iff_memLp_besselWeight σ g).mpr
+      ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hfin)
   refine ⟨hs.toBesselPotentialSpace, ?_⟩
   apply (LinearMap.ker_eq_bot.mp Lp.ker_toTemperedDistributionCLM_eq_bot)
   change ((toL2Fun hσ hs.toBesselPotentialSpace : Lp ℂ 2 volume) : 𝓢'(ℝ^n, ℂ)) =

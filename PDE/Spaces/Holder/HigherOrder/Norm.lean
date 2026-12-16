@@ -72,7 +72,7 @@ variable {n k : ℕ} {Ω : Set (ℝ^n)} {γ : Exponent}
 /-- The top-order derivative, with its Hölder bound. -/
 def topDerivative (f : CKGammaOn n k Ω γ) (a : MultiIndex.Top n k) :
     C0GammaOn (closure Ω) γ :=
-  f.1.2 a
+  f.val.2 a
 
 /-- Top-order Hölder derivatives respect addition. -/
 @[simp]
@@ -90,8 +90,8 @@ theorem topDerivative_smul (c : ℝ) (f : CKGammaOn n k Ω γ) (a : MultiIndex.T
 @[simp]
 theorem topDerivative_toBoundedContinuousFunction (f : CKGammaOn n k Ω γ)
     (a : MultiIndex.Top n k) :
-    (f.topDerivative a).toBoundedContinuousFunction = f.derivative a.1 :=
-  f.2.1 a
+    (f.topDerivative a).toBoundedContinuousFunction = f.derivative a.val :=
+  f.property.1 a
 
 /-- Evans's norm (3) of §5.1: the sum of `‖f.derivative a‖` over the multiindices `a` of order at
 most `k`, plus the sum of the Hölder seminorms of the derivatives of order `k`. Each coordinate
@@ -108,7 +108,7 @@ theorem evansNorm_nonneg (f : CKGammaOn n k Ω γ) : 0 ≤ f.evansNorm :=
 /-- Every derivative supremum norm is bounded by the complete graph norm. -/
 theorem norm_derivative_le (f : CKGammaOn n k Ω γ) (a : MultiIndex n k) :
     ‖f.derivative a‖ ≤ ‖f‖ :=
-  (norm_le_pi_norm f.1.1 a).trans (norm_fst_le f.1)
+  (norm_le_pi_norm f.val.1 a).trans (norm_fst_le f.val)
 
 /-- Jet extraction has norm at most one in the Hölder graph norm, including
 at the spatial boundary. The coefficient space uses the maximum coordinate norm. -/
@@ -124,7 +124,7 @@ theorem norm_jetEvalCLM_le (x : closure Ω) :
 /-- Every top-order Hölder norm is bounded by the complete graph norm. -/
 theorem norm_topDerivative_le (f : CKGammaOn n k Ω γ) (a : MultiIndex.Top n k) :
     ‖f.topDerivative a‖ ≤ ‖f‖ :=
-  (norm_le_pi_norm f.1.2 a).trans (norm_snd_le f.1)
+  (norm_le_pi_norm f.val.2 a).trans (norm_snd_le f.val)
 
 open scoped Matrix.Norms.L2Operator in
 /-- The curried Hessian has exactly the Euclidean operator norm of its coordinate
@@ -199,7 +199,7 @@ theorem norm_div_cube_le_of_hessian_bound (f : CKGammaOn n k Ω γ)
 /-- The complete graph norm is bounded by Evans's derivative sum norm. -/
 theorem norm_le_evansNorm (f : CKGammaOn n k Ω γ) : ‖f‖ ≤ f.evansNorm := by
   classical
-  change ‖f.1‖ ≤ f.evansNorm
+  change ‖f.val‖ ≤ f.evansNorm
   apply norm_prod_le_iff.mpr
   constructor
   · apply (pi_norm_le_iff_of_nonneg f.evansNorm_nonneg).mpr
@@ -212,7 +212,7 @@ theorem norm_le_evansNorm (f : CKGammaOn n k Ω γ) : ‖f‖ ≤ f.evansNorm :=
     change ‖f.topDerivative a‖ ≤ _
     rw [C0GammaOn.norm_def, topDerivative_toBoundedContinuousFunction]
     exact add_le_add
-      (Finset.single_le_sum (fun b _ ↦ norm_nonneg (f.derivative b)) (Finset.mem_univ a.1))
+      (Finset.single_le_sum (fun b _ ↦ norm_nonneg (f.derivative b)) (Finset.mem_univ a.val))
       (Finset.single_le_sum (fun b _ ↦ NNReal.coe_nonneg (f.topDerivative b).holderSeminorm)
         (Finset.mem_univ a))
 
@@ -225,7 +225,7 @@ variable (hΩ : IsOpen Ω) (v : MultiIndex n k → ℝ^n → ℝ)
   (C : MultiIndex n k → ℝ≥0)
   (hbound : ∀ a x, x ∈ closure Ω → ‖v a x‖ ≤ C a)
   (H : MultiIndex.Top n k → ℝ≥0)
-  (hholder : ∀ a, HolderOnWith (H a) (γ : ℝ≥0) (v a.1) (closure Ω))
+  (hholder : ∀ a, HolderOnWith (H a) (γ : ℝ≥0) (v a.val) (closure Ω))
   (hderiv : ∀ a (ha : a.order < k) x, x ∈ Ω →
     HasFDerivAt (v a)
       (∑ i : Fin n, v (a.succ ha i) x • (EuclideanSpace.proj i : ℝ^n →L[ℝ] ℝ)) x)
@@ -239,10 +239,10 @@ private theorem bounds_ofDerivativeFields :
     apply (BoundedContinuousFunction.norm_le (C a).coe_nonneg).mpr
     intro x
     rw [derivative_ofDerivativeFields]
-    exact hbound a x x.2
+    exact hbound a x x.property
   · intro a
-    change (nnHolderNorm (γ : ℝ≥0) ((closure Ω).domRestrict (v a.1)) : ℝ) ≤ H a
-    have hnn : nnHolderNorm (γ : ℝ≥0) ((closure Ω).domRestrict (v a.1)) ≤ H a :=
+    change (nnHolderNorm (γ : ℝ≥0) ((closure Ω).domRestrict (v a.val)) : ℝ) ≤ H a
+    have hnn : nnHolderNorm (γ : ℝ≥0) ((closure Ω).domRestrict (v a.val)) ≤ H a :=
       ENNReal.coe_le_coe.mp (coe_nnHolderNorm_le_eHolderNorm.trans
         (HolderWith.restrict_iff.mpr (hholder a)).eHolderNorm_le)
     exact_mod_cast hnn
@@ -251,12 +251,12 @@ private theorem bounds_ofDerivativeFields :
 maximum budget. No number-of-coordinates factor is introduced. -/
 theorem norm_ofDerivativeFields_le {B : ℝ}
     (hC : ∀ a, (C a : ℝ) ≤ B)
-    (hCH : ∀ a : MultiIndex.Top n k, (C a.1 : ℝ) + H a ≤ B) :
+    (hCH : ∀ a : MultiIndex.Top n k, (C a.val : ℝ) + H a ≤ B) :
     ‖ofDerivativeFields hΩ v hcont C hbound H hholder hderiv‖ ≤ B := by
   obtain ⟨hc, hh⟩ := bounds_ofDerivativeFields hΩ v hcont C hbound H hholder hderiv
   let f := ofDerivativeFields hΩ v hcont C hbound H hholder hderiv
   have hB : 0 ≤ B := (C 0).coe_nonneg.trans (hC 0)
-  change ‖f.1‖ ≤ B
+  change ‖f.val‖ ≤ B
   apply norm_prod_le_iff.mpr
   constructor
   · apply (pi_norm_le_iff_of_nonneg hB).mpr
@@ -267,7 +267,7 @@ theorem norm_ofDerivativeFields_le {B : ℝ}
     intro a
     change ‖f.topDerivative a‖ ≤ B
     rw [C0GammaOn.norm_def, topDerivative_toBoundedContinuousFunction]
-    exact (add_le_add (hc a.1) (hh a)).trans (hCH a)
+    exact (add_le_add (hc a.val) (hh a)).trans (hCH a)
 
 /-- The supplied budgets bound Evans's norm by their finite sum, counting each
 coordinate multiindex once and each top-order Hölder seminorm once. -/

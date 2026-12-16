@@ -79,7 +79,7 @@ theorem tendsto_weak_wkpJacobianMinorLp_one
     rw [hx, Matrix.det_fin_one]
     rfl
   simp_rw [htest]
-  exact (WeakBilin.eval_continuous (topDualPairing ℝ (Fin 1 → W^{1,p}(Ω))).flip
+  exact (LinearMap.IsWeak.continuous_eval (WeakSpace.pairing ℝ (Fin 1 → W^{1,p}(Ω)))
     ((Lp.testFunctionPairing Ω φ).comp D)).continuousAt.tendsto.comp hu
 
 variable {m : ℕ}

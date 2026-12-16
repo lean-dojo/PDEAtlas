@@ -64,7 +64,7 @@ theorem lipschitzOnWith_half_norm_sq_apply_affine
   have hnorm (t : ℝ) (ht : t ∈ Icc (-1) 1) :
       ‖T (u + t • v) (a + t • b)‖ ≤ C * B :=
     ((T _).le_opNorm _).trans
-      (mul_le_mul (hbound _) (hvector t ht) (norm_nonneg _) C.property)
+      (mul_le_mul (hbound _) (hvector t ht) (norm_nonneg _) C.val_nonneg)
   apply lipschitzOnWith_iff_norm_sub_le.mpr
   intro t ht s hs
   have hdiff : ‖T (u + t • v) (a + t • b) - T (u + s • v) (a + s • b)‖ ≤
@@ -93,14 +93,14 @@ theorem lipschitzOnWith_half_norm_sq_apply_affine
               hLip.norm_sub_le (u + t • v) (u + s • v)
           exact ((T _ - T _).le_opNorm _).trans
             (mul_le_mul hT (hvector s hs) (norm_nonneg _)
-              (mul_nonneg K.property (mul_nonneg (abs_nonneg _) (norm_nonneg _))))
+              (mul_nonneg K.val_nonneg (mul_nonneg (abs_nonneg _) (norm_nonneg _))))
       _ ≤ ((K : ℝ) * ‖v‖ + C) * B * |t - s| := by
         have hb : ‖b‖ ≤ B := le_add_of_nonneg_left (norm_nonneg a)
         calc
           _ ≤ C * (|t - s| * B) +
               ((K : ℝ) * (|t - s| * ‖v‖)) * B :=
             add_le_add (mul_le_mul_of_nonneg_left
-              (mul_le_mul_of_nonneg_left hb (abs_nonneg _)) C.property) le_rfl
+              (mul_le_mul_of_nonneg_left hb (abs_nonneg _)) C.val_nonneg) le_rfl
           _ = _ := by ring
   rw [Real.norm_eq_abs, Real.norm_eq_abs]
   change _ ≤ (C : ℝ) * ((K : ℝ) * ‖v‖ + C) * B ^ 2 * |t - s|
@@ -114,7 +114,7 @@ theorem lipschitzOnWith_half_norm_sq_apply_affine
       · linarith [hnorm t ht, hnorm s hs]
       · exact hdiff
       · exact norm_nonneg _
-      · exact mul_nonneg C.property hB
+      · exact mul_nonneg C.val_nonneg hB
     _ = _ := by ring
 
 end ContinuousLinearMap

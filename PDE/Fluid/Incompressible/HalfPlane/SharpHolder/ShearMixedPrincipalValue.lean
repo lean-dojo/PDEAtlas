@@ -285,6 +285,35 @@ private theorem le_norm_sub_of_mem_mixedTruncation {w y : ℝ^2} {σ ε : ℝ} (
     exact abs_sub_apply_le_norm w y 1
 
 open PotentialTheory.Planar in
+/-- A corner rectangle with corners `0` and `(a, b)`, `|a| = |b| = L`, lies in the square
+`box L L L 0`. -/
+private theorem cornerRectangle_subset_box {a b L : ℝ} (ha : |a| = L) (hb : |b| = L) :
+    cornerRectangle a b ⊆ box L L L 0 := by
+  have habs : ∀ t c : ℝ, t ∈ uIcc 0 c → |t| ≤ |c| := fun t c h ↦ by
+    rcases mem_uIcc.1 h with h | h
+    · rw [abs_of_nonneg h.1, abs_of_nonneg (h.1.trans h.2)]; exact h.2
+    · rw [abs_of_nonpos h.2, abs_of_nonpos (h.1.trans h.2)]; linarith [h.1]
+  intro u ⟨h0, h1⟩
+  have e₀ := abs_le.1 ((habs _ _ h0).trans ha.le)
+  have e₁ := abs_le.1 ((habs _ _ h1).trans hb.le)
+  simp only [box, mem_ofPred_eq, PiLp.zero_apply, zero_sub, zero_add]
+  exact ⟨e₀.1, e₀.2, e₁.1, e₁.2⟩
+
+/-- For `ε ≤ L` the disc of radius `ε` at `x` lies in the square `box L L L x`, so removing the
+square from the disc truncation leaves its complement. -/
+private theorem sdiff_box_eq_compl {x : ℝ^2} {ε L : ℝ} (hεL : ε ≤ L) :
+    (univ \ ball x ε) \ box L L L x = (box L L L x)ᶜ := by
+  ext y
+  simp only [Set.mem_sdiff, mem_univ, true_and, mem_compl_iff]
+  refine ⟨fun h ↦ h.2, fun h ↦ ⟨fun hb ↦ h ?_, h⟩⟩
+  rw [mem_ball, dist_eq_norm] at hb
+  have h0 := (abs_sub_apply_le_norm x y 0).trans_lt hb
+  have h1 := (abs_sub_apply_le_norm x y 1).trans_lt hb
+  rw [abs_lt] at h0 h1
+  simp only [box, mem_ofPred_eq]
+  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+open PotentialTheory.Planar in
 /-- **Mixed truncation at a point.** Let `W` be measurable, Hölder at `x` on the square
 `Q = box L L L x`, with `K₂(x - ·) W` integrable outside `Q`, and let the disc truncations of
 `∫ K₂(x - y) W(y) dy` over the plane converge to `v`. Then the mixed truncations removing the
@@ -363,16 +392,8 @@ theorem tendsto_setIntegral_mixed (hK : ∀ y, K y = (y 0 ^ 2 - y 1 ^ 2) / (2 * 
       by linarith⟩
   have hfm : AEStronglyMeasurable f volume :=
     hWm.comp_measurePreserving (measurePreserving_add_right volume x)
-  have hCRbox : ∀ a b : ℝ, |a| = L → |b| = L → cornerRectangle a b ⊆ box L L L 0 := by
-    have habs : ∀ t c : ℝ, t ∈ uIcc 0 c → |t| ≤ |c| := fun t c h ↦ by
-      rcases mem_uIcc.1 h with h | h
-      · rw [abs_of_nonneg h.1, abs_of_nonneg (h.1.trans h.2)]; exact h.2
-      · rw [abs_of_nonpos h.2, abs_of_nonpos (h.1.trans h.2)]; linarith [h.1]
-    intro a b ha hb u ⟨h0, h1⟩
-    have e₀ := abs_le.1 ((habs _ _ h0).trans ha.le)
-    have e₁ := abs_le.1 ((habs _ _ h1).trans hb.le)
-    simp only [box, mem_ofPred_eq, PiLp.zero_apply, zero_sub, zero_add]
-    exact ⟨e₀.1, e₀.2, e₁.1, e₁.2⟩
+  have hCRbox : ∀ a b : ℝ, |a| = L → |b| = L → cornerRectangle a b ⊆ box L L L 0 :=
+    fun _ _ ↦ cornerRectangle_subset_box
   have hfhol : ∀ a b : ℝ, |a| = L → |b| = L →
       ∀ u ∈ cornerRectangle a b, |f u - f 0| ≤ M * ‖u‖ ^ α := by
     intro a b ha hb u hu
@@ -480,17 +501,7 @@ theorem tendsto_setIntegral_mixed (hK : ∀ y, K y = (y 0 ^ 2 - y 1 ^ 2) / (2 * 
     MeasurableSet.univ.diff measurableSet_ball
   have hballd : ∀ ε, ∀ y ∈ univ \ ball x ε, ε ≤ ‖x - y‖ := fun ε y hy ↦ by
     simpa only [mem_ball, not_lt, dist_eq_norm, norm_sub_rev] using hy.2
-  have hballQ : ∀ ε, ε ≤ L → (univ \ ball x ε) \ Q = Qᶜ := by
-    intro ε hεL
-    ext y
-    simp only [Set.mem_sdiff, mem_univ, true_and, mem_compl_iff]
-    refine ⟨fun h ↦ h.2, fun h ↦ ⟨fun hb ↦ h ?_, h⟩⟩
-    rw [mem_ball, dist_eq_norm] at hb
-    have h0 := (abs_sub_apply_le_norm x y 0).trans_lt hb
-    have h1 := (abs_sub_apply_le_norm x y 1).trans_lt hb
-    rw [abs_lt] at h0 h1
-    simp only [hQ, box, mem_ofPred_eq]
-    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  have hballQ : ∀ ε, ε ≤ L → (univ \ ball x ε) \ Q = Qᶜ := fun _ ↦ sdiff_box_eq_compl
   have hv' : Tendsto (fun ε ↦ ∫ y in univ \ ball x ε, F y) (𝓝[>] 0)
       (𝓝 (Λ + ∫ y in Qᶜ, F y)) := by
     refine (hdisc.add tendsto_const_nhds).congr' ?_

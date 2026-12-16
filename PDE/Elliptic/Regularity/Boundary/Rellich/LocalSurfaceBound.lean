@@ -38,9 +38,9 @@ theorem exists_greenPairing_surface_bound
     (hpatch : tsupport (Ω.indicator u) ⊆ cover.boundaryPatch i)
     (f : DerivLp (m + 1) 2 Ω)
     (hweak : ∀ v : TestFunctionOn (m + 1) Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian v.1.toFun x
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian v.val.toFun x
         ∂domainMeasure (m + 1) Ω) =
-      ∫ x, (f : ℝ^(m + 1) → ℝ) x * v.1.toFun x ∂domainMeasure (m + 1) Ω)
+      ∫ x, (f : ℝ^(m + 1) → ℝ) x * v.val.toFun x ∂domainMeasure (m + 1) Ω)
     {K : Set ℝ^(m + 1)} (hK : IsCompact K) (hKP : K ⊆ cover.boundaryPatch i) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ φ : ℝ^(m + 1) → ℝ, ContDiff ℝ 1 φ → tsupport φ ⊆ K →
       |(∫ x, (f : ℝ^(m + 1) → ℝ) x * φ x ∂domainMeasure (m + 1) Ω) +

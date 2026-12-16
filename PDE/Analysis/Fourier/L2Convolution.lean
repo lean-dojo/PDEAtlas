@@ -99,13 +99,14 @@ private theorem convolution_toLp_eq_fourierInv_mul
       𝓕⁻ (fun ξ : E ↦ (𝓕 (f.toLp 2 volume) : Lp ℂ 2 volume) ξ *
         (𝓕 (g.toLp 2 volume) : Lp ℂ 2 volume) ξ) x := by
   rw [convolution_congr (L := ContinuousLinearMap.mul ℂ ℂ)
-    (f.coeFn_toLp 2 volume) (g.coeFn_toLp 2 volume)]
+    (f.coeFn_toLp two_ne_zero volume) (g.coeFn_toLp two_ne_zero volume)]
   have hprod :
       (fun ξ : E ↦ (𝓕 (f.toLp 2 volume) : Lp ℂ 2 volume) ξ *
         (𝓕 (g.toLp 2 volume) : Lp ℂ 2 volume) ξ) =ᵐ[volume]
         (SchwartzMap.pairing (ContinuousLinearMap.mul ℂ ℂ) (𝓕 f) (𝓕 g) : E → ℂ) := by
     simp only [SchwartzMap.toLp_fourier_eq]
-    filter_upwards [(𝓕 f).coeFn_toLp 2 volume, (𝓕 g).coeFn_toLp 2 volume]
+    filter_upwards [(𝓕 f).coeFn_toLp two_ne_zero volume,
+      (𝓕 g).coeFn_toLp two_ne_zero volume]
       with ξ hf hg
     simp only [SchwartzMap.pairing_apply_apply, ContinuousLinearMap.mul_apply', hf, hg]
   rw [Real.fourierInv_congr_ae hprod x, ← SchwartzMap.fourier_convolution,

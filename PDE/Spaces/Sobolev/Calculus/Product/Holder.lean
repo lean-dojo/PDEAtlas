@@ -109,7 +109,7 @@ def leibnizTermCLM (k : ℕ) (s : List (Fin n) × List (Fin n)) :
 /-- The Leibniz row `∑ D^{α₂} f D^{α₁} g` of a derivative word `α`, summed over its splittings. -/
 def leibnizRowCLM (k : ℕ) (α : List (Fin n)) :
     W^{k,p}(ℝ^n) →L[ℝ] W^{k,q}(ℝ^n) →L[ℝ] DerivLp n r Set.univ :=
-  ∑ j : Fin (derivativeSplits α).length, leibnizTermCLM k (derivativeSplits α)[j.1]
+  ∑ j : Fin (derivativeSplits α).length, leibnizTermCLM k (derivativeSplits α)[j.val]
 
 /-- The Leibniz row is, almost everywhere, the sum of the products of word coordinates. -/
 theorem leibnizRowCLM_ae (α : List (Fin n)) (f : W^{k,p}(ℝ^n)) (g : W^{k,q}(ℝ^n)) :
@@ -117,13 +117,13 @@ theorem leibnizRowCLM_ae (α : List (Fin n)) (f : W^{k,p}(ℝ^n)) (g : W^{k,q}(�
       ((derivativeSplits α).map fun s ↦
         wordCoordinateCLM k s.2 f x * wordCoordinateCLM k s.1 g x).sum := by
   have hsum := Lp.coeFn_fun_finsetSum Finset.univ (fun j : Fin (derivativeSplits α).length ↦
-    leibnizTermCLM (r := r) k (derivativeSplits α)[j.1] f g)
+    leibnizTermCLM (r := r) k (derivativeSplits α)[j.val] f g)
   have hterm := fun j : Fin (derivativeSplits α).length ↦
     (ContinuousLinearMap.mul ℝ ℝ).coeFn_holder (r := r)
-      (wordCoordinateCLM k (derivativeSplits α)[j.1].2 f)
-      (wordCoordinateCLM k (derivativeSplits α)[j.1].1 g)
+      (wordCoordinateCLM k (derivativeSplits α)[j.val].2 f)
+      (wordCoordinateCLM k (derivativeSplits α)[j.val].1 g)
   have hrow : leibnizRowCLM (r := r) k α f g = ∑ j : Fin (derivativeSplits α).length,
-      leibnizTermCLM (r := r) k (derivativeSplits α)[j.1] f g := by
+      leibnizTermCLM (r := r) k (derivativeSplits α)[j.val] f g := by
     rw [leibnizRowCLM, sum_apply, sum_apply]
   rw [hrow]
   filter_upwards [hsum, ae_all_iff.mpr hterm] with x hx ht
@@ -137,7 +137,7 @@ theorem norm_leibnizRowCLM_apply_le (α : List (Fin n)) (f : W^{k,p}(ℝ^n))
     (g : W^{k,q}(ℝ^n)) :
     ‖leibnizRowCLM (r := r) k α f g‖ ≤ 2 ^ α.length * ‖f‖ * ‖g‖ := by
   have hrow : leibnizRowCLM (r := r) k α f g = ∑ j : Fin (derivativeSplits α).length,
-      leibnizTermCLM (r := r) k (derivativeSplits α)[j.1] f g := by
+      leibnizTermCLM (r := r) k (derivativeSplits α)[j.val] f g := by
     rw [leibnizRowCLM, sum_apply, sum_apply]
   rw [hrow]
   apply (norm_sum_le _ _).trans
@@ -146,8 +146,8 @@ theorem norm_leibnizRowCLM_apply_le (α : List (Fin n)) (f : W^{k,p}(ℝ^n))
       apply Finset.sum_le_sum
       intro j _
       calc
-        _ ≤ ‖ContinuousLinearMap.mul ℝ ℝ‖ * ‖wordCoordinateCLM k (derivativeSplits α)[j.1].2 f‖ *
-            ‖wordCoordinateCLM k (derivativeSplits α)[j.1].1 g‖ :=
+        _ ≤ ‖ContinuousLinearMap.mul ℝ ℝ‖ * ‖wordCoordinateCLM k (derivativeSplits α)[j.val].2 f‖ *
+            ‖wordCoordinateCLM k (derivativeSplits α)[j.val].1 g‖ :=
           (ContinuousLinearMap.mul ℝ ℝ).norm_holder_apply_apply_le _ _
         _ ≤ 1 * ‖f‖ * ‖g‖ := by
           gcongr
@@ -210,7 +210,7 @@ theorem leibnizAmbientCLM_mem_of_smooth (f : W^{k,p}(ℝ^n)) (ζ : ℝ^n → ℝ
     have hgall : ∀ᵐ x ∂(domainMeasure n Set.univ), ∀ s ∈ derivativeSplits α,
         wordCoordinateCLM k s.1 g x = iteratedPartialDeriv (n := n) s.1 ζ x := by
       have := (ae_all_iff (ι := Fin (derivativeSplits α).length)).mpr fun j ↦
-        hg (derivativeSplits α)[j.1] (List.getElem_mem _)
+        hg (derivativeSplits α)[j.val] (List.getElem_mem _)
       filter_upwards [this] with x hx s hs
       obtain ⟨j, hj, rfl⟩ := List.getElem_of_mem hs
       exact hx ⟨j, hj⟩

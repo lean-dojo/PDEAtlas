@@ -48,7 +48,7 @@ theorem deriv_le (x : ℝ) : deriv expNegInvGlue x ≤ 4 * Real.exp (-2) := by
     positivity
   · have hE : expNegInvGlue x = Real.exp (-2) / Real.exp (x⁻¹ / 2 - 1) ^ 2 := by
       simp only [expNegInvGlue, hx.not_ge, ↓reduceIte]
-      rw [← Real.exp_nat_mul, ← Real.exp_sub]
+      rw [← Real.exp_natCast_mul, ← Real.exp_sub]
       congr 1
       cas
     -- With `w = 1 / x`, `E = e^(w/2 - 1) ≥ w / 2` and `c = e⁻²`: `w² c ≤ 4 c E²`.

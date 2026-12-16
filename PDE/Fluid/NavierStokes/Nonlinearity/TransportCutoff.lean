@@ -112,7 +112,7 @@ theorem exists_vectorMul_cutoff {b : Fin n → DerivLp n ∞ Set.univ}
     simpa only [domainMeasure, Measure.restrict_univ] using h
   have hcut (f : DerivLp n ∞ Set.univ)
       (hf : ∀ᵐ x ∂volume, R < ‖x‖ → |f x| ≤ ε') : ‖f - ψ • f‖ ≤ ε' := by
-    refine Lp.norm_top_le_of_ae_bound hε'pos.le ?_
+    refine Lp.norm_le_of_ae_bound_top hε'pos.le ?_
     have hsmul := Lp.coeFn_lpSMul (r := ∞) ψ f
     have hsub := Lp.coeFn_sub f (ψ • f : DerivLp n ∞ Set.univ)
     simp only [domainMeasure, Measure.restrict_univ] at hsmul hsub ⊢

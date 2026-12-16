@@ -687,7 +687,7 @@ theorem integral_weakProfileDensity_eq_zero_of_ball {B E : ℝ^3 → ℝ^3}
   rw [setIntegral_inner_toLp_ballTestField E hφ hsupp] at hball
   simp only [hc, hf] at hball hA hD
   have hdivU : ZeroBoundaryVectorSpace.divergence (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3)) = 0 :=
-    u.2
+    u.property
   have hRW : (ContinuousLinearMap.id ℝ H + finiteRankCorrection q Φ)
       (zeroExtendBall ρ (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))) =
       zeroExtendBall ρ (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3)) + ∑ j,

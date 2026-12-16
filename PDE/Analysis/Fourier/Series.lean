@@ -102,20 +102,22 @@ namespace PDE.Analysis
 theorem hasSum_conj_mul_fourierCoeffOn {a b : ℝ} {f g : ℝ → ℂ} (hab : a < b)
     (hf : MemLp f 2 (volume.restrict (Set.Ioc a b))) (hg : MemLp g 2
         (volume.restrict (Set.Ioc a b))) :
-    HasSum (fun i ↦ conj (fourierCoeffOn hab g i) * fourierCoeffOn hab f i)
+    HasSum (fun i ↦ conj (AddCircle.fourierCoeffOn hab g i) * AddCircle.fourierCoeffOn hab f i)
       ((b - a)⁻¹ • ∫ x in a..b, conj (g x) * f x) := by
   obtain ⟨T, rfl⟩ : ∃ T, b = a + T := ⟨b - a, by ring⟩
   have hT : 0 < T := by linarith
   have := Fact.mk hT
   have h1 := hf.memLp_liftIoc.haarAddCircle
   have h2 := hg.memLp_liftIoc.haarAddCircle
-  have H := fourierBasis.hasSum_inner_mul_inner h2.toLp h1.toLp
-  have e1 : (fun i ↦ conj (fourierCoeffOn hab g i) * fourierCoeffOn hab f i) = fun i ↦
-      inner ℂ h2.toLp (fourierBasis i) * inner ℂ (fourierBasis i) h1.toLp := by
+  have H := AddCircle.fourierBasis.hasSum_inner_mul_inner h2.toLp h1.toLp
+  have e1 : (fun i ↦ conj (AddCircle.fourierCoeffOn hab g i) * AddCircle.fourierCoeffOn hab f i) =
+      fun i ↦ inner ℂ h2.toLp (AddCircle.fourierBasis i) *
+        inner ℂ (AddCircle.fourierBasis i) h1.toLp := by
     funext i
     rw [← inner_conj_symm h2.toLp, ← HilbertBasis.repr_apply_apply, ← HilbertBasis.repr_apply_apply,
-      fourierBasis_repr, fourierBasis_repr, fourierCoeff_congr_ae h1.coeFn_toLp,
-      fourierCoeff_congr_ae h2.coeFn_toLp, fourierCoeff_liftIoc_eq, fourierCoeff_liftIoc_eq]
+      AddCircle.fourierBasis_repr, AddCircle.fourierBasis_repr,
+      AddCircle.fourierCoeff_congr_ae h1.coeFn_toLp, AddCircle.fourierCoeff_congr_ae h2.coeFn_toLp,
+      AddCircle.fourierCoeff_liftIoc_eq, AddCircle.fourierCoeff_liftIoc_eq]
   have e2 : ((a + T - a)⁻¹ • ∫ x in a..a + T, conj (g x) * f x) = inner ℂ h2.toLp h1.toLp := by
     rw [add_sub_cancel_left, MeasureTheory.L2.inner_def,
         ← AddCircle.integral_liftIoc_eq_intervalIntegral,
@@ -132,8 +134,8 @@ the inner product of the `i`-th vector of the Fourier Hilbert basis with `f` is 
 coefficient: `inner ℂ (fourierBasis i) f = fourierCoeff f i`. -/
 theorem inner_fourierBasis_eq_fourierCoeff {T : ℝ} [hT : Fact (0 < T)]
     (f : Lp ℂ 2 (AddCircle.haarAddCircle (T := T))) (i : ℤ) :
-    inner ℂ (fourierBasis i) f = fourierCoeff f i := by
-  rw [← HilbertBasis.repr_apply_apply, fourierBasis_repr]
+    inner ℂ (AddCircle.fourierBasis i) f = AddCircle.fourierCoeff f i := by
+  rw [← HilbertBasis.repr_apply_apply, AddCircle.fourierBasis_repr]
 
 /-- On the interval from `-π` to `π` the Fourier coefficient is the classical integral: for every
 `h : ℝ → ℂ`, `k : ℤ` and `hab : -π < π`,
@@ -143,8 +145,8 @@ as this exponential. -/
 theorem integral_exp_neg_mul_eq_fourierCoeffOn_pi (h : ℝ → ℂ) (k : ℤ) (hab : -Real.pi < Real.pi) :
     (1 / (2 * Real.pi) : ℂ) * ∫ θ in (-Real.pi)..Real.pi,
         Complex.exp (-((k : ℂ) * (θ : ℂ) * Complex.I)) * h θ =
-      fourierCoeffOn hab h k := by
-  rw [fourierCoeffOn_eq_integral]
+      AddCircle.fourierCoeffOn hab h k := by
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   have e2 : Real.pi - -Real.pi = 2 * Real.pi := by ring
   have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   rw [Complex.real_smul]
@@ -153,7 +155,7 @@ theorem integral_exp_neg_mul_eq_fourierCoeffOn_pi (h : ℝ → ℂ) (k : ℤ) (h
   · refine intervalIntegral.integral_congr fun θ _ ↦ ?_
     simp only [smul_eq_mul]
     congr 1
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     rw [e2]
     push_cast
@@ -163,13 +165,14 @@ theorem integral_exp_neg_mul_eq_fourierCoeffOn_pi (h : ℝ → ℂ) (k : ℤ) (h
 with respect to the Haar probability measure is `1` if `n = 0` and `0` otherwise. This is the
 orthonormality of the characters applied to `fourier n` and `fourier 0`. -/
 theorem integral_fourier_neg_haarAddCircle {T : ℝ} [hT : Fact (0 < T)] (n : ℤ) :
-    ∫ t, fourier (-n) t ∂(AddCircle.haarAddCircle (T := T)) = if n = 0 then 1 else 0 := by
-  have h := (orthonormal_iff_ite.mp (orthonormal_fourier (T := T))) n 0
+    ∫ t, AddCircle.fourier (-n) t ∂(AddCircle.haarAddCircle (T := T)) = if n = 0 then 1 else 0 := by
+  have h := (orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := T))) n 0
   rw [inner_haarAddCircle_eq_integral_conj_mul] at h
   rw [← h]
   refine integral_congr_ae ?_
-  filter_upwards [coeFn_fourierLp (T := T) 2 n, coeFn_fourierLp (T := T) 2 0] with t h1 h2
-  rw [h1, h2, fourier_zero, mul_one, fourier_neg]
+  filter_upwards [AddCircle.coeFn_fourierLp (T := T) 2 n, AddCircle.coeFn_fourierLp (T := T) 2 0]
+    with t h1 h2
+  rw [h1, h2, AddCircle.fourier_zero, mul_one, AddCircle.fourier_neg]
 
 /-- Write `e x` for `Complex.exp ((x : ℂ) * Complex.I)` with `x` real. For `ξ ζ : ℤ × ℤ`, `A B : ℂ`
 and real `σ`, the integral
@@ -259,12 +262,12 @@ a b, ENNReal.ofReal (‖f x‖ ^ 2)`. The proof takes `hasSum_sq_fourierCoeffOn`
 b` by `Icc a b`, and turns the Bochner integral into a lower integral. -/
 theorem tsum_ofReal_sq_norm_fourierCoeffOn {a b : ℝ} (hab : a < b) {f : ℝ → ℂ}
     (hf : MemLp f 2 (volume.restrict (Icc a b))) :
-    ∑' i : ℤ, ENNReal.ofReal (‖fourierCoeffOn hab f i‖ ^ 2) =
+    ∑' i : ℤ, ENNReal.ofReal (‖AddCircle.fourierCoeffOn hab f i‖ ^ 2) =
       ENNReal.ofReal ((b - a)⁻¹) * ∫⁻ x in Icc a b, ENNReal.ofReal (‖f x‖ ^ 2) := by
   have hres : volume.restrict (Ioc a b) = volume.restrict (Icc a b) :=
     Measure.restrict_congr_set Ioc_ae_eq_Icc
   have hf' : MemLp f 2 (volume.restrict (Ioc a b)) := by rw [hres]; exact hf
-  have hs := hasSum_sq_fourierCoeffOn hab hf'
+  have hs := AddCircle.hasSum_sq_fourierCoeffOn hab hf'
   have hint : Integrable (fun x ↦ ‖f x‖ ^ 2) (volume.restrict (Icc a b)) :=
     (memLp_two_iff_integrable_sq_norm hf.aestronglyMeasurable).1 hf
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun i ↦ by positivity) hs.summable, hs.tsum_eq,
@@ -279,17 +282,21 @@ proof splits the integral that defines the coefficient and uses that `fourier (-
 if `n = 0` and `0` otherwise. -/
 theorem fourierCoeff_sub_const {T : ℝ} [hT : Fact (0 < T)] (f : AddCircle T → ℂ)
     (hf : Integrable f AddCircle.haarAddCircle) (c : ℂ) (n : ℤ) :
-    fourierCoeff (fun t ↦ f t - c) n = fourierCoeff f n - (if n = 0 then c else 0) := by
-  have hi1 : Integrable (fun t ↦ fourier (-n) t • f t) AddCircle.haarAddCircle := by
-    refine hf.norm.mono' ((fourier (T := T) (-n)).continuous.aestronglyMeasurable.smul hf.1)
+    AddCircle.fourierCoeff (fun t ↦ f t - c) n =
+      AddCircle.fourierCoeff f n - (if n = 0 then c else 0) := by
+  have hi1 : Integrable (fun t ↦ AddCircle.fourier (-n) t • f t) AddCircle.haarAddCircle := by
+    refine hf.norm.mono'
+      ((AddCircle.fourier (T := T) (-n)).continuous.aestronglyMeasurable.smul hf.1)
         (ae_of_all _ fun t ↦ ?_)
     simp [Circle.norm_coe]
-  have hi2 : Integrable (fun t : AddCircle T ↦ fourier (-n) t • c) AddCircle.haarAddCircle := by
-    refine Integrable.of_bound ((fourier (T := T) (-n)).continuous.aestronglyMeasurable.smul
+  have hi2 : Integrable (fun t : AddCircle T ↦ AddCircle.fourier (-n) t • c)
+      AddCircle.haarAddCircle := by
+    refine Integrable.of_bound
+      ((AddCircle.fourier (T := T) (-n)).continuous.aestronglyMeasurable.smul
         aestronglyMeasurable_const)
       ‖c‖ (ae_of_all _ fun t ↦ ?_)
     simp [Circle.norm_coe]
-  unfold fourierCoeff
+  unfold AddCircle.fourierCoeff
   simp_rw [smul_sub]
   rw [integral_sub hi1 hi2, integral_smul_const, integral_fourier_neg_haarAddCircle]
   split_ifs <;> simp
@@ -302,13 +309,13 @@ the Fourier Hilbert basis. -/
 theorem hasSum_conj_mul_fourierCoeff {T : ℝ} [hT : Fact (0 < T)]
     (X : Lp ℂ 2 (AddCircle.haarAddCircle (T := T))) (Z : AddCircle T → ℂ)
     (hZ : MemLp Z 2 AddCircle.haarAddCircle) :
-    HasSum (fun j : ℤ ↦ conj (fourierCoeff X j) * fourierCoeff Z j)
+    HasSum (fun j : ℤ ↦ conj (AddCircle.fourierCoeff X j) * AddCircle.fourierCoeff Z j)
       (∫ t, conj (X t) * Z t ∂AddCircle.haarAddCircle) := by
-  have H := fourierBasis.hasSum_inner_mul_inner X hZ.toLp
-  have e1 : ∀ j : ℤ, inner ℂ X (fourierBasis j) = conj (fourierCoeff X j) := by
+  have H := AddCircle.fourierBasis.hasSum_inner_mul_inner X hZ.toLp
+  have e1 : ∀ j : ℤ, inner ℂ X (AddCircle.fourierBasis j) = conj (AddCircle.fourierCoeff X j) := by
     intro j; rw [← inner_conj_symm, inner_fourierBasis_eq_fourierCoeff]
-  have e2 : ∀ j : ℤ, inner ℂ (fourierBasis j) hZ.toLp = fourierCoeff Z j := by
-    intro j; rw [inner_fourierBasis_eq_fourierCoeff, fourierCoeff_congr_ae hZ.coeFn_toLp]
+  have e2 : ∀ j : ℤ, inner ℂ (AddCircle.fourierBasis j) hZ.toLp = AddCircle.fourierCoeff Z j := by
+    intro j; rw [inner_fourierBasis_eq_fourierCoeff, AddCircle.fourierCoeff_congr_ae hZ.coeFn_toLp]
   have e3 : inner ℂ X hZ.toLp = ∫ t, conj (X t) * Z t ∂AddCircle.haarAddCircle := by
     rw [inner_haarAddCircle_eq_integral_conj_mul]
     refine integral_congr_ae ?_
@@ -326,32 +333,35 @@ the Fourier basis to the `L²` functions `t ↦ conj (F t) * fourier j t` and `Y
 theorem hasSum_fourierCoeff_mul_of_bounded {T : ℝ} [hT : Fact (0 < T)] (F : AddCircle T → ℂ)
     (hF : AEStronglyMeasurable F AddCircle.haarAddCircle)
     (C : ℝ) (hC : ∀ t, ‖F t‖ ≤ C) (Y : Lp ℂ 2 (AddCircle.haarAddCircle (T := T))) (j : ℤ) :
-    HasSum (fun i : ℤ ↦ fourierCoeff F (j - i) * fourierCoeff Y i)
-      (fourierCoeff (fun t ↦ F t * Y t) j) := by
-  have hV : MemLp (fun t ↦ conj (F t) * fourier j t) 2 (AddCircle.haarAddCircle (T := T)) := by
-    refine MemLp.of_bound (hF.star.mul (fourier j).continuous.aestronglyMeasurable) C
+    HasSum (fun i : ℤ ↦ AddCircle.fourierCoeff F (j - i) * AddCircle.fourierCoeff Y i)
+      (AddCircle.fourierCoeff (fun t ↦ F t * Y t) j) := by
+  have hV : MemLp (fun t ↦ conj (F t) * AddCircle.fourier j t) 2
+      (AddCircle.haarAddCircle (T := T)) := by
+    refine MemLp.of_bound (hF.star.mul (AddCircle.fourier j).continuous.aestronglyMeasurable) C
       (ae_of_all _ fun t ↦ ?_)
     rw [norm_mul, RCLike.norm_conj]
-    have h1 : ‖fourier j t‖ = 1 := by
-      rw [fourier_apply]; exact Circle.norm_coe _
+    have h1 : ‖AddCircle.fourier j t‖ = 1 := by
+      rw [AddCircle.fourier_apply]; exact Circle.norm_coe _
     rw [h1, mul_one]
     exact hC t
-  have H := fourierBasis.hasSum_inner_mul_inner hV.toLp Y
-  have e1 : ∀ i : ℤ, inner ℂ hV.toLp (fourierBasis i) = fourierCoeff F (j - i) := by
+  have H := AddCircle.fourierBasis.hasSum_inner_mul_inner hV.toLp Y
+  have e1 : ∀ i : ℤ,
+      inner ℂ hV.toLp (AddCircle.fourierBasis i) = AddCircle.fourierCoeff F (j - i) := by
     intro i
-    rw [← inner_conj_symm, inner_fourierBasis_eq_fourierCoeff, fourierCoeff_congr_ae hV.coeFn_toLp,
-        fourierCoeff, fourierCoeff,
-      ← integral_conj]
+    rw [← inner_conj_symm, inner_fourierBasis_eq_fourierCoeff,
+        AddCircle.fourierCoeff_congr_ae hV.coeFn_toLp, AddCircle.fourierCoeff,
+        AddCircle.fourierCoeff, ← integral_conj]
     refine integral_congr_ae (ae_of_all _ fun t ↦ ?_)
     simp only [smul_eq_mul]
-    rw [show -(j - i) = i + -j by ring, fourier_add, fourier_neg, fourier_neg]
+    rw [show -(j - i) = i + -j by ring, AddCircle.fourier_add, AddCircle.fourier_neg,
+      AddCircle.fourier_neg]
     simp only [map_mul, RCLike.conj_conj]
     ring
-  have e2 : inner ℂ hV.toLp Y = fourierCoeff (fun t ↦ F t * Y t) j := by
-    rw [inner_haarAddCircle_eq_integral_conj_mul, fourierCoeff]
+  have e2 : inner ℂ hV.toLp Y = AddCircle.fourierCoeff (fun t ↦ F t * Y t) j := by
+    rw [inner_haarAddCircle_eq_integral_conj_mul, AddCircle.fourierCoeff]
     refine integral_congr_ae ?_
     filter_upwards [hV.coeFn_toLp] with t ht
-    rw [ht, smul_eq_mul, fourier_neg]
+    rw [ht, smul_eq_mul, AddCircle.fourier_neg]
     simp only [map_mul, RCLike.conj_conj]
     ring
   simp only [e1, inner_fourierBasis_eq_fourierCoeff, e2] at H

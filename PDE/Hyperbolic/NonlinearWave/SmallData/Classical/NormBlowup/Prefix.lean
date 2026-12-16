@@ -41,9 +41,9 @@ theorem exists_classical_of_higher_mild (hk : (n : ℝ) < 2 * ((k : ℝ) - 1))
       IsSolutionBefore f (fun _ ↦ 0) (classicalRepresentativeCLM hq H) (τ : ℝ) u ∧
         ∀ t ∈ Ico 0 (τ : ℝ), ∀ x,
           u (timeSpaceCons t x) =
-            classicalRepresentativeCLM hq (IccExtend τ.property V t).1 x ∧
+            classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V t).1 x ∧
           (∂[0] u) (timeSpaceCons t x) =
-            classicalRepresentativeCLM hv (IccExtend τ.property V t).2 x := by
+            classicalRepresentativeCLM hv (IccExtend τ.val_nonneg V t).2 x := by
   obtain ⟨U, A, hU0, he, hQ, hV', hA⟩ := exists_jet_of_higher_mild hk hv hq hf hf0 H hτ V hV
   let Q : C(ℝ, BoundedContinuousFunction (ℝ^n) ℝ) := ⟨fun t ↦ classicalRepresentativeCLM hq (U t).1,
       (classicalRepresentativeCLM hq).continuous.comp U.continuous.fst⟩

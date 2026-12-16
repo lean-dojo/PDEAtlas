@@ -62,8 +62,8 @@ def rectangularPullback :
 /-- The product of the normalized characteristic side lengths. -/
 def areaWeight : Rectangle →ᵇ ℝ :=
   mkOfCompact ⟨fun q ↦ (q.1 : ℝ) * (q.2 : ℝ),
-    (continuous_subtype_val.comp continuous_fst).mul
-      (continuous_subtype_val.comp continuous_snd)⟩
+    (continuous_subtypeVal.comp continuous_fst).mul
+      (continuous_subtypeVal.comp continuous_snd)⟩
 
 /-- Oriented double integration after rescaling to the fixed unit rectangle. -/
 def rectangularOperator : (Rectangle →ᵇ ℝ) →L[ℝ] (Rectangle →ᵇ ℝ) :=

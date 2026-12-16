@@ -204,30 +204,30 @@ theorem vectorL4Embedding_isCompactOperator {m : ℕ}
   ContinuousLinearMap.isCompactOperator_piLpMap 2 (fun _ ↦ J) (fun _ ↦ hJ)
 
 private def squareTest (φ : TestFunctionOn n Ω) : TestFunctionOn n Ω :=
-  ⟨TestFunction.mul φ.1 φ.1, by
-    change tsupport (fun x ↦ φ.1 x * φ.1 x) ⊆ Ω
-    exact tsupport_mul_subset_right.trans φ.2⟩
+  ⟨TestFunction.mul φ.val φ.val, by
+    change tsupport (fun x ↦ φ.val x * φ.val x) ⊆ Ω
+    exact tsupport_mul_subset_right.trans φ.property⟩
 
 private theorem derivative_squareTest (i : Fin n) (φ : TestFunctionOn n Ω) :
     derivCoordCLM i (testFunctionToH10 (squareTest φ)) =
-      (2 : ℝ) • (testFunctionLpTop (Ω := Ω) φ.1 • derivCoordCLM i (testFunctionToH10 φ)) := by
+      (2 : ℝ) • (testFunctionLpTop (Ω := Ω) φ.val • derivCoordCLM i (testFunctionToH10 φ)) := by
   apply Lp.ext
   filter_upwards [derivCoordCLM_testFunction_apply_ae i (squareTest φ),
-    Lp.coeFn_smul (2 : ℝ) (testFunctionLpTop (Ω := Ω) φ.1 •
+    Lp.coeFn_smul (2 : ℝ) (testFunctionLpTop (Ω := Ω) φ.val •
       derivCoordCLM i (testFunctionToH10 φ)),
-    Lp.coeFn_lpSMul (r := (2 : ℝ≥0∞)) (testFunctionLpTop (Ω := Ω) φ.1)
+    Lp.coeFn_lpSMul (r := (2 : ℝ≥0∞)) (testFunctionLpTop (Ω := Ω) φ.val)
       (derivCoordCLM i (testFunctionToH10 φ)),
-    testFunctionLpTop_apply_ae (Ω := Ω) φ.1,
+    testFunctionLpTop_apply_ae (Ω := Ω) φ.val,
     derivCoordCLM_testFunction_apply_ae i φ] with x hs htwo hmul hφ hdφ
   rw [hs, htwo]
   simp only [Pi.smul_apply, smul_eq_mul]
   rw [hmul]
   simp only [Pi.mul_apply, smul_eq_mul, hφ, hdφ]
-  change (∂[i] (fun y ↦ φ.1.toFun y * φ.1.toFun y)) x =
-    2 * (φ.1.toFun x * (∂[i] φ.1.toFun) x)
-  rw [PDE.partialDeriv_mul (f := φ.1.toFun) (g := φ.1.toFun) (i := i) (x := x)
-    ((φ.1.contDiff.differentiable (by simp)).differentiableAt)
-    ((φ.1.contDiff.differentiable (by simp)).differentiableAt)]
+  change (∂[i] (fun y ↦ φ.val.toFun y * φ.val.toFun y)) x =
+    2 * (φ.val.toFun x * (∂[i] φ.val.toFun) x)
+  rw [PDE.partialDeriv_mul (f := φ.val.toFun) (g := φ.val.toFun) (i := i) (x := x)
+    ((φ.val.contDiff.differentiable (by simp)).differentiableAt)
+    ((φ.val.contDiff.differentiable (by simp)).differentiableAt)]
   ring
 
 private theorem holder_testFunction_eq_multiplier
@@ -239,7 +239,7 @@ private theorem holder_testFunction_eq_multiplier
     (ContinuousLinearMap.mul ℝ ℝ).holder 2
       A
       (J (testFunctionToH10 φ)) =
-        testFunctionLpTop (Ω := Ω) φ.1 • f := by
+        testFunctionLpTop (Ω := Ω) φ.val • f := by
   apply Lp.ext
   filter_upwards [(ContinuousLinearMap.mul ℝ ℝ).coeFn_holder (r := 2)
       A
@@ -247,9 +247,9 @@ private theorem holder_testFunction_eq_multiplier
     hA,
     hJ (testFunctionToH10 φ),
     baseCoordCLM_testFunction_apply_ae φ,
-    testFunctionLpTop_apply_ae (Ω := Ω) φ.1,
+    testFunctionLpTop_apply_ae (Ω := Ω) φ.val,
     Lp.coeFn_lpSMul (r := (2 : ℝ≥0∞))
-      (testFunctionLpTop (Ω := Ω) φ.1) f] with x hp hA hJ hφ htop hmul
+      (testFunctionLpTop (Ω := Ω) φ.val) f] with x hp hA hJ hφ htop hmul
   rw [hp, hmul]
   simp only [ContinuousLinearMap.mul_apply', smul_eq_mul, Pi.mul_apply,
     hA, hJ, hφ, htop]

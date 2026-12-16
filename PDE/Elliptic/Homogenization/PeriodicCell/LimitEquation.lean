@@ -86,7 +86,7 @@ theorem isWeakDivergenceSolution_of_strong_limit
         (𝓝 ⟪Q, gradientCLM (testFunctionToH10 φ)⟫_ℝ) := by
       have hd (i : Fin n) := tendsto_inner_dirichletFlux_weighted_const A hα hA hΩ
         hn hΩo f ε hε hε1 ht U hu (EuclideanSpace.single i (1 : ℝ))
-        (φ.iteratedPartialDeriv [i]).1 (φ.iteratedPartialDeriv [i]).property
+        (φ.iteratedPartialDeriv [i]).val (φ.iteratedPartialDeriv [i]).property
       simp only [SobolevSpace.Periodic.inner_const_adjoint_weighted] at hd
       simpa only [SobolevSpace.Periodic.testFunctionLpTop_partial, ← inner_sum,
         ← SobolevSpace.Periodic.gradient_testFunction_eq_sum] using

@@ -44,8 +44,8 @@ theorem restrict_cutoffAwayCLM_testFunction {δ : ℝ} (hδ : 0 < δ)
     restrictCLM (measurableSet_upper n) (subset_univ (upper n))
         (cutoffAwayCLM δ Set.univ (testFunctionToWkp (k := 1) (p := p) φ)) =
       testFunctionToWkp (k := 1) (p := p)
-        ⟨Extension.GraphSpace.HalfSpace.cutoffMul (n := n) δ φ.1,
-          Extension.GraphSpace.HalfSpace.tsupport_cutoffMul_subset_upper (n := n) hδ φ.1⟩ := by
+        ⟨Extension.GraphSpace.HalfSpace.cutoffMul (n := n) δ φ.val,
+          Extension.GraphSpace.HalfSpace.tsupport_cutoffMul_subset_upper (n := n) hδ φ.val⟩ := by
   apply WkpSpaceOn.ext_of_base_ae (isOpen_upper n)
   have hres := restrictCLM_apply_ae (k := 1) (p := p)
     (measurableSet_upper n) (subset_univ (upper n))
@@ -54,8 +54,8 @@ theorem restrict_cutoffAwayCLM_testFunction {δ : ℝ} (hδ : 0 < δ)
   have hcut := cutoffAwayCLM_base_ae δ Set.univ (testFunctionToWkp (k := 1) (p := p) φ)
   have hb := testFunctionToWkp_coordinate_ae (k := 1) (p := p) φ (baseIndex n 1)
   have ht := testFunctionToWkp_coordinate_ae (k := 1) (p := p)
-    (⟨Extension.GraphSpace.HalfSpace.cutoffMul (n := n) δ φ.1,
-      Extension.GraphSpace.HalfSpace.tsupport_cutoffMul_subset_upper (n := n) hδ φ.1⟩ :
+    (⟨Extension.GraphSpace.HalfSpace.cutoffMul (n := n) δ φ.val,
+      Extension.GraphSpace.HalfSpace.tsupport_cutoffMul_subset_upper (n := n) hδ φ.val⟩ :
         TestFunctionOn n (upper n)) (baseIndex n 1)
   have hm : domainMeasure n (upper n) ≤ domainMeasure n Set.univ :=
     Measure.restrict_mono (subset_univ _) le_rfl
@@ -67,7 +67,7 @@ theorem restrict_cutoffAwayCLM_testFunction {δ : ℝ} (hδ : 0 < δ)
         (cutoffAwayCLM δ Set.univ (testFunctionToWkp (k := 1) (p := p) φ)) x := hxres
     _ = cutoffAway (n := n) δ x *
         baseRepresentative (testFunctionToWkp (k := 1) (p := p) φ) x := hxcut
-    _ = cutoffAway (n := n) δ x * φ.1.toFun x := by
+    _ = cutoffAway (n := n) δ x * φ.val.toFun x := by
       congr 1
       simpa only [baseRepresentative, baseIndex_toList, iteratedPartialDeriv] using hxb
     _ = _ := by

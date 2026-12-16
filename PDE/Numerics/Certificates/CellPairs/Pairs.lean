@@ -174,7 +174,7 @@ theorem directionalSeminorm_le_of_cellPairs {i j : Fin 2} (hij : i ≠ j) {y y' 
       exact near b hbm a (by omega) (c - a) (by omega) (by omega) x hx z hz hjz hb ha hc
     · have hgap := gap_le_abs_sub hy hW hfar hcn ha hc
       have hzb : z j ∈ cell y' m b := hjz ▸ hb
-      have := norm_sub_le_of_gaps (f := f) (x := x) (z := z) α.2
+      have := norm_sub_le_of_gaps (f := f) (x := x) (z := z) α.val_nonneg
         (sup b hbm a (by omega) x hx hb ha) (sup b hbm c hcn z hz hzb hc)
         (right b hbm a (by omega)) (left b hbm c hcn (by omega)) hR hL
         (rightGap_nonneg hy hW) (leftGap_nonneg hy hW) hgap.1 hgap.2

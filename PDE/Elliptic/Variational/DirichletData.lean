@@ -83,7 +83,7 @@ theorem exists_eq_add_h10SubtypeL_iff (g u : H¹(Ω)) :
   constructor
   · rintro ⟨w, rfl⟩
     rw [add_sub_cancel_left]
-    exact w.2
+    exact w.property
   · intro hu
     exact ⟨⟨u - g, hu⟩, (add_sub_cancel g u).symm⟩
 

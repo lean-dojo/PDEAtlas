@@ -113,8 +113,8 @@ noncomputable def energyAdjointTensorLinearMap :
     (({w : 𝓢(ℝ, ℝ) // HasCompactSupport (w : ℝ → ℝ)} ×
       {f : 𝓢(ℝ^3, ℝ) // HasCompactSupport (f : ℝ^3 → ℝ)}) →₀ ℝ) →ₗ[ℝ]
       WithLp 2 (Lp ℂ 2 (volume : Measure (ℝ^3)) × Lp ℂ 2 (volume : Measure (ℝ^3))) :=
-  Finsupp.linearCombination ℝ fun z ↦ ∫ t, z.1.1 t •
-    frequencyEnergyDatum (𝓕 (z.2.1.postcompCLM Complex.ofRealCLM)) t
+  Finsupp.linearCombination ℝ fun z ↦ ∫ t, z.1.val t •
+    frequencyEnergyDatum (𝓕 (z.2.val.postcompCLM Complex.ofRealCLM)) t
 
 /-- The finite algebraic map is exactly the Fourier energy integral of its section. -/
 theorem energyAdjointTensorLinearMap_eq_integral
@@ -124,11 +124,11 @@ theorem energyAdjointTensorLinearMap_eq_integral
       (𝓕 ((SchwartzMap.compactTensorSchwartzLinearMap a t).postcompCLM Complex.ofRealCLM)) t := by
   rw [energyAdjointTensorLinearMap, Finsupp.linearCombination_apply, Finsupp.sum]
   simp_rw [← integral_smul]
-  have hi (z) (_ : z ∈ a.support) : Integrable (fun t ↦ a z • (z.1.1 t • frequencyEnergyDatum
-        (𝓕 (z.2.1.postcompCLM Complex.ofRealCLM)) t)) := by
+  have hi (z) (_ : z ∈ a.support) : Integrable (fun t ↦ a z • (z.1.val t • frequencyEnergyDatum
+        (𝓕 (z.2.val.postcompCLM Complex.ofRealCLM)) t)) := by
     simpa only [Pi.mul_apply, mul_smul] using integrable_smul_frequencyEnergyDatum
-        (𝓕 (z.2.1.postcompCLM Complex.ofRealCLM)) (continuous_const.mul z.1.1.continuous)
-        (z.1.2.mul_left (f := fun _ ↦ a z))
+        (𝓕 (z.2.val.postcompCLM Complex.ofRealCLM)) (continuous_const.mul z.1.val.continuous)
+        (z.1.property.mul_left (f := fun _ ↦ a z))
   rw [← integral_finsetSum a.support hi]
   apply integral_congr_ae
   filter_upwards with t
@@ -137,7 +137,8 @@ theorem energyAdjointTensorLinearMap_eq_integral
       (SchwartzMap.postcompCLM Complex.ofRealCLM).toLinearMap)
   simp only [SchwartzMap.compactTensorSchwartzLinearMap,
     Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.smul_apply]
-  change (∑ z ∈ a.support, a z • (z.1.1 t • L z.2.1)) = L (∑ z ∈ a.support, a z • (z.1.1 t • z.2.1))
+  change (∑ z ∈ a.support, a z • (z.1.val t • L z.2.val)) =
+    L (∑ z ∈ a.support, a z • (z.1.val t • z.2.val))
   simp only [map_sum, map_smul]
 
 /-- The true energy integral is bounded by the quotient mixed norm on finite tensors. -/
@@ -147,12 +148,12 @@ theorem norm_energyAdjointTensorLinearMap_le
     ‖energyAdjointTensorLinearMap a‖ ≤ energyAdjointBound *
       ‖SchwartzMap.compactTensorLpLinearMap (4 / 3) (12 / 11) volume volume a‖ := by
   rw [energyAdjointTensorLinearMap_eq_integral, SchwartzMap.norm_compactTensorLpLinearMap]
-  have hw (z) (_ : z ∈ a.support) : Continuous (fun t ↦ a z * z.1.1 t) :=
-    continuous_const.mul z.1.1.continuous
-  have hwc (z) (_ : z ∈ a.support) : HasCompactSupport (fun t ↦ a z * z.1.1 t) :=
-    z.1.2.mul_left (f := fun _ ↦ a z)
+  have hw (z) (_ : z ∈ a.support) : Continuous (fun t ↦ a z * z.1.val t) :=
+    continuous_const.mul z.1.val.continuous
+  have hwc (z) (_ : z ∈ a.support) : HasCompactSupport (fun t ↦ a z * z.1.val t) :=
+    z.1.property.mul_left (f := fun _ ↦ a z)
   have h := norm_integral_frequencyEnergyDatum_finset_le a.support
-    (fun z t ↦ a z * z.1.1 t) (fun z ↦ z.2.1) hw hwc (fun z _ ↦ z.2.2)
+    (fun z t ↦ a z * z.1.val t) (fun z ↦ z.2.val) hw hwc (fun z _ ↦ z.2.property)
   simpa only [energyAdjointBound, SchwartzMap.compactTensorSchwartzLinearMap,
     Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.smul_apply,
     smul_smul] using h

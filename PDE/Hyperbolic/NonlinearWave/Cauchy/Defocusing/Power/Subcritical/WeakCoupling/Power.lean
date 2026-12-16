@@ -98,8 +98,8 @@ theorem exists_weakCoupling_signedPower_trajectory {r : ℝ} (hr : 1 ≤ r) {S B
   rw [hrem κ p (hdom hκ (htL hp))]
   congr 1 with s
   congr 3 with ω
-  have hq : (physicalPoint p (rim s ω)).1 ∈ Icc 0 S := ⟨mul_nonneg hp.1 s.2.1,
-      (mul_le_mul_of_nonneg_left s.2.2 hp.1).trans (by simpa using hp.2)⟩
+  have hq : (physicalPoint p (rim s ω)).1 ∈ Icc 0 S := ⟨mul_nonneg hp.1 s.property.1,
+      (mul_le_mul_of_nonneg_left s.property.2 hp.1).trans (by simpa using hp.2)⟩
   have hbq := hva κ (physicalPoint p (rim s ω)) hκ hq
   have hm := hmatch (show v κ (physicalPoint p (rim s ω)) ∈ Metric.closedBall 0 (B + 2) by
     rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs]

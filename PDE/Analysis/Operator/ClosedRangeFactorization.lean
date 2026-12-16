@@ -133,8 +133,8 @@ theorem multiplier_unique_of_mem_range
     apply ext_inner_right ℝ
     intro z
     obtain ⟨x, hx⟩ := z.property
-    change ⟪p, z.1⟫_ℝ =
-      ⟪multiplier T ell hker hclosed, z.1⟫_ℝ
+    change ⟪p, z.val⟫_ℝ =
+      ⟪multiplier T ell hker hclosed, z.val⟫_ℝ
     rw [← hx]
     exact (hrep x).trans
       (inner_multiplier_apply T ell hker hclosed x).symm

@@ -43,17 +43,17 @@ theorem lipschitzWith_picardMap (T : StronglyContinuousSemigroup E)
   apply (ContinuousMap.dist_le (by positivity)).2
   intro t
   change dist
-    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.property u s)) t)
-    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.property v s)) t) ≤ _
+    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg u s)) t)
+    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg v s)) t) ≤ _
   rw [dist_add_left, dist_eq_norm]
   have hfg : ∀ s ∈ Icc (0 : ℝ) (t : ℝ),
-      ‖F (IccExtend τ.property u s) - F (IccExtend τ.property v s)‖ ≤
+      ‖F (IccExtend τ.val_nonneg u s) - F (IccExtend τ.val_nonneg v s)‖ ≤
         (L : ℝ) * dist u v := by
     intro s _
     rw [← dist_eq_norm]
     exact (hF.dist_le_mul _ _).trans
       (mul_le_mul_of_nonneg_left
-        (ContinuousMap.dist_apply_le_dist (projIcc 0 (τ : ℝ) τ.property s)) L.property)
+        (ContinuousMap.dist_apply_le_dist (projIcc 0 (τ : ℝ) τ.val_nonneg s)) L.val_nonneg)
   have h := T.norm_duhamel_sub_le
     (F.continuous.comp u.continuous.Icc_extend')
     (F.continuous.comp v.continuous.Icc_extend') hbound t.property hfg
@@ -89,7 +89,7 @@ theorem exists_pos_existsUnique_mildSolutionOn (T : StronglyContinuousSemigroup 
   obtain ⟨C, hC, hbound⟩ := T.exists_norm_le_on_Icc 1
   obtain ⟨δ, hδ, hsmall⟩ :=
     exists_pos_mul_lt (zero_lt_one : (0 : ℝ) < 1) (C * (L : ℝ) + 1)
-  have hCL : 0 ≤ C * (L : ℝ) := mul_nonneg hC L.property
+  have hCL : 0 ≤ C * (L : ℝ) := mul_nonneg hC L.val_nonneg
   have hδle : δ ≤ 1 := by nlinarith
   have hδsmall : C * (L : ℝ) * δ < 1 := by nlinarith
   let τ : NNReal := ⟨δ, hδ.le⟩
@@ -115,8 +115,8 @@ theorem IsMildSolutionOn.dist_le_of_mul_lt_one {T : StronglyContinuousSemigroup 
   apply (ContinuousMap.dist_le (by positivity)).2
   intro t
   change dist
-    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.property w s)) t)
-    (T (t : ℝ).toNNReal y₀ + T.duhamel (fun s ↦ F (IccExtend τ.property w s)) t) ≤ _
+    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg w s)) t)
+    (T (t : ℝ).toNNReal y₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg w s)) t) ≤ _
   rw [dist_add_right, dist_eq_norm, dist_eq_norm, ← map_sub]
   have ht : (t : ℝ).toNNReal ≤ τ := by
     simpa only [Real.toNNReal_coe] using Real.toNNReal_mono t.property.2

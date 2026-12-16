@@ -121,7 +121,7 @@ theorem exists_hkCurve_hilbert_eulerian_coordinates
         (fun t : Icc (0 : ℝ) T ↦ (K : ℝ) * dist y (X ((e t₀).symm y) t))
         (𝓝 t₀) (𝓝 ((K : ℝ) * dist y (X ((e t₀).symm y) t₀))) :=
       tendsto_const_nhds.mul (tendsto_const_nhds.dist
-        (((hX ((e t₀).symm y)).comp continuous_subtype_val).tendsto t₀))
+        (((hX ((e t₀).symm y)).comp continuous_subtypeVal).tendsto t₀))
     exact squeeze_zero (fun _ ↦ dist_nonneg) hmajor
       (by simpa only [← he, Homeomorph.apply_symm_apply, dist_self, mul_zero] using hlim)
   let Y : ℝ → ℝ → ℝ := fun y t ↦ (e (projIcc 0 T hT t)).symm y

@@ -136,7 +136,7 @@ theorem continuous_laplaceTransform :
   apply squeeze_zero (fun _ ↦ norm_nonneg _)
     (fun mu ↦ T.norm_laplaceTransform_sub_le hT mu.property lambda.property)
   have hparam : Tendsto (fun mu : Ioi (0 : ℝ) ↦ (mu : ℝ))
-      (𝓝 lambda) (𝓝 (lambda : ℝ)) := continuous_subtype_val.tendsto lambda
+      (𝓝 lambda) (𝓝 (lambda : ℝ)) := continuous_subtypeVal.tendsto lambda
   have hlimit := (hparam.const_sub (lambda : ℝ)).abs.mul
     ((hparam.inv₀ (ne_of_gt lambda.property)).mul_const (lambda : ℝ)⁻¹)
   simpa only [sub_self, abs_zero, zero_mul] using hlimit

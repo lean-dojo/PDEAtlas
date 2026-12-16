@@ -42,9 +42,9 @@ theorem weakFlux_chartPullback_target_identity
     let E := SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ (Ω := Ω) a
     (∫ y in E.target,
       ⟪piolaTransform E (fun x ↦ WithLp.toLp 2 (fun i ↦ q i x)) y,
-        WithLp.toLp 2 (fun j ↦ (∂[j] φ.1.toFun) y)⟫) =
+        WithLp.toLp 2 (fun j ↦ (∂[j] φ.val.toFun) y)⟫) =
       ∫ y in E.target,
-        (|(fderiv ℝ (fun z ↦ E.symm z) y).det| * f (E.symm y)) * φ.1.toFun y := by
+        (|(fderiv ℝ (fun z ↦ E.symm z) y).det| * f (E.symm y)) * φ.val.toFun y := by
   let E := SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ (Ω := Ω) a
   have hSymm : ContDiff ℝ 1 (fun y ↦ E.symm y) := by
     simpa [E, SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ] using

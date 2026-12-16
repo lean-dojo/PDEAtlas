@@ -73,7 +73,7 @@ theorem globalSolution_equation (x : H¹(ℝ^n) × DerivLp n 2 univ) {t : ℝ} (
 /-- Restriction of the global solution to a finite initial interval. -/
 def globalTrace (x : H¹(ℝ^n) × DerivLp n 2 univ) (τ : NNReal) :
     C(Icc (0 : ℝ) (τ : ℝ), H¹(ℝ^n) × DerivLp n 2 univ) :=
-  ⟨fun t ↦ N.globalSolution x t, (N.globalSolution x).continuous.comp continuous_subtype_val⟩
+  ⟨fun t ↦ N.globalSolution x t, (N.globalSolution x).continuous.comp continuous_subtypeVal⟩
 
 /-- Every finite restriction is a mild solution, so all derived finite energy estimates apply. -/
 theorem globalTrace_isMildSolutionOn (x : H¹(ℝ^n) × DerivLp n 2 univ) (τ : NNReal) :

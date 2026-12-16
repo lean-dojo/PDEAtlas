@@ -86,7 +86,7 @@ theorem gradientCLM_apply (a : MultiIndex n k) (ha : a.order < k)
 /-- Compatibility means that the fields are derivatives of each other.
 The top-order Hölder representatives must equal their continuous derivative fields. -/
 def Compatible (f : JetData n k Ω γ) : Prop :=
-  (∀ a : MultiIndex.Top n k, (f.2 a).toBoundedContinuousFunction = f.1 a.1) ∧
+  (∀ a : MultiIndex.Top n k, (f.2 a).toBoundedContinuousFunction = f.1 a.val) ∧
   ∀ a (ha : a.order < k) x (hx : x ∈ Ω),
     HasFDerivAt (Function.extend Subtype.val (f.1 a) 0)
       (gradientCLM a ha f ⟨x, subset_closure hx⟩) x
@@ -142,7 +142,7 @@ theorem isClosed_compatible (hΩ : IsOpen Ω) :
   · intro a
     have ht := C0GammaOn.toBoundedContinuousFunctionCLM.continuous.tendsto (g.2 a)
       |>.comp (((continuous_apply a).comp continuous_snd).tendsto g |>.comp hg)
-    exact tendsto_nhds_unique (ht.congr fun j ↦ (hf j).1 a) (hfield a.1)
+    exact tendsto_nhds_unique (ht.congr fun j ↦ (hf j).1 a) (hfield a.val)
   · intro a ha x hx
     exact BoundedContinuousFunction.hasFDerivAt_of_tendsto hΩ subset_closure
       (hfield a) ((gradientCLM a ha).continuous.tendsto g |>.comp hg)

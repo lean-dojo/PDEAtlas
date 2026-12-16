@@ -230,7 +230,7 @@ theorem hasDerivAt_derivativeSlice (hopen : IsOpen Ω)
   have hF : Continuous F.uncurry :=
     (continuous_derivativeSlice hopen hf α).comp continuous_swap
   have hD : Continuous D.uncurry :=
-    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ 1).continuous.comp
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ 1).continuous.comp
       ((continuous_derivativeSlice hopen hf (0 :: α)).comp continuous_swap)
   change HasFDerivAt (F x) (D x t) t
   apply BoundedContinuousFunction.hasFDerivAt_slice_closure_parameter K

@@ -49,35 +49,35 @@ iterations. -/
 theorem dist_iterate_apply_le_of_dist_le_integral_dist
     (hab : a ≤ b) (P : C(Icc a b, E) → C(Icc a b, E)) (K : ℝ≥0)
     (hP : ∀ u v (t : Icc a b), dist (P u t) (P v t) ≤
-      (K : ℝ) * ∫ s in a..t.1, dist (u (projIcc a b hab s)) (v (projIcc a b hab s)))
+      (K : ℝ) * ∫ s in a..t.val, dist (u (projIcc a b hab s)) (v (projIcc a b hab s)))
     (u v : C(Icc a b, E)) (n : ℕ) (t : Icc a b) :
     dist ((P^[n]) u t) ((P^[n]) v t) ≤
-      (((K : ℝ) * |t.1 - a|) ^ n / n.factorial) * dist u v := by
+      (((K : ℝ) * |t.val - a|) ^ n / n.factorial) * dist u v := by
   induction n generalizing t with
   | zero => simpa using ContinuousMap.dist_apply_le_dist t
   | succ n hn =>
       rw [iterate_succ_apply', iterate_succ_apply']
       apply (hP _ _ t).trans
       calc
-        _ ≤ (K : ℝ) * ∫ s in a..t.1,
+        _ ≤ (K : ℝ) * ∫ s in a..t.val,
             (((K : ℝ) * |s - a|) ^ n / n.factorial) * dist u v := by
           apply mul_le_mul_of_nonneg_left _ K.coe_nonneg
           have hc : Continuous fun s ↦ dist (((P^[n]) u) (projIcc a b hab s))
               (((P^[n]) v) (projIcc a b hab s)) :=
             (((P^[n]) u).continuous.comp continuous_projIcc).dist
               (((P^[n]) v).continuous.comp continuous_projIcc)
-          apply intervalIntegral.integral_mono_on t.2.1 (hc.intervalIntegrable _ _)
+          apply intervalIntegral.integral_mono_on t.property.1 (hc.intervalIntegrable _ _)
             (Continuous.intervalIntegrable (by fun_prop) _ _)
           intro s hs
-          have hs' : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.2.2⟩
+          have hs' : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.property.2⟩
           simpa only [projIcc_of_mem hab hs'] using hn ⟨s, hs'⟩
-        _ = (((K : ℝ) * |t.1 - a|) ^ (n + 1) / (n + 1).factorial) * dist u v := by
+        _ = (((K : ℝ) * |t.val - a|) ^ (n + 1) / (n + 1).factorial) * dist u v := by
           have hf (s : ℝ) :
               (((K : ℝ) * |s - a|) ^ n / n.factorial) * dist u v =
                 ((K : ℝ) ^ n / n.factorial * dist u v) * |s - a| ^ n := by ring
           simp_rw [hf]
-          rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le t.2.1,
-            ← uIoc_of_le t.2.1, integral_pow_abs_sub_uIoc, Nat.factorial_succ, Nat.cast_mul,
+          rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le t.property.1,
+            ← uIoc_of_le t.property.1, integral_pow_abs_sub_uIoc, Nat.factorial_succ, Nat.cast_mul,
             Nat.cast_add, Nat.cast_one]
           simp only [div_eq_mul_inv, mul_inv_rev]
           ring
@@ -87,7 +87,7 @@ Volterra estimate has exactly one fixed point. -/
 theorem existsUnique_isFixedPt_of_dist_le_integral_dist [CompleteSpace E]
     (hab : a ≤ b) (P : C(Icc a b, E) → C(Icc a b, E)) (K : ℝ≥0)
     (hP : ∀ u v (t : Icc a b), dist (P u t) (P v t) ≤
-      (K : ℝ) * ∫ s in a..t.1, dist (u (projIcc a b hab s)) (v (projIcc a b hab s))) :
+      (K : ℝ) * ∫ s in a..t.val, dist (u (projIcc a b hab s)) (v (projIcc a b hab s))) :
     ∃! u : C(Icc a b, E), IsFixedPt P u := by
   obtain ⟨n, hn⟩ :=
     FloorSemiring.tendsto_pow_div_factorial_atTop ((K : ℝ) * (b - a))
@@ -103,8 +103,8 @@ theorem existsUnique_isFixedPt_of_dist_le_integral_dist [CompleteSpace E]
     intro t
     refine (dist_iterate_apply_le_of_dist_le_integral_dist hab P K hP u v n t).trans ?_
     gcongr
-    rw [abs_of_nonneg (sub_nonneg.2 t.2.1)]
-    exact sub_le_sub_right t.2.2 a
+    rw [abs_of_nonneg (sub_nonneg.2 t.property.1)]
+    exact sub_le_sub_right t.property.2 a
   refine ⟨ContractingWith.fixedPoint (P^[n]) hPn, hPn.isFixedPt_fixedPoint_iterate, ?_⟩
   intro v hv
   exact hPn.fixedPoint_unique' (hv.iterate n) hPn.fixedPoint_isFixedPt
@@ -122,9 +122,9 @@ theorem exists_continuousOn_eq_of_dist_le_integral_dist [CompleteSpace E] (hab :
     fun w ↦ (w.continuous.comp continuous_projIcc).continuousOn
   let P : C(Icc a b, E) → C(Icc a b, E) := fun w ↦
     ⟨fun t ↦ F (fun s ↦ w (projIcc a b hab s)) t,
-      (hF _ (hcomp w)).comp_continuous continuous_subtype_val fun t ↦ t.2⟩
+      (hF _ (hcomp w)).comp_continuous continuous_subtypeVal fun t ↦ t.property⟩
   obtain ⟨w, hw, -⟩ := existsUnique_isFixedPt_of_dist_le_integral_dist hab P K
-    fun u v t ↦ hFK _ _ (hcomp u) (hcomp v) t t.2
+    fun u v t ↦ hFK _ _ (hcomp u) (hcomp v) t t.property
   refine ⟨fun s ↦ w (projIcc a b hab s), hcomp w, fun t ht ↦ ?_⟩
   have h := congrArg (fun z : C(Icc a b, E) ↦ z ⟨t, ht⟩) hw
   change w (projIcc a b hab t) = F (fun s ↦ w (projIcc a b hab s)) t
@@ -145,10 +145,10 @@ theorem eqOn_of_dist_le_integral_dist [CompleteSpace E] (hab : a ≤ b)
     fun w ↦ (w.continuous.comp continuous_projIcc).continuousOn
   let P : C(Icc a b, E) → C(Icc a b, E) := fun w ↦
     ⟨fun t ↦ F (fun s ↦ w (projIcc a b hab s)) t,
-      (hF _ (hcomp w)).comp_continuous continuous_subtype_val fun t ↦ t.2⟩
+      (hF _ (hcomp w)).comp_continuous continuous_subtypeVal fun t ↦ t.property⟩
   have hP : ∀ u v (t : Icc a b), dist (P u t) (P v t) ≤
-      (K : ℝ) * ∫ s in a..t.1, dist (u (projIcc a b hab s)) (v (projIcc a b hab s)) :=
-    fun u v t ↦ hFK _ _ (hcomp u) (hcomp v) t t.2
+      (K : ℝ) * ∫ s in a..t.val, dist (u (projIcc a b hab s)) (v (projIcc a b hab s)) :=
+    fun u v t ↦ hFK _ _ (hcomp u) (hcomp v) t t.property
   -- a solution restricted to `[a, b]` is a fixed point of `P`
   have hfix : ∀ w : ℝ → E, ∀ hw : ContinuousOn w (Icc a b), (∀ t ∈ Icc a b, w t = F w t) →
       IsFixedPt P ⟨(Icc a b).domRestrict w, hw.domRestrict⟩ := by
@@ -157,14 +157,14 @@ theorem eqOn_of_dist_le_integral_dist [CompleteSpace E] (hab : a ≤ b)
     have hw' : ContinuousOn (fun s ↦ w (projIcc a b hab s)) (Icc a b) :=
       hcomp ⟨(Icc a b).domRestrict w, hw.domRestrict⟩
     change F (fun s ↦ w (projIcc a b hab s)) t = w t
-    rw [hwe t t.2]
-    have hd := hFK _ _ hw' hw t t.2
-    have h0 : (∫ s in a..t.1, dist (w (projIcc a b hab s)) (w s)) = 0 := by
+    rw [hwe t t.property]
+    have hd := hFK _ _ hw' hw t t.property
+    have h0 : (∫ s in a..t.val, dist (w (projIcc a b hab s)) (w s)) = 0 := by
       rw [intervalIntegral.integral_congr (g := fun _ ↦ (0 : ℝ)) ?_]
       · simp
       intro s hs
-      rw [uIcc_of_le t.2.1] at hs
-      simp [projIcc_of_mem hab ⟨hs.1, hs.2.trans t.2.2⟩]
+      rw [uIcc_of_le t.property.1] at hs
+      simp [projIcc_of_mem hab ⟨hs.1, hs.2.trans t.property.2⟩]
     rw [h0, mul_zero] at hd
     exact dist_le_zero.1 hd
   obtain ⟨w₀, -, huniq⟩ := existsUnique_isFixedPt_of_dist_le_integral_dist hab P K hP

@@ -201,7 +201,7 @@ private theorem lintegral_sphere_eq_polar_of_measurable {g : ℝ^3 → ℝ≥0�
       ∂(volume : Measure (ℝ^3)).toSphere := by
     rw [lintegral_spherical hF.aemeasurable, ← lintegral_const_mul' _ _ hc₀top]
     refine lintegral_congr fun ω ↦ ?_
-    have hω : ‖(ω : ℝ^3)‖ = 1 := mem_sphere_zero_iff_norm.1 ω.2
+    have hω : ‖(ω : ℝ^3)‖ = 1 := mem_sphere_zero_iff_norm.1 ω.property
     calc ∫⁻ r in Ioi 0, ENNReal.ofReal (r ^ 2) * F (r • (ω : ℝ^3))
         = ∫⁻ r in Ioi 0, ENNReal.ofReal (r ^ 2) * w r * g ω := by
           refine setLIntegral_congr_fun measurableSet_Ioi fun r hr ↦ ?_
@@ -239,7 +239,7 @@ theorem measurableSet_angleDomain : MeasurableSet angleDomain :=
 
 /-- The point of the unit sphere with polar angle `p.1` and azimuthal angle `p.2`. -/
 def anglePoint (p : angleDomain) : sphere (0 : ℝ^3) 1 :=
-  ⟨radialFrame p.1.1 p.1.2, mem_sphere_zero_iff_norm.2 (norm_radialFrame _ _)⟩
+  ⟨radialFrame p.val.1 p.val.2, mem_sphere_zero_iff_norm.2 (norm_radialFrame _ _)⟩
 
 /-- The measure `sin θ dθ dφ` on the rectangle of angles. -/
 def angleMeasure : Measure angleDomain :=
@@ -248,7 +248,7 @@ def angleMeasure : Measure angleDomain :=
 
 /-- The angle map into the sphere is continuous. -/
 theorem continuous_anglePoint : Continuous anglePoint :=
-  (continuous_radialFrame.comp continuous_subtype_val).subtype_mk _
+  (continuous_radialFrame.comp continuous_subtypeVal).subtype_mk _
 
 /-- Distinct angles in the open rectangle give distinct points of the sphere. -/
 theorem anglePoint_injective : Function.Injective anglePoint := by
@@ -336,7 +336,7 @@ theorem toSphere_eq_map_anglePoint :
     (volume : Measure (ℝ^3)).toSphere = angleMeasure.map anglePoint := by
   ext A hA
   have hAimg : MeasurableSet ((↑) '' A : Set (ℝ^3)) :=
-    (MeasurableEmbedding.subtype_coe isClosed_sphere.measurableSet).measurableSet_image.2 hA
+    (MeasurableEmbedding.subtypeVal isClosed_sphere.measurableSet).measurableSet_image.2 hA
   let g : ℝ^3 → ℝ≥0∞ := ((↑) '' A : Set (ℝ^3)).indicator 1
   have hg : Measurable g := measurable_one.indicator hAimg
   have hgA : ∀ ω : sphere (0 : ℝ^3) 1, A.indicator 1 ω = g ω := fun ω ↦ by
@@ -416,8 +416,8 @@ theorem lintegral_sphere_eq_polar {g : ℝ^3 → ℝ≥0∞}
       (((volume : Measure (ℝ × ℝ)).restrict angleDomain).withDensity
         fun p ↦ ENNReal.ofReal (sin p.1)) := by
     rw [← restrict_withDensity measurableSet_angleDomain,
-      ← map_comap_subtype_coe measurableSet_angleDomain,
-      (MeasurableEmbedding.subtype_coe measurableSet_angleDomain).aemeasurable_map_iff]
+      ← map_comap_subtypeVal measurableSet_angleDomain,
+      (MeasurableEmbedding.subtypeVal measurableSet_angleDomain).aemeasurable_map_iff]
     exact h₁
   exact (aemeasurable_withDensity_ennreal_iff measurable_fst.sin.real_toNNReal).1 h₂
 

@@ -78,7 +78,7 @@ theorem exists_smooth_chart_of_injOn_compact
     rintro y ⟨x, hxs, rfl⟩
     obtain ⟨c, hxc, hc⟩ := hlocal x x.property.1.2
     have hcOpen : IsOpen (f '' (c.source ∩ Subtype.val '' s)) :=
-      hc ▸ c.isOpen_image_source_inter (hU.isOpenMap_subtype_val s hs)
+      hc ▸ c.isOpen_image_source_inter (hU.isOpenMap_subtypeVal s hs)
     refine mem_of_superset (hcOpen.mem_nhds ⟨x, ⟨hxc, x, hxs, rfl⟩, rfl⟩) ?_
     rintro z ⟨a, ⟨-, a', ha', rfl⟩, rfl⟩
     exact ⟨a', ha', rfl⟩

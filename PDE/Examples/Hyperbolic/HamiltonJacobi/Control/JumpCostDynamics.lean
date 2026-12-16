@@ -32,7 +32,7 @@ def velocity (_ : ℝ) (a : Icc (0 : ℝ) 1) : ℝ := a
 
 /-- The dynamics are jointly continuous. -/
 theorem continuous_velocity : Continuous (fun p : ℝ × Icc (0 : ℝ) 1 ↦ velocity p.1 p.2) :=
-  continuous_subtype_val.comp continuous_snd
+  continuous_subtypeVal.comp continuous_snd
 
 /-- The dynamics have zero state-Lipschitz constant. -/
 theorem lipschitz_velocity (a : Icc (0 : ℝ) 1) : LipschitzWith 0 (fun x ↦ velocity x a) :=
@@ -53,7 +53,7 @@ local notation "V" => controlValue velocity continuous_velocity 0 1
 /-- The jump cost is integrable along the trajectory of every measurable control. -/
 theorem intervalIntegrable_jumpCost {a b : ℝ} (hab : a ≤ b)
     (α : ControlOn (Icc (0 : ℝ) 1) a b) (x : ℝ) :
-    IntervalIntegrable (fun t ↦ endpointJumpCost (X hab α x t) (α.1 t)) volume a b := by
+    IntervalIntegrable (fun t ↦ endpointJumpCost (X hab α x t) (α.val t)) volume a b := by
   exact HamiltonJacobi.intervalIntegrable_control_runningCost
     velocity continuous_velocity 0 1 lipschitz_velocity norm_velocity_le
     endpointJumpCost measurable_endpointJumpCost 1 abs_jumpCost_le hab α x
@@ -76,7 +76,7 @@ theorem dynamic_programming_jumpCost_measurable {a b c : ℝ}
     V abs (hac.trans hcb) x =
       sInf (range (fun α : {α : ℝ → Icc (0 : ℝ) 1 // Measurable α} ↦
         let β : ControlOn (Icc (0 : ℝ) 1) a c :=
-          ⟨α.1, α.2.stronglyMeasurable.aestronglyMeasurable⟩
+          ⟨α.val, α.property.stronglyMeasurable.aestronglyMeasurable⟩
         R hac β x + V abs hcb (X hac β x c))) := by
   rw [dynamic_programming_jumpCost hac hcb x]
   exact congrArg sInf (range_control_cost_eq_range_measurable

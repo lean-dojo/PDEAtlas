@@ -80,7 +80,7 @@ theorem spectralHeatEvolution_basis (i : ι) (t : ℝ≥0) :
   classical
   apply b.repr.injective
   ext j
-  simp only [spectralHeatEvolution_repr, map_smul, b.repr_self, lp.coeFn_smul,
+  simp only [spectralHeatEvolution_repr, map_smul, b.repr_self, FunLike.coe_smul,
     Pi.smul_apply, smul_eq_mul, lp.single_apply]
   by_cases h : i = j
   · subst j

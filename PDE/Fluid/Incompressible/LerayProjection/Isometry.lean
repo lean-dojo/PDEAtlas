@@ -114,8 +114,8 @@ theorem l2Isometry_symm_apply (h : ℝ^n ≃ₗᵢ[ℝ] ℝ^n) (f : WholeSpaceL2
 
 /-- The pullback `φ ∘ h⁻¹` of a test function by a linear isometry. -/
 def isometryTest (h : ℝ^n ≃ₗᵢ[ℝ] ℝ^n) (φ : TestFunctionOn n Set.univ) : TestFunctionOn n Set.univ :=
-  ⟨TestFunction.mk (fun x ↦ φ.1.toFun (h.symm x)) (φ.1.contDiff.comp h.symm.contDiff)
-    (φ.1.hasCompactSupport.comp_homeomorph h.symm.toHomeomorph) (Set.subset_univ _),
+  ⟨TestFunction.mk (fun x ↦ φ.val.toFun (h.symm x)) (φ.val.contDiff.comp h.symm.contDiff)
+    (φ.val.hasCompactSupport.comp_homeomorph h.symm.toHomeomorph) (Set.subset_univ _),
     Set.subset_univ _⟩
 
 /-- The isometry action maps the gradient of a test function to the gradient of its pullback. -/
@@ -132,14 +132,14 @@ theorem l2Isometry_testGradient (h : ℝ^n ≃ₗᵢ[ℝ] ℝ^n) (φ : TestFunct
   rw [hx]
   ext i
   rw [hz i]
-  have hd : DifferentiableAt ℝ φ.1.toFun (h.symm x) :=
-    (φ.1.contDiff.differentiable (by simp)) _
-  have hcomp : HasFDerivAt (fun y ↦ φ.1.toFun (h.symm y))
-      ((fderiv ℝ φ.1.toFun (h.symm x)).comp
+  have hd : DifferentiableAt ℝ φ.val.toFun (h.symm x) :=
+    (φ.val.contDiff.differentiable (by simp)) _
+  have hcomp : HasFDerivAt (fun y ↦ φ.val.toFun (h.symm y))
+      ((fderiv ℝ φ.val.toFun (h.symm x)).comp
         h.symm.toContinuousLinearEquiv.toContinuousLinearMap) x :=
     hd.hasFDerivAt.comp x h.symm.toContinuousLinearEquiv.toContinuousLinearMap.hasFDerivAt
   change (h (l2TestGradient φ (h.symm x))) i =
-    fderiv ℝ (fun y ↦ φ.1.toFun (h.symm y)) x (EuclideanSpace.single i 1)
+    fderiv ℝ (fun y ↦ φ.val.toFun (h.symm y)) x (EuclideanSpace.single i 1)
   rw [hcomp.fderiv, ContinuousLinearMap.comp_apply, PDE.fderiv_apply_eq_sum_smul_partialDeriv]
   have hcoord (w : ℝ^n) : (h w) i = ⟪h.symm (EuclideanSpace.single i 1), w⟫ := by
     rw [← h.inner_map_map, LinearIsometryEquiv.apply_symm_apply,

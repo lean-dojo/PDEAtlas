@@ -113,8 +113,8 @@ theorem integrable_spacetime_exteriorNewtonKernel_mul
     eLpNorm_eNorm _ (hG.comp measurable_prodMk_left).aestronglyMeasurable
   simp_rw [hFnorm, hGnorm] at hbound
   apply hbound.trans_lt
-  apply ENNReal.mul_lt_top _ hGfin
-  apply ENNReal.mul_lt_top _ hFfin
+  apply ENNReal.mul_lt_top _ hGfin.eLpNorm_lt_top
+  apply ENNReal.mul_lt_top _ hFfin.eLpNorm_lt_top
   apply ENNReal.mul_lt_top
   · apply ENNReal.rpow_lt_top_of_nonneg (by norm_num)
     exact ENNReal.mul_ne_top (measure_ne_top _ _) ENNReal.ofReal_ne_top

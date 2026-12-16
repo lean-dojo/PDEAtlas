@@ -339,7 +339,7 @@ theorem ae_differentiableAt_fst_of_lipschitzOnWith {G : ℝ × ℝ → ℂ} {C :
         by
   let P : ℝ × ℝ → ℝ × ℝ := fun p ↦ ((projIcc a b hab p.1 : ℝ), (projIcc lo hi hlh p.2 : ℝ))
   have hPmem : ∀ p, P p ∈ Icc a b ×ˢ Icc lo hi := fun p ↦
-      ⟨(projIcc a b hab p.1).2, (projIcc lo hi hlh p.2).2⟩
+      ⟨(projIcc a b hab p.1).property, (projIcc lo hi hlh p.2).property⟩
   have hPid : ∀ p ∈ Icc a b ×ˢ Icc lo hi, P p = p := fun p hp ↦
     Prod.ext (by simp [P, projIcc_of_mem hab hp.1]) (by simp [P, projIcc_of_mem hlh hp.2])
   have hPd : ∀ p q, dist (P p) (P q) ≤ dist p q := by
@@ -351,7 +351,8 @@ theorem ae_differentiableAt_fst_of_lipschitzOnWith {G : ℝ × ℝ → ℂ} {C :
     exact max_le_max h1 h2
   set g : ℝ × ℝ → ℂ := fun p ↦ G (P p) with hgdef
   have hg : LipschitzWith C g := LipschitzWith.of_dist_le_mul fun p q ↦
-    (hG.dist_le_mul _ (hPmem p) _ (hPmem q)).trans (mul_le_mul_of_nonneg_left (hPd p q) C.2)
+    (hG.dist_le_mul _ (hPmem p) _ (hPmem q)).trans
+      (mul_le_mul_of_nonneg_left (hPd p q) C.val_nonneg)
   have hmeas : MeasurableSet {x : ℝ × ℝ | DifferentiableAt ℝ (fun r ↦ g (r, x.2)) x.1} := by
     have h0 := measurableSet_of_differentiableAt_with_param (𝕜 := ℝ) (f := fun z r ↦ g (r, z))
       (hg.continuous.comp continuous_swap)
@@ -384,7 +385,7 @@ theorem ae_differentiableAt_snd_of_lipschitzOnWith {G : ℝ × ℝ → ℂ} {C :
         by
   let P : ℝ × ℝ → ℝ × ℝ := fun p ↦ ((projIcc lo hi hlh p.1 : ℝ), (projIcc a b hab p.2 : ℝ))
   have hPmem : ∀ p, P p ∈ Icc lo hi ×ˢ Icc a b := fun p ↦
-      ⟨(projIcc lo hi hlh p.1).2, (projIcc a b hab p.2).2⟩
+      ⟨(projIcc lo hi hlh p.1).property, (projIcc a b hab p.2).property⟩
   have hPid : ∀ p ∈ Icc lo hi ×ˢ Icc a b, P p = p := fun p hp ↦
     Prod.ext (by simp [P, projIcc_of_mem hlh hp.1]) (by simp [P, projIcc_of_mem hab hp.2])
   have hPd : ∀ p q, dist (P p) (P q) ≤ dist p q := by
@@ -396,7 +397,8 @@ theorem ae_differentiableAt_snd_of_lipschitzOnWith {G : ℝ × ℝ → ℂ} {C :
     exact max_le_max h1 h2
   set g : ℝ × ℝ → ℂ := fun p ↦ G (P p) with hgdef
   have hg : LipschitzWith C g := LipschitzWith.of_dist_le_mul fun p q ↦
-    (hG.dist_le_mul _ (hPmem p) _ (hPmem q)).trans (mul_le_mul_of_nonneg_left (hPd p q) C.2)
+    (hG.dist_le_mul _ (hPmem p) _ (hPmem q)).trans
+      (mul_le_mul_of_nonneg_left (hPd p q) C.val_nonneg)
   have hmeas : MeasurableSet {x : ℝ × ℝ | DifferentiableAt ℝ (fun z ↦ g (x.1, z)) x.2} :=
     measurableSet_of_differentiableAt_with_param (𝕜 := ℝ) (f := fun r z ↦ g (r, z)) hg.continuous
   have hall : ∀ᵐ x ∂(volume : Measure (ℝ × ℝ)), DifferentiableAt ℝ (fun z ↦ g (x.1, z)) x.2 := by

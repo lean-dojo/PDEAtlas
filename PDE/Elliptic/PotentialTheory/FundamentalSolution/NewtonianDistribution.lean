@@ -75,8 +75,8 @@ private theorem continuous_deriv_unitSphereAverage
           ∂(volume : Measure (ℝ^n)).toSphere) := by
     apply continuous_parametric_integral_of_continuous _ isCompact_univ
     exact (hu.continuous_fderiv_apply (hn := by norm_num)).comp
-      ((continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).prodMk
-        (continuous_subtype_val.comp continuous_snd))
+      ((continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).prodMk
+        (continuous_subtypeVal.comp continuous_snd))
   simpa only [Measure.restrict_univ] using hparam
 
 variable [Fact (0 < n)]

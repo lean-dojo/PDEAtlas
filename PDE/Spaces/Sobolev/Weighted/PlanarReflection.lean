@@ -207,7 +207,7 @@ theorem oddRadialReflection_swapped_globalH2_withCoordinates
       SobolevSpace.GraphSpace.derivIndexOfList_toList_perm α hα
     have hreg : ContDiff ℝ (a.toList.length : ℕ∞) Fs :=
       hFs.of_le (WithTop.coe_le_coe.mpr (WithTop.coe_le_coe.mpr (by
-        rw [SobolevSpace.GraphSpace.DerivIndex.toList_length]; exact Nat.le_of_lt_succ a.1.2)))
+        rw [SobolevSpace.GraphSpace.DerivIndex.toList_length]; exact Nat.le_of_lt_succ a.1.isLt)))
     have heq := SobolevSpace.iteratedPartialDeriv_congr_perm_of_contDiff
       (n := 2) hreg hperm
     simpa [a, SobolevSpace.GraphSpace.HigherOrderReflection.coordinateAtList,

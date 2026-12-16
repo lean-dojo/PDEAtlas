@@ -165,7 +165,8 @@ theorem exists_c2_cone_trajectory {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) {B :
   congr 3 with ω
   refine hmatch ?_
   rw [mem_closedBall_zero_iff, Real.norm_eq_abs]
-  exact (hva _ ⟨mul_nonneg hp.1 s.2.1, (mul_le_of_le_one_right hp.1 s.2.2).trans_lt hp.2⟩).le
+  exact (hva _ ⟨mul_nonneg hp.1 s.property.1,
+    (mul_le_of_le_one_right hp.1 s.property.2).trans_lt hp.2⟩).le
 
 /-- Every signed real power above two admits a C² integral trajectory
 from a bounded C² free field: the case `f = -Real.signedPower r` of

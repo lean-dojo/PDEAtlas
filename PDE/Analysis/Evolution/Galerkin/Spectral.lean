@@ -110,7 +110,7 @@ def thresholdEigenvalues (R : V →L[ℝ] V) (m : ℕ) : Set ℝ :=
 def thresholdSpace
     (R : V →L[ℝ] V) (m : ℕ) : Submodule ℝ V :=
   ⨆ μ : thresholdEigenvalues R m,
-    Module.End.eigenspace (R : Module.End ℝ V) μ.1
+    Module.End.eigenspace (R : Module.End ℝ V) μ.val
 
 omit [CompleteSpace V] in
 /-- Only finitely many eigenvalues of a compact operator pass a positive
@@ -130,11 +130,11 @@ theorem finiteDimensional_thresholdSpace
     Set.finite_coe_iff.mpr (thresholdEigenvalues_finite R hR m)
   let (μ : thresholdEigenvalues R m) :
       FiniteDimensional ℝ
-        (Module.End.eigenspace (R : Module.End ℝ V) μ.1) :=
-    ContinuousLinearMap.finite_dimensional_eigenspace hR μ.1 (by
+        (Module.End.eigenspace (R : Module.End ℝ V) μ.val) :=
+    ContinuousLinearMap.finite_dimensional_eigenspace hR μ.val (by
       intro hzero
       have hpos : 0 < 1 / (m + 1 : ℝ) := by positivity
-      simpa [hzero] using lt_of_lt_of_le hpos μ.2.2)
+      simpa [hzero] using lt_of_lt_of_le hpos μ.property.2)
   exact Submodule.finiteDimensional_iSup _
 
 omit [CompleteSpace V] in
@@ -147,8 +147,8 @@ theorem monotone_thresholdSpace (R : V →L[ℝ] V) :
   have hden : (m + 1 : ℝ) ≤ (k + 1 : ℝ) := by
     exact_mod_cast Nat.add_le_add_right hmk 1
   let ν : thresholdEigenvalues R k :=
-    ⟨μ.1, μ.2.1,
-      (one_div_le_one_div_of_le (by positivity) hden).trans μ.2.2⟩
+    ⟨μ.val, μ.property.1,
+      (one_div_le_one_div_of_le (by positivity) hden).trans μ.property.2⟩
   exact le_iSup_of_le ν le_rfl
 
 /-! ## Spectral exhaustion and approximation -/
@@ -166,7 +166,7 @@ theorem iSup_thresholdSpace_eq_iSup_eigenspaces
         le_iSup
           (fun ν : ℝ ↦
             Module.End.eigenspace (R : Module.End ℝ V) ν)
-          μ.1
+          μ.val
   · apply iSup_le
     intro μ
     by_cases hμzero : μ = 0
@@ -262,9 +262,9 @@ theorem thresholdSpace_invariant
     (motive := fun x ↦ R x ∈ thresholdSpace R m) hw ?_ ?_ ?_
   · intro μ x hx
     have hxEq := Module.End.mem_eigenspace_iff.mp hx
-    change R x = μ.1 • x at hxEq
+    change R x = μ.val • x at hxEq
     rw [hxEq]
-    exact (thresholdSpace R m).smul_mem μ.1
+    exact (thresholdSpace R m).smul_mem μ.val
       (Submodule.mem_iSup_of_mem μ hx)
   · simp
   · intro x y hx hy
@@ -281,7 +281,7 @@ theorem threshold_residual_pivot_orthogonal
       (J (w : V)) = 0 := by
   let S := thresholdSpace (gramOperator J) m
   have hRw : gramOperator J (w : V) ∈ S :=
-    thresholdSpace_invariant (gramOperator J) m w.2
+    thresholdSpace_invariant (gramOperator J) m w.property
   calc
     inner ℝ (J (v - S.starProjection v)) (J (w : V)) =
         inner ℝ (gramOperator J (v - S.starProjection v)) (w : V) := by

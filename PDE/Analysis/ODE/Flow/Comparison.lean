@@ -58,8 +58,8 @@ theorem le_exp_mul_integral_of_le_integral {g ε : ℝ → ℝ} {t T K : ℝ} (h
   have htT : t ≤ T := hs₀.1.trans hs₀.2
   set ĝ : ℝ → ℝ := fun r ↦ g (projIcc t T htT r) with hĝdef
   have hĝ : Continuous ĝ :=
-    hg.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
-      fun r ↦ (projIcc t T htT r).2
+    hg.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
+      fun r ↦ (projIcc t T htT r).property
   have hĝg {r : ℝ} (hr : r ∈ Icc t T) : ĝ r = g r := by
     simp only [hĝdef, projIcc_of_mem htT hr]
   set G : ℝ → ℝ := fun x ↦ ∫ r in t..x, ĝ r with hGdef

@@ -8,6 +8,8 @@ module
 
 public import PDE.FDeriv.SpaceTime
 
+import Mathlib.Topology.Baire.CompleteMetrizable
+
 /-!
 # Compact spatial slices and Baire category
 

@@ -296,7 +296,7 @@ theorem lintegral_Ioo_eq_lintegral_Ioc_of_periodic (F : ℝ → ℝ≥0∞)
   rw [show -Real.pi + 2 * Real.pi = Real.pi by ring] at h1
   rw [zero_add] at h2
   refine h1.setLIntegral_eq h2 F fun g x ↦ ?_
-  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.1 g.2
+  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.1 g.property
   change F ((g : ℝ) + x) = F x
   rw [← hn, add_comm]
   exact hF.zsmul n x
@@ -1048,7 +1048,7 @@ theorem exists_bound_of_le_add_lintegral_rpow (A C K T : ℝ) : ∃ B : ℝ, ∀
         rw [show (4 : ℝ) - 1 = ((3 : ℕ) : ℝ) by norm_num, ENNReal.rpow_natCast]
         norm_num
       rw [h8] at this
-      exact (pow_le_pow_left' h1 4).trans this
+      exact (pow_le_pow_left h1 4).trans this
     have h3 : ENNReal.ofReal (n t ^ 4) ≤ ENNReal.ofReal (a + D * J) := by
       rw [ENNReal.ofReal_pow (hn0 t ht)]
       refine h2.trans (le_of_eq ?_)

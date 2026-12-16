@@ -276,8 +276,9 @@ theorem holderWith_norm_rpow {E : Type*} [SeminormedAddCommGroup E] {α : ℝ≥
     ENNReal.ofReal_rpow_of_nonneg dist_nonneg (NNReal.coe_nonneg α)]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [Real.dist_eq, dist_eq_norm]
-  exact (abs_rpow_sub_rpow_le (norm_nonneg _) (norm_nonneg _) α.2 (by exact_mod_cast hα)).trans
-    (Real.rpow_le_rpow (abs_nonneg _) (abs_norm_sub_norm_le x y) α.2)
+  exact (abs_rpow_sub_rpow_le (norm_nonneg _) (norm_nonneg _) α.val_nonneg
+      (by exact_mod_cast hα)).trans
+    (Real.rpow_le_rpow (abs_nonneg _) (abs_norm_sub_norm_le x y) α.val_nonneg)
 
 /-- The tangent line of the convex power `u ↦ u^q`, `q ≥ 1`, at `t ≥ 0` lies below the graph:
 `t^q + q t^{q-1} (a - t) ≤ a^q` for `a ≥ 0`. -/

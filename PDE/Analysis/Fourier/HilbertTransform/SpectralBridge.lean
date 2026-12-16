@@ -486,7 +486,8 @@ theorem hilbertPV_eq_hilbertTransform_ae_schwartz (f : 𝓢(ℝ, ℝ)) :
   have hrep : (fun ξ ↦ hilbertSymbol ξ * 𝓕 (fun x ↦ (f x : ℂ)) ξ) =ᵐ[volume]
       hilbertMultiplier (𝓕 (g.toLp 2)) := by
     rw [SchwartzMap.toLp_fourier_eq]
-    filter_upwards [coe_hilbertMultiplier ((𝓕 g).toLp 2), (𝓕 g).coeFn_toLp 2] with ξ hξ hgξ
+    filter_upwards [coe_hilbertMultiplier ((𝓕 g).toLp 2), (𝓕 g).coeFn_toLp two_ne_zero]
+      with ξ hξ hgξ
     rw [hξ, hgξ, ← hg, SchwartzMap.fourier_coe]
   have hbridge := fourierInv_eq_L2_ae hsymbol _ hrep
   filter_upwards [hbridge] with x hx
@@ -501,7 +502,7 @@ theorem hilbertPV_eq_hilbertTransform_ae_schwartz_of_ae (f : 𝓢(ℝ, ℝ))
     (fun x ↦ (hilbertPV f x : ℂ)) =ᵐ[volume] hilbertTransform F := by
   have hrep : (f.postcompCLM Complex.ofRealCLM).toLp 2 = F := by
     apply Lp.ext
-    exact ((f.postcompCLM Complex.ofRealCLM).coeFn_toLp 2).trans hF
+    exact ((f.postcompCLM Complex.ofRealCLM).coeFn_toLp two_ne_zero).trans hF
   simpa only [hrep] using hilbertPV_eq_hilbertTransform_ae_schwartz f
 
 /-- Every smooth compactly supported real function has a convergent Hilbert principal

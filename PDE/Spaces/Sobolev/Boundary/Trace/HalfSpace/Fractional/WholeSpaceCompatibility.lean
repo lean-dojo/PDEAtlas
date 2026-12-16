@@ -44,7 +44,7 @@ def h1GraphEquiv (d : ℕ) : HsSpaceReal d 1 ≃L[ℝ] W^{1,2}(ℝ^d) := by
 private def testBessel {d : ℕ} (s : ℝ) (hs : 0 ≤ s) (φ : TestFunctionOn d Set.univ) :
     HsSpaceReal d s :=
   HsSpaceReal.ofPhysical hs
-    (SchwartzMap.memSobolev (p := 2) (s := s) (testFunctionToSchwartz φ.1)).toBesselPotentialSpace
+    (SchwartzMap.memSobolev (p := 2) (s := s) (testFunctionToSchwartz φ.val)).toBesselPotentialSpace
     (isRealL2_ofSchwartz hs _ (fun _ ↦ rfl))
 
 private theorem toWkpSpaceCLE_testBessel {d : ℕ} (k : ℕ) (φ : TestFunctionOn d Set.univ) :
@@ -58,16 +58,16 @@ private theorem toWkpSpaceCLE_testBessel {d : ℕ} (k : ℕ) (φ : TestFunctionO
   have hg := coeFn_toDerivLp
     (toL2Fun (Nat.cast_nonneg k)
       (SchwartzMap.memSobolev (p := 2) (s := (k : ℝ))
-        (testFunctionToSchwartz φ.1)).toBesselPotentialSpace)
+        (testFunctionToSchwartz φ.val)).toBesselPotentialSpace)
   rw [toL2Fun_ofSchwartz] at hg
-  have hs : (testFunctionToSchwartz φ.1).toLp 2 volume =ᵐ[domainMeasure d Set.univ]
-      testFunctionToSchwartz φ.1 := by
+  have hs : (testFunctionToSchwartz φ.val).toLp 2 volume =ᵐ[domainMeasure d Set.univ]
+      testFunctionToSchwartz φ.val := by
     simpa only [domainMeasure, Measure.restrict_univ] using
-      (testFunctionToSchwartz φ.1).coeFn_toLp 2 (volume : Measure ℝ^d)
+      (testFunctionToSchwartz φ.val).coeFn_toLp two_ne_zero (volume : Measure ℝ^d)
   filter_upwards [hg, hφ, hs] with x h1 h2 h3
   change (toDerivLp (toL2Fun (Nat.cast_nonneg k)
     (SchwartzMap.memSobolev (p := 2) (s := (k : ℝ))
-      (testFunctionToSchwartz φ.1)).toBesselPotentialSpace)) x = _
+      (testFunctionToSchwartz φ.val)).toBesselPotentialSpace)) x = _
   rw [toL2Fun_ofSchwartz, h1, h2]
   simp only [reOfL2, h3, testFunctionToSchwartz_apply, Complex.ofReal_re,
     baseIndex_toList, iteratedPartialDeriv]
@@ -96,9 +96,9 @@ private theorem physicalTrace_testBessel (n : ℕ) (φ : GlobalTestFunction n) :
   change _ =ᵐ[volume] fun x ↦ (toL2Fun _
     (wholeSpaceTraceCLM n
       (SchwartzMap.memSobolev (p := 2) (s := 1)
-        (testFunctionToSchwartz φ.1)).toBesselPotentialSpace) x).re at ht
+        (testFunctionToSchwartz φ.val)).toBesselPotentialSpace) x).re at ht
   rw [wholeSpaceTraceCLM_ofSchwartz, toL2Fun_ofSchwartz] at ht
-  filter_upwards [ht, (schwartzBoundaryCLM n (testFunctionToSchwartz φ.1)).coeFn_toLp 2,
+  filter_upwards [ht, (schwartzBoundaryCLM n (testFunctionToSchwartz φ.val)).coeFn_toLp two_ne_zero,
     globalTestFunctionBoundaryLinear_apply_ae n φ] with y h1 h2 h3
   rw [h1, h2, h3, schwartzBoundaryCLM_apply, testFunctionToSchwartz_apply,
     Complex.ofReal_re]

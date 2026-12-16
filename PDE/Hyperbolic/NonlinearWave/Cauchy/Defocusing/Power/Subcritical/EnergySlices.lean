@@ -52,10 +52,10 @@ theorem exists_continuous_energy_representatives_of_forward_support {b L S R : �
     intro x
     exact (hu.contDiffAt (hO.mem_nhds (hm t x))).comp x (contDiffAt_const.prodMk contDiffAt_id)
   have hc : Continuous (fun z : J × ℝ^3 ↦ u (z.1, z.2)) := hu.continuousOn.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd) (fun z ↦ hm z.1 z.2)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd) (fun z ↦ hm z.1 z.2)
   have hdc : Continuous (fun z : J × ℝ^3 ↦ fderiv ℝ u (z.1, z.2)) :=
     (hu.continuousOn_fderiv_of_isOpen hO le_rfl).comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd) (fun z ↦ hm z.1 z.2)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd) (fun z ↦ hm z.1 z.2)
   have hdspace (t : J) (x : ℝ^3) (i : Fin 3) : (∂[i] (fun y : ℝ^3 ↦ u (t, y))) x =
         fderiv ℝ u (t, x) (0, EuclideanSpace.single i 1) := by
     have hd := ((hu.contDiffAt (hO.mem_nhds (hm t x))).differentiableAt

@@ -54,7 +54,7 @@ local notation "X" => controlResponse f hf K M hK hM
 /-- The accumulated running cost along the constructed trajectory. -/
 def controlRunningCost (h : E → A → ℝ) {a b : ℝ} (hab : a ≤ b)
     (α : ControlOn A a b) (x : E) : ℝ :=
-  ∫ t in a..b, h (X hab α x t) (α.1 t)
+  ∫ t in a..b, h (X hab α x t) (α.val t)
 
 /-- Running cost plus terminal cost evaluated at the controlled trajectory's endpoint. -/
 def controlCost (h : E → A → ℝ) (g : E → ℝ) {a b : ℝ} (hab : a ≤ b)
@@ -75,22 +75,22 @@ local notation "V" => controlValue f hf K M hK hM
 theorem intervalIntegrable_control_runningCost (h : E → A → ℝ)
     (hh : Measurable (fun p : E × A ↦ h p.1 p.2)) (C : NNReal) (hC : ∀ x v, |h x v| ≤ (C : ℝ))
     {a b : ℝ} (hab : a ≤ b) (α : ControlOn A a b) (x : E) :
-    IntervalIntegrable (fun t ↦ h (X hab α x t) (α.1 t)) volume a b := by
+    IntervalIntegrable (fun t ↦ h (X hab α x t) (α.val t)) volume a b := by
   apply (intervalIntegrable_iff_integrableOn_Icc_of_le hab).2
   have hX : AEMeasurable (X hab α x) (volume.restrict (Icc a b)) :=
     (control_response_lipschitz f hf K M hK hM hab α x).continuous.measurable.aemeasurable
   apply IntegrableOn.of_bound measure_Icc_lt_top
-    (hh.comp_aemeasurable (hX.prodMk α.2.aemeasurable)).aestronglyMeasurable (C : ℝ)
+    (hh.comp_aemeasurable (hX.prodMk α.property.aemeasurable)).aestronglyMeasurable (C : ℝ)
   exact Filter.Eventually.of_forall fun t ↦ by
-    simpa only [Function.comp_apply, Real.norm_eq_abs] using hC (X hab α x t) (α.1 t)
+    simpa only [Function.comp_apply, Real.norm_eq_abs] using hC (X hab α x t) (α.val t)
 
 /-- The absolute running cost is bounded by the elapsed time times its uniform bound. -/
 theorem abs_control_runningCost_le (h : E → A → ℝ) (C : NNReal)
     (hC : ∀ x v, |h x v| ≤ (C : ℝ)) {a b : ℝ} (hab : a ≤ b)
     (α : ControlOn A a b) (x : E) : |R h hab α x| ≤ (C : ℝ) * (b - a) := by
   have hbound := intervalIntegral.norm_integral_le_of_norm_le_const
-    (a := a) (b := b) (f := fun t ↦ h (X hab α x t) (α.1 t))
-    (fun t _ht ↦ by simpa only [Real.norm_eq_abs] using hC (X hab α x t) (α.1 t))
+    (a := a) (b := b) (f := fun t ↦ h (X hab α x t) (α.val t))
+    (fun t _ht ↦ by simpa only [Real.norm_eq_abs] using hC (X hab α x t) (α.val t))
   simpa only [controlRunningCost, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hab)] using hbound
 
 /-- A lower bound for the terminal cost gives a uniform lower bound for every total cost. -/
@@ -161,7 +161,8 @@ with the whole control a.e. The intermediate state is supplied by the prefix res
 theorem control_cost_split (h : E → A → ℝ) (hh : Measurable (fun p : E × A ↦ h p.1 p.2))
     (C : NNReal) (hC : ∀ x v, |h x v| ≤ (C : ℝ)) (g : E → ℝ) {a b c : ℝ} (hac : a ≤ c) (hcb : c ≤ b)
     (γ : ControlOn A a b) (α : ControlOn A a c) (β : ControlOn A c b) (x : E)
-    (hγα : γ.1 =ᵐ[volume.restrict (Ioc a c)] α.1) (hγβ : γ.1 =ᵐ[volume.restrict (Ioc c b)] β.1) :
+    (hγα : γ.val =ᵐ[volume.restrict (Ioc a c)] α.val)
+    (hγβ : γ.val =ᵐ[volume.restrict (Ioc c b)] β.val) :
     J h g (hac.trans hcb) γ x = R h hac α x + J h g hcb β (X hac α x c) := by
   have hleft : EqOn (X (hac.trans hcb) γ x) (X hac α x) (Icc a c) := by
     simpa only [control_response_initial] using control_response_eqOn_segment f hf K M hK hM
@@ -171,7 +172,7 @@ theorem control_cost_split (h : E → A → ℝ) (hh : Measurable (fun p : E × 
     have heq := control_response_eqOn_segment f hf K M hK hM
       (hac.trans hcb) hcb hac le_rfl γ β x hγβ
     rwa [hleft ⟨hac, le_rfl⟩] at heq
-  let H : ℝ → ℝ := fun t ↦ h (X (hac.trans hcb) γ x t) (γ.1 t)
+  let H : ℝ → ℝ := fun t ↦ h (X (hac.trans hcb) γ x t) (γ.val t)
   have hwhole : IntegrableOn H (Icc a b) volume :=
     (intervalIntegrable_iff_integrableOn_Icc_of_le (hac.trans hcb)).1
       (intervalIntegrable_control_runningCost f hf K M hK hM h hh C hC (hac.trans hcb) γ x)
@@ -202,8 +203,8 @@ theorem control_cost_concat (h : E → A → ℝ) (hh : Measurable (fun p : E ×
     J h g (hac.trans hcb) (α.concat β) x = R h hac α x + J h g hcb β (X hac α x c) := by
   apply control_cost_split f hf K M hK hM h hh C hC g hac hcb (α.concat β) α β x
   · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-    exact Set.piecewise_eq_of_mem (Iic c) α.1 β.1 ht.2
+    exact Set.piecewise_eq_of_mem (Iic c) α.val β.val ht.2
   · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-    exact Set.piecewise_eq_of_notMem (Iic c) α.1 β.1 (not_le.mpr ht.1)
+    exact Set.piecewise_eq_of_notMem (Iic c) α.val β.val (not_le.mpr ht.1)
 
 end HamiltonJacobi

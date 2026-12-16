@@ -102,7 +102,9 @@ theorem exists_pos_signedKernelField_bound (hp : 1 < p) {ψ : ℝ^n → ℝ}
   have hb' : eLpNorm (signedKernelField ψ (GagliardoSpace.toLp n (1 - 1 / p) univ g))
       (ENNReal.ofReal p) (volume.restrict ℝ^(n + 1)₊) ≤ ENNReal.ofReal (C + 1) * ‖g‖ₑ :=
     hb.trans (mul_le_mul' (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right zero_le_one)) le_rfl)
-  exact ⟨hb'.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top eNorm_lt_top), hb'⟩
+  have hp0 : ENNReal.ofReal p ≠ 0 := by simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]; linarith
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero hp0).mpr
+    (hb'.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top eNorm_lt_top)), hb'⟩
 
 /-- Fractional boundary data give an `Lᵖ` signed kernel field. -/
 theorem memLp_signedKernelField (hp : 1 < p) {ψ : ℝ^n → ℝ}

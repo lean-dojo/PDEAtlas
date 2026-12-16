@@ -37,7 +37,7 @@ theorem exists_forward_comparison_of_isPreconnected
       (∀ (p q : E) (r a : ℝ), 0 < r → r ≤ ρ →
         closedBall p (L * r) ⊆ U → dist p q ≤ r → ℓ < a - 2 * r ^ 2 →
         a + κ * r ^ 2 ≤ T → u p a ≤ A * u q (a + κ * r ^ 2)) →
-      u x.1 s ≤ C * u y.1 t := by
+      u x.val s ≤ C * u y.val t := by
   obtain ⟨w⟩ := ballChainGraph_reachable hU hconn (by positivity : 0 ≤ L + 1) hρ x y
   have hwalk {p q : U} (w : (ballChainGraph U (L + 1) ρ).Walk p q) :
       ∀ a b : ℝ, ℓ < a → a < b → b ≤ T →
@@ -45,7 +45,7 @@ theorem exists_forward_comparison_of_isPreconnected
           (∀ (p q : E) (r a : ℝ), 0 < r → r ≤ ρ →
             closedBall p (L * r) ⊆ U → dist p q ≤ r → ℓ < a - 2 * r ^ 2 →
             a + κ * r ^ 2 ≤ T → u p a ≤ A * u q (a + κ * r ^ 2)) →
-          u p.1 a ≤ C * u q.1 b := by
+          u p.val a ≤ C * u q.val b := by
     induction w with
     | @nil p =>
         intro a b ha hab hb
@@ -53,7 +53,7 @@ theorem exists_forward_comparison_of_isPreconnected
         obtain ⟨C, hC, hcompare⟩ :=
           exists_forward_comparison_on_segment (U := U) hL hκ hA hR hRρ ha hab hb
         exact ⟨C, hC, fun u hu ↦
-          hcompare u hu p.1 p.1 (by simpa only [dist_self] using hR.le) hball⟩
+          hcompare u hu p.val p.val (by simpa only [dist_self] using hR.le) hball⟩
     | @cons p q z hpq w ih =>
         intro a b ha hab hb
         have hlinked : BallChainLinked U (L + 1) ρ p q := by
@@ -69,9 +69,9 @@ theorem exists_forward_comparison_of_isPreconnected
         refine ⟨C * D, mul_pos hC hD, ?_⟩
         intro u hu
         calc
-          u p.1 a ≤ C * u q.1 ((a + b) / 2) := hcompare u hu _ _ hpqR hball
-          _ ≤ C * (D * u z.1 b) := mul_le_mul_of_nonneg_left (htail u hu) hC.le
-          _ = (C * D) * u z.1 b := (mul_assoc _ _ _).symm
+          u p.val a ≤ C * u q.val ((a + b) / 2) := hcompare u hu _ _ hpqR hball
+          _ ≤ C * (D * u z.val b) := mul_le_mul_of_nonneg_left (htail u hu) hC.le
+          _ = (C * D) * u z.val b := (mul_assoc _ _ _).symm
   exact hwalk w s t hs hst ht
 
 end PDE.Analysis

@@ -501,7 +501,12 @@ theorem memLp_localizedDatum (hR : 0 < R)
       (PDE.aestronglyMeasurable_of_continuousAt_of_ne fun x hx ↦ (hu x hx).continuousAt)
   have hmain : MemLp (fun x ↦ localizationCutoff R x • u x) q volume := by
     rcases eq_or_ne q 0 with rfl | hq0
-    · exact memLp_zero_iff_aestronglyMeasurable.mpr hmeas
+    · refine memLp_zero_iff.mpr ⟨hmeas, (measure_mono fun x hx ↦ ?_).trans_lt
+        (measure_closedBall_lt_top (x := (0 : ℝ^3)) (r := 2 * R))⟩
+      rw [Function.mem_support] at hx
+      by_contra hxB
+      rw [Metric.mem_closedBall, dist_zero_right, not_le] at hxB
+      exact hx (by simp [localizationCutoff_of_two_mul_le hR hxB.le])
     · set B := Metric.closedBall (0 : ℝ^3) (2 * R)
       have hqr : q.toReal < 3 := by
         have h := (ENNReal.toReal_lt_toReal hq.ne_top (by simp)).mpr hq

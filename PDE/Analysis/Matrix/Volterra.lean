@@ -112,7 +112,7 @@ theorem norm_le_sum_of_strictUpperTriangular_hasDerivAt
     ‖X t‖ ≤ ∑ k ∈ Finset.range m, ‖X 0‖ * B ^ k * t ^ k / k.factorial := by
   have h := congrArg (fun f : C(ℝ, Matrix (Fin m) (Fin m) ℂ) ↦ f t)
     (eq_sum_volterraLinearMap_pow_of_hasDerivAt K X hK hX)
-  rw [ContinuousMap.sum_apply] at h
+  rw [sum_apply] at h
   rw [h]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ ?_)
   exact PDE.Analysis.ODE.norm_volterraLinearMap_pow_apply_le K (ContinuousMap.const ℝ (X 0))

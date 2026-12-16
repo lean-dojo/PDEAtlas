@@ -49,6 +49,7 @@ theorem integral_jointRepresentative_ae_eq
   have hK : MemLp K 2 ν := by
     have hM := eLpNorm_integral_le_lintegral_eLpNorm (μ := ν) (ν := μ) (p := 2) (by norm_num)
       hswap.aestronglyMeasurable
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     exact lt_of_le_of_lt (by simpa only [ENNReal.ofReal_ofNat] using hM) hfin
   have heq : hK.toLp K = ∫ t, u t ∂μ := by
     apply ext_inner_right ℝ

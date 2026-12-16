@@ -86,7 +86,7 @@ theorem one_add_div_pow_le_exp {y : ℝ} {m : ℕ} (hm : 0 < m) (hy : 0 ≤ 1 + 
     (1 + y / m) ^ m ≤ Real.exp y := by
   have h := Real.add_one_le_exp (y / m)
   calc (1 + y / m) ^ m ≤ (Real.exp (y / m)) ^ m := pow_le_pow_left₀ hy (by linarith) m
-    _ = Real.exp y := by rw [← Real.exp_nat_mul]; congr 1; field_simp
+    _ = Real.exp y := by rw [← Real.exp_natCast_mul]; congr 1; field_simp
 
 /-- `transitionLower t k bits` is a lower bound of the smooth transition `σ(t)`. -/
 theorem transitionLower_le (t : ℚ) (k bits : ℕ) :

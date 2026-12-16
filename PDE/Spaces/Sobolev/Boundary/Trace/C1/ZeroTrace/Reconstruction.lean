@@ -44,7 +44,7 @@ def chartTestFunctionPullback (i : Fin hΩ.N)
     (φ : TestFunctionOn (m + 1) (SobolevSpace.HalfSpace.upper (m + 1)))
     (x : ℝ^(m + 1)) : ℝ :=
   (pullbackSupportCutoff i).toFun x *
-    ((targetSupportCutoff i).toFun (hΩ.chart i x) * φ.1.toFun (hΩ.chart i x))
+    ((targetSupportCutoff i).toFun (hΩ.chart i x) * φ.val.toFun (hΩ.chart i x))
 
 /-- Pullback of a half-space test function has compact support in the physical domain. This is
 `SobolevSpace.VectorValued.Trace.C1.chartReturn_testFunction_support` at codomain `ℝ`, applied
@@ -55,9 +55,9 @@ theorem chartTestFunctionPullback_support (i : Fin hΩ.N)
       tsupport (chartTestFunctionPullback i φ) ⊆ Ω :=
   VectorValued.Trace.C1.chartReturn_testFunction_support (Ω := ⟨Ω, hΩ.isOpen⟩) (hΩ := hΩ)
     (F := ℝ) i
-    ⟨fun y ↦ (targetSupportCutoff i).toFun y * φ.1.toFun y,
-      (targetSupportCutoff i).contDiff.mul φ.1.contDiff, φ.1.hasCompactSupport.mul_left,
-      tsupport_mul_subset_right.trans φ.2⟩
+    ⟨fun y ↦ (targetSupportCutoff i).toFun y * φ.val.toFun y,
+      (targetSupportCutoff i).contDiff.mul φ.val.contDiff, φ.val.hasCompactSupport.mul_left,
+      tsupport_mul_subset_right.trans φ.property⟩
 
 /-- On the chart source, the auxiliary source cutoff does not alter the target-localized
 pullback of a test function. -/
@@ -65,7 +65,7 @@ theorem chartTestFunctionPullback_eq_on_source (i : Fin hΩ.N)
     (φ : TestFunctionOn (m + 1) (SobolevSpace.HalfSpace.upper (m + 1)))
     {x : ℝ^(m + 1)} (hx : x ∈ (hΩ.chart i).source) :
     chartTestFunctionPullback i φ x =
-      (targetSupportCutoff i).toFun (hΩ.chart i x) * φ.1.toFun (hΩ.chart i x) := by
+      (targetSupportCutoff i).toFun (hΩ.chart i x) * φ.val.toFun (hΩ.chart i x) := by
   by_cases ht : hΩ.chart i x ∈ targetCutoffSupport (Ω := Ω) i
   · have hL : x ∈ pullbackSupport (Ω := Ω) i :=
       ⟨hΩ.chart i x, ht, (hΩ.chart i).left_inv hx⟩
@@ -87,16 +87,16 @@ theorem boundaryFromUpperCLM_testFunction_base_ae (i : Fin hΩ.N)
   let U := testFunctionToWkp (k := 1) (p := p) φ
   let W := reflectedChartTargetCLM (p := p) (Ω := Ω) i U
   have hφ : baseRepresentative U =ᵐ[
-      domainMeasure (m + 1) (SobolevSpace.HalfSpace.upper (m + 1))] φ.1.toFun := by
+      domainMeasure (m + 1) (SobolevSpace.HalfSpace.upper (m + 1))] φ.val.toFun := by
     simpa [U, baseRepresentative, baseIndex_toList, iteratedPartialDeriv] using
       testFunctionToWkp_coordinate_ae (k := 1) (p := p) φ (baseIndex (m + 1) 1)
-  have hφTarget : baseRepresentative U =ᵐ[domainMeasure (m + 1) E.target] φ.1.toFun :=
+  have hφTarget : baseRepresentative U =ᵐ[domainMeasure (m + 1) E.target] φ.val.toFun :=
     ae_mono (Measure.restrict_mono
       (Boundary.C1ExtensionAtlas.Charts.chartOnΩ_target_subset_upper i) le_rfl) hφ
   have hreflect : baseRepresentative W =ᵐ[domainMeasure (m + 1) E.target]
       baseRepresentative U :=
     reflectedChartTargetCLM_base_agree_ae i U
-  have htarget : baseRepresentative W =ᵐ[domainMeasure (m + 1) E.target] φ.1.toFun :=
+  have htarget : baseRepresentative W =ᵐ[domainMeasure (m + 1) E.target] φ.val.toFun :=
     hreflect.trans hφTarget
   have hqmp : QuasiMeasurePreserving E
       (domainMeasure (m + 1) E.source) (domainMeasure (m + 1) E.target) :=

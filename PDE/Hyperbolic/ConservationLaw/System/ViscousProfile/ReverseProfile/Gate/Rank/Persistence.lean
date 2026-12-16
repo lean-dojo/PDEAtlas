@@ -207,10 +207,10 @@ theorem exists_prescribed_clock_gate_determinants_ne_zero_nhds
     refine Continuous.matrix_det (continuous_pi fun l ↦ ?_)
     fin_cases l
     · exact (PiLp.continuous_ofLp (2 : ENNReal) (fun _ : Fin 3 ↦ ℝ)).comp
-        (hv.continuous.comp continuous_subtype_val)
+        (hv.continuous.comp continuous_subtypeVal)
     · exact (PiLp.continuous_ofLp (2 : ENNReal) (fun _ : Fin 3 ↦ ℝ)).comp (hr k).domRestrict
     · exact (PiLp.continuous_ofLp (2 : ENNReal) (fun _ : Fin 3 ↦ ℝ)).comp
-        (hW.continuous.comp continuous_subtype_val)
+        (hW.continuous.comp continuous_subtypeVal)
   have hgood : {σ | σ ∈ O ∧ d i σ ≠ 0 ∧ d j σ ≠ 0 ∧ ∀ k : Fin 3, a σ k ≠ 0} ∈ 𝓝 (0, c0) :=
     inter_mem (hOopen.mem_nhds hO0)
       ((((hd i).continuousAt (hOopen.mem_nhds hO0)).eventually_ne hi).and

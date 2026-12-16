@@ -410,7 +410,7 @@ theorem integrable_angularFourier_norm_sq_schwartz (f : 𝓢((ℝ^2), ℂ)) :
     Integrable (fun eta : (ℝ^2) ↦
       ‖angularFourierTransform2D (fun x ↦ f x) eta‖ ^ 2) := by
   have h := ((memLp_two_iff_integrable_sq_norm
-    (𝓕 f).continuous.aestronglyMeasurable).1 ((𝓕 f).memLp 2)).comp_smul
+    (𝓕 f).continuous.aestronglyMeasurable).1 ((𝓕 f).memLp 2 two_ne_zero)).comp_smul
     (inv_ne_zero (by positivity : (2 * Real.pi) ≠ 0))
   simpa [angularFourierTransform2D, SchwartzMap.fourier_coe] using h
 

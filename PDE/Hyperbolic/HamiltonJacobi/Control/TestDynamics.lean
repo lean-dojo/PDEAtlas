@@ -76,15 +76,15 @@ theorem eventually_control_test_rate (f : E → A → E) (h : E → A → ℝ) (
   have hv : ‖(f w.1 v, (-1 : ℝ))‖ ≤ (M : ℝ) + 1 := by
     rw [Prod.norm_mk, norm_neg, norm_one]
     exact max_le ((hM w.1 v).trans (le_add_of_nonneg_right zero_le_one))
-      (le_add_of_nonneg_left M.property)
+      (le_add_of_nonneg_left M.val_nonneg)
   have hf : ‖f w.1 v - f z.1 v‖ ≤ (K : ℝ) * dist w z := by
     have hl : ‖f w.1 v - f z.1 v‖ ≤ (K : ℝ) * ‖w.1 - z.1‖ := by
       simpa only [dist_eq_norm] using (hK v).dist_le_mul w.1 z.1
-    exact hl.trans (mul_le_mul_of_nonneg_left hdist K.property)
+    exact hl.trans (mul_le_mul_of_nonneg_left hdist K.val_nonneg)
   have hh : |h w.1 v - h z.1 v| ≤ (L : ℝ) * dist w z := by
     have hl : |h w.1 v - h z.1 v| ≤ (L : ℝ) * ‖w.1 - z.1‖ := by
       simpa only [Real.dist_eq, dist_eq_norm, Real.norm_eq_abs] using (hL v).dist_le_mul w.1 z.1
-    exact hl.trans (mul_le_mul_of_nonneg_left hdist L.property)
+    exact hl.trans (mul_le_mul_of_nonneg_left hdist L.val_nonneg)
   apply lt_of_le_of_lt _ hw
   calc
     |(fderiv ℝ φ w (f w.1 v, -1) + h w.1 v) - (D (f z.1 v, -1) + h z.1 v)| =
@@ -125,15 +125,15 @@ local notation "X" => controlResponse f hf K M hK hM
 
 /-- The a.e. spacetime velocity is strongly measurable and uniformly bounded. -/
 private theorem integrable_reverse_velocity {a b : ℝ} (hab : a ≤ b) (α : ControlOn A a b) (x : E) :
-    IntegrableOn (fun s ↦ (f (X hab α x s) (α.1 s), (-1 : ℝ))) (Icc a b) volume := by
+    IntegrableOn (fun s ↦ (f (X hab α x s) (α.val s), (-1 : ℝ))) (Icc a b) volume := by
   have hX := control_response_lipschitz f hf K M hK hM hab α x
   apply IntegrableOn.of_bound measure_Icc_lt_top ((hf.comp_aestronglyMeasurable
-      (hX.continuous.aestronglyMeasurable.prodMk α.2)).prodMk
+      (hX.continuous.aestronglyMeasurable.prodMk α.property)).prodMk
         aestronglyMeasurable_const) ((M : ℝ) + 1)
   refine Eventually.of_forall fun s ↦ ?_
   rw [Prod.norm_mk, norm_neg, norm_one]
   exact max_le ((hM _ _).trans (le_add_of_nonneg_right zero_le_one))
-    (le_add_of_nonneg_left M.property)
+    (le_add_of_nonneg_left M.val_nonneg)
 
 /-- The reversed spacetime trajectory travels at speed at most `M+1`,
 uniformly over measurable controls. -/
@@ -148,7 +148,7 @@ theorem dist_control_response_reverse_le {a b : ℝ} (hab : a ≤ b)
       (le_add_of_nonneg_right zero_le_one) (sub_nonneg.mpr hs))
   · calc
       s - a ≤ (M : ℝ) * (s - a) + (s - a) :=
-        le_add_of_nonneg_left (mul_nonneg M.property (sub_nonneg.mpr hs))
+        le_add_of_nonneg_left (mul_nonneg M.val_nonneg (sub_nonneg.mpr hs))
       _ = ((M : ℝ) + 1) * (s - a) := by ring
 
 /-- Every sufficiently short response remains in a prescribed spacetime
@@ -176,8 +176,8 @@ theorem intervalIntegrable_control_test_rate (h : E → A → ℝ)
     (hh : Measurable (fun p : E × A ↦ h p.1 p.2)) (C : NNReal) (hC : ∀ x v, |h x v| ≤ (C : ℝ))
     {a b : ℝ} (hab : a ≤ b) (α : ControlOn A a b) (x : E) {φ : E × ℝ → ℝ} {U : Set (E × ℝ)}
     (hU : IsOpen U) (hφ : ContDiffOn ℝ 1 φ U) (himage : ∀ s ∈ Icc a b, (X hab α x s, -s) ∈ U) :
-    IntervalIntegrable (fun s ↦ fderiv ℝ φ (X hab α x s, -s) (f (X hab α x s) (α.1 s), -1) +
-      h (X hab α x s) (α.1 s)) volume a b := by
+    IntervalIntegrable (fun s ↦ fderiv ℝ φ (X hab α x s, -s) (f (X hab α x s) (α.val s), -1) +
+      h (X hab α x s) (α.val s)) volume a b := by
   have hX := control_response_lipschitz f hf K M hK hM hab α x
   have hZ : Continuous (fun s ↦ (X hab α x s, -s)) := hX.continuous.prodMk continuous_id.neg
   have hi := integrableOn_fderiv_comp_apply hZ.continuousOn
@@ -192,11 +192,11 @@ theorem control_response_test_increment (h : E → A → ℝ)
     (hh : Measurable (fun p : E × A ↦ h p.1 p.2)) (C : NNReal) (hC : ∀ x v, |h x v| ≤ (C : ℝ))
     {a b : ℝ} (hab : a ≤ b) (α : ControlOn A a b) (x : E) {φ : E × ℝ → ℝ} {U : Set (E × ℝ)}
     (hU : IsOpen U) (hφ : ContDiffOn ℝ 1 φ U) (himage : ∀ s ∈ Icc a b, (X hab α x s, -s) ∈ U) :
-    ∫ s in a..b, fderiv ℝ φ (X hab α x s, -s) (f (X hab α x s) (α.1 s), -1) +
-      h (X hab α x s) (α.1 s) =
+    ∫ s in a..b, fderiv ℝ φ (X hab α x s, -s) (f (X hab α x s) (α.val s), -1) +
+      h (X hab α x s) (α.val s) =
       controlRunningCost f hf K M hK hM h hab α x + φ (X hab α x b, -b) - φ (x, -a) := by
   let Z : ℝ → E × ℝ := fun s ↦ (X hab α x s, -s)
-  let v : ℝ → E × ℝ := fun s ↦ (f (X hab α x s) (α.1 s), -1)
+  let v : ℝ → E × ℝ := fun s ↦ (f (X hab α x s) (α.val s), -1)
   have hX := control_response_lipschitz f hf K M hK hM hab α x
   have hZ : LipschitzWith (max M 1) Z := hX.prodMk LipschitzWith.id.neg
   have hv : IntegrableOn v (Icc a b) volume := integrable_reverse_velocity f hf K M hK hM hab α x

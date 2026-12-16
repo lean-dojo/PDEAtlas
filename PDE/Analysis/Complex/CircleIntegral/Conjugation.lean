@@ -7,6 +7,7 @@ Authors: PDEAtlas Team
 module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
 # Circle integrals under conjugate-linear maps

@@ -197,7 +197,7 @@ theorem memGagliardo_smul_cutoff {F : Type*} [NormedAddCommGroup F] [NormedSpace
   have hb := memLp_smul_cutoff hL hM hu.1
   have hmeas := aestronglyMeasurable_diffQuot (s := s) (p := p) hb.aestronglyMeasurable
   refine ⟨hb, ?_⟩
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0]
   apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp hmeas).2
   have hu0 := (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hp
     hu.1.aestronglyMeasurable).1 hu.1.eLpNorm_lt_top

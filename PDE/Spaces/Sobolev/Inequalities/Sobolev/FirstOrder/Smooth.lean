@@ -37,6 +37,17 @@ open Approximation
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+/-- The Sobolev conjugate exponent `q` with `1 / q = 1 / p - 1 / n` is not `0` when
+`1 ≤ p < n`. -/
+theorem sobolevExponent_ne_zero {p q : ℝ≥0} (hp : 1 ≤ p) (hpn : (p : ℝ) < n)
+    (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (n : ℝ)⁻¹) : (q : ℝ≥0∞) ≠ 0 := by
+  have hp0 : (0 : ℝ) < p := zero_lt_one.trans_le (by exact_mod_cast hp)
+  have hpos : 0 < (q : ℝ)⁻¹ := by
+    rw [hq, sub_pos]
+    exact inv_strictAnti₀ hp0 hpn
+  have hq0 : (q : ℝ) ≠ 0 := fun h ↦ by simp [h] at hpos
+  exact ENNReal.coe_ne_zero.2 (NNReal.coe_ne_zero.1 hq0)
+
 private theorem eLpNorm_fderiv_cutoff_smul_le (μ : Measure ℝ^n)
     {f : ℝ^n → F} (hf : ContDiff ℝ 1 f) {p : ℝ≥0∞} (hp : 1 ≤ p)
     (R : ℝ) {K : ℝ} (hK : 0 ≤ K)
@@ -137,9 +148,11 @@ theorem eLpNorm_le_eLpNorm_fderiv_of_memLp_inner
 belongs to the Sobolev-conjugate Lebesgue space, for any real inner-product target. -/
 theorem memLp_of_memLp_fderiv_inner
     (hf : ContDiff ℝ 1 f) (hfp : MemLp f p μ) (hDf : MemLp (fderiv ℝ f) p μ)
-    (hp : 1 ≤ p) (hn : 0 < n) (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (n : ℝ)⁻¹) :
-    MemLp f q μ :=
-  (eLpNorm_le_eLpNorm_fderiv_of_memLp_inner μ hf hfp hp hn hq).trans_lt
+    (hp : 1 ≤ p) (hn : 0 < n) (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (n : ℝ)⁻¹)
+    (hpn : (p : ℝ) < n) :
+    MemLp f q μ := by
+  refine (memLp_iff_eLpNorm_of_ne_zero (sobolevExponent_ne_zero hp hpn hq)).2 ?_
+  exact (eLpNorm_le_eLpNorm_fderiv_of_memLp_inner μ hf hfp hp hn hq).trans_lt
     (ENNReal.mul_lt_top ENNReal.coe_lt_top hDf.eLpNorm_lt_top)
 
 /-- The real-valued homogeneous Sobolev norm estimate for a noncompact
@@ -178,9 +191,11 @@ theorem eLpNorm_le_eLpNorm_fderiv_of_memLp
 Lebesgue-space inclusion. -/
 theorem memLp_of_memLp_fderiv
     (hf : ContDiff ℝ 1 f) (hfp : MemLp f p μ) (hDf : MemLp (fderiv ℝ f) p μ)
-    (hp : 1 ≤ p) (hn : 0 < n) (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (n : ℝ)⁻¹) :
-    MemLp f q μ :=
-  (eLpNorm_le_eLpNorm_fderiv_of_memLp μ hf hfp hp hn hq).trans_lt
+    (hp : 1 ≤ p) (hn : 0 < n) (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (n : ℝ)⁻¹)
+    (hpn : (p : ℝ) < n) :
+    MemLp f q μ := by
+  refine (memLp_iff_eLpNorm_of_ne_zero (sobolevExponent_ne_zero hp hpn hq)).2 ?_
+  exact (eLpNorm_le_eLpNorm_fderiv_of_memLp μ hf hfp hp hn hq).trans_lt
     (ENNReal.mul_lt_top ENNReal.coe_lt_top hDf.eLpNorm_lt_top)
 
 /-- The real-valued noncompact Sobolev estimate for finite-dimensional normed

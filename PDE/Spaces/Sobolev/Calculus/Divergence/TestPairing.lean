@@ -29,10 +29,10 @@ variable {n : ℕ} {Ω : Set (ℝ^n)}
 /-- The classical finite coordinate integral equals the flux pairing. -/
 theorem integral_flux_test_eq_sum_inner (q : Fin n → DerivLp n 2 Ω)
     (φ : TestFunctionOn n Ω) :
-    (∫ x, ∑ i : Fin n, q i x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) =
+    (∫ x, ∑ i : Fin n, q i x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) =
       ∑ i : Fin n, ⟪q i, derivCoordCLM i (testFunctionToH10 φ)⟫ := by
   have hterm (i : Fin n) : Integrable
-      (fun x ↦ q i x * (∂[i] φ.1.toFun) x) (domainMeasure n Ω) := by
+      (fun x ↦ q i x * (∂[i] φ.val.toFun) x) (domainMeasure n Ω) := by
     apply (L2.integrable_inner (𝕜 := ℝ) (q i)
       (derivCoordCLM i (testFunctionToH10 φ))).congr
     filter_upwards [derivCoordCLM_testFunction_apply_ae i φ] with x hx
@@ -50,8 +50,8 @@ coordinate pairings, with the sign convention `-div q = f`. -/
 theorem weakDivergence_test_pairing_of_integral
     (q : Fin n → DerivLp n 2 Ω) (f : DerivLp n 2 Ω)
     (φ : TestFunctionOn n Ω)
-    (h : (∫ x, ∑ i : Fin n, q i x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) =
-      ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω) :
+    (h : (∫ x, ∑ i : Fin n, q i x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) =
+      ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω) :
     (∑ i, ⟪q i, derivCoordCLM i (testFunctionToH10 φ)⟫) =
       ⟪f, baseCoordCLM (testFunctionToH10 φ)⟫ := by
   rw [← integral_flux_test_eq_sum_inner, inner_base_testFunction_eq_integral]

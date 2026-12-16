@@ -112,7 +112,7 @@ theorem IsHkFrozenOutput.exists_h1_trace
     exact ha.symm.trans (h.representative t)
   · simp_rw [hgbase]
     exact oneDimensionalPushforwardL2.continuous.comp
-      (continuous_subtype_val.comp F.continuous)
+      (continuous_subtypeVal.comp F.continuous)
 
 /-- Substituting the identified velocity gives the physical classical equation
 with the principal-value velocity of the output itself. -/

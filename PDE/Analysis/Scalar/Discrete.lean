@@ -919,6 +919,7 @@ theorem getD_length_sub_two_lt_one {l : List ℝ} (hs : l.Pairwise (· < ·)) (h
   rw [List.getD_eq_getElem _ _ (by omega), ← e]
   exact hlt
 
+set_option linter.deprecated false in
 /-- For polynomials in several variables over a commutative semiring, the value at `v` of
 `bind₁ g Q`, the polynomial `Q` with the polynomial `g i` substituted for the variable `i`, is the
 value of `Q` at the point `i ↦ eval v (g i)`. This is Mathlib's `MvPolynomial.eval₂Hom_bind₁` for
@@ -926,7 +927,11 @@ the identity ring homomorphism. -/
 theorem mvPolynomial_eval_bind₁ {σ τ R : Type*} [CommSemiring R] (v : τ → R)
     (g : σ → MvPolynomial τ R) (Q : MvPolynomial σ R) :
     MvPolynomial.eval v (MvPolynomial.bind₁ g Q) = MvPolynomial.eval
-        (fun i ↦ MvPolynomial.eval v (g i)) Q := MvPolynomial.eval₂Hom_bind₁ (RingHom.id R) v g Q
+        (fun i ↦ MvPolynomial.eval v (g i)) Q := by
+  rw [MvPolynomial.bind₁, MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq,
+    show (MvPolynomial.eval v).comp MvPolynomial.C = RingHom.id R from
+      MvPolynomial.eval₂Hom_comp_C _ _]
+  rfl
 
 /-- A list of real numbers whose first element is `u` and whose last element is `v`, with `u ≠ v`,
 has length at least two. -/

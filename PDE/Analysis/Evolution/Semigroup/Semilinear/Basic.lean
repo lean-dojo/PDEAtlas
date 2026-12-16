@@ -32,26 +32,26 @@ def picardMap (T : StronglyContinuousSemigroup E) (F : C(E, E))
     (x₀ : E) (τ : NNReal) (u : C(Icc (0 : ℝ) (τ : ℝ), E)) :
     C(Icc (0 : ℝ) (τ : ℝ), E) where
   toFun t := T (t : ℝ).toNNReal x₀ +
-    T.duhamel (fun s ↦ F (IccExtend τ.property u s)) t
+    T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg u s)) t
   continuous_toFun :=
     ((T.continuous_orbit x₀).comp
-      (continuous_real_toNNReal.comp continuous_subtype_val)).add
+      (continuous_real_toNNReal.comp continuous_subtypeVal)).add
       ((T.continuous_duhamel
-        (F.continuous.comp u.continuous.Icc_extend')).comp continuous_subtype_val)
+        (F.continuous.comp u.continuous.Icc_extend')).comp continuous_subtypeVal)
 
 /-- A continuous curve satisfying the semilinear variation-of-constants equation.
 This is a mild solution, without an assertion that its values lie in the generator domain. -/
 def IsMildSolutionOn (T : StronglyContinuousSemigroup E) (F : C(E, E))
     (x₀ : E) (τ : NNReal) (u : C(Icc (0 : ℝ) (τ : ℝ), E)) : Prop :=
   ∀ t, u t = T (t : ℝ).toNNReal x₀ +
-    T.duhamel (fun s ↦ F (IccExtend τ.property u s)) t
+    T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg u s)) t
 
 omit [CompleteSpace E] in
 /-- Every mild solution has the prescribed initial value. -/
 theorem IsMildSolutionOn.initial_value {T : StronglyContinuousSemigroup E}
     {F : C(E, E)} {x₀ : E} {τ : NNReal}
     {u : C(Icc (0 : ℝ) (τ : ℝ), E)} (hu : T.IsMildSolutionOn F x₀ τ u) :
-    u ⟨0, le_rfl, τ.property⟩ = x₀ := by
-  simpa [map_zero_apply] using hu ⟨0, le_rfl, τ.property⟩
+    u ⟨0, le_rfl, τ.val_nonneg⟩ = x₀ := by
+  simpa [map_zero_apply] using hu ⟨0, le_rfl, τ.val_nonneg⟩
 
 end PDE.Analysis.Evolution.StronglyContinuousSemigroup

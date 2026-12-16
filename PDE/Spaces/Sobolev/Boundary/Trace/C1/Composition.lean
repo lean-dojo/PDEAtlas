@@ -55,7 +55,7 @@ theorem mem_H10_of_abs_le_norm_values (P : InwardPartition Ω) (C : ℝ≥0)
     |baseRepresentative W x|
         ≤ C * ‖values (fun j ↦ (V j : H¹(Ω))) x‖ := hx
     _ ≤ C * ∑ j, |baseRepresentative (V j : H¹(Ω)) x| := by
-      apply mul_le_mul_of_nonneg_left _ C.property
+      apply mul_le_mul_of_nonneg_left _ C.val_nonneg
       simpa [values, baseRepresentative, Real.norm_eq_abs] using
         PiLp.norm_le_sum_norm (values (fun j ↦ (V j : H¹(Ω))) x)
     _ = (C : ℝ) • ∑ j, baseRepresentative (A j) x := by

@@ -135,8 +135,7 @@ theorem sum {ι : Type*} (s : Finset ι) {f : ι → E → F}
   induction s using Finset.induction_on with
   | empty =>
     refine ⟨contDiffOn_const, fun k ↦ ⟨0, fun x _ ↦ ?_⟩⟩
-    simp only [Finset.sum_empty, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, zero_mul,
-      le_refl]
+    simp only [Finset.sum_empty, iteratedFDeriv_fun_zero, norm_zero, zero_mul, le_refl]
   | insert a s ha ih =>
     simp only [Finset.sum_insert ha]
     exact (hf a (Finset.mem_insert_self a s)).add

@@ -257,7 +257,7 @@ theorem conservationShockTime_eq_of_isGLB {a u₀ : ℝ → ℝ} {m : ℝ}
       linarith
   obtain ⟨_, ⟨ξ, rfl⟩, -, hk⟩ := hm.exists_between hneg
   have hne : (conservationShockSet a u₀).Nonempty := ⟨_, hmem ξ rfl hk⟩
-  simp only [conservationShockTime, hne, ↓reduceIte, hS.csInf_eq hne]
+  simp only [conservationShockTime, hne, ↓reduceIte, hS.sInf_eq]
 
 /-- When `a' (u₀) u₀' ≥ 0` the characteristic Jacobian never vanishes and there is no shock
 time. -/

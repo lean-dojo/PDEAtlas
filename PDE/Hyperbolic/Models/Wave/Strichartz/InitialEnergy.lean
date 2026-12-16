@@ -110,7 +110,7 @@ theorem initialEnergyDatum_fst_ae_eq (g h : 𝓢(ℝ^3, ℂ)) :
 /-- The velocity component represents its Fourier transform. -/
 theorem initialEnergyDatum_snd_ae_eq (g h : 𝓢(ℝ^3, ℂ)) :
     (initialEnergyDatum g h).snd =ᵐ[volume] (𝓕 h : 𝓢(ℝ^3, ℂ)) :=
-  (𝓕 h).coeFn_toLp 2 volume
+  (𝓕 h).coeFn_toLp (p := 2) two_ne_zero volume
 
 /-- The squared input norm is exactly the spatial derivative energy plus velocity
 energy, in any finite orthonormal basis; no displacement L² term occurs. -/

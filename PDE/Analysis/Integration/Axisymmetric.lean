@@ -44,7 +44,7 @@ abbrev MeridianHalfPlane :=
 
 /-- Forget the positivity proof and regard a meridian-half-plane point as `(r,z) ∈ ℝ^2`. -/
 def meridianHalfPlaneCoordinates (x : MeridianHalfPlane) : ℝ^2 :=
-  WithLp.toLp 2 ![x.1.1, x.2]
+  WithLp.toLp 2 ![x.1.val, x.2]
 
 /-- Embedding a half-plane point `(r, z)` with `r > 0` into `ℝ^3` as `(r, 0, z)` and reading off
 its meridian coordinates returns `(r, z)`; the sign condition on `r` (only `r ≥ 0` is used) is
@@ -52,10 +52,10 @@ what makes the cylindrical radius recoverable. -/
 @[simp]
 theorem meridianCoordinates_meridianPoint_of_halfPlane (x : MeridianHalfPlane) :
     PDE.CoordinateSystems.meridianCoordinates
-        (PDE.CoordinateSystems.meridianPoint x.1.1 x.2) =
+        (PDE.CoordinateSystems.meridianPoint x.1.val x.2) =
       meridianHalfPlaneCoordinates x := by
   exact PDE.CoordinateSystems.meridianCoordinates_meridianPoint
-    x.1.1 x.2 (le_of_lt x.1.2)
+    x.1.val x.2 (le_of_lt x.1.property)
 
 /-- The meridian measure `r dr dz` for three-dimensional axisymmetric integration. -/
 def axisymmetricMeridianMeasure : Measure MeridianHalfPlane :=
@@ -64,7 +64,7 @@ def axisymmetricMeridianMeasure : Measure MeridianHalfPlane :=
 /-- The meridian measure of a radial interval times an axial set. -/
 theorem axisymmetricMeridianMeasure_Iio_prod (R : Set.Ioi (0 : ℝ)) (s : Set ℝ) :
     axisymmetricMeridianMeasure (Set.Iio R ×ˢ s) =
-      ENNReal.ofReal (R.1 ^ 2 / 2) * volume s := by
+      ENNReal.ofReal (R.val ^ 2 / 2) * volume s := by
   simp only [axisymmetricMeridianMeasure, Measure.prod_prod,
     Measure.volumeIoiPow_apply_Iio]
   norm_num

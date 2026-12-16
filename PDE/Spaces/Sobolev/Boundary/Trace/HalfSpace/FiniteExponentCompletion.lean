@@ -92,7 +92,7 @@ theorem globalTestFunctionToUpperW1pLinear_eq_mk
       GraphSpace.mkWkpSpaceOnOfContDiff
         (n := n + 1) (k := 1) (p := ENNReal.ofReal p)
         (Ω := HalfSpace.upper (n + 1))
-        φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport := by
+        φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport := by
   apply Subtype.ext
   refine PiLp.ext fun a ↦ ?_
   apply MeasureTheory.Lp.ext
@@ -107,8 +107,8 @@ theorem globalTestFunctionToUpperW1pLinear_eq_mk
     (Ω := Set.univ) φ a
   have hhalf := GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
     (n := n + 1) (k := 1) (p := ENNReal.ofReal p)
-    (Ω := HalfSpace.upper (n + 1)) φ.1.toFun
-    φ.1.contDiff φ.1.hasCompactSupport a
+    (Ω := HalfSpace.upper (n + 1)) φ.val.toFun
+    φ.val.contDiff φ.val.hasCompactSupport a
   have hglobal' :
       ((((GraphSpace.testFunctionToWkpLinear
           (n := n + 1) (k := 1) (p := ENNReal.ofReal p)
@@ -117,7 +117,7 @@ theorem globalTestFunctionToUpperW1pLinear_eq_mk
           GraphSpace.WkpAmbientOn (n + 1) 1 (ENNReal.ofReal p) Set.univ) a :
           GraphSpace.DerivLp (n + 1) (ENNReal.ofReal p) Set.univ) :
           ℝ^(n + 1) → ℝ) =ᵐ[domainMeasure (n + 1) Set.univ]
-      fun x ↦ iteratedPartialDeriv (n := n + 1) a.toList φ.1.toFun x := by
+      fun x ↦ iteratedPartialDeriv (n := n + 1) a.toList φ.val.toFun x := by
     simpa only [GraphSpace.testFunctionToWkpLinear_apply] using hglobal
   have hres :
       ((((globalTestFunctionToUpperW1pLinear n p φ :
@@ -144,7 +144,7 @@ theorem globalTestFunctionToUpperW1pLinear_eq_mk
           GraphSpace.DerivLp (n + 1) (ENNReal.ofReal p) Set.univ) :
           ℝ^(n + 1) → ℝ) =ᵐ[
         domainMeasure (n + 1) (HalfSpace.upper (n + 1))]
-      fun x ↦ iteratedPartialDeriv (n := n + 1) a.toList φ.1.toFun x :=
+      fun x ↦ iteratedPartialDeriv (n := n + 1) a.toList φ.val.toFun x :=
     MeasureTheory.ae_restrict_of_ae
       (s := HalfSpace.upper (n + 1)) (by
         have hglobal_volume :
@@ -157,7 +157,7 @@ theorem globalTestFunctionToUpperW1pLinear_eq_mk
                 GraphSpace.DerivLp (n + 1) (ENNReal.ofReal p) Set.univ) :
                 ℝ^(n + 1) → ℝ) =ᵐ[volume]
               fun x ↦ iteratedPartialDeriv
-                (n := n + 1) a.toList φ.1.toFun x := by
+                (n := n + 1) a.toList φ.val.toFun x := by
           simpa [domainMeasure] using hglobal'
         filter_upwards [hglobal_volume] with x hx
         exact hx)
@@ -168,11 +168,11 @@ omit [Fact (1 ≤ ENNReal.ofReal p)] in
 every real exponent `p`. -/
 theorem smoothBoundaryValue_memLp_ofReal
     (φ : GlobalTestFunction n) :
-    MemLp (smoothBoundaryValue φ.1.toFun) (ENNReal.ofReal p)
+    MemLp (smoothBoundaryValue φ.val.toFun) (ENNReal.ofReal p)
       (volume : Measure (ℝ^n)) :=
-  (smoothBoundaryValue_continuous (n := n) φ.1.contDiff.continuous)
+  (smoothBoundaryValue_continuous (n := n) φ.val.contDiff.continuous)
     |>.memLp_of_hasCompactSupport
-      (smoothBoundaryValue_hasCompactSupport (n := n) φ.1.hasCompactSupport)
+      (smoothBoundaryValue_hasCompactSupport (n := n) φ.val.hasCompactSupport)
 
 /--
 Classical boundary restriction on the global smooth test core, represented in
@@ -183,7 +183,7 @@ noncomputable def globalTestFunctionBoundaryLpLinear :
       Lp ℝ (ENNReal.ofReal p) (volume : Measure (ℝ^n)) where
   toFun φ :=
     (smoothBoundaryValue_memLp_ofReal n p φ).toLp
-      (smoothBoundaryValue φ.1.toFun)
+      (smoothBoundaryValue φ.val.toFun)
   map_add' φ ψ := by
     rw [← MemLp.toLp_add]
     apply MemLp.toLp_congr
@@ -199,7 +199,7 @@ omit [Fact (1 ≤ ENNReal.ofReal p)] in
 private theorem boundary_norm_rpow_eq_integral
     (hp : 1 ≤ p) (φ : GlobalTestFunction n) :
     ‖globalTestFunctionBoundaryLpLinear n p φ‖ ^ p =
-      ∫ y : ℝ^n, |smoothBoundaryValue φ.1.toFun y| ^ p := by
+      ∫ y : ℝ^n, |smoothBoundaryValue φ.val.toFun y| ^ p := by
   simpa [globalTestFunctionBoundaryLpLinear] using
     MeasureTheory.norm_toLp_rpow_eq_integral_abs
       (zero_lt_one.trans_le hp) (smoothBoundaryValue_memLp_ofReal n p φ)
@@ -212,7 +212,7 @@ private theorem coordinate_norm_rpow_eq_integral
           (HalfSpace.upper (n + 1))) a)‖ ^ p =
       ∫ x in HalfSpace.upper (n + 1),
         |iteratedPartialDeriv (n := n + 1)
-          a.toList φ.1.toFun x| ^ p := by
+          a.toList φ.val.toFun x| ^ p := by
   let v :=
     ((globalTestFunctionToUpperW1pLinear n p φ :
       GraphSpace.WkpAmbientOn (n + 1) 1 (ENNReal.ofReal p)
@@ -221,14 +221,14 @@ private theorem coordinate_norm_rpow_eq_integral
       (v : ℝ^(n + 1) → ℝ) =ᵐ[
         domainMeasure (n + 1) (HalfSpace.upper (n + 1))]
         fun x ↦ iteratedPartialDeriv
-          (n := n + 1) a.toList φ.1.toFun x := by
+          (n := n + 1) a.toList φ.val.toFun x := by
     dsimp only [v]
     rw [globalTestFunctionToUpperW1pLinear_eq_mk]
     simpa using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := n + 1) (k := 1) (p := ENNReal.ofReal p)
-        (Ω := HalfSpace.upper (n + 1)) φ.1.toFun
-        φ.1.contDiff φ.1.hasCompactSupport a)
+        (Ω := HalfSpace.upper (n + 1)) φ.val.toFun
+        φ.val.contDiff φ.val.hasCompactSupport a)
   have hpow :=
     MeasureTheory.norm_toLp_rpow_eq_integral_abs
       (zero_lt_one.trans_le hp) (MeasureTheory.Lp.memLp v)
@@ -240,13 +240,13 @@ private theorem coordinate_norm_rpow_eq_integral
         ∫ x, |v x| ^ p
           ∂domainMeasure (n + 1) (HalfSpace.upper (n + 1)) := hpow
     _ = ∫ x,
-        |iteratedPartialDeriv (n := n + 1) a.toList φ.1.toFun x| ^ p
+        |iteratedPartialDeriv (n := n + 1) a.toList φ.val.toFun x| ^ p
           ∂domainMeasure (n + 1) (HalfSpace.upper (n + 1)) := by
       apply integral_congr_ae
       filter_upwards [hv] with x hx
       rw [hx]
     _ = ∫ x in HalfSpace.upper (n + 1),
-        |iteratedPartialDeriv (n := n + 1) a.toList φ.1.toFun x| ^ p := rfl
+        |iteratedPartialDeriv (n := n + 1) a.toList φ.val.toFun x| ^ p := rfl
 
 private theorem norm_globalTestFunctionBoundaryLpLinear_le
     (hp : 1 ≤ p) (φ : GlobalTestFunction n) :
@@ -258,16 +258,16 @@ private theorem norm_globalTestFunctionBoundaryLpLinear_le
   let b := GraphSpace.baseIndex (n + 1) 1
   let d := GraphSpace.singleDerivIndex (n := n + 1) (Fin.last n)
   have htrace := smooth_boundary_integral_abs_rpow_le_upper_energy
-    (n := n) (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport hp
+    (n := n) (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport hp
   have hbase :
       ‖U b‖ ^ p =
-        ∫ x in HalfSpace.upper (n + 1), |φ.1.toFun x| ^ p := by
+        ∫ x in HalfSpace.upper (n + 1), |φ.val.toFun x| ^ p := by
     simpa [b, GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       coordinate_norm_rpow_eq_integral n p hp φ b
   have hnormal :
       ‖U d‖ ^ p =
         ∫ x in HalfSpace.upper (n + 1),
-          |(∂[Fin.last n] φ.1.toFun) x| ^ p := by
+          |(∂[Fin.last n] φ.val.toFun) x| ^ p := by
     simpa [d, GraphSpace.singleDerivIndex_toList,
       iteratedPartialDeriv] using
       coordinate_norm_rpow_eq_integral n p hp φ d
@@ -275,12 +275,12 @@ private theorem norm_globalTestFunctionBoundaryLpLinear_le
       ‖globalTestFunctionBoundaryLpLinear n p φ‖ ^ p ≤
         (p - 1) * ‖U b‖ ^ p + ‖U d‖ ^ p := by
     calc
-      _ = ∫ y : ℝ^n, |smoothBoundaryValue φ.1.toFun y| ^ p :=
+      _ = ∫ y : ℝ^n, |smoothBoundaryValue φ.val.toFun y| ^ p :=
         boundary_norm_rpow_eq_integral n p hp φ
       _ ≤ (p - 1) *
-          (∫ x in HalfSpace.upper (n + 1), |φ.1.toFun x| ^ p) +
+          (∫ x in HalfSpace.upper (n + 1), |φ.val.toFun x| ^ p) +
           (∫ x in HalfSpace.upper (n + 1),
-            |(∂[Fin.last n] φ.1.toFun) x| ^ p) := htrace
+            |(∂[Fin.last n] φ.val.toFun) x| ^ p) := htrace
       _ = (p - 1) * ‖U b‖ ^ p + ‖U d‖ ^ p := by
         rw [← hbase, ← hnormal]
   have hb : ‖U b‖ ^ p ≤ ‖U‖ ^ p :=
@@ -347,7 +347,7 @@ theorem denseRange_globalTestFunctionToUpperW1pLinear :
   · intro m
     exact ⟨φ m, rfl⟩
   · rw [tendsto_iff_norm_sub_tendsto_zero]
-    have hφ_toFun (m : ℕ) : (φ m).1.toFun = f m := by
+    have hφ_toFun (m : ℕ) : (φ m).val.toFun = f m := by
       funext x
       rfl
     simp_rw [globalTestFunctionToUpperW1pLinear_eq_mk, hφ_toFun]
@@ -422,9 +422,9 @@ theorem upperW1pTwoEquivH1_globalTestFunction
     (GraphSpace.mkWkpSpaceOnOfContDiff
       (n := n + 1) (k := 1) (p := ENNReal.ofReal (2 : ℝ))
       (Ω := HalfSpace.upper (n + 1))
-      φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport)).trans
+      φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport)).trans
     (GraphSpace.mkWkpSpaceOnOfContDiff_congrExponent
-      (ENNReal.ofReal_ofNat 2) φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport)
+      (ENNReal.ofReal_ofNat 2) φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport)
 
 /-- The canonical `L^(ENNReal.ofReal 2) ≃ L²` identification commutes with
 literal smooth boundary restriction. -/
@@ -438,21 +438,21 @@ theorem boundaryLpTwoEquivL2_globalTestFunction
     (globalTestFunctionBoundaryLpLinear n 2 φ)).trans (by
       unfold globalTestFunctionBoundaryLpLinear
         globalTestFunctionBoundaryLinear
-      let hp : MemLp (smoothBoundaryValue φ.1.toFun)
+      let hp : MemLp (smoothBoundaryValue φ.val.toFun)
           (ENNReal.ofReal (2 : ℝ)) (volume : Measure (ℝ^n)) :=
         (smoothBoundaryValue_continuous (n := n)
-          φ.1.contDiff.continuous).memLp_of_hasCompactSupport
+          φ.val.contDiff.continuous).memLp_of_hasCompactSupport
             (smoothBoundaryValue_hasCompactSupport
-              (n := n) φ.1.hasCompactSupport)
-      let hq : MemLp (smoothBoundaryValue φ.1.toFun)
+              (n := n) φ.val.hasCompactSupport)
+      let hq : MemLp (smoothBoundaryValue φ.val.toFun)
           2 (volume : Measure (ℝ^n)) :=
         (smoothBoundaryValue_continuous (n := n)
-          φ.1.contDiff.continuous).memLp_of_hasCompactSupport
+          φ.val.contDiff.continuous).memLp_of_hasCompactSupport
             (smoothBoundaryValue_hasCompactSupport
-              (n := n) φ.1.hasCompactSupport)
+              (n := n) φ.val.hasCompactSupport)
       change HEq
-        (hp.toLp (smoothBoundaryValue φ.1.toFun))
-        (hq.toLp (smoothBoundaryValue φ.1.toFun))
+        (hp.toLp (smoothBoundaryValue φ.val.toFun))
+        (hq.toLp (smoothBoundaryValue φ.val.toFun))
       exact MeasureTheory.MemLp.toLp_heq_of_exponent_eq
         (ENNReal.ofReal_ofNat 2) hp hq)
 

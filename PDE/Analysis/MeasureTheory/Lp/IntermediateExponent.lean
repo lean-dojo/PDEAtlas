@@ -114,8 +114,9 @@ theorem eLpNorm_le_eLpNorm_add_eLpNorm_top {p q : ℝ≥0∞} (hp : p ≠ 0) (hp
 /-- A function in `Lᵖ` and in `L∞` lies in every `Lᵠ`, `p ≤ q ≤ ∞`, `p ≠ 0`. -/
 theorem MemLp.of_le_exponent_of_memLp_top {p q : ℝ≥0∞} (hfp : MemLp f p μ) (hf : MemLp f ∞ μ)
     (hp : p ≠ 0) (hpq : p ≤ q) : MemLp f q μ :=
-  lt_of_le_of_lt (eLpNorm_le_eLpNorm_add_eLpNorm_top hp hpq)
-    (ENNReal.add_lt_top.mpr ⟨hfp.eLpNorm_lt_top, hf.eLpNorm_lt_top⟩)
+  (memLp_iff_eLpNorm_of_pos ((pos_iff_ne_zero.mpr hp).trans_le hpq)).2 <|
+    lt_of_le_of_lt (eLpNorm_le_eLpNorm_add_eLpNorm_top hp hpq)
+      (ENNReal.add_lt_top.mpr ⟨hfp.eLpNorm_lt_top, hf.eLpNorm_lt_top⟩)
 
 /-- The lower Lebesgue integral of `‖f‖³` is at most `‖f‖₂^{3/2} ‖f‖₆^{3/2}`, by Hölder's
 inequality with exponents `4/3` and `4` applied to `‖f‖²` and `‖f‖⁶`. -/

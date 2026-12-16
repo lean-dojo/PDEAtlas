@@ -127,8 +127,7 @@ private theorem partialDeriv_adjugate_jacobianMatrix_submatrix
     exact Matrix.adjugate_eq_det_update_column _ k i
   rw [partialDeriv, hcofactor,
     fderiv_continuousAlternatingMap_apply_apply (differentiableAt_const _) hg]
-  simp only [fderiv_const_apply, zero_apply, ContinuousAlternatingMap.coe_zero, Pi.zero_apply,
-    zero_add]
+  simp only [fderiv_const_apply, zero_apply, zero_add]
   apply Finset.sum_congr rfl
   intro j _
   by_cases hji : j = i

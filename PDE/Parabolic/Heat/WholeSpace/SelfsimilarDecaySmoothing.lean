@@ -34,7 +34,7 @@ theorem gainBound_selfsimilarHeatTime_le (τ : ℝ≥0) (hτ : 0 < τ) :
     linarith [Real.add_one_le_exp (τ : ℝ)]
   have hpi : 1 ≤ 8 * Real.pi ^ 2 := by nlinarith [Real.pi_gt_three]
   have htime : (τ : ℝ) ≤ 8 * Real.pi ^ 2 * (selfsimilarHeatTime τ : ℝ) :=
-    ht.trans (le_mul_of_one_le_left (selfsimilarHeatTime τ).property hpi)
+    ht.trans (le_mul_of_one_le_left (selfsimilarHeatTime τ).val_nonneg hpi)
   unfold gainBound
   apply add_le_add le_rfl
   simpa only [one_div] using one_div_le_one_div_of_le

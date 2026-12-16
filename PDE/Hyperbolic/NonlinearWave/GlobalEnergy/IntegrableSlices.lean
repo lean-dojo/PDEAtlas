@@ -65,7 +65,7 @@ theorem integrable_semilinearWaveSpatialEnergyDensity_of_compact_slices
   · have hfzero : deriv V 0 = 0 := reaction_zero_of_compact_slices
       isOpen_Ioi (show (Ioi (0 : ℝ)).Nonempty from ⟨1, by norm_num⟩) (fun x ↦ hu.continuous.comp
         ((contDiff_timeSpaceCons_uncurry n (m := 1)).continuous.comp
-          (continuous_subtype_val.prodMk continuous_const)))
+          (continuous_subtypeVal.prodMk continuous_const)))
       (fun s ↦ hs s s.property.le) (fun s hsI x ↦ hwave s hsI x)
     have hlinear : deriv V =O[𝓝 0] (fun z : ℝ ↦ z) := by
       simpa only [hfzero, sub_zero] using hdiff.isBigO_sub

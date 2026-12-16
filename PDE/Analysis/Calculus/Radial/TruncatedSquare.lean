@@ -206,7 +206,7 @@ theorem fderiv_truncatedNormSq_of_two_mul_lt {L : ℝ} (hL : 0 < L) {x : ℝ^n}
   have hev : truncatedNormSq (n := n) L =ᶠ[𝓝 x] fun _ ↦ (2 * L) ^ 2 := by
     filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with y hy
     exact truncatedNormSq_of_two_mul_le hL hy.le
-  rw [hev.fderiv_eq, fderiv_fun_const, Pi.zero_apply]
+  rw [hev.fderiv_eq, fderiv_const_apply]
 
 /-- The weight increases along rays, `x·Dφ_L(x) ≥ 0`, because the cutoff decreases along
 rays. -/
@@ -249,7 +249,7 @@ theorem exists_norm_fderiv_truncatedNormSq_le (n : ℕ) :
       have hev : radialCutoff (n := n) L =ᶠ[𝓝 x] fun _ ↦ 1 := by
         filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hx1] with y hy
         exact radialCutoff_eq_one hL hy.le
-      rw [hev.fderiv_eq, fderiv_fun_const, Pi.zero_apply, smul_zero, zero_add]
+      rw [hev.fderiv_eq, fderiv_const_apply, smul_zero, zero_add]
       exact hinner.trans (by nlinarith [norm_nonneg x])
     · have hLx : L ≤ ‖x‖ := not_lt.mp hx1
       have hfirst : ‖(‖x‖ ^ 2 - (2 * L) ^ 2) • fderiv ℝ (radialCutoff L) x‖ ≤ 4 * B₁ * ‖x‖ := by

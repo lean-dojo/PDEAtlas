@@ -646,6 +646,47 @@ theorem abs_sub_div_le_shear (hK : ∀ y, K y = (y 0 ^ 2 - y 1 ^ 2) / (2 * ‖y�
   rw [hBd, hCx', hCy', ENNReal.coe_mul, ENNReal.coe_mul, ← ENNReal.ofReal]
   ring
 
+/-- A point `0 < p ≤ B + 1` with `1 ≤ B` lies within `B` of `1`, and `-p` lies within `B`
+of `-1`. -/
+private theorem abs_sub_one_le_of_le_add_one {B p : ℝ} (hp : 0 < p) (hpB : p ≤ B + 1)
+    (hB : 1 ≤ B) : |p - 1| ≤ B ∧ |-p + 1| ≤ B :=
+  ⟨abs_le.2 ⟨by linarith, by linarith⟩, abs_le.2 ⟨by linarith, by linarith⟩⟩
+
+/-- For `1 ≤ B`, every `r ∈ [-(B + 1), B + 1]` lies within `B` of `1` or of `-1`. -/
+private theorem abs_sub_one_le_or_abs_add_one_le {B r : ℝ} (hB : 1 ≤ B)
+    (hr : r ∈ Icc (-(B + 1)) (B + 1)) : |r - 1| ≤ B ∨ |r + 1| ≤ B :=
+  (le_or_gt 0 r).imp (fun _ ↦ abs_le.2 ⟨by linarith, by linarith [hr.2]⟩)
+    fun _ ↦ abs_le.2 ⟨by linarith [hr.1], by linarith⟩
+
+/-- The set of `p` at distance at least `ε / c` from both `1` and `-1` is measurable. -/
+private theorem measurableSet_shearWindows (c ε : ℝ) :
+    MeasurableSet {p : ℝ | ε / c ≤ |p - 1| ∧ ε / c ≤ |p + 1|} :=
+  (measurableSet_le measurable_const (continuous_abs.measurable.comp
+    (measurable_id.sub_const 1))).inter (measurableSet_le measurable_const
+      (continuous_abs.measurable.comp (measurable_id.add_const 1)))
+
+/-- Cutting the windows `|p ∓ 1| < ε / c` out of an integrable function on `(0, 9]` does not
+change the limit of its integral as `ε → 0⁺`. -/
+private theorem tendsto_setIntegral_shearWindows {c : ℝ} {G : ℝ → ℝ}
+    (hGi : IntegrableOn G (Ioc 0 9)) :
+    Tendsto (fun ε ↦ ∫ p in Ioc 0 9,
+        {p : ℝ | ε / c ≤ |p - 1| ∧ ε / c ≤ |p + 1|}.indicator G p)
+      (𝓝[>] 0) (𝓝 (∫ p in Ioc 0 9, G p)) := by
+  refine tendsto_integral_filter_of_dominated_convergence (fun p ↦ ‖G p‖)
+    (Eventually.of_forall fun ε ↦
+      hGi.aestronglyMeasurable.indicator (measurableSet_shearWindows c ε))
+    (Eventually.of_forall fun ε ↦ ae_of_all _ fun p ↦ norm_indicator_le_norm_self _ p)
+    hGi.norm ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioc,
+    ae_restrict_of_ae (Measure.ae_ne volume 1)] with p hp hp1
+  have hlim : Tendsto (fun ε : ℝ ↦ ε / c) (𝓝[>] 0) (𝓝 0) := by
+    simpa using ((continuous_id.div_const c).tendsto 0).mono_left nhdsWithin_le_nhds
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [hlim.eventually (eventually_lt_nhds (lt_min (abs_pos.2 (sub_ne_zero.2 hp1))
+    (abs_pos.2 (by linarith [hp.1] : (0 : ℝ) < p + 1).ne')))] with ε hε
+  rw [indicator_of_mem (show p ∈ {p : ℝ | ε / c ≤ |p - 1| ∧ ε / c ≤ |p + 1|} from
+    ⟨(hε.trans_le (min_le_left _ _)).le, (hε.trans_le (min_le_right _ _)).le⟩)]
+
 /-- **Chen and Hou, Part I, Lemma 3.4, the estimate of `v_x`**, for the strip principal values,
 under the hypotheses of `abs_sub_div_le_shear`: with `B = 2a/|x - z|`, `h = 2x₂/|x - z|` and
 `A = min(h, B)`,
@@ -720,8 +761,7 @@ theorem abs_sub_div_le_shear_residual (hK : ∀ y, K y = (y 0 ^ 2 - y 1 ^ 2) / (
         Cx' * ENNReal.ofReal ((2 * p) ^ (1 / 2 : ℝ) * |M p|) +
         2 * Cy' * ENNReal.ofReal ((2 * h) ^ (1 / 2 : ℝ)) *
           ∫⁻ t in Ioc h B, ‖localShearDifference B p t‖ₑ := by
-    have hpx : |p - 1| ≤ B := abs_le.2 ⟨by linarith, by linarith⟩
-    have hpz : |-p + 1| ≤ B := abs_le.2 ⟨by linarith, by linarith⟩
+    obtain ⟨hpx, hpz⟩ := abs_sub_one_le_of_le_add_one hp hpB (by linarith)
     refine abs_integral_localShearDifference_add_le (by linarith : (2 : ℝ) ≤ B) hh0 hp hp1
       (hvert p (Or.inl hpx)) (hvert (-p) (Or.inr hpz)) (hoddc p) (hoddc (-p)) fun τ hτ ↦ ?_
     have := abs_column_sub_le hc hx0 hz0 hxz hCx (τ := τ) (Or.inl hpx) (Or.inr hpz)
@@ -731,8 +771,7 @@ theorem abs_sub_div_le_shear_residual (hK : ∀ y, K y = (y 0 ^ 2 - y 1 ^ 2) / (
       ENNReal.ofReal |f p + f (-p) - G p| ≤ 4 * Cy' * shearCost B A p +
         4 * Cy' * shearLowCost B A p + 2 * Cy' * ENNReal.ofReal ((2 * h) ^ (1 / 2 : ℝ)) *
           ∫⁻ t in Ioc h B, ‖localShearDifference B p t‖ₑ := by
-    have hpx : |p - 1| ≤ B := abs_le.2 ⟨by linarith, by linarith⟩
-    have hpz : |-p + 1| ≤ B := abs_le.2 ⟨by linarith, by linarith⟩
+    obtain ⟨hpx, hpz⟩ := abs_sub_one_le_of_le_add_one hp hpB (by linarith)
     have h₁ := abs_integral_localShearDifference_sub_mul_le (by linarith : (2 : ℝ) ≤ B) hh0 hp
       hp1 (hvert p (Or.inl hpx)) (hoddc p)
     have h₂ := abs_integral_localShearDifference_sub_mul_le (by linarith : (2 : ℝ) ≤ B) hh0 hp
@@ -808,10 +847,9 @@ theorem abs_sub_div_le_shear_residual (hK : ∀ y, K y = (y 0 ^ 2 - y 1 ^ 2) / (
   -- the line integral and its integrability
   have hline : ∀ p ∈ Icc (-(B + 1)) (B + 1), ∀ q ∈ Icc (-(B + 1)) (B + 1),
       |u p - u q| ≤ Cx' * |p - q| ^ (1 / 2 : ℝ) := by
-    have hside (r : ℝ) (hr : r ∈ Icc (-(B + 1)) (B + 1)) : |r - 1| ≤ B ∨ |r + 1| ≤ B :=
-      (le_or_gt 0 r).imp (fun _ ↦ abs_le.2 ⟨by linarith, by linarith [hr.2]⟩)
-        fun _ ↦ abs_le.2 ⟨by linarith [hr.1], by linarith⟩
-    exact fun p hp q hq ↦ abs_column_sub_le hc hx0 hz0 hxz hCx (τ := 0) (hside p hp) (hside q hq)
+    exact fun p hp q hq ↦ abs_column_sub_le hc hx0 hz0 hxz hCx (τ := 0)
+      (abs_sub_one_le_or_abs_add_one_le (by linarith) hp)
+      (abs_sub_one_le_or_abs_add_one_le (by linarith) hq)
       (abs_zero.trans_le (by linarith : (0 : ℝ) ≤ B))
   have hGi : IntegrableOn G (Ioc 0 9) := by
     have huc : ContinuousOn u (Icc (-(B + 1)) (B + 1)) := by
@@ -822,25 +860,10 @@ theorem abs_sub_div_le_shear_residual (hK : ∀ y, K y = (y 0 ^ 2 - y 1 ^ 2) / (
     exact integrableOn_shearMass_mul (lt_min hh0 (by linarith))
       (huc.sub (huc.comp continuous_neg.continuousOn fun p hp ↦
         ⟨by linarith [hp.2], by linarith [hp.1]⟩)) (by simp)
-  have hJm (ε : ℝ) : MeasurableSet (Jc ε) :=
-    (measurableSet_le measurable_const (continuous_abs.measurable.comp
-      (measurable_id.sub_const 1))).inter (measurableSet_le measurable_const
-        (continuous_abs.measurable.comp (measurable_id.add_const 1)))
+  have hJm (ε : ℝ) : MeasurableSet (Jc ε) := measurableSet_shearWindows c ε
   set R : ℝ → ℝ := fun ε ↦ ∫ p in Ioc 0 9, (Jc ε).indicator G p with hR
-  have hRlim : Tendsto R (𝓝[>] 0) (𝓝 (∫ p in Ioc 0 9, G p)) := by
-    refine tendsto_integral_filter_of_dominated_convergence (fun p ↦ ‖G p‖)
-      (Eventually.of_forall fun ε ↦ hGi.aestronglyMeasurable.indicator (hJm ε))
-      (Eventually.of_forall fun ε ↦ ae_of_all _ fun p ↦ norm_indicator_le_norm_self _ p)
-      hGi.norm ?_
-    filter_upwards [ae_restrict_mem measurableSet_Ioc,
-      ae_restrict_of_ae (Measure.ae_ne volume 1)] with p hp hp1
-    have hlim : Tendsto (fun ε : ℝ ↦ ε / c) (𝓝[>] 0) (𝓝 0) := by
-      simpa using ((continuous_id.div_const c).tendsto 0).mono_left nhdsWithin_le_nhds
-    refine tendsto_const_nhds.congr' ?_
-    filter_upwards [hlim.eventually (eventually_lt_nhds (lt_min (abs_pos.2 (sub_ne_zero.2 hp1))
-      (abs_pos.2 (by linarith [hp.1] : (0 : ℝ) < p + 1).ne')))] with ε hε
-    rw [indicator_of_mem (show p ∈ Jc ε from ⟨(hε.trans_le (min_le_left _ _)).le,
-      (hε.trans_le (min_le_right _ _)).le⟩)]
+  have hRlim : Tendsto R (𝓝[>] 0) (𝓝 (∫ p in Ioc 0 9, G p)) :=
+    tendsto_setIntegral_shearWindows hGi
   -- the limit
   have hLbd : ENNReal.ofReal |L - ∫ p in Ioc 0 9, G p| ≤ Bd := by
     refine le_of_tendsto ((ENNReal.continuous_ofReal.tendsto _).comp

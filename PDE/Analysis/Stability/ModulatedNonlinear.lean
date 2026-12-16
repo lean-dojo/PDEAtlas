@@ -150,7 +150,7 @@ theorem nonlinear_pairing_le_on_ball
           estimate.nonlinearConstant * ‖perturbation‖ ≤
             estimate.nonlinearConstant * radius :=
         mul_le_mul_of_nonneg_left hball
-          estimate.nonlinearConstant.property
+          estimate.nonlinearConstant.val_nonneg
       have hsquare :
           0 ≤ ‖perturbation‖ * ‖perturbation‖ :=
         mul_nonneg (norm_nonneg perturbation) (norm_nonneg perturbation)
@@ -230,7 +230,7 @@ theorem pairing_vectorField_lt_zero_on_sphere
     rw [← hsphere]
     exact norm_nonneg perturbation
   have hresidual_nonneg : 0 ≤ (estimate.residualBound : ℝ) :=
-    estimate.residualBound.property
+    estimate.residualBound.val_nonneg
   have hradius_ne : radius ≠ 0 := by
     intro hradius_zero
     rw [hradius_zero, mul_zero] at hresidual

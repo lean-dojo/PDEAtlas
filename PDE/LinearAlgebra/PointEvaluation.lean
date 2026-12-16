@@ -41,7 +41,7 @@ theorem exists_eq_sum_eval {𝕜 X : Type*} [Field 𝕜] (V : Submodule 𝕜 (X 
   set ρ : (X → 𝕜) →ₗ[𝕜] (U → 𝕜) := LinearMap.funLeft 𝕜 𝕜 ((↑) : U → X) with hρ
   set W := V.map ρ with hW
   set b := Module.finBasis 𝕜 W with hb
-  have hv : ∀ i, ∃ v ∈ V, ρ v = (b i : U → 𝕜) := fun i ↦ (Submodule.mem_map).1 (b i).2
+  have hv : ∀ i, ∃ v ∈ V, ρ v = (b i : U → 𝕜) := fun i ↦ (Submodule.mem_map).1 (b i).property
   choose v hvV hvρ using hv
   set ev : U → Module.Dual 𝕜 W := fun u ↦ (LinearMap.proj u).comp W.subtype with hev
   have htop : span 𝕜 (Set.range ev) = ⊤ := by

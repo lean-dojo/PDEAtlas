@@ -38,11 +38,11 @@ variable (n : ℕ) (p : ℝ) [Fact (1 ≤ ENNReal.ofReal p)]
 literal restriction to the upper half-space. -/
 theorem coeFn_base_globalTestFunctionToUpperW1pLinear (φ : GlobalTestFunction n) :
     (GraphSpace.wkpBaseCoordinateCLM (globalTestFunctionToUpperW1pLinear n p φ) :
-      ℝ^(n + 1) → ℝ) =ᵐ[volume.restrict ℝ^(n+1)₊] φ.1.toFun := by
+      ℝ^(n + 1) → ℝ) =ᵐ[volume.restrict ℝ^(n+1)₊] φ.val.toFun := by
   rw [GraphSpace.wkpBaseCoordinateCLM_apply, globalTestFunctionToUpperW1pLinear_eq_mk]
   simpa only [GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
     GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae (p := ENNReal.ofReal p)
-      (Ω := HalfSpace.upper (n + 1)) φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+      (Ω := HalfSpace.upper (n + 1)) φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
       (GraphSpace.baseIndex (n + 1) 1)
 
 /-- The p-energy of the difference between a height average and the Sobolev
@@ -76,11 +76,11 @@ theorem tendsto_heightAverageLp_of_tendsto
 the Sobolev trace in boundary `Lᵖ`, in every boundary dimension. -/
 theorem tendsto_heightAverageLp
     (hp : 1 < p) (U : W^{1,ENNReal.ofReal p}(ℝ^(n+1)₊)) :
-    Tendsto (fun ε : Ioi (0 : ℝ) ↦ heightAverageLp n p hp.le ε ε.2
+    Tendsto (fun ε : Ioi (0 : ℝ) ↦ heightAverageLp n p hp.le ε ε.property
       (GraphSpace.wkpBaseCoordinateCLM U))
       (Filter.comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 (traceLp n p hp.le U)) :=
   tendsto_heightAverageLp_of_tendsto n p hp U
-    (fun ε : Ioi (0 : ℝ) ↦ (ε : ℝ)) (fun ε ↦ ε.2)
+    (fun ε : Ioi (0 : ℝ) ↦ (ε : ℝ)) (fun ε ↦ ε.property)
     (tendsto_comap.mono_right nhdsWithin_le_nhds)
 
 end SobolevSpace.Trace.HalfSpace

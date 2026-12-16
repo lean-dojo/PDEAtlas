@@ -155,7 +155,7 @@ theorem abs_controlHamiltonian_sub_position_le (K L : NNReal)
   have hcoeff : (K : ℝ) * ‖p‖ + (L : ℝ) ≤ ((K : ℝ) + (L : ℝ)) * (1 + ‖p‖) := by
     calc
       (K : ℝ) * ‖p‖ + (L : ℝ) ≤ (K : ℝ) * ‖p‖ + (L : ℝ) + ((K : ℝ) + (L : ℝ) * ‖p‖) :=
-        le_add_of_nonneg_right (add_nonneg K.property (mul_nonneg L.property (norm_nonneg p)))
+        le_add_of_nonneg_right (add_nonneg K.val_nonneg (mul_nonneg L.val_nonneg (norm_nonneg p)))
       _ = ((K : ℝ) + (L : ℝ)) * (1 + ‖p‖) := by ring
   have hm := mul_le_mul_of_nonneg_right hcoeff (norm_nonneg (x - y))
   simpa only [NNReal.coe_add, mul_assoc, mul_comm ‖x - y‖ (1 + ‖p‖)] using hm

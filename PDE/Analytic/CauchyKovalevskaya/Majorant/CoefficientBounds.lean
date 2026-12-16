@@ -51,7 +51,7 @@ theorem formalRightHandSide_isMajorizedOn {n : ℕ}
       a + Finsupp.single j.succ 1 ∈ s := by
     change (a + Finsupp.single j.succ 1 : Fin (d + 1) →₀ ℕ) 0 ≤ n
     change a 0 ≤ n at ha
-    simpa only [Finsupp.add_apply, Finsupp.single_eq_of_ne (Fin.succ_ne_zero j).symm,
+    simpa only [add_apply, Finsupp.single_eq_of_ne (Fin.succ_ne_zero j).symm,
       add_zero] using ha
   have hargs (j : Fin m ⊕ Fin d) :
       IsMajorizedOn (formalArguments u j) (formalArguments v j) s := by

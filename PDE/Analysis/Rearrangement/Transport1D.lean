@@ -325,7 +325,7 @@ variable {k T g : ℝ → ℝ} {c : ℝ} {α C : ℝ≥0} {S : Set ℝ}
 /-- The weight `|x - c|^α` is continuous. -/
 private theorem continuous_rpow_abs_sub (c : ℝ) (α : ℝ≥0) :
     Continuous fun x : ℝ ↦ |x - c| ^ (α : ℝ) :=
-  (continuous_abs.comp (continuous_id.sub continuous_const)).rpow_const fun _ ↦ Or.inr α.2
+  (continuous_abs.comp (continuous_id.sub continuous_const)).rpow_const fun _ ↦ Or.inr α.val_nonneg
 
 /-- A kernel with `k (x) |x - c|^α` integrable is almost everywhere strongly measurable. -/
 theorem aestronglyMeasurable_of_integrable_mul_rpow
@@ -383,7 +383,7 @@ private theorem enorm_le_enorm_mul_rpow {x d : ℝ} (hd : 0 < d) (hx : d ≤ |x 
   rw [abs_mul, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _), mul_assoc]
   have h1 : 1 ≤ |x - c| ^ (α : ℝ) * d ^ (-(α : ℝ)) := by
     rw [Real.rpow_neg hd.le, ← div_eq_mul_inv, one_le_div (Real.rpow_pos_of_pos hd _)]
-    exact Real.rpow_le_rpow hd.le hx α.2
+    exact Real.rpow_le_rpow hd.le hx α.val_nonneg
   nlinarith [abs_nonneg (k x)]
 
 /-- The mass of `|k|` on a measurable set at distance at least `d > 0` from `c` is finite when
@@ -578,7 +578,8 @@ theorem IsBalancedKernel.integrableOn_transportCost (hk : IsBalancedKernel k c �
     calc ((y - c) + (c - T y)) ^ (α : ℝ)
         ≤ (2 * max (y - c) (c - T y)) ^ (α : ℝ) :=
           Real.rpow_le_rpow (add_nonneg ha hb)
-            (by linarith [le_max_left (y - c) (c - T y), le_max_right (y - c) (c - T y)]) α.2
+            (by linarith [le_max_left (y - c) (c - T y), le_max_right (y - c) (c - T y)])
+            α.val_nonneg
       _ = 2 ^ (α : ℝ) * max (y - c) (c - T y) ^ (α : ℝ) :=
           Real.mul_rpow zero_le_two (ha.trans (le_max_left _ _))
       _ ≤ 2 ^ (α : ℝ) * ((y - c) ^ (α : ℝ) + (c - T y) ^ (α : ℝ)) := by

@@ -146,7 +146,7 @@ theorem norm_lowerOrder_selfsimilarResolventH2_le (hn : 2 ≤ n) {μ : ℝ} (hμ
       (g := fun ξ ↦ ((‖ξ‖ : ℝ) : ℂ) * z ξ) (by norm_num)).trans (add_le_add h0 h1))).trans_eq ?_
     rw [← ENNReal.ofReal_add (by positivity) (by positivity), add_mul]
   have hmem : MemLp (fun ξ ↦ besselSymbol n ((1 : ℕ) : ℝ) ξ * z ξ) 2 volume :=
-    lt_of_le_of_lt hsum ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hsum ENNReal.ofReal_lt_top)
   obtain ⟨V, hV, hVnorm⟩ := exists_wkpSpace_of_memLp_besselWeight 1
     (selfsimilarResolvent n hn hμ0 f) hmem
   have hVeq : lowerOrderCLM (n := n) (p := 2) (Ω := univ) (by norm_num : 1 ≤ 2)

@@ -276,7 +276,7 @@ theorem nonempty_profileDichotomy_of_kernels {η ω' κ μ M₃ M₃' : ℝ}
     obtain ⟨B₀, ωB, hB₀, hB⟩ := profileSemigroup_exists_norm_le hk3
     refine ⟨B₀ * Real.exp |ωB|, by positivity, fun s hs ↦ (hB s).trans ?_⟩
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hB₀
-    calc ωB * s ≤ |ωB| * s := mul_le_mul_of_nonneg_right (le_abs_self _) s.2
+    calc ωB * s ≤ |ωB| * s := mul_le_mul_of_nonneg_right (le_abs_self _) s.val_nonneg
       _ ≤ |ωB| * 1 := mul_le_mul_of_nonneg_left (by exact_mod_cast hs) (abs_nonneg _)
       _ = |ωB| := mul_one _
   have hstc := StronglyContinuousSemigroup.norm_mul_le_of_norm_pow_mul_le _ hω'0 hB1 hst₃

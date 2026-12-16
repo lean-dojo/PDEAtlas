@@ -7,7 +7,8 @@ Authors: PDEAtlas Team
 module
 
 public import PDE.Hyperbolic.HamiltonJacobi.HopfLax.Semiconcavity
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Convex.Approximation
 
 /-!

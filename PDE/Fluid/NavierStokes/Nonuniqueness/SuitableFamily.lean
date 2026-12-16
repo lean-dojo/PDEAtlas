@@ -72,10 +72,10 @@ theorem of_unstableProfile (D : UnstableProfile) : NonuniquenessConclusion := by
   have hsol (s : Icc (0 : ℝ) 1) : ∃ sol : SuitableLerayHopfSolution
       (unforcedProblem (localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R) hu₀),
       sol.u = physicalVelocity D R s ∧ sol.p = physicalPressure D R s ∧ (sol.T : ℝ) = 1 := by
-    have h := physical_classical hR s.2 hu₀
+    have h := physical_classical hR s.property hu₀
     exact suitableLerayHopf_of_classical hu₀ _ _ 1 (fun z hz ↦ ⟨(h z hz).1, (h z hz).2.1⟩)
       (fun z hz ↦ (h z hz).2.2.2) (fun z hz ↦ (h z hz).2.2.1)
-      (physical_classicalEnergyClass hR s.2)
+      (physical_classicalEnergyClass hR s.property)
       (fun x ↦ physicalVelocity_timeSpaceCons_of_nonpos D R s le_rfl x) (physical_trace hR0)
   choose sol hu hp hT using hsol
   refine ⟨_, hu₀, hasCompactSupport_localizedDatum hR0,
@@ -93,10 +93,12 @@ theorem of_unstableProfile (D : UnstableProfile) : NonuniquenessConclusion := by
     simp only at h
     rw [h] at h1
     exact Subtype.ext
-      (eq_of_velocitySlice_physicalVelocity_one_ae_eq hR s.2 s'.2 (h1.symm.trans (hslice s')))
+      (eq_of_velocitySlice_physicalVelocity_one_ae_eq hR s.property s'.property
+        (h1.symm.trans (hslice s')))
   · intro s z hz
     rw [hu s, hp s]
-    exact ⟨(physical_classical hR s.2 hu₀ z hz).1, (physical_classical hR s.2 hu₀ z hz).2.1⟩
+    exact ⟨(physical_classical hR s.property hu₀ z hz).1,
+      (physical_classical hR s.property hu₀ z hz).2.1⟩
   · intro s q r hq hr hqr
     rw [hu s]
     exact physical_memLp_LsLq D s hR0 hq hr hqr

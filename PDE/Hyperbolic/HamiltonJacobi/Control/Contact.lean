@@ -170,7 +170,7 @@ theorem control_initialValue_lower_contact (h : E → A → ℝ)
     apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
     rw [Prod.norm_mk, norm_neg, norm_one]
     exact max_le ((hM _ _).trans (le_add_of_nonneg_right zero_le_one))
-      (le_add_of_nonneg_left M.property)
+      (le_add_of_nonneg_left M.val_nonneg)
   by_contra! hpos
   let m := sInf (range r)
   have hm : 0 < m := hpos
@@ -192,8 +192,8 @@ theorem control_initialValue_lower_contact (h : E → A → ℝ)
       h hh C hC hac.le α z.1 hB (hφU.mono hBU) himage
     have hint := intervalIntegral.integral_mono_on hac.le
       (intervalIntegrable_const (c := m / 2)) hi (fun s hs ↦ by
-        have hd := (abs_lt.mp ((hstay α s hs).2.2 (α.1 s))).1
-        have hb := hr (α.1 s)
+        have hd := (abs_lt.mp ((hstay α s hs).2.2 (α.val s))).1
+        have hb := hr (α.val s)
         linarith only [hd, hb])
     have heq := control_response_test_increment f hf K M hK hM
       h hh C hC hac.le α z.1 hB (hφU.mono hBU) himage

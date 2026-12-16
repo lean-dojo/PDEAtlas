@@ -160,11 +160,11 @@ including when the boundary is zero-dimensional. -/
 theorem tendsto_heightAverageLp
     (hp : 1 < p)
     (U : W^{1,ENNReal.ofReal p}(⟨ℝ^(n + 1)₊, SobolevSpace.HalfSpace.isOpen_upper (n + 1)⟩; F)) :
-    Tendsto (fun ε : Ioi (0 : ℝ) ↦ heightAverageLp n p hp.le ε ε.2
+    Tendsto (fun ε : Ioi (0 : ℝ) ↦ heightAverageLp n p hp.le ε ε.property
       (coordinateCLM (baseIndex (n + 1) 1) U))
       (Filter.comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 (traceLp n p hp.le U)) :=
   tendsto_heightAverageLp_of_tendsto n p hp U
-    (fun ε : Ioi (0 : ℝ) ↦ (ε : ℝ)) (fun ε ↦ ε.2)
+    (fun ε : Ioi (0 : ℝ) ↦ (ε : ℝ)) (fun ε ↦ ε.property)
     (tendsto_comap.mono_right nhdsWithin_le_nhds)
 
 end SobolevSpace.VectorValued.Trace.HalfSpace

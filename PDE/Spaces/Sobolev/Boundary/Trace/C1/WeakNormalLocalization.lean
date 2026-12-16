@@ -37,8 +37,8 @@ theorem integral_laplacian_eq_of_weakForm {n : ℕ} {Ω : Set ℝ^n}
       (∑ i, inner ℝ (wkpCoordinateCLM (singleDerivIndex n i) u)
         (derivCoordCLM i v)) = -inner ℝ f (baseCoordCLM v))
     (φ : TestFunctionOn n Ω) :
-    (∫ x, baseRepresentative u x * laplacian φ.1.toFun x ∂domainMeasure n Ω) =
-      ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω := by
+    (∫ x, baseRepresentative u x * laplacian φ.val.toFun x ∂domainMeasure n Ω) =
+      ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω := by
   have h := huf (testFunctionToH10 φ)
   change (∑ i, inner ℝ ((u : WkpAmbientOn n 1 2 Ω) (singleDerivIndex n i))
     (derivCoordCLM i (testFunctionToH10 φ))) = _ at h

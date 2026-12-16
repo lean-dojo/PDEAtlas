@@ -60,7 +60,7 @@ The definition uses the underlying multiset directly, so it is independent of an
 ordered representative. -/
 def derivativeIndexDegree (cost : Fin n → ℕ)
     (a : GraphSpace.DerivIndex n k) : ℕ :=
-  (a.2.1.map cost).sum
+  (a.2.val.map cost).sum
 
 private theorem derivativeIndexDegree_eq_word (cost : Fin n → ℕ)
     (a : GraphSpace.DerivIndex n k) :
@@ -77,7 +77,7 @@ theorem derivativeIndexDegree_mono_cost {cost cost' : Fin n → ℕ}
 
 /-- Unit coordinate costs recover the ordinary total derivative order. -/
 @[simp] theorem derivativeIndexDegree_one (a : GraphSpace.DerivIndex n k) :
-    derivativeIndexDegree (fun _ ↦ 1) a = a.1.1 := by
+    derivativeIndexDegree (fun _ ↦ 1) a = a.1.val := by
   simp [derivativeIndexDegree]
 
 /-- The finite family of Sobolev coordinates whose anisotropic degree is at most `budget`. -/
@@ -118,7 +118,7 @@ theorem anisotropicDerivativeFamily_antitone_cost
 budget. -/
 theorem mem_anisotropicDerivativeFamily_one_iff
     (budget : ℕ) (a : GraphSpace.DerivIndex n k) :
-    a ∈ anisotropicDerivativeFamily (fun _ ↦ 1) budget ↔ a.1.1 ≤ budget := by
+    a ∈ anisotropicDerivativeFamily (fun _ ↦ 1) budget ↔ a.1.val ≤ budget := by
   simp
 
 variable {p : ℝ≥0∞} {Ω : Set (ℝ^n)}

@@ -39,7 +39,7 @@ private theorem exists_compactTensorL2Test
     (innerSL ℝ).comp ((SchwartzMap.toLpCLM ℝ ℂ 2 volume).comp
       (SchwartzMap.postcompCLM Complex.ofRealCLM))
   let q := fun t ↦ L (SchwartzMap.compactTensorSchwartzLinearMap a t)
-  have he : q = fun t ↦ ∑ z ∈ a.support, (a z * z.1.1 t) • L z.2.1 := by
+  have he : q = fun t ↦ ∑ z ∈ a.support, (a z * z.1.val t) • L z.2.val := by
     funext t
     simp only [q, SchwartzMap.compactTensorSchwartzLinearMap,
       Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.smul_apply,
@@ -47,15 +47,16 @@ private theorem exists_compactTensorL2Test
   refine ⟨q, ?_, ?_, ?_⟩
   · rw [he]
     exact continuous_finsetSum _ fun z _ ↦
-      (continuous_const.mul z.1.1.continuous).smul continuous_const
+      (continuous_const.mul z.1.val.continuous).smul continuous_const
   · rw [he]
     have hc : HasCompactSupport (∑ z ∈ a.support,
-        fun t : ℝ ↦ (a z * z.1.1 t) • L z.2.1) := by
+        fun t : ℝ ↦ (a z * z.1.val t) • L z.2.val) := by
       refine HasCompactSupport.finset_sum fun z _ ↦ ?_
-      have hz : HasCompactSupport (fun t : ℝ ↦ a z * z.1.1 t) := z.1.2.mul_left (f := fun _ ↦ a z)
-      exact hz.smul_right (f' := fun _ ↦ L z.2.1)
-    have heq : (∑ z ∈ a.support, fun t : ℝ ↦ (a z * z.1.1 t) • L z.2.1) =
-        (fun t : ℝ ↦ ∑ z ∈ a.support, (a z * z.1.1 t) • L z.2.1) := by
+      have hz : HasCompactSupport (fun t : ℝ ↦ a z * z.1.val t) :=
+        z.1.property.mul_left (f := fun _ ↦ a z)
+      exact hz.smul_right (f' := fun _ ↦ L z.2.val)
+    have heq : (∑ z ∈ a.support, fun t : ℝ ↦ (a z * z.1.val t) • L z.2.val) =
+        (fun t : ℝ ↦ ∑ z ∈ a.support, (a z * z.1.val t) • L z.2.val) := by
       funext t
       simp only [Finset.sum_apply]
     exact heq ▸ hc
@@ -215,8 +216,7 @@ theorem memLp_eLpNorm_duhamelL2 (a b : ℝ)
     (hF : Measurable F)
     (hsection : ∀ t, (fun x ↦ F (t, x)) =ᵐ[volume] (Fourier.duhamelL2 a b t f : ℝ^3 → ℂ)) :
     MemLp (fun t ↦ eLpNorm (fun x ↦ (F (t, x)).re) 12 volume) 4 volume := by
-  change eLpNorm _ _ _ < (∞ : ℝ≥0∞)
-  rw [eLpNorm_duhamelL2_eq a b f hF hsection]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_duhamelL2_eq a b f hF hsection]
   exact eNorm_lt_top
 
 /-- The physical Duhamel field has the proved L1L2 to L4L12 estimate. -/
@@ -271,8 +271,8 @@ theorem memLp_eLpNorm_fourierWave_add_duhamelL2 (g h : 𝓢(ℝ^3, ℂ)) (a b : 
     (hsection : ∀ t, (fun x ↦ F (t, x)) =ᵐ[volume] (Fourier.duhamelL2 a b t f : ℝ^3 → ℂ)) :
     MemLp (fun t ↦ eLpNorm (fun x ↦ (Fourier.waveSolution (𝓕 g : 𝓢(ℝ^3, ℂ)) (𝓕 h : 𝓢(ℝ^3, ℂ))
       (t, x)).re + (F (t, x)).re) 12 volume) 4 volume := by
-  change eLpNorm _ _ _ < (∞ : ℝ≥0∞)
-  rw [eLpNorm_fourierWave_add_duhamelL2_eq g h a b f hF hsection]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+    eLpNorm_fourierWave_add_duhamelL2_eq g h a b f hF hsection]
   exact eNorm_lt_top
 
 /-- The physical homogeneous-plus-forcing construction satisfies the

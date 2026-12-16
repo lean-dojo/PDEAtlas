@@ -62,7 +62,7 @@ theorem memGagliardo_iff_lintegral_lt_top (u : ℝ^n → F)
           ∂gagliardoProductMeasure n Ω) < ∞ := by
   unfold MemGagliardo
   refine and_congr_right fun hu ↦ ?_
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hptop
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hptop
     (aestronglyMeasurable_diffQuot hu.aestronglyMeasurable)]
   simp_rw [enorm_diffQuot_rpow u _ hp0 hptop]
 

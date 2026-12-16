@@ -122,11 +122,11 @@ private theorem restrict_smoothComposition_testFunction_mem
         (zeroExtendWkp0 hΩ (testFunctionToWkp0 (p := p) (k := 1) φ))) ∈
       (wkp0SubmoduleOn (n := n) (k := 1) (p := p) (Ω := Ω)).toSubmodule := by
   let ψ : TestFunctionOn n Ω :=
-    ⟨_root_.TestFunction.mk (F ∘ φ.1.toFun) (hF.comp φ.1.contDiff)
-      (φ.1.hasCompactSupport.comp_left hzero) (subset_univ _),
-      (tsupport_comp_subset hzero φ.1.toFun).trans φ.2⟩
-  let φg : TestFunctionOn n Set.univ := ⟨φ.1, subset_univ _⟩
-  let ψg : TestFunctionOn n Set.univ := ⟨ψ.1, subset_univ _⟩
+    ⟨_root_.TestFunction.mk (F ∘ φ.val.toFun) (hF.comp φ.val.contDiff)
+      (φ.val.hasCompactSupport.comp_left hzero) (subset_univ _),
+      (tsupport_comp_subset hzero φ.val.toFun).trans φ.property⟩
+  let φg : TestFunctionOn n Set.univ := ⟨φ.val, subset_univ _⟩
+  let ψg : TestFunctionOn n Set.univ := ⟨ψ.val, subset_univ _⟩
   have hext :
       zeroExtendWkp0 hΩ (testFunctionToWkp0 (p := p) (k := 1) φ) =
         testFunctionToWkp (p := p) (k := 1) φg :=
@@ -143,7 +143,7 @@ private theorem restrict_smoothComposition_testFunction_mem
        testFunctionToWkp_coordinate_ae (p := p) φg (baseIndex n 1),
        testFunctionToWkp_coordinate_ae (p := p) ψg (baseIndex n 1)] with x hx hφ hψ
     simp only [baseIndex_toList, iteratedPartialDeriv] at hφ hψ
-    change _ = F (φ.1.toFun x) at hψ
+    change _ = F (φ.val.toFun x) at hψ
     exact (hx.trans (congrArg F hφ)).trans hψ.symm
   rw [hglobal]
   have hrestrict :

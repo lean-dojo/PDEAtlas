@@ -32,11 +32,11 @@ abbrev Parameter := ℝ × ℝ × ℝ
 
 /-- The first normalized coordinate as a continuous scalar field. -/
 def firstCoordinate : Rectangle →ᵇ ℝ :=
-  mkOfCompact ⟨fun q ↦ (q.1 : ℝ), continuous_subtype_val.comp continuous_fst⟩
+  mkOfCompact ⟨fun q ↦ (q.1 : ℝ), continuous_subtypeVal.comp continuous_fst⟩
 
 /-- The second normalized coordinate as a continuous scalar field. -/
 def secondCoordinate : Rectangle →ᵇ ℝ :=
-  mkOfCompact ⟨fun q ↦ (q.2 : ℝ), continuous_subtype_val.comp continuous_snd⟩
+  mkOfCompact ⟨fun q ↦ (q.2 : ℝ), continuous_subtypeVal.comp continuous_snd⟩
 
 /-- Restrict both characteristic side lengths and retain the same amplitude. -/
 def restrictParameter (p : Parameter) (q : Rectangle) : Parameter :=

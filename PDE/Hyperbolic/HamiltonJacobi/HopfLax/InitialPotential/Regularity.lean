@@ -65,7 +65,7 @@ private theorem lipschitzWith_forwardValue_of_forward {L h : E → ℝ} {A : ℝ
     simpa only [NNReal.coe_one, one_mul] using hclip.dist_le_mul p q
   exact (hforward.dist_le_mul (p.1, max p.2 0) (show 0 ≤ max p.2 0 from le_max_right _ _)
     (q.1, max q.2 0) (show 0 ≤ max q.2 0 from le_max_right _ _)).trans
-    (mul_le_mul_of_nonneg_left hdist A.2)
+    (mul_le_mul_of_nonneg_left hdist A.val_nonneg)
 
 /-- Lipschitz data give a globally Lipschitz continuation, without a bound on
 the datum itself. Only the forward values are used. -/

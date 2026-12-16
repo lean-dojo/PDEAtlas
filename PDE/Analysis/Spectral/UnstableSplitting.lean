@@ -232,7 +232,7 @@ theorem exists_unstable_splitting {C q ν ω₁ ω₂ : ℝ} {v : H} (T T₀ K :
       _ ≤ Real.exp (Real.log ν) := Real.exp_le_exp.mpr hω₂
       _ = ν := Real.exp_log hν0
   have hexp : ∀ {ρ : ℝ}, 0 < ρ → ∀ n : ℕ, Real.exp (Real.log ρ * n) = ρ ^ n := fun hρ n ↦ by
-    rw [mul_comm, Real.exp_nat_mul, Real.exp_log hρ]
+    rw [mul_comm, Real.exp_natCast_mul, Real.exp_log hρ]
   refine ⟨unstableProjection T r, Real.log r, (Real.lt_log_iff_exp_lt hr).mpr har,
     (Real.log_lt_iff_lt_exp hr).mpr hrb, isIdempotentElem_unstableProjection hfree,
     finiteDimensional_range_unstableProjection hT hK hq (hqa.trans har) hT₀ hfree,

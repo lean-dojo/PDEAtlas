@@ -97,7 +97,7 @@ private theorem map_intervalIntegral [CompleteSpace E]
             calc
               (s + (h : ℝ)).toNNReal =
                   s.toNNReal + ((h : ℝ).toNNReal) :=
-                Real.toNNReal_add hs_nonneg h.property
+                Real.toNNReal_add hs_nonneg h.val_nonneg
               _ = s.toNNReal + h := by rw [Real.toNNReal_coe]
           rw [realOrbit, htoNNReal]
     _ = ∫ s in (h : ℝ)..(t + h : NNReal), T.realOrbit x s := by

@@ -40,9 +40,9 @@ theorem weakFlux_chartPullback_source_identity
       (SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ (Ω := Ω) a).target) :
     let E := SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ (Ω := Ω) a
     (∫ x in E.source, ∑ i : Fin n, q i x *
-      (∑ j : Fin n, (∂[j] φ.1.toFun) (E x) *
+      (∑ j : Fin n, (∂[j] φ.val.toFun) (E x) *
         ((∂[i] (fun z ↦ E z)) x) j)) =
-      ∫ x in E.source, f x * φ.1.toFun (E x) := by
+      ∫ x in E.source, f x * φ.val.toFun (E x) := by
   classical
   let E := SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ (Ω := Ω) a
   obtain ⟨Φ, hbase, hderiv⟩ := TestFunctionPullback.exists_chartTest_pullback hΩ a φ
@@ -63,7 +63,7 @@ theorem weakFlux_chartPullback_source_identity
       exact Measure.restrict_restrict_of_subset hSΩ]
   have hleft : (fun x ↦ ∑ i : Fin n, q i x * derivCoordCLM i Φ x)
       =ᵐ[domainMeasure n Ω] E.source.indicator (fun x ↦ ∑ i : Fin n, q i x *
-        (∑ j : Fin n, (∂[j] φ.1.toFun) (E x) *
+        (∑ j : Fin n, (∂[j] φ.val.toFun) (E x) *
           (fderiv ℝ (fun z ↦ E z) x (EuclideanSpace.single i 1)) j)) := by
     filter_upwards [ae_all_iff.mpr hderiv] with x hx
     by_cases hxS : x ∈ E.source
@@ -84,10 +84,10 @@ theorem weakFlux_chartPullback_source_identity
       change q i x * E.source.indicator _ x = _
       rw [indicator_of_notMem hxS, mul_zero]
   have hright : (fun x ↦ f x * baseCoordCLM Φ x) =ᵐ[domainMeasure n Ω]
-      E.source.indicator (fun x ↦ f x * φ.1.toFun (E x)) := by
+      E.source.indicator (fun x ↦ f x * φ.val.toFun (E x)) := by
     filter_upwards [hbase] with x hx
     rw [show baseCoordCLM Φ x = TestFunctionPullback.pullbackBase hΩ a φ x from hx]
-    change f x * E.source.indicator (fun z ↦ φ.1.toFun (E z)) x = _
+    change f x * E.source.indicator (fun z ↦ φ.val.toFun (E z)) x = _
     by_cases hxS : x ∈ E.source <;> simp [hxS]
   rw [integral_congr_ae hleft, integral_congr_ae hright, hind, hind] at hglobal
   exact hglobal

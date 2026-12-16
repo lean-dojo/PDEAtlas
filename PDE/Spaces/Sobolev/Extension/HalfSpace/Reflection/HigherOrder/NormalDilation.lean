@@ -59,9 +59,13 @@ theorem normalDilation_comp_apply (i : Fin n) (a b : ℝ) (x : ℝ^n) :
 
 /-- A nonzero normal dilation is a continuous linear equivalence. -/
 def normalDilationEquiv (i : Fin n) (a : ℝ) (ha : a ≠ 0) : ℝ^n ≃L[ℝ] ℝ^n :=
-  ContinuousLinearEquiv.equivOfInverse (normalDilation i a) (normalDilation i a⁻¹)
-    (fun x ↦ by rw [normalDilation_comp_apply, inv_mul_cancel₀ ha, normalDilation_one])
-    (fun x ↦ by rw [normalDilation_comp_apply, mul_inv_cancel₀ ha, normalDilation_one])
+  ContinuousLinearEquiv.ofContinuousLinearMap (normalDilation i a) (normalDilation i a⁻¹)
+    (ContinuousLinearMap.ext fun x ↦ by
+      rw [ContinuousLinearMap.comp_apply, normalDilation_comp_apply, mul_inv_cancel₀ ha,
+        normalDilation_one, ContinuousLinearMap.id_apply])
+    (ContinuousLinearMap.ext fun x ↦ by
+      rw [ContinuousLinearMap.comp_apply, normalDilation_comp_apply, inv_mul_cancel₀ ha,
+        normalDilation_one, ContinuousLinearMap.id_apply])
 
 /-- The equivalence uses the same coordinate dilation as its underlying function. -/
 @[simp] theorem normalDilationEquiv_apply (i : Fin n) (a : ℝ) (ha : a ≠ 0) (x : ℝ^n) :

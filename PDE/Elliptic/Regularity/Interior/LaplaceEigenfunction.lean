@@ -111,13 +111,13 @@ theorem exists_dirichletEigenfunction_interiorRegularity_open_neighborhood_of_co
       _ = ∑ i : Fin n, ∑ j : Fin n,
           (if i = j then (1 : ℝ) else 0) *
             ∫ x, (derivCoordCLM (n := n) (Ω := Ω) j u : ℝ^n → ℝ) x *
-              (∂[i] φ.1.toFun) x ∂domainMeasure n Ω :=
+              (∂[i] φ.val.toFun) x ∂domainMeasure n Ω :=
         Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by
           rw [← integral_const_mul]
           exact integral_congr_ae ((hAr i j).mono fun x hx ↦ by simp only [hx, a, mul_assoc])
       _ = ∑ i : Fin n,
           ∫ x, (derivCoordCLM (n := n) (Ω := Ω) i u : ℝ^n → ℝ) x *
-            (∂[i] φ.1.toFun) x ∂domainMeasure n Ω := by
+            (∂[i] φ.val.toFun) x ∂domainMeasure n Ω := by
         simp [ite_mul]
       _ = _ := hu.2 φ
   exact exists_eigenfunction_interiorRegularity_open_neighborhood_of_compact

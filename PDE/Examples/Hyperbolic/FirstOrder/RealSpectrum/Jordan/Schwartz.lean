@@ -69,7 +69,7 @@ theorem exists_unique_jointC1_nilpotentJordan_schwartz
       ((toL2Fun hs0 (SchwartzMap.memSobolev (s := s) (φ i)).toBesselPotentialSpace :
         ℝ^1 → ℂ) x).re at hreal
     rw [toL2Fun_ofSchwartz] at hreal
-    filter_upwards [hreal, (φ i).coeFn_toLp 2 (volume : Measure (ℝ^1))] with x hx hφx
+    filter_upwards [hreal, (φ i).coeFn_toLp two_ne_zero (volume : Measure (ℝ^1))] with x hx hφx
     rw [hx, hφx]
     fin_cases i <;> simp [v, φ]
   obtain ⟨U, hU, heq, hinit, huniq⟩ := exists_unique_jointC1_realSpectrumSolution_of_ae_eq

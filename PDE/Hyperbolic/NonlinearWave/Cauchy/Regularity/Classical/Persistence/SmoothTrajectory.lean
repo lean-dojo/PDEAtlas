@@ -38,7 +38,7 @@ theorem contDiffOn_infty_higherSmooth_trajectory_of_smoothCompact (hn : n < 4)
     (hV : (higherLinearSemigroup n k).IsMildSolutionOn (higherSmoothMap hk hs hf0)
       (mkWkpSpaceOnOfContDiff g hg hgc, mkWkpSpaceOnOfContDiff h hh hhc) τ V) :
     ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × ℝ^n ↦ classicalRepresentativeCLM hq
-      (IccExtend τ.property V p.1).1 p.2) (Icc 0 (τ : ℝ) ×ˢ univ) := by
+      (IccExtend τ.val_nonneg V p.1).1 p.2) (Icc 0 (τ : ℝ) ×ˢ univ) := by
   obtain ⟨F, K, hFs, hF, hF0, hVF, _⟩ :=
     exists_lipschitz_truncation_higherSmooth_trajectory hk hq hs hf0 V hV
   obtain ⟨e, he, U, _, hU, htime⟩ :=
@@ -70,15 +70,15 @@ theorem contDiffOn_infty_higherSmooth_trajectory_of_smoothCompact (hn : n < 4)
     (contDiff_fst.comp ((htime r).of_le (by simp))).contDiffOn
   have hfield := contDiffOn_joint_classicalRepresentative isOpen_univ hkr hrr hut
   refine (hfield.mono (prod_mono (subset_univ _) Subset.rfl)).congr fun p hp ↦ ?_
-  have hb : baseRepresentative (IccExtend τ.property V p.1).1 =
+  have hb : baseRepresentative (IccExtend τ.val_nonneg V p.1).1 =
       baseRepresentative (U r p.1).1 := by
     have heq := congrArg Prod.fst ((hproj p.1 hp.1).trans (hU r p.1 hp.1.1).symm)
     exact congrArg (fun z : H¹(ℝ^n) ↦ baseRepresentative z) heq
-  have ha : (classicalRepresentativeCLM hq (IccExtend τ.property V p.1).1 : ℝ^n → ℝ)
+  have ha : (classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V p.1).1 : ℝ^n → ℝ)
       =ᵐ[volume] baseRepresentative (U r p.1).1 := by
     rw [← hb]
-    exact classicalRepresentativeCLM_ae hq (IccExtend τ.property V p.1).1
+    exact classicalRepresentativeCLM_ae hq (IccExtend τ.val_nonneg V p.1).1
   exact congrFun (eq_classicalRepresentativeCLM_of_ae_eq hkr _
-    (classicalRepresentativeCLM hq (IccExtend τ.property V p.1).1).continuous ha) p.2
+    (classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V p.1).1).continuous ha) p.2
 
 end PDE.Hyperbolic.NonlinearWave.Cauchy

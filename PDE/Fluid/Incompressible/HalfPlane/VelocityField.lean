@@ -106,7 +106,7 @@ local notation "H̄" => {y : ℝ^2 | 0 ≤ y 1}
 
 /-- The map sending a functional `L` to the linear map `h ↦ L h • e_k` into the plane. -/
 def toComponentL (k : Fin 2) : (ℝ^2 →L[ℝ] ℝ) →L[ℝ] (ℝ^2 →L[ℝ] ℝ^2) :=
-  (ContinuousLinearMap.smulRightL ℝ (ℝ^2) (ℝ^2)).flip (EuclideanSpace.single k 1)
+  (StrongDual.smulRightL ℝ (ℝ^2) (ℝ^2)).flip (EuclideanSpace.single k 1)
 
 /-- `toComponentL k L h = L h • e_k`. -/
 @[simp]

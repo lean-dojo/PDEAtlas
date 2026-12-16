@@ -32,18 +32,18 @@ namespace MultiIndex
 variable {n k : ℕ}
 
 /-- The total order of a derivative multiindex. -/
-def order (a : MultiIndex n k) : ℕ := ∑ i, a.1 i
+def order (a : MultiIndex n k) : ℕ := ∑ i, a.val i
 
 /-- A multiindex in `MultiIndex n k` has order at most `k`. -/
-theorem order_le (a : MultiIndex n k) : a.order ≤ k := a.2
+theorem order_le (a : MultiIndex n k) : a.order ≤ k := a.property
 
 /-- `MultiIndex n k` is a finite type, since every entry of such a multiindex is at most `k`. -/
 noncomputable instance : Fintype (MultiIndex n k) :=
   Fintype.ofInjective
     (fun a : MultiIndex n k ↦ fun i ↦
-      (⟨a.1 i, Nat.lt_succ_of_le
-        ((Finset.single_le_sum (fun j _ ↦ Nat.zero_le (a.1 j))
-          (Finset.mem_univ i)).trans a.2)⟩ : Fin (k + 1)))
+      (⟨a.val i, Nat.lt_succ_of_le
+        ((Finset.single_le_sum (fun j _ ↦ Nat.zero_le (a.val j))
+          (Finset.mem_univ i)).trans a.property)⟩ : Fin (k + 1)))
     fun _ _ h ↦ Subtype.ext (funext fun i ↦ congrArg Fin.val (congrFun h i))
 
 /-- The zero multiindex, with every entry `0`, as the `0` of `MultiIndex n k`. -/
@@ -57,10 +57,10 @@ theorem order_zero : (0 : MultiIndex n k).order = 0 := by
 
 /-- The multiindex obtained from `a`, of order less than `k`, by adding one to the entry `i`. -/
 def succ (a : MultiIndex n k) (ha : a.order < k) (i : Fin n) : MultiIndex n k :=
-  ⟨fun j ↦ a.1 j + if j = i then 1 else 0, by
-    have hsum : (∑ j, (a.1 j + if j = i then 1 else 0)) = a.order + 1 := by
+  ⟨fun j ↦ a.val j + if j = i then 1 else 0, by
+    have hsum : (∑ j, (a.val j + if j = i then 1 else 0)) = a.order + 1 := by
       simp [Finset.sum_add_distrib, order]
-    change (∑ j, (a.1 j + if j = i then 1 else 0)) ≤ k
+    change (∑ j, (a.val j + if j = i then 1 else 0)) ≤ k
     rw [hsum]
     exact ha⟩
 
@@ -74,9 +74,9 @@ theorem order_succ (a : MultiIndex n k) (ha : a.order < k) (i : Fin n) :
 theorem eq_zero_of_order_eq_zero {a : MultiIndex n k} (ha : a.order = 0) : a = 0 := by
   apply Subtype.ext
   funext i
-  have hi := Finset.single_le_sum (fun j _ ↦ Nat.zero_le (a.1 j)) (Finset.mem_univ i)
-  change a.1 i = 0
-  change a.1 i ≤ a.order at hi
+  have hi := Finset.single_le_sum (fun j _ ↦ Nat.zero_le (a.val j)) (Finset.mem_univ i)
+  change a.val i = 0
+  change a.val i ≤ a.order at hi
   omega
 
 /-- A multiindex `a` of nonzero order is `b.succ hb i` for some coordinate `i` and some `b` of
@@ -84,13 +84,13 @@ order less than `k`. -/
 theorem exists_pred {a : MultiIndex n k} (ha : a.order ≠ 0) :
     ∃ (b : MultiIndex n k) (hb : b.order < k) (i : Fin n), b.succ hb i = a := by
   classical
-  have hi : ∃ i, 0 < a.1 i := by
+  have hi : ∃ i, 0 < a.val i := by
     by_contra! h
     apply ha
     simp [order, fun i ↦ Nat.eq_zero_of_le_zero (h i)]
   obtain ⟨i, hi⟩ := hi
-  let b : Fin n → ℕ := fun j ↦ a.1 j - if j = i then 1 else 0
-  have heq (j : Fin n) : b j + (if j = i then 1 else 0) = a.1 j := by
+  let b : Fin n → ℕ := fun j ↦ a.val j - if j = i then 1 else 0
+  have heq (j : Fin n) : b j + (if j = i then 1 else 0) = a.val j := by
     by_cases hj : j = i
     · subst j
       simpa [b] using Nat.sub_add_cancel hi

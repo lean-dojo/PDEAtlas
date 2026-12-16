@@ -332,7 +332,7 @@ theorem energy_eq_real (z : ℝ × ℝ) :
 /-- For one unknown function the momentum, as a linear map, is the image of the number
 `L_q(z, p z)` under a fixed continuous linear map. -/
 private theorem momentum_eq_smulRightL :
-    momentum L p = fun z ↦ ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)
+    momentum L p = fun z ↦ ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)
       (deriv (L z) (p z)) := by
   funext z
   ext
@@ -343,18 +343,18 @@ theorem differentiableAt_momentum_real
     (hA : DifferentiableAt ℝ (fun z ↦ deriv (L z) (p z)) z) :
     DifferentiableAt ℝ (momentum L p) z := by
   rw [momentum_eq_smulRightL]
-  exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).differentiableAt.comp z hA
+  exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).differentiableAt.comp z hA
 
 /-- For one unknown function the derivative of the momentum is the derivative of
 `z ↦ L_q(z, p z)`. -/
 theorem fderiv_momentum_apply_real
     (hA : DifferentiableAt ℝ (fun z ↦ deriv (L z) (p z)) z) (u : ℝ × ℝ) (w : ℝ) :
     fderiv ℝ (momentum L p) z u w = w * fderiv ℝ (fun z ↦ deriv (L z) (p z)) z u := by
-  have h := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).hasFDerivAt.comp z
+  have h := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).hasFDerivAt.comp z
     hA.hasFDerivAt
   rw [momentum_eq_smulRightL]
-  rw [show (fun z ↦ ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)
-    (deriv (L z) (p z))) = (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)) ∘
+  rw [show (fun z ↦ ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)
+    (deriv (L z) (p z))) = (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)) ∘
       fun z ↦ deriv (L z) (p z) from rfl, h.fderiv]
   simp
 

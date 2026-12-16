@@ -118,7 +118,7 @@ theorem continuousOn_compactOperator_weak_of_bounded
     rintro y ⟨w, rfl⟩
     obtain ⟨z, hz, hzw⟩ := w.property
     simpa only [← hzw, LinearEquiv.symm_apply_apply] using hz
-  · simpa only [LinearEquiv.apply_symm_apply] using continuous_subtype_val.tendsto x
+  · simpa only [LinearEquiv.apply_symm_apply] using continuous_subtypeVal.tendsto x
 
 /-- A compact linear map sends a weakly convergent sequence to a strongly
 convergent sequence. Uniform boundedness supplies the norm bound automatically. -/

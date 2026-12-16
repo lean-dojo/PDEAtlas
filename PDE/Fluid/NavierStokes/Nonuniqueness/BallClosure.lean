@@ -431,7 +431,7 @@ theorem closure_isSupportedInBall_eq (hρ : 0 < ρ) (S : Submodule ℝ H)
     exact ⟨hfS, hfℓ, ⟨u, divergence_eq_zero_of_divergenceCLM_zeroExtendBall hfdiv⟩, rfl⟩
   · rintro f ⟨hfS, hfℓ, u, rfl⟩
     have hcl := mem_closure_supportedSolenoidal S hdil hfS
-      (divergenceCLM_zeroExtendBall u.2)
+      (divergenceCLM_zeroExtendBall u.property)
       fun _ hs ↦ isSupportedInBall_dilationH1_zeroExtendBall hρ hs u
     refine closure_mono ?_ (mem_closure_inter_ker (supportedSolenoidal ρ S) ℓ hcl hfℓ)
     rintro g ⟨hgA, hgℓ⟩

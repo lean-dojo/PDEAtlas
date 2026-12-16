@@ -102,7 +102,6 @@ theorem abs_sqrt_tsum_sq_sub_le {f g : ℤ × ℤ → ℝ} (hf : Summable fun i 
       ⟨fun i ↦ f i - g i, mem hfg⟩ := by
     ext i
     simp
-    rfl
   rw [e2, nrm _ hfg] at e
   exact e
 
@@ -279,7 +278,7 @@ theorem summable_int_exp_neg_mul_sq {c : ℝ} (hc : 0 < c) : Summable fun n : �
     summable_geometric_of_lt_one (Real.exp_pos _).le ((Real.exp_lt_exp.mpr
         (neg_neg_of_pos hc)).trans_eq Real.exp_zero)
   have hb : ∀ n : ℕ, Real.exp (-(c * (((n : ℤ) : ℝ)) ^ 2)) ≤ Real.exp (-c) ^ n := fun n ↦ by
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← exp_natCast_mul, Real.exp_le_exp]
     push_cast
     have : (n : ℝ) ≤ (n : ℝ) ^ 2 := by exact_mod_cast Nat.le_self_pow two_ne_zero n
     nlinarith

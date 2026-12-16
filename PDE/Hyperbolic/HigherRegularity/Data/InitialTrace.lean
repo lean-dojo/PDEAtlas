@@ -288,7 +288,7 @@ theorem length_baseList {F : SobolevTimeJet n m Omega t0 t1} (T : InitialTraceDa
 /-- The initial trace of `∂ₜᵏf`, represented in `L²(Omega)`. -/
 def forcingAtZero {F : SobolevTimeJet n m Omega t0 t1} (T : InitialTraceData (F := F)) (k : Fin m) :
     DerivLp n 2 Omega :=
-  T.baseList.get ⟨k.1, by simpa only [length_baseList] using k.2⟩
+  T.baseList.get ⟨k.val, by simpa only [length_baseList] using k.isLt⟩
 
 /-- The `L²` trace of the undifferentiated forcing is the base coordinate of the head trace. -/
 @[simp]
@@ -305,7 +305,7 @@ original jet: differentiating once shifts the list of initial traces by one.
 @[simp]
 theorem forcingAtZero_timeDerivative {F : SobolevTimeJet n (m + 1) Omega t0 t1}
     (T : InitialTraceData (F := F)) (k : Fin m) :
-    T.timeDerivative.forcingAtZero k = T.forcingAtZero ⟨k.1 + 1, by omega⟩ := by
+    T.timeDerivative.forcingAtZero k = T.forcingAtZero ⟨k.val + 1, by omega⟩ := by
   cases T with
   | succ => rfl
 

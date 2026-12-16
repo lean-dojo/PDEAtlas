@@ -132,18 +132,8 @@ def congr
     map T T' eForward hforward
   let backward :=
     map T' T eBackward hbackward
-  ContinuousLinearEquiv.equivOfInverse forward backward
-    (by
-      intro q
-      obtain ⟨x, rfl⟩ :=
-        (show Function.Surjective T.ker.mkQL from T.ker.mkQ_surjective) q
-      rw [show forward (T.ker.mkQL x) = T'.ker.mkQL (eForward x) by
-        exact map_mk T T' eForward hforward x]
-      rw [show backward (T'.ker.mkQL (eForward x)) =
-          T.ker.mkQL (eBackward (eForward x)) by
-        exact map_mk T' T eBackward hbackward (eForward x)]
-      simp [eForward, eBackward])
-    (by
+  ContinuousLinearEquiv.ofContinuousLinearMap forward backward
+    (ContinuousLinearMap.ext (show Function.RightInverse backward forward from by
       intro q
       obtain ⟨y, rfl⟩ :=
         (show Function.Surjective T'.ker.mkQL from T'.ker.mkQ_surjective) q
@@ -152,7 +142,17 @@ def congr
       rw [show forward (T.ker.mkQL (eBackward y)) =
           T'.ker.mkQL (eForward (eBackward y)) by
         exact map_mk T T' eForward hforward (eBackward y)]
-      simp [eForward, eBackward])
+      simp [eForward, eBackward]))
+    (ContinuousLinearMap.ext (show Function.LeftInverse backward forward from by
+      intro q
+      obtain ⟨x, rfl⟩ :=
+        (show Function.Surjective T.ker.mkQL from T.ker.mkQ_surjective) q
+      rw [show forward (T.ker.mkQL x) = T'.ker.mkQL (eForward x) by
+        exact map_mk T T' eForward hforward x]
+      rw [show backward (T'.ker.mkQL (eForward x)) =
+          T.ker.mkQL (eBackward (eForward x)) by
+        exact map_mk T' T eBackward hbackward (eForward x)]
+      simp [eForward, eBackward]))
 
 /-- The quotient equivalence acts on representatives through the source equivalence. -/
 @[simp]
@@ -199,7 +199,7 @@ theorem apply_representative (T : E →L[ℝ] F) (q : E ⧸ T.ker) :
 /-- The canonical representative is orthogonal to the kernel. -/
 theorem representative_mem_orthogonal (T : E →L[ℝ] F) (q : E ⧸ T.ker) :
     representative T q ∈ T.ker.orthogonal :=
-  (T.ker.quotientEquivOrthogonal q).2
+  (T.ker.quotientEquivOrthogonal q).property
 
 /--
 The canonical representative has minimal norm among vectors with the same
@@ -230,7 +230,7 @@ theorem representative_eq_of_mem_orthogonal
   rw [← hclass]
   change
     (T.ker.quotientEquivOrthogonal
-      (Submodule.Quotient.mk x)).1 = x
+      (Submodule.Quotient.mk x)).val = x
   exact congrArg Subtype.val
     (T.ker.quotientEquivOrthogonal_mk x hx)
 

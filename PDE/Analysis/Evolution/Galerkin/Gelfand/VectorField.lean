@@ -215,7 +215,7 @@ def gelfandGalerkinLipschitzBound
   ⟨‖(trialMassEquiv T S).symm.toContinuousLinearMap‖ * (MB : ℝ),
     mul_nonneg
       (norm_nonneg ((trialMassEquiv T S).symm.toContinuousLinearMap : S →L[ℝ] S))
-      MB.2⟩
+      MB.val_nonneg⟩
 
 /-- If `B`, `ℓ` and `u` are continuous on `s`, then so is `t ↦ F(t, u(t))`. -/
 theorem continuousOn_gelfandGalerkinVectorField
@@ -233,7 +233,7 @@ theorem continuousOn_gelfandGalerkinVectorField
     have hrestricted : ContinuousOn
         (fun t ↦ restrictFunctional S (B t (u t : V))) s :=
       continuousOn_restrictFunctional S (hB.clm_apply huV)
-    apply (isometry_subtype_coe.comp_continuousOn_iff).mp
+    apply (isometry_subtypeVal.comp_continuousOn_iff).mp
     change ContinuousOn
       (fun t ↦ ((continuousLinearMapOfBilin (restrictForm S (B t)) (u t) : S) : V)) s
     have hriesz : ContinuousOn

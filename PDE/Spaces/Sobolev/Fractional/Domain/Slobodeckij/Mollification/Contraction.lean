@@ -66,9 +66,12 @@ theorem MemGagliardo.mollifyVector (μ : Mollifier n) {ε : ℝ} (hε : 0 < ε)
   let : BorelSpace F := ⟨rfl⟩
   have huf : MemLp u p volume := by
     simpa only [Measure.restrict_univ] using hu.1
+  have hp0 : p ≠ 0 := ne_of_gt (zero_lt_one.trans_le (Fact.out : 1 ≤ p))
   have hbase : MemLp (Approximation.mollifyVector μ ε u) p volume :=
-    (MollifyLp.eLpNorm_mollifyVector_le μ hε hp huf).trans_lt huf.eLpNorm_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero hp0).mpr
+      ((MollifyLp.eLpNorm_mollifyVector_le μ hε hp huf).trans_lt huf.eLpNorm_lt_top)
   refine ⟨by simpa only [Measure.restrict_univ] using hbase, ?_⟩
-  exact (eLpNorm_diffQuot_mollifyVector_le μ hε hp huf).trans_lt hu.2.eLpNorm_lt_top
+  exact (memLp_iff_eLpNorm_of_ne_zero hp0).mpr
+    ((eLpNorm_diffQuot_mollifyVector_le μ hε hp huf).trans_lt hu.2.eLpNorm_lt_top)
 
 end SobolevSpace.Fractional

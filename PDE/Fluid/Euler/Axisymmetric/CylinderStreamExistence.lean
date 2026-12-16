@@ -241,7 +241,7 @@ theorem hasSum_partialDeriv_streamMode (hL : 0 < L) (hΩ : ContDiff ℝ (⊤ : �
     HasSum (fun k ↦ (∂[i] (streamMode L Ω k)) p) ((∂[i] (streamProfile L Ω)) p) := by
   simp only [partialDeriv_eq_iteratedFDeriv_one]
   rw [iteratedFDeriv_streamProfile hL hΩ hper]
-  exact ContinuousMultilinearMap.hasSum_eval
+  exact hasSum_apply
     (summable_iteratedFDeriv_streamMode hL hΩ hper 1 p).hasSum _
 
 /-- The second coordinate derivatives of the stream profile are the sums of those of the
@@ -262,7 +262,7 @@ theorem hasSum_secondPartialDeriv_streamMode (hL : 0 < L) (hΩ : ContDiff ℝ (�
         (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
   simp only [hmode, hsum]
   rw [iteratedFDeriv_streamProfile hL hΩ hper]
-  exact ContinuousMultilinearMap.hasSum_eval
+  exact hasSum_apply
     (summable_iteratedFDeriv_streamMode hL hΩ hper 2 p).hasSum _
 
 /-- The reduced operator of one stream mode on the open strip. -/

@@ -175,7 +175,7 @@ theorem pow_eq_sum_mul_triPoly (co : ℕ → ℕ → ℝ) (hco : ∀ j, co j j �
   induction i using Nat.strong_induction_on with
   | _ i ih =>
     intro hi
-    choose a ha using fun k : Fin i ↦ ih k k.2 (by omega)
+    choose a ha using fun k : Fin i ↦ ih k k.isLt (by omega)
     refine ⟨fun j ↦ (co i i)⁻¹ * ((if (j : ℕ) = i then 1 else 0) - ∑ k : Fin i, co i k * a k j),
         ?_⟩
     intro x

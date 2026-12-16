@@ -949,7 +949,7 @@ theorem setIntegral_Icc_prod_eq_sum_of_partition {ι : Type*} (T : Finset ι) (l
     exact (measurableSet_Icc.prod hA).nullMeasurableSet
   · intro i j hij
     have hne : (i : ι) ≠ j := fun e ↦ hij (Subtype.ext e)
-    rcases hdis i i.2 j j.2 hne with h | h
+    rcases hdis i i.property j j.property hne with h | h
     · refine measure_mono_null ?_ (hnull (hi i))
       rintro p ⟨⟨⟨_, h2⟩, hA⟩, ⟨h3, _⟩, _⟩
       exact ⟨le_antisymm h2 (h.trans h3), hA⟩
@@ -1236,7 +1236,7 @@ theorem setIntegral_prod_Icc_eq_sum_of_partition {ι : Type*} (T : Finset ι) (l
     exact (hA.prod measurableSet_Icc).nullMeasurableSet
   · intro i j hij
     have hne : (i : ι) ≠ j := fun e ↦ hij (Subtype.ext e)
-    rcases hdis i i.2 j j.2 hne with h | h
+    rcases hdis i i.property j j.property hne with h | h
     · refine measure_mono_null ?_ (hnull (hi i))
       rintro p ⟨⟨hA, _, h2⟩, _, h3, _⟩
       exact ⟨hA, le_antisymm h2 (h.trans h3)⟩

@@ -28,11 +28,11 @@ variable {n : ℕ} {Ω : Set (ℝ^n)}
 
 /-- A compactly supported domain test vanishes on the geometric boundary. -/
 theorem testFunction_zero_on_frontier (hopen : IsOpen Ω) (φ : TestFunctionOn n Ω)
-    {x : ℝ^n} (hx : x ∈ frontier Ω) : φ.1.toFun x = 0 := by
+    {x : ℝ^n} (hx : x ∈ frontier Ω) : φ.val.toFun x = 0 := by
   apply image_eq_zero_of_notMem_tsupport
   intro hs
   have hnot : x ∉ Ω := (hopen.frontier_eq ▸ hx).2
-  exact hnot (φ.2 hs)
+  exact hnot (φ.property hs)
 
 namespace DirichletHeatSpectrum
 
@@ -58,30 +58,30 @@ theorem tendstoUniformlyOn_classicalPower_initial_of_continuousOn
   filter_upwards [hevent, self_mem_nhdsWithin] with t ht htpos
   intro x hx
   have hstab := S.norm_classicalPower_sub_le hopen hbounded hgraph hγ f
-    (baseCoordCLM (testFunctionToH10 φ)) hg φ.1.continuous.continuousOn hzero
+    (baseCoordCLM (testFunctionToH10 φ)) hg φ.val.continuous.continuousOn hzero
     (fun y hy ↦ testFunction_zero_on_frontier hopen φ hy) hf
     (baseCoordCLM_testFunction_apply_ae φ) (show 0 ≤ ε / 3 by positivity)
     (fun y hy ↦ by
-      change ‖g y - φ.1.toFun y‖ ≤ _
+      change ‖g y - φ.val.toFun y‖ ≤ _
       rw [norm_sub_rev, Real.norm_eq_abs]
       exact (hnear y hy).le)
     htpos hx
-  have h₁ : dist (g x) (φ.1.toFun x) < ε / 3 := by
+  have h₁ : dist (g x) (φ.val.toFun x) < ε / 3 := by
     simpa only [Real.dist_eq, abs_sub_comm] using hnear x hx
   have h₂ := ht x hx
   rw [S.testHeat_of_pos hopen hbounded hgraph hγ 2 φ htpos] at h₂
   change dist (S.classicalPower hopen hbounded hgraph hγ 0
-    (baseCoordCLM (testFunctionToH10 φ)) t x) (φ.1.toFun x) < ε / 3 at h₂
+    (baseCoordCLM (testFunctionToH10 φ)) t x) (φ.val.toFun x) < ε / 3 at h₂
   have h₃ : dist (S.classicalPower hopen hbounded hgraph hγ 0
       (baseCoordCLM (testFunctionToH10 φ)) t x)
       (S.classicalPower hopen hbounded hgraph hγ 0 f t x) ≤ ε / 3 := by
     simpa only [dist_eq_norm, norm_sub_rev] using hstab
-  have htri := dist_triangle (g x) (φ.1.toFun x)
+  have htri := dist_triangle (g x) (φ.val.toFun x)
     (S.classicalPower hopen hbounded hgraph hγ 0 f t x)
-  have htri' := dist_triangle (φ.1.toFun x)
+  have htri' := dist_triangle (φ.val.toFun x)
     (S.classicalPower hopen hbounded hgraph hγ 0 (baseCoordCLM (testFunctionToH10 φ)) t x)
     (S.classicalPower hopen hbounded hgraph hγ 0 f t x)
-  rw [dist_comm _ (φ.1.toFun x)] at h₂
+  rw [dist_comm _ (φ.val.toFun x)] at h₂
   linarith
 
 end DirichletHeatSpectrum

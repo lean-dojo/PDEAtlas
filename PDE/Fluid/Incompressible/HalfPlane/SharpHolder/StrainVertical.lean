@@ -477,6 +477,27 @@ theorem abs_sub_verticalReflection_le {S : Set (ℝ^2)} {W : ℝ^2 → ℝ} {C :
         rw [show y 0 - (2 * c - y 0) = -(2 * (c - y 0)) by ring, abs_neg]
         norm_num
 
+/-- The two weights of `abs_sub_div_le_vertical`, each written as `π d^{1/2}` times a
+constant, for `d > 0`. -/
+private theorem ofReal_vertical_factors {d : ℝ} (hd0 : 0 < d) :
+    ENNReal.ofReal (Real.sqrt 2 * d ^ (1 / 2 : ℝ)) =
+        ENNReal.ofReal (Real.pi * d ^ (1 / 2 : ℝ)) * ENNReal.ofReal (Real.sqrt 2 / Real.pi) ∧
+      2 * ENNReal.ofReal (d ^ (1 / 2 : ℝ)) =
+        ENNReal.ofReal (Real.pi * d ^ (1 / 2 : ℝ)) * (ENNReal.ofReal (4 / Real.pi) / 2) := by
+  have hq : 0 < Real.pi * d ^ (1 / 2 : ℝ) := by positivity
+  refine ⟨?_, ?_⟩
+  · rw [← ENNReal.ofReal_mul hq.le]
+    congr 1
+    field_simp
+  · have h2 : ENNReal.ofReal (4 / Real.pi) / 2 = ENNReal.ofReal (2 / Real.pi) := by
+      rw [← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_div_of_pos (by norm_num)]
+      congr 1
+      ring
+    rw [h2, ← ENNReal.ofReal_mul hq.le, ← ENNReal.ofReal_ofNat 2,
+      ← ENNReal.ofReal_mul (by norm_num)]
+    congr 1
+    field_simp
+
 /-- **Chen and Hou, Part I, Lemma 3.3**, for the reflected integrals. Let `x, z` lie on a
 vertical line with `x₂ ≠ z₂`, let `b ≥ |x₂ - z₂| / 2`, and let `W` be measurable with horizontal
 `1/2`-Hölder seminorm at most `C_x` on `Q(x) ∪ Q(z)` and vertical `1/2`-Hölder seminorm at most
@@ -662,21 +683,7 @@ theorem abs_sub_div_le_vertical (hK : ∀ y, K y = y 0 * y 1 / ‖y‖ ^ 4) {W :
     (ENNReal.ofReal_le_ofReal (abs_add_le _ _)).trans_eq (ENNReal.ofReal_add (abs_nonneg _)
       (abs_nonneg _))
   have hπ : ENNReal.ofReal (Real.pi * d ^ (1 / 2 : ℝ)) ≠ 0 := (ENNReal.ofReal_pos.2 hq).ne'
-  have e₁ : ENNReal.ofReal (Real.sqrt 2 * d ^ (1 / 2 : ℝ)) =
-      ENNReal.ofReal (Real.pi * d ^ (1 / 2 : ℝ)) * ENNReal.ofReal (Real.sqrt 2 / Real.pi) := by
-    rw [← ENNReal.ofReal_mul hq.le]
-    congr 1
-    field_simp
-  have e₂ : 2 * ENNReal.ofReal (d ^ (1 / 2 : ℝ)) =
-      ENNReal.ofReal (Real.pi * d ^ (1 / 2 : ℝ)) * (ENNReal.ofReal (4 / Real.pi) / 2) := by
-    have h2 : ENNReal.ofReal (4 / Real.pi) / 2 = ENNReal.ofReal (2 / Real.pi) := by
-      rw [← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_div_of_pos (by norm_num)]
-      congr 1
-      ring
-    rw [h2, ← ENNReal.ofReal_mul hq.le, ← ENNReal.ofReal_ofNat 2,
-      ← ENNReal.ofReal_mul (by norm_num)]
-    congr 1
-    field_simp
+  obtain ⟨e₁, e₂⟩ := ofReal_vertical_factors hd0
   calc ENNReal.ofReal |(∫ y in H ∩ L, D y) + ∫ y in H \ L, D y| /
         ENNReal.ofReal (Real.pi * d ^ (1 / 2 : ℝ))
       ≤ (ENNReal.ofReal (Real.pi * d ^ (1 / 2 : ℝ)) *

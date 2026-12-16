@@ -52,7 +52,7 @@ theorem weak_flux_limit_eq_effectiveOperator
   let := isFiniteMeasure_domainMeasure_of_isBounded hΩ
   apply SobolevSpace.Periodic.eq_of_inner_weighted_const_eq hΩo
   intro i φ
-  let g : Lp (ℝ^n) 2 (domainMeasure n Ω) := testFunctionLpTop (Ω := Ω) φ.1 •
+  let g : Lp (ℝ^n) 2 (domainMeasure n Ω) := testFunctionLpTop (Ω := Ω) φ.val •
     Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ))
   let p (j : ι) := rescaledDirichletFlux A hΩ hα hA hn f (ε j) (hε j) (hε1 j)
   have hP : Tendsto (fun j ↦ ⟪p j, g⟫_ℝ) l (𝓝 ⟪P, g⟫_ℝ) := by
@@ -63,7 +63,7 @@ theorem weak_flux_limit_eq_effectiveOperator
     rw [he, ← real_inner_comm P g]
     exact h
   have hQ := tendsto_inner_dirichletFlux_weighted_const A hα hA hΩ hn hΩo f
-    ε hε hε1 ht U hu (EuclideanSpace.single i (1 : ℝ)) φ.1 φ.property
+    ε hε hε1 ht U hu (EuclideanSpace.single i (1 : ℝ)) φ.val φ.property
   rw [SobolevSpace.Periodic.inner_const_adjoint_weighted] at hQ
   exact tendsto_nhds_unique hP hQ
 

@@ -105,8 +105,8 @@ noncomputable def axialTermsValue (ts : List AxialTerm) (x : EuclideanSpace ℝ 
 
 /-- The weight of a list of terms as an `axialPowerSum` over the positions of the list. -/
 theorem axialTermsValue_eq_axialPowerSum (ts : List AxialTerm) :
-    axialTermsValue ts = axialPowerSum 0 (fun k : Fin ts.length ↦ (ts[k.1].coeff : ℝ))
-      (fun k ↦ (ts[k.1].axial : ℝ)) (fun k ↦ (ts[k.1].radial : ℝ)) := by
+    axialTermsValue ts = axialPowerSum 0 (fun k : Fin ts.length ↦ (ts[k.val].coeff : ℝ))
+      (fun k ↦ (ts[k.val].axial : ℝ)) (fun k ↦ (ts[k.val].radial : ℝ)) := by
   funext x
   rw [axialPowerSum, axialTermsValue]
   exact (Fin.sum_univ_fun_getElem ts (fun t ↦ t.value x)).symm
@@ -448,14 +448,14 @@ theorem polarMean_mono {ts : List AxialTerm} (hts : AxialTerm.NonnegCoeff ts)
   have hconv := fun (g : AxialTerm → ℝ) ↦ (Fin.sum_univ_fun_getElem ts g).symm
   rw [hconv (fun t ↦ (f t : ℝ) * t.polarMass A G W R), hconv (fun t ↦ t.polarMass A G W' R'),
     hconv (fun t ↦ (f t : ℝ) * t.polarMass A G W' R'), hconv (fun t ↦ t.polarMass A G W R)]
-  refine sum_mul_sum_le_of_cross Finset.univ (fun k : Fin ts.length ↦ (f ts[k.1] : ℝ))
-    (fun k ↦ ts[k.1].polarMass A G W R) (fun k ↦ ts[k.1].polarMass A G W' R') ?_
+  refine sum_mul_sum_le_of_cross Finset.univ (fun k : Fin ts.length ↦ (f ts[k.val] : ℝ))
+    (fun k ↦ ts[k.val].polarMass A G W R) (fun k ↦ ts[k.val].polarMass A G W' R') ?_
   intro i _ j _ hij
-  have hmem : ∀ k : Fin ts.length, ts[k.1] ∈ ts := fun k ↦ List.getElem_mem _
-  have hij' : f ts[j.1] < f ts[i.1] := by exact_mod_cast hij
+  have hmem : ∀ k : Fin ts.length, ts[k.val] ∈ ts := fun k ↦ List.getElem_mem _
+  have hij' : f ts[j.val] < f ts[i.val] := by exact_mod_cast hij
   obtain ⟨hax, hdeg⟩ := hf _ (hmem i) _ (hmem j) hij'
-  set ti := ts[i.1]
-  set tj := ts[j.1]
+  set ti := ts[i.val]
+  set tj := ts[j.val]
   have hsi : (0 : ℝ) ≤ (((ti.axial - A) / 2 : ℚ) : ℝ) := by
     have := hA ti (hmem i); push_cast; linarith [(by exact_mod_cast this : (A : ℝ) ≤ ti.axial)]
   have hsj : (0 : ℝ) ≤ (((tj.axial - A) / 2 : ℚ) : ℝ) := by

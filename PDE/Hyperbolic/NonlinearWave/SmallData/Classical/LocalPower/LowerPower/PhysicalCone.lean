@@ -28,9 +28,9 @@ namespace WaveEquation.SmallData.Classical.LocalPower.LowerPower
 and normalized cone point. -/
 theorem continuous_physicalPoint :
     Continuous (fun z : (ℝ × ℝ^3) × Cone ↦ physicalPoint z.1 z.2) :=
-  (continuous_fst.fst.mul (continuous_subtype_val.fst.comp continuous_snd)).prodMk
+  (continuous_fst.fst.mul (continuous_subtypeVal.fst.comp continuous_snd)).prodMk
     (continuous_fst.snd.add
-      (continuous_fst.fst.smul (continuous_subtype_val.snd.comp continuous_snd)))
+      (continuous_fst.fst.smul (continuous_subtypeVal.snd.comp continuous_snd)))
 
 /-- Physical evaluation respects the affine cone restrictions. -/
 theorem physicalPoint_descend (q : ℝ × ℝ^3) (r s : Cone) :
@@ -46,16 +46,16 @@ with the uniform norm on cone fields. -/
 def physicalCone {T : ℝ} {v : ℝ × ℝ^3 → ℝ}
     (hv : ContinuousOn v {q | |q.1| < T})
     (q : {q : ℝ × ℝ^3 | |q.1| < T}) : Cone →ᵇ ℝ :=
-  mkOfCompact ⟨fun r ↦ v (physicalPoint q.1 r),
+  mkOfCompact ⟨fun r ↦ v (physicalPoint q.val r),
     hv.comp_continuous
       (continuous_physicalPoint.comp (continuous_const.prodMk continuous_id))
-      (fun r ↦ (abs_physicalPoint_time_le q.1 r).trans_lt q.2)⟩
+      (fun r ↦ (abs_physicalPoint_time_le q.val r).trans_lt q.property)⟩
 
 /-- Evaluation of a physical cone field is literal spacetime evaluation. -/
 @[simp] theorem physicalCone_apply {T : ℝ} {v : ℝ × ℝ^3 → ℝ}
     (hv : ContinuousOn v {q | |q.1| < T})
     (q : {q : ℝ × ℝ^3 | |q.1| < T}) (r : Cone) :
-    physicalCone hv q r = v (physicalPoint q.1 r) := rfl
+    physicalCone hv q r = v (physicalPoint q.val r) := rfl
 
 /-- Compactness of the normalized cone upgrades joint continuity to
 continuity in its uniform function-space norm. -/
@@ -65,8 +65,8 @@ theorem continuous_physicalCone {T : ℝ} {v : ℝ × ℝ^3 → ℝ}
   have hF : Continuous F := by
     apply ContinuousMap.continuous_of_continuous_uncurry
     exact hv.comp_continuous (continuous_physicalPoint.comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd))
-      (fun z ↦ (abs_physicalPoint_time_le z.1.1 z.2).trans_lt z.1.2)
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd))
+      (fun z ↦ (abs_physicalPoint_time_le z.1.val z.2).trans_lt z.1.property)
   exact (ContinuousMap.isometryEquivBoundedOfCompact Cone ℝ).continuous.comp hF
 
 /-- A spacetime integral equation gives the normalized equation on the
@@ -77,16 +77,16 @@ theorem physicalCone_eq_of_integral_eq {T : ℝ} {v : ℝ × ℝ^3 → ℝ}
       (1 - (s : ℝ)) * ((∫ ω : Direction, f (v (q.1 * (s : ℝ), q.2 + q.1 •
       ((1 - (s : ℝ)) • (ω : ℝ^3)))) ∂((volume : Measure (ℝ^3)).toSphere)) / unitSphereArea 3))
     (q : {q : ℝ × ℝ^3 | |q.1| < T}) :
-    physicalCone hv q = freeField g q.1 +
-      q.1.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv q)) := by
+    physicalCone hv q = freeField g q.val +
+      q.val.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv q)) := by
   ext r
-  have hr := heq (physicalPoint q.1 r) ((abs_physicalPoint_time_le q.1 r).trans_lt q.2)
+  have hr := heq (physicalPoint q.val r) ((abs_physicalPoint_time_le q.val r).trans_lt q.property)
   rw [physicalCone_apply, hr]
   simp only [add_apply, smul_apply,
     freeField_apply, duhamelOperator_apply, composeCompact_apply, physicalCone_apply,
     physicalPoint_descend, smul_eq_mul]
-  change (q.1.1 * coneTime r) * unitSphereAverage 3 g
-      (q.1.2 + q.1.1 • coneSpace r) (q.1.1 * coneTime r) + (q.1.1 * coneTime r) ^ 2 * _ = _
+  change (q.val.1 * coneTime r) * unitSphereAverage 3 g
+      (q.val.2 + q.val.1 • coneSpace r) (q.val.1 * coneTime r) + (q.val.1 * coneTime r) ^ 2 * _ = _
   congr 1
   simp only [physicalPoint, rim, coneTime, coneSpace, mul_pow, mul_assoc]
 

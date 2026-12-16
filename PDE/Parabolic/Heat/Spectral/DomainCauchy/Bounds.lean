@@ -53,7 +53,7 @@ theorem spectralHeatPower_sub (m : ℕ) (f g : H) {t : ℝ} (ht : 0 < t) :
       spectralHeatPower b lambda hlambda m f t - spectralHeatPower b lambda hlambda m g t := by
   apply b.repr.injective
   ext i
-  simp only [map_sub, lp.coeFn_sub, Pi.sub_apply, spectralHeatPower_repr b lambda hlambda m _ ht,
+  simp only [map_sub, FunLike.coe_sub, Pi.sub_apply, spectralHeatPower_repr b lambda hlambda m _ ht,
     mul_sub]
 
 namespace DirichletHeatSpectrum

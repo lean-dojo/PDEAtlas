@@ -124,7 +124,7 @@ theorem exists_smooth_h2_composition_bound {f : ℝ → ℝ} {K : ℝ≥0} (hf :
         ‖(mkWkpSpaceOnOfContDiff (k := 2) (p := 2) (Ω := univ)
           (f ∘ u) (hf.comp hu) (hc.comp_left hf0)).val a‖ ≤ C := by
     by_cases ha : a.toList.length = 0
-    · refine ⟨K * R, mul_nonneg K.2 hR, fun u hu hc hur ↦ ?_⟩
+    · refine ⟨K * R, mul_nonneg K.val_nonneg hR, fun u hu hc hur ↦ ?_⟩
       rw [norm_mkWkpSpaceOnOfContDiff_coordinate_eq_eLpNorm_toReal]
       simp only [List.length_eq_zero_iff.mp ha, iteratedPartialDeriv,
         domainMeasure, Measure.restrict_univ, toReal_eLpNorm]
@@ -136,13 +136,13 @@ theorem exists_smooth_h2_composition_bound {f : ℝ → ℝ} {K : ℝ≥0} (hf :
           lpNorm (fun x ↦ (K : ℝ) * ‖u x‖) 2 volume = K * lpNorm u 2 volume := by
         change lpNorm ((K : ℝ) • fun x ↦ ‖u x‖) 2 volume = _
         rw [lpNorm_const_smul, coe_nnNorm]
-        erw [Real.norm_of_nonneg K.2, lpNorm_norm hum.aestronglyMeasurable]
+        erw [Real.norm_of_nonneg K.val_nonneg, lpNorm_norm hum.aestronglyMeasurable]
         rfl
       rw [he] at hm
       exact hm.trans (mul_le_mul_of_nonneg_left
-        ((lpNorm_iteratedPartialDeriv_le_smoothGraph hu hc [] (by simp)).trans hur) K.2)
+        ((lpNorm_iteratedPartialDeriv_le_smoothGraph hu hc [] (by simp)).trans hur) K.val_nonneg)
     · obtain ⟨C, hC, hest⟩ := exists_smooth_h2_composition_derivative_bound hf
-        (add_nonneg K.2 hD) hb (Nat.pos_of_ne_zero ha) a.toList_length_le hR
+        (add_nonneg K.val_nonneg hD) hb (Nat.pos_of_ne_zero ha) a.toList_length_le hR
       refine ⟨C, hC, fun u hu hc hur ↦ ?_⟩
       obtain ⟨hm, he⟩ := hest u hu hc hur
       rw [norm_mkWkpSpaceOnOfContDiff_coordinate_eq_eLpNorm_toReal]

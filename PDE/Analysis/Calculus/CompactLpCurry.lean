@@ -47,9 +47,9 @@ theorem continuous_Lp_of_common_compact_support
     (hsupp : ∀ t x, x ∉ K → f t x = 0) {v : X → Lp E p μ}
     (hv : ∀ t, (v t : Y → E) =ᵐ[μ] f t) : Continuous v := by
   let c (t : X) : C(K, E) := ⟨fun x ↦ f t x,
-    hf.comp (continuous_const.prodMk continuous_subtype_val)⟩
+    hf.comp (continuous_const.prodMk continuous_subtypeVal)⟩
   have hc : Continuous c := ContinuousMap.continuous_of_continuous_uncurry c
-    (hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+    (hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
   let B := ContinuousMap.isometryEquivBoundedOfCompact K E
   let T : (BoundedContinuousFunction K E) →L[ℝ] Lp E p μ :=
     BoundedContinuousFunction.subtypeToLp K.isCompact.isClosed.measurableSet

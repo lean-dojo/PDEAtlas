@@ -79,7 +79,7 @@ theorem integrableOn_operator_apply_continuousOn
         (A t).le_opNorm _
       _ ≤ (MA : ℝ) * R :=
         mul_le_mul (hA_bound t ht) (hR t ht)
-          (norm_nonneg _) MA.2
+          (norm_nonneg _) MA.val_nonneg
 
 /--
 The affine vector field along a curve, extended by zero outside `[a,b]`.
@@ -148,7 +148,7 @@ theorem integrable_affineIntegrandOn
           (by
             rw [Set.IccExtend_of_mem hab u ht]
             exact ContinuousMap.norm_coe_le_norm u ⟨t, ht⟩)
-          (norm_nonneg _) MA.2
+          (norm_nonneg _) MA.val_nonneg
   have hAu : IntegrableOn Au (Set.Icc a b) volume :=
     IntegrableOn.of_bound measure_Icc_lt_top hAuMeas
       ((MA : ℝ) * ‖u‖) hAuBound
@@ -171,9 +171,9 @@ def affinePicardMap
   fun u ↦
     let g := affineIntegrandOn hab A f u
     let hg := integrable_affineIntegrandOn hab hA hf MA hA_bound u
-    ⟨fun t ↦ x₀ + ∫ s in a..t.1, g s,
+    ⟨fun t ↦ x₀ + ∫ s in a..t.val, g s,
       continuous_const.add
-        ((hg.continuous_primitive a).comp continuous_subtype_val)⟩
+        ((hg.continuous_primitive a).comp continuous_subtypeVal)⟩
 
 omit [CompleteSpace E] in
 /-- Evaluation of the Picard map: `(Φ u)(t) = x₀ + ∫ₐᵗ (A(s) u(s) + f(s)) ds`, with the
@@ -188,7 +188,7 @@ theorem affinePicardMap_apply
     (hA_bound : ∀ t ∈ Set.Icc a b, ‖A t‖ ≤ MA)
     (x₀ : E) (u : C(Set.Icc a b, E)) (t : Set.Icc a b) :
     affinePicardMap hab A f hA hf MA hA_bound x₀ u t =
-      x₀ + ∫ s in a..t.1, affineIntegrandOn hab A f u s :=
+      x₀ + ∫ s in a..t.val, affineIntegrandOn hab A f u s :=
   rfl
 
 omit [CompleteSpace E] in
@@ -243,12 +243,12 @@ theorem dist_iterate_affinePicardMap_apply_le
     (t : Set.Icc a b) :
     let P := affinePicardMap hab A f hA hf MA hA_bound x₀
     dist ((P^[n]) u t) ((P^[n]) v t) ≤
-      (((MA : ℝ) * |t.1 - a|) ^ n / n.factorial) * dist u v := by
+      (((MA : ℝ) * |t.val - a|) ^ n / n.factorial) * dist u v := by
   exact dist_iterate_volterra_apply_le ⟨_, le_rfl, hab⟩
     (affinePicardMap hab A f hA hf MA hA_bound x₀) (affineIntegrandOn hab A f) x₀ MA
     (fun u ↦ (integrable_affineIntegrandOn hab hA hf MA hA_bound u).integrableOn)
     (affinePicardMap_apply hab A f hA hf MA hA_bound x₀)
-    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.2 A f MA hA_bound u v) u v n t
+    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.property A f MA hA_bound u v) u v n t
 
 omit [CompleteSpace E] in
 /-- Uniform-norm version of the factorial Picard estimate. -/
@@ -267,7 +267,7 @@ theorem dist_iterate_affinePicardMap_le
     (affinePicardMap hab A f hA hf MA hA_bound x₀) (affineIntegrandOn hab A f) x₀ MA
     (fun u ↦ (integrable_affineIntegrandOn hab hA hf MA hA_bound u).integrableOn)
     (affinePicardMap_apply hab A f hA hf MA hA_bound x₀)
-    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.2 A f MA hA_bound u v) u v n
+    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.property A f MA hA_bound u v) u v n
 
 omit [CompleteSpace E] in
 /--
@@ -292,7 +292,7 @@ theorem exists_contractingWith_iterate_affinePicardMap
     (affinePicardMap hab A f hA hf MA hA_bound x₀) (affineIntegrandOn hab A f) x₀ MA
     (fun u ↦ (integrable_affineIntegrandOn hab hA hf MA hA_bound u).integrableOn)
     (affinePicardMap_apply hab A f hA hf MA hA_bound x₀)
-    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.2 A f MA hA_bound u v)
+    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.property A f MA hA_bound u v)
 
 /--
 Global fixed-point existence and uniqueness for the measurable affine
@@ -315,7 +315,7 @@ theorem existsUnique_isFixedPt_affinePicardMap
     (affinePicardMap hab A f hA hf MA hA_bound x₀) (affineIntegrandOn hab A f) x₀ MA
     (fun u ↦ (integrable_affineIntegrandOn hab hA hf MA hA_bound u).integrableOn)
     (affinePicardMap_apply hab A f hA hf MA hA_bound x₀)
-    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.2 A f MA hA_bound u v)
+    (fun u v t ↦ norm_affineIntegrandOn_sub_le hab t.property A f MA hA_bound u v)
 
 end MeasurableAffinePicard
 

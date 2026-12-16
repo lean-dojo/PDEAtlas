@@ -134,7 +134,7 @@ def baseAt
     (Q : WaveCompatibilityValues n Omega m)
     (k : Fin (m + 1)) : DerivLp n 2 Omega :=
   Q.baseList.get
-    ⟨k.1, by simpa only [length_baseList] using k.2⟩
+    ⟨k.val, by simpa only [length_baseList] using k.isLt⟩
 
 /-- The zeroth listed value is the `L²` representative of the leading value
 `q₀`. -/
@@ -153,7 +153,7 @@ theorem baseAt_tail_succ
     (Q : WaveCompatibilityValues n Omega (m + 1))
     (k : Fin (m + 1)) :
     Q.tail.baseAt k =
-      Q.baseAt ⟨k.1 + 1, by omega⟩ := by
+      Q.baseAt ⟨k.val + 1, by omega⟩ := by
   cases Q with
   | succ =>
       rfl

@@ -160,7 +160,7 @@ theorem semilinearWaveSpatialEnergy_eq_of_compact_slices_one {V : ℝ → ℝ} {
     obtain ⟨δ, hδ, C, hC, hb⟩ := exists_uniform_partialDeriv_bound_near_of_compact_slices
       hu hV.continuous_deriv_one hwave hs a.property
     have hn : ∀ᶠ r : Ici (0 : ℝ) in nhds a, (r : ℝ) ∈ Ioo ((a : ℝ) - δ) ((a : ℝ) + δ) :=
-      continuous_subtype_val.continuousAt.eventually
+      continuous_subtypeVal.continuousAt.eventually
         (Ioo_mem_nhds (by linarith) (by linarith))
     filter_upwards [hn] with r hr
     rcases le_total (a : ℝ) r with har | hra

@@ -414,7 +414,7 @@ private theorem continuous_sphereIntegral_radius
     (μ := (volume : Measure (ℝ^n)).toSphere)
     (f := fun (r : ℝ) (ω : Metric.sphere (0 : ℝ^n) 1) ↦ G (c + r • (ω : ℝ^n)))
     (hG.comp (continuous_const.add (continuous_fst.smul
-      (continuous_subtype_val.comp continuous_snd)))) isCompact_univ
+      (continuous_subtypeVal.comp continuous_snd)))) isCompact_univ
 
 /-- The derivative of an integral over `B(c, r)` with respect to a positive
 radius is the corresponding surface integral over `∂B(c, r)`. -/

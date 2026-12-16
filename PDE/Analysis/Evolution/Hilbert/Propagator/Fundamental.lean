@@ -56,11 +56,11 @@ theorem norm_fundamentalSolutionOn_propagator_le [CompleteSpace H]
     {growth : ℝ → ℝ} (hg : ContinuousOn growth (Icc a b))
     (hB : ∀ r : Icc a b, ∀ x : H, ⟪x, B r x⟫ ≤ growth r * ‖x‖ ^ 2) :
     ‖(fundamentalSolutionOn B t₀).propagator t s‖ ≤
-      Real.exp (∫ r in s.1..t.1, growth r) := by
+      Real.exp (∫ r in s.val..t.val, growth r) := by
   apply FundamentalSolution.norm_propagator_le_exp_integral _ hst
-    (hg.mono (Icc_subset_Icc s.2.1 t.2.2))
+    (hg.mono (Icc_subset_Icc s.property.1 t.property.2))
   intro r hr x
-  have hrI : r ∈ Icc a b := ⟨s.2.1.trans hr.1, hr.2.le.trans t.2.2⟩
+  have hrI : r ∈ Icc a b := ⟨s.property.1.trans hr.1, hr.2.le.trans t.property.2⟩
   simpa only [IccExtend_of_mem _ B hrI] using hB ⟨r, hrI⟩ x
 
 end PDE.Analysis.Evolution

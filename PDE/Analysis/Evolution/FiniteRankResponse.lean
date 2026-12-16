@@ -103,7 +103,7 @@ theorem hasDerivAt_responseIntegral (G G' : ℝ → F →L[ℝ] E) (a : ℝ → 
   have hK : Continuous fun p : ℝ × ℝ ↦ K p.1 p.2 :=
     hG.comp ((continuous_fst.sub continuous_snd).prodMk (ha.comp continuous_snd))
   have hK' : Continuous fun p : ℝ × ℝ ↦ K' p.1 p.2 :=
-    (ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)).continuous.comp
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)).continuous.comp
       (hG'.comp ((continuous_fst.sub continuous_snd).prodMk (ha.comp continuous_snd)))
   have hdK (q s : ℝ) : HasFDerivAt (fun r ↦ K r s) (K' q s) q := by
     simpa [K, K', Function.comp_def, ContinuousLinearMap.smulRight_id] using

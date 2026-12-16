@@ -251,7 +251,7 @@ theorem norm_variationOn_sub_le_forward {s : ℝ} (hs : s ∈ Icc 0 T) {x : ℝ^
   have hA := hp.modulus_pos
   have hφmono := monotoneOn_osgoodModulus_comp hA hp.monotoneOn hp.nonneg_majorant hp.le_modulus
   have hψ : MonotoneOn (fun q : ℝ ↦ (K₂ : ℝ) * q) (Ici 0) :=
-    fun q _ q' _ h ↦ mul_le_mul_of_nonneg_left h K₂.2
+    fun q _ q' _ h ↦ mul_le_mul_of_nonneg_left h K₂.val_nonneg
   have hDvψ : ∀ r ∈ Icc (-T) T, ∀ y ∈ H̄, ∀ z ∈ H̄,
       ‖Dv r y - Dv r z‖ ≤ (K₂ : ℝ) * ‖y - z‖ :=
     fun r hr y _ z _ ↦ (hv.lipschitzWith_deriv hr).norm_sub_le y z
@@ -262,7 +262,7 @@ theorem norm_variationOn_sub_le_forward {s : ℝ} (hs : s ∈ Icc 0 T) {x : ℝ^
       (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)
   have h := hv.toIsC1FieldOn.norm_variationOn_sub_variationOn_le_of_invariant
     hv'.toIsC1FieldOn hp.mapsTo_left hp.mapsTo_right hp.norm_deriv_left hp.norm_deriv_right hψ
-    (fun q hq ↦ mul_nonneg K₂.2 hq) hDvψ hp.zero_mem hε₁
+    (fun q hq ↦ mul_nonneg K₂.val_nonneg hq) hDvψ hp.zero_mem hε₁
     (fun r hr ↦ mul_nonneg hCκ (PDE.Analysis.osgoodModulus_nonneg (hp.nonneg_majorant r hr)
       (hp.le_modulus r hr)))
     (fun r hr y hy ↦ by
@@ -279,8 +279,8 @@ theorem norm_variationOn_sub_le_forward {s : ℝ} (hs : s ∈ Icc 0 T) {x : ℝ^
     rw [← intervalIntegral.integral_const_mul]
     have hm2 : MonotoneOn (fun r ↦ (K₂ : ℝ) * (pairFlowConst T K₁ c₀ * T * Dm r) +
         c₁ * PDE.Analysis.osgoodModulus A (Dm r)) (Icc 0 T) :=
-      fun r hr r' hr' hrr' ↦ add_le_add (mul_le_mul_of_nonneg_left (hDmono hr hr' hrr') K₂.2)
-        (hε₁ hr hr' hrr')
+      fun r hr r' hr' hrr' ↦ add_le_add
+        (mul_le_mul_of_nonneg_left (hDmono hr hr' hrr') K₂.val_nonneg) (hε₁ hr hr' hrr')
     refine intervalIntegral.integral_mono_on hs.1 (intervalIntegrable_of_monotoneOn hm2 hs)
       ((intervalIntegrable_of_monotoneOn hφmono hs).const_mul _) fun r hr ↦ ?_
     exact hp.forcing_le ⟨hr.1, hr.2.trans hs.2⟩
@@ -290,7 +290,8 @@ theorem norm_variationOn_sub_le_forward {s : ℝ} (hs : s ∈ Icc 0 T) {x : ℝ^
     _ ≤ Real.exp (2 * K₁ * T) * (((K₂ : ℝ) * pairFlowConst T K₁ c₀ * T + c₁) *
           ∫ r in (0)..s, PDE.Analysis.osgoodModulus A (Dm r)) :=
         mul_le_mul he hint (intervalIntegral.integral_nonneg hs.1 fun r hr ↦
-          add_nonneg (mul_nonneg K₂.2 (mul_nonneg (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)
+          add_nonneg (mul_nonneg K₂.val_nonneg
+            (mul_nonneg (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)
             (hp.nonneg_majorant r ⟨hr.1, hr.2.trans hs.2⟩)))
             (mul_nonneg hCκ (PDE.Analysis.osgoodModulus_nonneg
               (hp.nonneg_majorant r ⟨hr.1, hr.2.trans hs.2⟩)
@@ -312,7 +313,7 @@ theorem norm_variationOn_sub_le_backward {s : ℝ} (hs : s ∈ Icc (-T) 0) {x : 
   have hneg {r : ℝ} (hr : r ∈ Icc (-T) 0) : -r ∈ Icc 0 T :=
     ⟨by linarith [hr.2], by linarith [hr.1]⟩
   have hψ : MonotoneOn (fun q : ℝ ↦ (K₂ : ℝ) * q) (Ici 0) :=
-    fun q _ q' _ h ↦ mul_le_mul_of_nonneg_left h K₂.2
+    fun q _ q' _ h ↦ mul_le_mul_of_nonneg_left h K₂.val_nonneg
   have hDvψ : ∀ r ∈ Icc (-T) T, ∀ y ∈ H̄, ∀ z ∈ H̄,
       ‖Dv r y - Dv r z‖ ≤ (K₂ : ℝ) * ‖y - z‖ :=
     fun r hr y _ z _ ↦ (hv.lipschitzWith_deriv hr).norm_sub_le y z
@@ -325,7 +326,7 @@ theorem norm_variationOn_sub_le_backward {s : ℝ} (hs : s ∈ Icc (-T) 0) {x : 
       (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)
   have h := hv.toIsC1FieldOn.norm_variationOn_sub_variationOn_le_of_invariant_left
     hv'.toIsC1FieldOn hp.mapsTo_left hp.mapsTo_right hp.norm_deriv_left hp.norm_deriv_right hψ
-    (fun q hq ↦ mul_nonneg K₂.2 hq) hDvψ hp.zero_mem hε₁
+    (fun q hq ↦ mul_nonneg K₂.val_nonneg hq) hDvψ hp.zero_mem hε₁
     (fun r hr ↦ mul_nonneg hCκ (PDE.Analysis.osgoodModulus_nonneg
       (hp.nonneg_majorant _ (hneg hr)) (hp.le_modulus _ (hneg hr))))
     (fun r hr y hy ↦ by
@@ -347,7 +348,7 @@ theorem norm_variationOn_sub_le_backward {s : ℝ} (hs : s ∈ Icc (-T) 0) {x : 
         c₁ * PDE.Analysis.osgoodModulus A (Dm r)) (Icc 0 T) :=
       fun r hr r' hr' hrr' ↦ add_le_add (mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left (hp.monotoneOn hr hr' hrr')
-          (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)) K₂.2)
+          (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)) K₂.val_nonneg)
         (mul_le_mul_of_nonneg_left (hφmono hr hr' hrr') hCκ)
     refine intervalIntegral.integral_mono_on hs'.1 (intervalIntegrable_of_monotoneOn hm2 hs')
       ((intervalIntegrable_of_monotoneOn hφmono hs').const_mul _) fun r hr ↦ ?_
@@ -358,7 +359,8 @@ theorem norm_variationOn_sub_le_backward {s : ℝ} (hs : s ∈ Icc (-T) 0) {x : 
     _ ≤ Real.exp (2 * K₁ * T) * (((K₂ : ℝ) * pairFlowConst T K₁ c₀ * T + c₁) *
           ∫ r in (0)..(-s), PDE.Analysis.osgoodModulus A (Dm r)) :=
         mul_le_mul he hint (intervalIntegral.integral_nonneg hs'.1 fun r hr ↦
-          add_nonneg (mul_nonneg K₂.2 (mul_nonneg (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)
+          add_nonneg (mul_nonneg K₂.val_nonneg
+            (mul_nonneg (mul_nonneg hp.pairFlowConst_nonneg hp.nonneg)
             (hp.nonneg_majorant r ⟨hr.1, hr.2.trans hs'.2⟩)))
             (mul_nonneg hCκ (PDE.Analysis.osgoodModulus_nonneg
               (hp.nonneg_majorant r ⟨hr.1, hr.2.trans hs'.2⟩)

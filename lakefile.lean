@@ -46,7 +46,7 @@ require SymLean from git "https://github.com/lean-dojo/SymLean.git" @ "main"
   with NameMap.empty.insert `certificates certificatesMode
 
 -- Mathlib stays last so its release pins govern the shared support packages.
-require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"
+require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.0"
 
 @[default_target]
 lean_lib PDE where

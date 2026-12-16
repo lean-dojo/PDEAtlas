@@ -9,6 +9,7 @@ module
 public import PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Gate.Weights.ParameterRegularity
 
 import CAS.ExactTactic
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Signed gate moments of the prescribed clock weights

@@ -120,7 +120,7 @@ theorem map_withDensity_normDet_fderiv_eq_euclideanHausdorffMeasure
   have hpre : MeasurableSet (f ⁻¹' t ∩ V) := by
     have hsub : MeasurableSet ((fun x : V ↦ f x) ⁻¹' t) :=
       ht.preimage hf.continuousOn.domRestrict.measurable
-    have himage := (MeasurableEmbedding.subtype_coe hV.measurableSet).measurableSet_image.mpr
+    have himage := (MeasurableEmbedding.subtypeVal hV.measurableSet).measurableSet_image.mpr
       hsub
     convert himage using 1
     ext x

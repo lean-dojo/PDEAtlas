@@ -135,7 +135,8 @@ theorem eventually_memLp_of_tendsto_eLpNorm_sub {α : Type*} [MeasurableSpace α
     (hfc : Tendsto (fun n ↦ eLpNorm (f n - f₀) 2 μ) atTop (𝓝 0)) :
     ∀ᶠ n in atTop, MemLp (f n) 2 μ := by
   filter_upwards [hfc.eventually (gt_mem_nhds ENNReal.zero_lt_top)] with n hn
-  have h : MemLp (f n - f₀ + f₀) 2 μ := MemLp.add (memLp_iff.2 hn) hf₀
+  have h : MemLp (f n - f₀ + f₀) 2 μ :=
+    MemLp.add ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hn) hf₀
   rwa [sub_add_cancel] at h
 
 /-- For `0 < T` and `f g` in `Lp ℂ 2` of the circle `AddCircle T` with its Haar probability measure,
@@ -382,7 +383,7 @@ theorem memLp_two_mul_bounded_Ioc_two_pi {w g : ℝ → ℝ}
 theorem memLp_two_of_lintegral_lt_top {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {f : α → E} (hf : AEStronglyMeasurable f μ)
     (h : ∫⁻ a, ENNReal.ofReal (‖f a‖ ^ 2) ∂μ < ⊤) : MemLp f 2 μ :=
-  memLp_iff.2 (by
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (by
     rw [eLpNorm_two_eq_lintegral f hf]
     exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) h.ne)
 
@@ -547,7 +548,8 @@ theorem exists_Lp_Lp_of_lintegral_ne_top {α : Type*} {β : Type*} {F : Type*} [
     sq_eLpNorm_two _ _ (hslice a).aestronglyMeasurable
   have hmem : ∀ a, I a < ⊤ → MemLp (fun y ↦ g' (a, y)) 2 ν := by
     intro a ha
-    refine memLp_iff.2 (lt_top_iff_ne_top.2 fun htop ↦ ?_)
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+      (lt_top_iff_ne_top.2 fun htop ↦ ?_)
     rw [← hsq a, htop] at ha
     simp at ha
   let u : α → Lp F 2 ν := fun a ↦ if h : I a < ⊤ then (hmem a h).toLp _ else 0
@@ -578,7 +580,8 @@ theorem exists_Lp_Lp_of_lintegral_ne_top {α : Type*} {β : Type*} {F : Type*} [
   have hu2 : eLpNorm u 2 μ ^ 2 = ∫⁻ a, ∫⁻ y, ‖g (a, y)‖ₑ ^ 2 ∂ν ∂μ := by
     rw [sq_eLpNorm_two _ _ hum.aestronglyMeasurable, lintegral_congr_ae hnorm, hII]
   have humem : MemLp u 2 μ := by
-    refine memLp_iff.2 (lt_top_iff_ne_top.2 fun htop ↦ hfin ?_)
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+      (lt_top_iff_ne_top.2 fun htop ↦ hfin ?_)
     rw [← hu2, htop]
     simp
   refine ⟨humem.toLp u, ?_, ?_⟩

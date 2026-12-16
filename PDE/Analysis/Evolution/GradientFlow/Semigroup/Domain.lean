@@ -61,7 +61,7 @@ variable (hproper : IsProper I) (hconvex : Convex ℝ (realEpigraph I))
 def subgradientDomainMap (t : ℝ≥0) (x : subdifferentialDomain I) :
     subdifferentialDomain I :=
   ⟨(subgradientDomainFlow hproper hconvex hlsc x).curve t,
-    (subgradientDomainFlow hproper hconvex hlsc x).mem_domain t t.property⟩
+    (subgradientDomainFlow hproper hconvex hlsc x).mem_domain t t.val_nonneg⟩
 
 /-- The time-zero solution map is the identity. -/
 @[simp]
@@ -75,7 +75,7 @@ theorem subgradientDomainMap_lipschitz (t : ℝ≥0) :
   rw [lipschitzWith_iff_dist_le_mul]
   intro x y
   have h := (subgradientDomainFlow hproper hconvex hlsc x).isFlow.norm_sub_le_initial
-    hproper (subgradientDomainFlow hproper hconvex hlsc y).isFlow t.property
+    hproper (subgradientDomainFlow hproper hconvex hlsc y).isFlow t.val_nonneg
   rw [(subgradientDomainFlow hproper hconvex hlsc x).initial,
     (subgradientDomainFlow hproper hconvex hlsc y).initial] at h
   rw [NNReal.coe_one, one_mul, Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm,
@@ -93,17 +93,17 @@ theorem subgradientDomainMap_add (s t : ℝ≥0) (x : subdifferentialDomain I) :
   have hzero : (fun r ↦ u.curve ((t : ℝ) + r)) 0 = v.curve 0 := by
     rw [v.initial]
     simp only [add_zero, subgradientDomainMap, u]
-  have heq := (u.isFlow.shift t.property).eqOn_of_initial_eq hproper v.isFlow hzero
+  have heq := (u.isFlow.shift t.val_nonneg).eqOn_of_initial_eq hproper v.isFlow hzero
   apply Subtype.ext
   change u.curve ((s : ℝ) + t) = v.curve s
   rw [add_comm]
-  exact heq s.property
+  exact heq s.val_nonneg
 
 /-- A domain trajectory is strongly continuous, including at time zero. -/
 theorem continuous_subgradientDomainMap (x : subdifferentialDomain I) :
     Continuous (fun t : ℝ≥0 ↦ subgradientDomainMap hproper hconvex hlsc t x) := by
   apply Continuous.subtype_mk
   exact (subgradientDomainFlow hproper hconvex hlsc x).isFlow.continuousOn.comp_continuous
-    continuous_subtype_val (fun t ↦ t.property)
+    NNReal.continuous_coe (fun t ↦ t.val_nonneg)
 
 end PDE.Analysis.Evolution

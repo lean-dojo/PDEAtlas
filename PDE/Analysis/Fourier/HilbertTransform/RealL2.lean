@@ -58,7 +58,7 @@ private theorem schwartz_pair (g : 𝓢(ℝ, ℝ)) :
     IsHilbertPair (g.toLp 2) (hilbertPV g) := by
   let F := (Complex.ofRealCLM.compLpL 2 volume) (g.toLp 2)
   have hF : (fun x ↦ (g x : ℂ)) =ᵐ[volume] F := by
-    filter_upwards [g.coeFn_toLp 2, Complex.ofRealCLM.coeFn_compLpL (g.toLp 2)]
+    filter_upwards [g.coeFn_toLp two_ne_zero, Complex.ofRealCLM.coeFn_compLpL (g.toLp 2)]
       with x hx hy
     simpa only [Complex.ofRealCLM_apply, hx] using hy.symm
   refine ⟨F, ?_, hilbertPV_eq_hilbertTransform_ae_schwartz_of_ae g F hF⟩

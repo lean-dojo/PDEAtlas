@@ -41,7 +41,7 @@ theorem exists_contDiff_strict_ball_approximation
     (isCompact_closedBall (0 : E) 1).isComplete (convex_closedBall (0 : E) 1)
   let F₀ : E → F := fun x ↦ (f ⟨p x, hpball x⟩ : F)
   have hF : UniformContinuous F₀ :=
-    uniformContinuous_subtype_val.comp
+    uniformContinuous_subtypeVal.comp
       ((CompactSpace.uniformContinuous_of_continuous f.continuous).comp
         (hp.uniformContinuous.subtype_mk hpball))
   have hFnorm (x : E) : ‖F₀ x‖ ≤ 1 := by

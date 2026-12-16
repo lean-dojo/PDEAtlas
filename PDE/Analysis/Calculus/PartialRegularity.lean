@@ -101,8 +101,8 @@ theorem continuousOn_of_continuous_slab
     (hf : Continuous (fun z : X × I ↦ f (z.1, z.2))) :
     ContinuousOn f (univ ×ˢ I) := by
   apply continuousOn_iff_continuous_domRestrict.mpr
-  exact hf.comp (continuous_subtype_val.fst.prodMk
-    (continuous_subtype_val.snd.subtype_mk fun z ↦ z.property.2))
+  exact hf.comp (continuous_subtypeVal.fst.prodMk
+    (continuous_subtypeVal.snd.subtype_mk fun z ↦ z.property.2))
 
 /-- Scalar partial derivatives of class `Cᵐ` give joint class `Cᵐ⁺¹`. -/
 theorem contDiffOn_succ_of_scalar_partial_derivatives

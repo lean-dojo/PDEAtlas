@@ -40,8 +40,8 @@ variable {n : ℕ}
 theorem aestronglyMeasurable_toLp {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : Fin n → α → ℝ} (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
     AEStronglyMeasurable (fun x ↦ WithLp.toLp 2 (fun i ↦ f i x) : α → ℝ^n) μ :=
-  memLp_zero_iff_aestronglyMeasurable.mp
-    (memLp_piLp_iff.mpr fun i ↦ memLp_zero_iff_aestronglyMeasurable.mpr (hf i))
+  (PiLp.continuous_toLp 2 _).comp_aestronglyMeasurable
+    (aemeasurable_pi_iff.mpr fun i ↦ (hf i).aemeasurable).aestronglyMeasurable
 
 /-- Products of components of an `L⁴` field are square integrable. -/
 theorem memLp_two_mul_of_memLp_four {μ : Measure (ℝ^n)} {u : ℝ^n → ℝ^n} (hu : MemLp u 4 μ)
@@ -94,8 +94,7 @@ theorem eLpNorm_euclidean_rpow_two_le_sum {α ι : Type*} [MeasurableSpace α] [
     rw [hq, ENNReal.ofReal_ofNat]
     exact mul_comm p 2
   have hcomp (i : ι) : AEStronglyMeasurable (fun x ↦ F x i) μ :=
-    memLp_zero_iff_aestronglyMeasurable.mp
-      (memLp_piLp_iff.mp (memLp_zero_iff_aestronglyMeasurable.mpr hF) i)
+    (PiLp.continuous_apply 2 _ i).comp_aestronglyMeasurable hF
   have hpt : (fun x ↦ ‖F x‖ ^ (2 : ℝ)) = ∑ i : ι, fun x ↦ ‖F x i‖ ^ (2 : ℝ) := by
     funext x
     rw [Finset.sum_apply, Real.rpow_two, EuclideanSpace.norm_sq_eq]

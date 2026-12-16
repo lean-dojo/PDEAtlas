@@ -128,14 +128,14 @@ theorem evenSector_isClosed (ρ : ℝ) :
     IsClosed (evenSector ρ : Set (IncompressibleFlow.SolenoidalSpace
       (ZeroBoundaryVectorSpace.divergence (n := 3) (Ω := Metric.ball (0 : ℝ^3) ρ)))) :=
   isClosed_setOf_isEvenAxisymmetric _ fun x a hxa ↦
-    tendsto_eLpNorm_ballField ρ _ continuous_subtype_val x a hxa
+    tendsto_eLpNorm_ballField ρ _ continuous_subtypeVal x a hxa
 
 /-- The odd sector on a ball is closed. -/
 theorem oddSector_isClosed (ρ : ℝ) :
     IsClosed (oddSector ρ : Set (IncompressibleFlow.SolenoidalSpace
       (ZeroBoundaryVectorSpace.divergence (n := 3) (Ω := Metric.ball (0 : ℝ^3) ρ)))) :=
   isClosed_setOf_isOddAxisymmetric _ fun x a hxa ↦
-    tendsto_eLpNorm_ballField ρ _ continuous_subtype_val x a hxa
+    tendsto_eLpNorm_ballField ρ _ continuous_subtypeVal x a hxa
 
 /-! ### Sectors of whole-space `H¹` velocities -/
 

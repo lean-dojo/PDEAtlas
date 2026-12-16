@@ -128,16 +128,16 @@ private theorem integral_mul_oddZeroExtension {g : ℝ → ℝ}
 after odd reflection. Endpoint values and pointwise Fourier convergence are not used. -/
 theorem fourierCoeff_oddIntervalL2 {g : ℝ → ℝ}
     (hg : MemLp g 2 (volume.restrict (Ioc 0 1))) (k : ℤ) :
-    fourierCoeff (oddIntervalL2 g hg) k =
+    AddCircle.fourierCoeff (oddIntervalL2 g hg) k =
       -Complex.I * (∫ x in (0 : ℝ)..1, g x * Real.sin ((k : ℝ) * Real.pi * x) : ℝ) := by
   unfold oddIntervalL2
-  rw [fourierCoeff_congr_ae (memLp_oddIntervalFunction hg).coeFn_toLp,
-    oddIntervalFunction, fourierCoeff_eq_intervalIntegral _ _ (-1)]
+  rw [AddCircle.fourierCoeff_congr_ae (memLp_oddIntervalFunction hg).coeFn_toLp,
+    oddIntervalFunction, AddCircle.fourierCoeff_eq_intervalIntegral _ _ (-1)]
   simp only [show (-1 : ℝ) + 2 = 1 by norm_num, smul_eq_mul]
   have heq :
-      (∫ x in (-1 : ℝ)..1, fourier (-k) (x : AddCircle (2 : ℝ)) *
+      (∫ x in (-1 : ℝ)..1, AddCircle.fourier (-k) (x : AddCircle (2 : ℝ)) *
         liftIoc 2 (-1) (fun y ↦ (oddZeroExtension g y : ℂ)) (x : AddCircle (2 : ℝ))) =
-      ∫ x in (-1 : ℝ)..1, fourier (-k) (x : AddCircle (2 : ℝ)) *
+      ∫ x in (-1 : ℝ)..1, AddCircle.fourier (-k) (x : AddCircle (2 : ℝ)) *
         (oddZeroExtension g x : ℂ) := by
     apply intervalIntegral.integral_congr_Ioo_of_le (by norm_num)
     intro x hx
@@ -145,7 +145,7 @@ theorem fourierCoeff_oddIntervalL2 {g : ℝ → ℝ}
     rw [liftIoc_coe_apply (show x ∈ Ioc (-1 : ℝ) (-1 + 2) from
       ⟨hx.1, by linarith [hx.2]⟩)]
   rw [heq, integral_mul_oddZeroExtension hg
-    (fun x ↦ fourier (-k) (x : AddCircle (2 : ℝ))) (by fun_prop)]
+    (fun x ↦ AddCircle.fourier (-k) (x : AddCircle (2 : ℝ))) (by fun_prop)]
   simp_rw [fourier_sub_reflection]
   have hmul (x : ℝ) :
       -2 * Complex.I * (Real.sin ((k : ℝ) * Real.pi * x) : ℂ) * (g x : ℂ) =

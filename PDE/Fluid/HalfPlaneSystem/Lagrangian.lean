@@ -386,7 +386,7 @@ theorem abs_vorticity_trajectory_sub_le {B₁ : ℝ}
     have h1 := hL.norm_flowOn_sub_le hs ⟨le_rfl, hb.le⟩ a a'
     refine h1.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
     rw [sub_zero, abs_of_nonneg hs.1]
-    exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hs.2 K.2)
+    exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hs.2 K.val_nonneg)
   rw [← Real.norm_eq_abs]
   calc _ ≤ B₁ * ‖trajectory U sol b s a - trajectory U sol b s a'‖ := hlip
     _ ≤ B₁ * (Real.exp (K * b) * ‖a - a'‖) := mul_le_mul_of_nonneg_left hflow hB₁0

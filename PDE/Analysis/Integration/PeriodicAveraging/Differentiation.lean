@@ -7,6 +7,7 @@ Authors: PDEAtlas Team
 module
 
 public import PDE.Analysis.Integration.PeriodicAveraging.Torus
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Differentiation along periodic coordinate flows

@@ -53,20 +53,20 @@ def const (a b : ℝ) (v : A) : ControlOn A a b :=
 
 /-- Restriction keeps the same function and requires measurability on a smaller set. -/
 def restrict (α : ControlOn A a b) (hac : a ≤ c) (hdb : d ≤ b) : ControlOn A c d :=
-  ⟨α.1, AEStronglyMeasurable.mono_set
+  ⟨α.val, AEStronglyMeasurable.mono_set
     (fun (r : ℝ) (ht : r ∈ Icc c d) ↦
-      show r ∈ Icc a b from ⟨hac.trans ht.1, ht.2.trans hdb⟩) α.2⟩
+      show r ∈ Icc a b from ⟨hac.trans ht.1, ht.2.trans hdb⟩) α.property⟩
 
 /-- Use the first control through the cut and the second strictly afterwards. -/
 def concat (α : ControlOn A a c) (β : ControlOn A c b) : ControlOn A a b := by
   classical
-  refine ⟨(Iic c).piecewise α.1 β.1, ?_⟩
+  refine ⟨(Iic c).piecewise α.val β.val, ?_⟩
   apply AEStronglyMeasurable.piecewise measurableSet_Iic.nullMeasurableSet
   · rw [Measure.restrict_restrict measurableSet_Iic]
-    apply AEStronglyMeasurable.mono_set _ α.2
+    apply AEStronglyMeasurable.mono_set _ α.property
     exact fun _ ht ↦ ⟨ht.2.1, ht.1⟩
   · rw [Measure.restrict_restrict measurableSet_Iic.compl]
-    apply AEStronglyMeasurable.mono_set _ β.2
+    apply AEStronglyMeasurable.mono_set _ β.property
     exact fun (r : ℝ) ht ↦ ⟨(lt_of_not_ge (show ¬ r ≤ c from ht.1)).le, ht.2.2⟩
 
 end ControlOn
@@ -82,44 +82,48 @@ variable (f : E → A → E) (hf : Continuous (fun p : E × A ↦ f p.1 p.2))
 /-- The response furnished by the measurable-control existence theorem.
 Its values on the prescribed interval are independent of this choice, by uniqueness. -/
 def controlResponse {a b : ℝ} (hab : a ≤ b) (α : ControlOn A a b) (x : E) : ℝ → E :=
-  Classical.choose (exists_measurable_control_response hab f hf K M hK hM α.1 α.2 x)
+  Classical.choose (exists_measurable_control_response hab f hf K M hK hM α.val α.property x)
 
 local notation "X" => controlResponse f hf K M hK hM
 
 /-- The uniform speed bound controls the distance between any two response values. -/
 theorem control_response_lipschitz {a b : ℝ} (hab : a ≤ b)
     (α : ControlOn A a b) (x : E) : LipschitzWith M (X hab α x) :=
-  (Classical.choose_spec (exists_measurable_control_response hab f hf K M hK hM α.1 α.2 x)).1
+  (Classical.choose_spec
+    (exists_measurable_control_response hab f hf K M hK hM α.val α.property x)).1
 
 /-- The constructed response attains the prescribed initial state pointwise. -/
 @[simp]
 theorem control_response_initial {a b : ℝ} (hab : a ≤ b)
     (α : ControlOn A a b) (x : E) : X hab α x a = x :=
-  (Classical.choose_spec (exists_measurable_control_response hab f hf K M hK hM α.1 α.2 x)).2.1
+  (Classical.choose_spec
+    (exists_measurable_control_response hab f hf K M hK hM α.val α.property x)).2.1
 
 /-- The differential equation holds a.e. for the supplied control, without replacing it. -/
 theorem control_response_hasDerivAt_ae {a b : ℝ} (hab : a ≤ b) (α : ControlOn A a b) (x : E) :
-    ∀ᵐ t ∂volume.restrict (Ioc a b), HasDerivAt (X hab α x) (f (X hab α x t) (α.1 t)) t :=
-  (Classical.choose_spec (exists_measurable_control_response hab f hf K M hK hM α.1 α.2 x)).2.2.1
+    ∀ᵐ t ∂volume.restrict (Ioc a b), HasDerivAt (X hab α x) (f (X hab α x t) (α.val t)) t :=
+  (Classical.choose_spec
+    (exists_measurable_control_response hab f hf K M hK hM α.val α.property x)).2.2.1
 
 /-- An absolutely continuous solution with the same initial data equals the response. -/
 theorem eqOn_control_response {a b : ℝ} (hab : a ≤ b) (α : ControlOn A a b) (x : E) (v : ℝ → E)
     (hv : AbsolutelyContinuousOnInterval v a b) (hva : v a = x)
-    (hdv : ∀ᵐ t ∂volume.restrict (Ioc a b), HasDerivAt v (f (v t) (α.1 t)) t) :
+    (hdv : ∀ᵐ t ∂volume.restrict (Ioc a b), HasDerivAt v (f (v t) (α.val t)) t) :
     EqOn v (X hab α x) (Icc a b) :=
-  (Classical.choose_spec (exists_measurable_control_response hab f hf K M hK hM α.1 α.2 x)).2.2.2.2
+  (Classical.choose_spec
+    (exists_measurable_control_response hab f hf K M hK hM α.val α.property x)).2.2.2.2
       v hv hva hdv
 
 /-- On a smaller interval, a response restarts from its intermediate state.
 The smaller control may differ from the original on a null set. -/
 theorem control_response_eqOn_segment {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ d)
     (hac : a ≤ c) (hdb : d ≤ b) (α : ControlOn A a b) (β : ControlOn A c d)
-    (x : E) (hαβ : α.1 =ᵐ[volume.restrict (Ioc c d)] β.1) :
+    (x : E) (hαβ : α.val =ᵐ[volume.restrict (Ioc c d)] β.val) :
     EqOn (X hab α x) (X hcd β (X hab α x c)) (Icc c d) := by
   have hv : AbsolutelyContinuousOnInterval (X hab α x) c d := (LipschitzWith.lipschitzOnWith
       (control_response_lipschitz f hf K M hK hM hab α x)).absolutelyContinuousOnInterval
   apply eqOn_control_response f hf K M hK hM hcd β (X hab α x c) (X hab α x) hv rfl
-  have hd : ∀ᵐ t ∂volume.restrict (Ioc c d), HasDerivAt (X hab α x) (f (X hab α x t) (α.1 t)) t :=
+  have hd : ∀ᵐ t ∂volume.restrict (Ioc c d), HasDerivAt (X hab α x) (f (X hab α x t) (α.val t)) t :=
     (control_response_hasDerivAt_ae f hf K M hK hM hab α x).filter_mono
       (MeasureTheory.ae_mono ((volume : Measure ℝ).restrict_mono_set
         (fun (r : ℝ) (ht : r ∈ Ioc c d) ↦
@@ -141,7 +145,7 @@ theorem control_response_concat_left {a b c : ℝ} (hac : a ≤ c) (hcb : c ≤ 
   have heq := control_response_eqOn_segment f hf K M hK hM
     (hac.trans hcb) hac le_rfl hcb (α.concat β) α x (by
       filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-      exact Set.piecewise_eq_of_mem (Iic c) α.1 β.1 ht.2)
+      exact Set.piecewise_eq_of_mem (Iic c) α.val β.val ht.2)
   simpa only [control_response_initial] using heq
 
 /-- After the cut, the second response starts at the state reached by the first. -/
@@ -151,7 +155,7 @@ theorem control_response_concat_right {a b c : ℝ} (hac : a ≤ c) (hcb : c ≤
   have heq := control_response_eqOn_segment f hf K M hK hM
     (hac.trans hcb) hcb hac le_rfl (α.concat β) β x (by
       filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-      exact Set.piecewise_eq_of_notMem (Iic c) α.1 β.1 (not_le.mpr ht.1))
+      exact Set.piecewise_eq_of_notMem (Iic c) α.val β.val (not_le.mpr ht.1))
   rw [control_response_concat_left f hf K M hK hM hac hcb α β x ⟨hac, le_rfl⟩] at heq
   exact heq
 

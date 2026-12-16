@@ -60,7 +60,7 @@ private theorem exists_continuous_L2_of_common_support
       apply tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.mpr
       exact Continuous.tendstoUniformly
         (fun t : Icc (0 : ℝ) T ↦ fun y : Icc (-R) R ↦ w y t)
-        (hw.comp ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)) t₀
+        (hw.comp ((continuous_subtypeVal.comp continuous_snd).prodMk continuous_fst)) t₀
     exact tendsto_eLpNorm_sub_of_tendstoUniformlyOn (by norm_num)
       measurableSet_Icc.nullMeasurableSet (by simp)
       (.of_forall fun t ↦ ((hmem t).sub (hmem t₀)).aestronglyMeasurable)
@@ -118,7 +118,7 @@ theorem exists_hkCurve_transport_along_characteristics
     simpa only [w, v, norm_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] using
       mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hi) (norm_nonneg (w₀ (Y y t)))
   have hw : Continuous (fun p : ℝ × Icc (0 : ℝ) T ↦ w p.1 p.2) :=
-    hv.comp (hY.prodMk (continuous_subtype_val.comp continuous_snd))
+    hv.comp (hY.prodMk (continuous_subtypeVal.comp continuous_snd))
   have hwsupp (y t : ℝ) (ht : t ∈ Icc (0 : ℝ) T)
       (hy : S * Real.exp (2 * (B : ℝ) * T) < |y|) : w y t = 0 := by
     by_cases hx : S < |Y y t|

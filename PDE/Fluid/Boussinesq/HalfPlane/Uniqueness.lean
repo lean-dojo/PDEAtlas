@@ -180,6 +180,136 @@ theorem abs_vorticity_sub_le_of_le (h : IsSolutionOn sol I) (h' : IsSolutionOn s
         · exact hint.trans (by gcongr)
     _ = _ := by ring
 
+/-- A crude uniform bound of the differences of two flows and of their first variations on
+`[0, b]`, from bounds of the two fields and of their derivatives on an invariant set `S`. -/
+theorem norm_flowOn_sub_add_norm_variationOn_sub_le {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {S : Set E} {v v' : ℝ → E → E}
+    {Dv Dv' : ℝ → E → E →L[ℝ] E} {L L' : ℝ≥0} {V V' K₁ K₁' : ℝ}
+    (hv : IsC1FieldOn v Dv 0 b L) (hv' : IsC1FieldOn v' Dv' 0 b L')
+    (hS : ∀ s ∈ Icc 0 b, ∀ t ∈ Icc 0 b, MapsTo (flowOn v 0 b s t) S S)
+    (hS' : ∀ s ∈ Icc 0 b, ∀ t ∈ Icc 0 b, MapsTo (flowOn v' 0 b s t) S S)
+    (hV : ∀ r ∈ Icc 0 b, ∀ y ∈ S, ‖v r y‖ ≤ V) (hV' : ∀ r ∈ Icc 0 b, ∀ y ∈ S, ‖v' r y‖ ≤ V')
+    (hK₁ : ∀ r ∈ Icc 0 b, ∀ y ∈ S, ‖Dv r y‖ ≤ K₁) (hK₁' : ∀ r ∈ Icc 0 b, ∀ y ∈ S, ‖Dv' r y‖ ≤ K₁')
+    (hK₁0 : 0 ≤ K₁) (hK₁0' : 0 ≤ K₁') (hV0 : 0 ≤ V) (hV0' : 0 ≤ V') (hb : 0 < b) :
+    ∀ r ∈ Icc 0 b, ∀ a ∈ S, ‖flowOn v 0 b r 0 a - flowOn v' 0 b r 0 a‖ +
+      ‖variationOn v Dv 0 b r 0 a - variationOn v' Dv' 0 b r 0 a‖ ≤
+      (V + V') * b + Real.exp (K₁ * b) + Real.exp (K₁' * b) := by
+  intro r hr a ha
+  have h0 : (0 : ℝ) ∈ Icc 0 b := ⟨le_rfl, hb.le⟩
+  have hr0 : |r - 0| ≤ b := by rw [sub_zero, abs_of_nonneg hr.1]; exact hr.2
+  have hX : ‖flowOn v 0 b r 0 a - flowOn v' 0 b r 0 a‖ ≤ V * |r - 0| + V' * |r - 0| := by
+    rw [← sub_sub_sub_cancel_right _ _ a]
+    exact (norm_sub_le _ _).trans (add_le_add
+      (IsLipschitzFieldOn.norm_flowOn_sub_self_le_of_invariant hS hV hr h0 ha)
+      (IsLipschitzFieldOn.norm_flowOn_sub_self_le_of_invariant hS' hV' hr h0 ha))
+  have e₁ : Real.exp (K₁ * |r - 0|) ≤ Real.exp (K₁ * b) := by gcongr
+  have e₂ : Real.exp (K₁' * |r - 0|) ≤ Real.exp (K₁' * b) := by gcongr
+  linarith [norm_sub_le (variationOn v Dv 0 b r 0 a) (variationOn v' Dv' 0 b r 0 a),
+    hv.norm_variationOn_le_of_invariant hS hK₁ hr h0 ha,
+    hv'.norm_variationOn_le_of_invariant hS' hK₁' hr h0 ha,
+    mul_le_mul_of_nonneg_left hr0 hV0, mul_le_mul_of_nonneg_left hr0 hV0']
+
+/-- The running supremum `E s` of a nonnegative function `G` over `[0, s] × S`, when `G` is
+bounded by `A₀` on `[0, b] × S`: it bounds `G`, is the least such bound, is monotone and takes
+values in `[0, A₀]` on `[0, b]`. -/
+theorem runningSup_spec {X : Type*} {S : Set X} {G : ℝ → X → ℝ} {A₀ : ℝ} {E : ℝ → ℝ} {x₀ : X}
+    (hx₀ : x₀ ∈ S) (hG0 : ∀ r a, 0 ≤ G r a) (hGA : ∀ r ∈ Icc 0 b, ∀ a ∈ S, G r a ≤ A₀)
+    (hE : E = fun s ↦ sSup ((fun p : ℝ × X ↦ G p.1 p.2) '' (Icc 0 s ×ˢ S))) :
+    (∀ {s : ℝ}, s ∈ Icc 0 b → ∀ r ∈ Icc 0 s, ∀ a ∈ S, G r a ≤ E s) ∧
+      (∀ {s c : ℝ}, 0 ≤ s → (∀ r ∈ Icc 0 s, ∀ a ∈ S, G r a ≤ c) → E s ≤ c) ∧
+      MonotoneOn E (Icc 0 b) ∧ (∀ s ∈ Icc 0 b, 0 ≤ E s) ∧ ∀ s ∈ Icc 0 b, E s ≤ A₀ := by
+  subst hE
+  have hbdd {s : ℝ} (hs : s ≤ b) : BddAbove ((fun p : ℝ × X ↦ G p.1 p.2) '' (Icc 0 s ×ˢ S)) :=
+    ⟨A₀, forall_mem_image.2 fun p hp ↦ hGA p.1 ⟨hp.1.1, hp.1.2.trans hs⟩ p.2 hp.2⟩
+  have hne {s : ℝ} (hs : 0 ≤ s) : ((fun p : ℝ × X ↦ G p.1 p.2) '' (Icc 0 s ×ˢ S)).Nonempty :=
+    ⟨_, ⟨(0, x₀), ⟨⟨le_rfl, hs⟩, hx₀⟩, rfl⟩⟩
+  have hGE : ∀ {s : ℝ}, s ∈ Icc 0 b → ∀ r ∈ Icc 0 s, ∀ a ∈ S,
+      G r a ≤ sSup ((fun p : ℝ × X ↦ G p.1 p.2) '' (Icc 0 s ×ˢ S)) :=
+    fun hs r hr a ha ↦ le_csSup (hbdd hs.2) ⟨(r, a), ⟨hr, ha⟩, rfl⟩
+  have hEle : ∀ {s c : ℝ}, 0 ≤ s → (∀ r ∈ Icc 0 s, ∀ a ∈ S, G r a ≤ c) →
+      sSup ((fun p : ℝ × X ↦ G p.1 p.2) '' (Icc 0 s ×ˢ S)) ≤ c :=
+    fun hs hc ↦ csSup_le (hne hs) (forall_mem_image.2 fun p hp ↦ hc p.1 hp.1 p.2 hp.2)
+  exact ⟨hGE, hEle, fun s hs s' hs' hss' ↦ csSup_le_csSup (hbdd hs'.2) (hne hs.1)
+      (image_mono (prod_mono (Icc_subset_Icc_right hss') subset_rfl)),
+    fun s hs ↦ (hG0 0 x₀).trans (hGE hs 0 ⟨le_rfl, hs.1⟩ x₀ hx₀),
+    fun s hs ↦ hEle hs.1 fun r hr a ha ↦ hGA r ⟨hr.1, hr.2.trans hs.2⟩ a ha⟩
+
+/-- The comparison step of the uniqueness proofs: bounds of the flow difference `X` and of the
+variation difference `Y` by integrals of the Lagrangian difference `E` combine into one bound by
+the integral of `osgoodModulus A ∘ E`. -/
+theorem le_mul_integral_osgoodModulus_of_le {A s r K₁ K₁' c₀ c₃ Cψ Cκ X Y : ℝ}
+    {E : ℝ → ℝ} (hA0 : 0 < A) (hc₀ : 0 ≤ c₀) (hc₃ : 1 ≤ c₃) (hCψ0 : 0 ≤ Cψ) (hCκ0 : 0 ≤ Cκ)
+    (hK₁0 : 0 ≤ K₁) (hK₁0' : 0 ≤ K₁') (hEmono : MonotoneOn E (Icc 0 b))
+    (hEmemA : ∀ q ∈ Icc 0 b, E q ∈ Icc 0 A) (hcEmemA : ∀ q ∈ Icc 0 b, c₃ * E q ∈ Icc 0 A)
+    (hs : s ∈ Icc 0 b) (hr : r ∈ Icc 0 s)
+    (hX : X ≤ Real.exp (K₁ * (r - 0)) * ∫ q in (0)..r, c₀ * (c₃ * E q))
+    (hJ : Y ≤ Real.exp ((K₁ + K₁') * (r - 0)) *
+      ∫ q in (0)..r, (Cψ * PDE.Analysis.osgoodModulus A (min (E q) A) +
+        Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q))) :
+    X + Y ≤ (Real.exp (K₁ * b) * (c₀ * c₃) +
+      Real.exp ((K₁ + K₁') * b) * (Cψ + Cκ * c₃)) *
+        ∫ q in (0)..s, PDE.Analysis.osgoodModulus A (E q) := by
+  set Φ : ℝ → ℝ := fun q ↦ PDE.Analysis.osgoodModulus A (E q)
+  set Ctot := Real.exp (K₁ * b) * (c₀ * c₃) +
+    Real.exp ((K₁ + K₁') * b) * (Cψ + Cκ * c₃) with hCtotdef
+  have hc₃0 : 0 ≤ c₃ := zero_le_one.trans hc₃
+  have hCtot0 : 0 ≤ Ctot := by positivity
+  have hE0 : ∀ q ∈ Icc 0 b, 0 ≤ E q := fun q hq ↦ (hEmemA q hq).1
+  have hΦmono : MonotoneOn Φ (Icc 0 b) := fun q hq q' hq' hqq' ↦
+    PDE.Analysis.monotoneOn_osgoodModulus hA0 (hEmemA q hq) (hEmemA q' hq') (hEmono hq hq' hqq')
+  have hΦ0 : ∀ q ∈ Icc 0 b, 0 ≤ Φ q := fun q hq ↦
+    PDE.Analysis.osgoodModulus_nonneg (hEmemA q hq).1 (hEmemA q hq).2
+  have hε₀mono : MonotoneOn (fun q ↦ c₀ * (c₃ * E q)) (Icc 0 b) :=
+    fun q hq q' hq' hqq' ↦ by dsimp only; gcongr; exact hEmono hq hq' hqq'
+  have hε₁mono : MonotoneOn (fun q ↦ Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q))
+      (Icc 0 b) := fun q hq q' hq' hqq' ↦ mul_le_mul_of_nonneg_left
+    (PDE.Analysis.monotoneOn_osgoodModulus hA0 (hcEmemA q hq) (hcEmemA q' hq')
+      (mul_le_mul_of_nonneg_left (hEmono hq hq' hqq') hc₃0)) hCκ0
+  have hmonoSub {u : ℝ → ℝ} (hu : MonotoneOn u (Icc 0 b)) {r : ℝ} (hr : r ∈ Icc 0 b) :
+      IntervalIntegrable u volume 0 r :=
+    (hu.mono (by rw [uIcc_of_le hr.1]; exact Icc_subset_Icc_right hr.2)).intervalIntegrable
+  have hrb : r ∈ Icc 0 b := ⟨hr.1, hr.2.trans hs.2⟩
+  have hΦi := hmonoSub hΦmono hrb
+  have hI₁ : ∫ q in (0)..r, c₀ * (c₃ * E q) ≤
+      c₀ * c₃ * ∫ q in (0)..r, Φ q := by
+    rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_mono_on hr.1 (hmonoSub hε₀mono hrb)
+      (hΦi.const_mul _) fun q hq ↦ ?_
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_left (PDE.Analysis.le_osgoodModulus
+      (hEmemA _ ⟨hq.1, hq.2.trans hrb.2⟩).1 (hEmemA _ ⟨hq.1, hq.2.trans hrb.2⟩).2) (by positivity)
+  have hI₂ : ∫ q in (0)..r, (Cψ * PDE.Analysis.osgoodModulus A (min (E q) A) +
+        Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q)) ≤
+      (Cψ + Cκ * c₃) * ∫ q in (0)..r, Φ q := by
+    rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_mono_on hr.1 (hmonoSub (fun q hq q' hq' hqq' ↦
+      add_le_add (monotoneOn_osgoodModulus_min hA0 hCψ0 (hE0 q hq) (hE0 q' hq')
+        (hEmono hq hq' hqq')) (hε₁mono hq hq' hqq')) hrb) (hΦi.const_mul _) fun q hq ↦ ?_
+    have hqb : q ∈ Icc 0 b := ⟨hq.1, hq.2.trans hrb.2⟩
+    rw [min_eq_left (hEmemA _ hqb).2, add_mul Cψ, mul_assoc Cκ]
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
+      (PDE.Analysis.osgoodModulus_mul_le hA0 hc₃ (hE0 q hqb)) hCκ0)
+  have hrs : ∫ q in (0)..r, Φ q ≤ ∫ q in (0)..s, Φ q :=
+    intervalIntegral.integral_mono_interval le_rfl hr.1 hr.2
+      (by
+        filter_upwards [ae_restrict_mem measurableSet_Ioc] with q hq
+        exact hΦ0 q ⟨hq.1.le, hq.2.trans hs.2⟩)
+      (hmonoSub hΦmono hs)
+  have hIr0 : 0 ≤ ∫ q in (0)..r, Φ q :=
+    intervalIntegral.integral_nonneg hr.1 fun q hq ↦ hΦ0 q ⟨hq.1, hq.2.trans hrb.2⟩
+  have he₁ : Real.exp (K₁ * (r - 0)) ≤ Real.exp (K₁ * b) := by gcongr; linarith [hrb.2]
+  have he₂ : Real.exp ((K₁ + K₁') * (r - 0)) ≤ Real.exp ((K₁ + K₁') * b) := by
+    gcongr; linarith [hrb.2]
+  calc X + Y ≤ Real.exp (K₁ * b) * (c₀ * c₃ * ∫ q in (0)..r, Φ q) +
+        Real.exp ((K₁ + K₁') * b) * ((Cψ + Cκ * c₃) * ∫ q in (0)..r, Φ q) :=
+      add_le_add
+        (hX.trans ((mul_le_mul_of_nonneg_left hI₁ (Real.exp_pos _).le).trans
+          (mul_le_mul_of_nonneg_right he₁ (by positivity))))
+        (hJ.trans ((mul_le_mul_of_nonneg_left hI₂ (Real.exp_pos _).le).trans
+          (mul_le_mul_of_nonneg_right he₂ (by positivity))))
+    _ = Ctot * ∫ q in (0)..r, Φ q := by rw [hCtotdef]; ring
+    _ ≤ Ctot * ∫ q in (0)..s, Φ q := mul_le_mul_of_nonneg_left hrs hCtot0
+
 /-- **Uniqueness.** Two solutions on `I ⊇ [0, b]`, `0 < b`, with the same vorticity and
 temperature at time `0` on the closed half-plane agree on the closed half-plane at every time of
 `[0, b]`. -/
@@ -260,22 +390,9 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (h : IsSolutionOn sol I) (h' : IsSolution
     ‖variationOn (velocityField sol) (velocityFieldDeriv sol) 0 b r 0 a -
       variationOn (velocityField sol') (velocityFieldDeriv sol') 0 b r 0 a‖ with hGdef
   set A₀ := (V + V') * b + Real.exp (K₁ * b) + Real.exp (K₁' * b) with hA₀def
-  have hGA : ∀ r ∈ Icc 0 b, ∀ a ∈ H̄, G r a ≤ A₀ := by
-    intro r hr a ha
-    have hr0 : |r - 0| ≤ b := by rw [sub_zero, abs_of_nonneg hr.1]; exact hr.2
-    have hX : ‖trajectory sol b r a - trajectory sol' b r a‖ ≤ V * |r - 0| + V' * |r - 0| := by
-      rw [← sub_sub_sub_cancel_right _ _ a]
-      exact (norm_sub_le _ _).trans (add_le_add
-        (IsLipschitzFieldOn.norm_flowOn_sub_self_le_of_invariant hS hV hr h0 ha)
-        (IsLipschitzFieldOn.norm_flowOn_sub_self_le_of_invariant hS' hV' hr h0 ha))
-    have e₁ : Real.exp (K₁ * |r - 0|) ≤ Real.exp (K₁ * b) := by gcongr
-    have e₂ : Real.exp (K₁' * |r - 0|) ≤ Real.exp (K₁' * b) := by gcongr
-    simp only [hGdef, hA₀def]
-    linarith [norm_sub_le (variationOn (velocityField sol) (velocityFieldDeriv sol) 0 b r 0 a)
-      (variationOn (velocityField sol') (velocityFieldDeriv sol') 0 b r 0 a),
-      hv.norm_variationOn_le_of_invariant hS hK₁ hr h0 ha,
-      hv'.norm_variationOn_le_of_invariant hS' hK₁' hr h0 ha,
-      mul_le_mul_of_nonneg_left hr0 hV0, mul_le_mul_of_nonneg_left hr0 hV0']
+  have hGA : ∀ r ∈ Icc 0 b, ∀ a ∈ H̄, G r a ≤ A₀ :=
+    norm_flowOn_sub_add_norm_variationOn_sub_le hv hv' hS hS' hV hV' hK₁ hK₁' hK₁0 hK₁0'
+      hV0 hV0' hb
   set E : ℝ → ℝ := fun s ↦ sSup ((fun p : ℝ × ℝ^2 ↦ G p.1 p.2) '' (Icc 0 s ×ˢ H̄))
   have hbdd {s : ℝ} (hs : s ≤ b) :
       BddAbove ((fun p : ℝ × ℝ^2 ↦ G p.1 p.2) '' (Icc 0 s ×ˢ H̄)) :=
@@ -357,19 +474,12 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (h : IsSolutionOn sol I) (h' : IsSolution
     exact hB₁ r hr w hw
   -- monotone majorants
   set Φ : ℝ → ℝ := fun q ↦ PDE.Analysis.osgoodModulus A (E q)
-  have hΦmono : MonotoneOn Φ (Icc 0 b) := fun q hq q' hq' hqq' ↦
-    PDE.Analysis.monotoneOn_osgoodModulus hA0 (hEmemA hq) (hEmemA hq') (hEmono hq hq' hqq')
-  have hΦ0 : ∀ q ∈ Icc 0 b, 0 ≤ Φ q := fun q hq ↦
-    PDE.Analysis.osgoodModulus_nonneg (hEmemA hq).1 (hEmemA hq).2
   have hε₀mono : MonotoneOn (fun q ↦ (1 + R₀ ^ 2) * (c₃ * E q)) (Icc 0 b) :=
     fun q hq q' hq' hqq' ↦ by dsimp only; gcongr; exact hEmono hq hq' hqq'
   have hε₁mono : MonotoneOn (fun q ↦ Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q))
       (Icc 0 b) := fun q hq q' hq' hqq' ↦ mul_le_mul_of_nonneg_left
     (PDE.Analysis.monotoneOn_osgoodModulus hA0 (hcEmemA hq) (hcEmemA hq')
       (mul_le_mul_of_nonneg_left (hEmono hq hq' hqq') hc₃0)) hCκ0
-  have hmonoSub {u : ℝ → ℝ} (hu : MonotoneOn u (Icc 0 b)) {r : ℝ} (hr : r ∈ Icc 0 b) :
-      IntervalIntegrable u volume 0 r :=
-    (hu.mono (by rw [uIcc_of_le hr.1]; exact Icc_subset_Icc_right hr.2)).intervalIntegrable
   set Ctot := Real.exp (K₁ * b) * ((1 + R₀ ^ 2) * c₃) +
     Real.exp ((K₁ + K₁') * b) * (Cψ + Cκ * c₃) with hCtotdef
   have hCtot0 : 0 ≤ Ctot := by positivity
@@ -388,46 +498,8 @@ theorem IsSolutionOn.eqOn_of_hasDataAt (h : IsSolutionOn sol I) (h' : IsSolution
         (PDE.Analysis.osgoodModulus_nonneg (hcEmemA hq).1 (hcEmemA hq).2))
       hDvd ha hEmono (fun q hq ↦ (le_add_of_nonneg_right (norm_nonneg _)).trans
         (hGE hq q ⟨hq.1, le_rfl⟩ a ha)) hrb
-    have hΦi := hmonoSub hΦmono hrb
-    have hI₁ : ∫ q in (0)..r, (1 + R₀ ^ 2) * (c₃ * E q) ≤
-        (1 + R₀ ^ 2) * c₃ * ∫ q in (0)..r, Φ q := by
-      rw [← intervalIntegral.integral_const_mul]
-      refine intervalIntegral.integral_mono_on hr.1 (hmonoSub hε₀mono hrb)
-        (hΦi.const_mul _) fun q hq ↦ ?_
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_left (PDE.Analysis.le_osgoodModulus
-        (hEmemA ⟨hq.1, hq.2.trans hrb.2⟩).1 (hEmemA ⟨hq.1, hq.2.trans hrb.2⟩).2) (by positivity)
-    have hI₂ : ∫ q in (0)..r, (Cψ * PDE.Analysis.osgoodModulus A (min (E q) A) +
-          Cκ * PDE.Analysis.osgoodModulus A (c₃ * E q)) ≤
-        (Cψ + Cκ * c₃) * ∫ q in (0)..r, Φ q := by
-      rw [← intervalIntegral.integral_const_mul]
-      refine intervalIntegral.integral_mono_on hr.1 (hmonoSub (fun q hq q' hq' hqq' ↦
-        add_le_add (monotoneOn_osgoodModulus_min hA0 hCψ0 (hE0 q hq) (hE0 q' hq')
-          (hEmono hq hq' hqq')) (hε₁mono hq hq' hqq')) hrb) (hΦi.const_mul _) fun q hq ↦ ?_
-      have hqb : q ∈ Icc 0 b := ⟨hq.1, hq.2.trans hrb.2⟩
-      rw [min_eq_left (hEmemA hqb).2, add_mul Cψ, mul_assoc Cκ]
-      exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
-        (PDE.Analysis.osgoodModulus_mul_le hA0 hc₃ (hE0 q hqb)) hCκ0)
-    have hrs : ∫ q in (0)..r, Φ q ≤ ∫ q in (0)..s, Φ q :=
-      intervalIntegral.integral_mono_interval le_rfl hr.1 hr.2
-        (by
-          filter_upwards [ae_restrict_mem measurableSet_Ioc] with q hq
-          exact hΦ0 q ⟨hq.1.le, hq.2.trans hs.2⟩)
-        (hmonoSub hΦmono hs)
-    have hIr0 : 0 ≤ ∫ q in (0)..r, Φ q :=
-      intervalIntegral.integral_nonneg hr.1 fun q hq ↦ hΦ0 q ⟨hq.1, hq.2.trans hrb.2⟩
-    have he₁ : Real.exp (K₁ * (r - 0)) ≤ Real.exp (K₁ * b) := by gcongr; linarith [hrb.2]
-    have he₂ : Real.exp ((K₁ + K₁') * (r - 0)) ≤ Real.exp ((K₁ + K₁') * b) := by
-      gcongr; linarith [hrb.2]
-    calc G r a ≤ Real.exp (K₁ * b) * ((1 + R₀ ^ 2) * c₃ * ∫ q in (0)..r, Φ q) +
-          Real.exp ((K₁ + K₁') * b) * ((Cψ + Cκ * c₃) * ∫ q in (0)..r, Φ q) :=
-        add_le_add
-          (hX.trans ((mul_le_mul_of_nonneg_left hI₁ (Real.exp_pos _).le).trans
-            (mul_le_mul_of_nonneg_right he₁ (by positivity))))
-          (hJ.trans ((mul_le_mul_of_nonneg_left hI₂ (Real.exp_pos _).le).trans
-            (mul_le_mul_of_nonneg_right he₂ (by positivity))))
-      _ = Ctot * ∫ q in (0)..r, Φ q := by rw [hCtotdef]; ring
-      _ ≤ Ctot * ∫ q in (0)..s, Φ q := mul_le_mul_of_nonneg_left hrs hCtot0
+    exact le_mul_integral_osgoodModulus_of_le hA0 (by positivity) hc₃ hCψ0 hCκ0 hK₁0 hK₁0' hEmono
+      (fun q hq ↦ hEmemA hq) (fun q hq ↦ hcEmemA hq) hs hr hX hJ
   -- the Osgood lemma
   have hEz := PDE.Analysis.eq_zero_of_le_integral_osgoodModulus hA0 hCtot0 hEmono hE0
     (fun s hs ↦ (hEA s hs).trans hA₀A) (fun s hs ↦ hEle hs.1 (hGbound s hs))

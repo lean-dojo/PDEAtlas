@@ -41,7 +41,7 @@ local notation "J" => controlCost f hf K M hK hM
 /-- Controls that agree almost everywhere on the time interval have the same total
 cost. The interval may have length zero. -/
 theorem control_cost_congr_ae (h : E → A → ℝ) (g : E → ℝ) {a b : ℝ} (hab : a ≤ b)
-    (α β : ControlOn A a b) (x : E) (hαβ : α.1 =ᵐ[volume.restrict (Ioc a b)] β.1) :
+    (α β : ControlOn A a b) (x : E) (hαβ : α.val =ᵐ[volume.restrict (Ioc a b)] β.val) :
     J h g hab α x = J h g hab β x := by
   have hX : EqOn (X hab α x) (X hab β x) (Icc a b) := by
     simpa only [control_response_initial] using
@@ -61,23 +61,23 @@ and Borel measurable controls `ℝ → A` give the same set of costs. -/
 theorem range_control_cost_eq_range_measurable (h : E → A → ℝ) (g : E → ℝ)
     {a b : ℝ} (hab : a ≤ b) (x : E) :
     range (fun α : ControlOn A a b ↦ J h g hab α x) = range (fun α : {α : ℝ → A // Measurable α} ↦
-      J h g hab ⟨α.1, α.2.stronglyMeasurable.aestronglyMeasurable⟩ x) := by
+      J h g hab ⟨α.val, α.property.stronglyMeasurable.aestronglyMeasurable⟩ x) := by
   apply Set.Subset.antisymm
   · rintro z ⟨α, rfl⟩
-    let β : {β : ℝ → A // Measurable β} := ⟨α.2.mk α.1, α.2.measurable_mk⟩
+    let β : {β : ℝ → A // Measurable β} := ⟨α.property.mk α.val, α.property.measurable_mk⟩
     refine ⟨β, ?_⟩
     exact (control_cost_congr_ae f hf K M hK hM h g hab α
-      ⟨β.1, β.2.stronglyMeasurable.aestronglyMeasurable⟩ x
-      (ae_restrict_of_ae_restrict_of_subset Ioc_subset_Icc_self α.2.ae_eq_mk)).symm
+      ⟨β.val, β.property.stronglyMeasurable.aestronglyMeasurable⟩ x
+      (ae_restrict_of_ae_restrict_of_subset Ioc_subset_Icc_self α.property.ae_eq_mk)).symm
   · rintro z ⟨α, rfl⟩
-    exact ⟨⟨α.1, α.2.stronglyMeasurable.aestronglyMeasurable⟩, rfl⟩
+    exact ⟨⟨α.val, α.property.stronglyMeasurable.aestronglyMeasurable⟩, rfl⟩
 
 /-- For a second-countable control space, the control value is the infimum of the costs
 of Borel measurable controls `ℝ → A`. -/
 theorem control_value_eq_sInf_measurable (h : E → A → ℝ) (g : E → ℝ)
     {a b : ℝ} (hab : a ≤ b) (x : E) :
     controlValue f hf K M hK hM h g hab x = sInf (range (fun α : {α : ℝ → A // Measurable α} ↦
-      J h g hab ⟨α.1, α.2.stronglyMeasurable.aestronglyMeasurable⟩ x)) :=
+      J h g hab ⟨α.val, α.property.stronglyMeasurable.aestronglyMeasurable⟩ x)) :=
   congrArg sInf (range_control_cost_eq_range_measurable f hf K M hK hM h g hab x)
 
 end HamiltonJacobi

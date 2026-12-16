@@ -253,7 +253,7 @@ theorem isRealL2_ofSchwartz (hs : (0 : ℝ) ≤ s) (φ : 𝓢(ℝ^n, ℂ))
     (hφ : ∀ x, (φ x).im = 0) :
     IsRealL2 (toL2Fun hs ((SchwartzMap.memSobolev (s := s) φ).toBesselPotentialSpace)) := by
   rw [toL2Fun_ofSchwartz]
-  filter_upwards [φ.coeFn_toLp 2 (volume : Measure (ℝ^n))] with x hx
+  filter_upwards [φ.coeFn_toLp two_ne_zero (volume : Measure (ℝ^n))] with x hx
   rw [hx]
   exact hφ x
 

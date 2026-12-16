@@ -401,13 +401,13 @@ theorem _root_.NavierStokes.Nonuniqueness.IsOddAxisymmetric.isOddGradient {v : H
     rw [show b k = e k by simp [b, e], show b l = e l by simp [b, e]]
     have hy' := hy k l
     simp only [LinearMap.smul_apply, LinearMap.compl₁₂_apply, smul_eq_mul,
-      LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv]
+      LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv]
     rw [← hy']
     simp [gradientForm_apply, e]
     rfl
   rw [hB]
-  simp only [LinearMap.smul_apply, LinearMap.compl₁₂_apply, smul_eq_mul, LinearEquiv.coe_coe,
-    LinearIsometryEquiv.coe_toLinearEquiv]
+  simp only [LinearMap.smul_apply, LinearMap.compl₁₂_apply, smul_eq_mul,
+    LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv]
 
 /-! ### The weak eigenvalue equation -/
 

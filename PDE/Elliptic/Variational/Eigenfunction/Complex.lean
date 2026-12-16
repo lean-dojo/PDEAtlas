@@ -49,15 +49,15 @@ structure IsComplexWeakDivergenceEigenfunction
   im_zeroBoundary : U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω)
   /-- The state is nonzero: its zeroth-order coordinate `U.1 (baseIndex n 1)`, the function
   itself, is not the zero element of complex `L²(Ω)`. -/
-  nonzero : U.1 (baseIndex n 1) ≠ 0
+  nonzero : U.val (baseIndex n 1) ≠ 0
   /-- For every real test `v : H¹₀(Ω)`, the sum over `i` and `j` of the integrals over `Ω` of
   `a i j` times the `j`-th weak derivative of `U` times the `i`-th weak derivative of `v` equals
   `lambda` times the integral over `Ω` of `U` times `v`. -/
   equation : ∀ v : H¹₀(Ω),
     (∑ i : Fin n, ∑ j : Fin n,
-      ∫ x, (a i j x : ℂ) * U.1 (singleDerivIndex n j) x *
+      ∫ x, (a i j x : ℂ) * U.val (singleDerivIndex n j) x *
         (derivCoordCLM i v x : ℂ) ∂domainMeasure n Ω) =
-      lambda * ∫ x, U.1 (baseIndex n 1) x * (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω
+      lambda * ∫ x, U.val (baseIndex n 1) x * (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω
 
 namespace IsComplexWeakDivergenceEigenfunction
 
@@ -79,28 +79,28 @@ theorem equation_complex_test (h : IsComplexWeakDivergenceEigenfunction a lambda
     (hVr : V.re ∈ h10SubmoduleOn (n := n) (Ω := Ω))
     (hVi : V.im ∈ h10SubmoduleOn (n := n) (Ω := Ω)) :
     (∑ i : Fin n, ∑ j : Fin n,
-      ∫ x, (a i j x : ℂ) * U.1 (singleDerivIndex n j) x *
-        star (V.1 (singleDerivIndex n i) x) ∂domainMeasure n Ω) =
-      lambda * ∫ x, U.1 (baseIndex n 1) x * star (V.1 (baseIndex n 1) x)
+      ∫ x, (a i j x : ℂ) * U.val (singleDerivIndex n j) x *
+        star (V.val (singleDerivIndex n i) x) ∂domainMeasure n Ω) =
+      lambda * ∫ x, U.val (baseIndex n 1) x * star (V.val (baseIndex n 1) x)
         ∂domainMeasure n Ω := by
   let vr : H¹₀(Ω) := ⟨V.re, hVr⟩
   let vi : H¹₀(Ω) := ⟨V.im, hVi⟩
   have hc (i j : Fin n) : MemLp
-      (fun x ↦ (a i j x : ℂ) * U.1 (singleDerivIndex n j) x) 2 (domainMeasure n Ω) :=
-    (Lp.memLp (a i j)).ofReal.mul (Lp.memLp (U.1 (singleDerivIndex n j)))
+      (fun x ↦ (a i j x : ℂ) * U.val (singleDerivIndex n j) x) 2 (domainMeasure n Ω) :=
+    (Lp.memLp (a i j)).ofReal.mul (Lp.memLp (U.val (singleDerivIndex n j)))
   simp_rw [Lp.integral_mul_conj_eq _ (hc _ _),
-    Lp.integral_mul_conj_eq _ (Lp.memLp (U.1 (baseIndex n 1))),
+    Lp.integral_mul_conj_eq _ (Lp.memLp (U.val (baseIndex n 1))),
     Finset.sum_sub_distrib, ← Finset.mul_sum]
   change
-    (∑ i, ∑ j, ∫ x, (a i j x : ℂ) * U.1 (singleDerivIndex n j) x *
+    (∑ i, ∑ j, ∫ x, (a i j x : ℂ) * U.val (singleDerivIndex n j) x *
       (derivCoordCLM i vr x : ℂ) ∂domainMeasure n Ω) -
-    Complex.I * (∑ i, ∑ j, ∫ x, (a i j x : ℂ) * U.1 (singleDerivIndex n j) x *
+    Complex.I * (∑ i, ∑ j, ∫ x, (a i j x : ℂ) * U.val (singleDerivIndex n j) x *
       (derivCoordCLM i vi x : ℂ) ∂domainMeasure n Ω) = _
   rw [h.equation vr, h.equation vi]
   have hbr : baseCoordCLM vr =
-      Complex.reCLM.compLpL 2 (domainMeasure n Ω) (V.1 (baseIndex n 1)) := rfl
+      Complex.reCLM.compLpL 2 (domainMeasure n Ω) (V.val (baseIndex n 1)) := rfl
   have hbi : baseCoordCLM vi =
-      Complex.imCLM.compLpL 2 (domainMeasure n Ω) (V.1 (baseIndex n 1)) := rfl
+      Complex.imCLM.compLpL 2 (domainMeasure n Ω) (V.val (baseIndex n 1)) := rfl
   rw [hbr, hbi]
   ring
 
@@ -126,16 +126,16 @@ theorem re_ne_zero_or_im_ne_zero (h : IsComplexWeakDivergenceEigenfunction a lam
     h.re ≠ 0 ∨ h.im ≠ 0 := by
   by_contra hzero
   push Not at hzero
-  have hr : Complex.reCLM.compLpL 2 (domainMeasure n Ω) (U.1 (baseIndex n 1)) = 0 := by
+  have hr : Complex.reCLM.compLpL 2 (domainMeasure n Ω) (U.val (baseIndex n 1)) = 0 := by
     change baseCoordCLM h.re = 0
     rw [hzero.1, map_zero]
-  have hi : Complex.imCLM.compLpL 2 (domainMeasure n Ω) (U.1 (baseIndex n 1)) = 0 := by
+  have hi : Complex.imCLM.compLpL 2 (domainMeasure n Ω) (U.val (baseIndex n 1)) = 0 := by
     change baseCoordCLM h.im = 0
     rw [hzero.2, map_zero]
   apply h.nonzero
   apply Lp.ext
-  have hreal := Complex.reCLM.coeFn_compLpL (U.1 (baseIndex n 1))
-  have himag := Complex.imCLM.coeFn_compLpL (U.1 (baseIndex n 1))
+  have hreal := Complex.reCLM.coeFn_compLpL (U.val (baseIndex n 1))
+  have himag := Complex.imCLM.coeFn_compLpL (U.val (baseIndex n 1))
   rw [hr] at hreal
   rw [hi] at himag
   filter_upwards [hreal, himag, Lp.coeFn_zero ℝ 2 (domainMeasure n Ω),

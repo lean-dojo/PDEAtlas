@@ -258,7 +258,7 @@ theorem exp_neg_inv_div_pow_le {m : ℕ} {t δ : ℝ} (ht : 0 < t) (htδ : t ≤
   have key : u ^ m ≤ Real.exp (m * (u - 1)) := by
     calc u ^ m ≤ Real.exp (u - 1) ^ m :=
           pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp (u - 1)]) m
-      _ = Real.exp (m * (u - 1)) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp (m * (u - 1)) := by rw [← Real.exp_natCast_mul]
   have hexp : (m : ℝ) * (u - 1) ≤ 1 / t - 1 / δ := by
     have h1 : 1 / t - 1 / δ = (u - 1) / δ := by rw [hδu]; field_simp
     rw [h1, le_div_iff₀ hδpos]

@@ -113,8 +113,8 @@ theorem exists_signedPower_cone_trajectory {r : ℝ} (hr : 1 ≤ r) {B : ℝ} (h
   dsimp only
   congr 2
   refine integral_congr_ae (.of_forall fun ω ↦ ?_)
-  have hbq := hva (physicalPoint p (rim s ω)) ⟨mul_nonneg hp.1 s.2.1,
-    (mul_le_mul_of_nonneg_left s.2.2 hp.1).trans_lt (by simpa using hp.2)⟩
+  have hbq := hva (physicalPoint p (rim s ω)) ⟨mul_nonneg hp.1 s.property.1,
+    (mul_le_mul_of_nonneg_left s.property.2 hp.1).trans_lt (by simpa using hp.2)⟩
   exact congrArg Neg.neg (hmatch (show v (physicalPoint p (rim s ω)) ∈ Metric.closedBall 0 (B + 2)
     by rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs]; linarith))
 

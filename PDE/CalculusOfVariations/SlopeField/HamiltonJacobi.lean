@@ -92,7 +92,7 @@ theorem IsEikonal.hamiltonJacobi (hS : IsEikonal L p D S) (hz : z ∈ D)
     (hconvex : ConvexOn ℝ univ (L z)) (hdiff : DifferentiableAt ℝ (L z) (p z)) :
     fderiv ℝ S z (1, 0) + ⨆ q : E, (fderiv ℝ S z (0, q) - L z q) = 0 := by
   have h := hS.isGreatest_hamiltonian hz hconvex hdiff
-  rw [iSup, h.isLUB.csSup_eq h.nonempty]
+  rw [iSup, h.isLUB.sSup_eq]
   ring
 
 /-- A differentiable function `S` and a slope function `Q` that solve the momentum equation

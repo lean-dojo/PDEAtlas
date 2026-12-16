@@ -459,6 +459,25 @@ theorem hasWeakDerivativeOn_ball_of_contDiff {R : ℝ} {f : ℝ^3 → ℝ^3} (hf
   SobolevSpace.hasWeakDerivativeOn_of_contDiffAt_one Metric.isOpen_ball
     (fun x _ ↦ (((contDiff_piLp_apply 2).comp hf).of_le (by simp)).contDiffAt) j
 
+/-- Two equivariant fields whose meridian coefficients of degree `l` agree almost everywhere on
+`(0, R)` have the same pairing with every meridional field `v(A₁, B₁)` on the ball. -/
+private theorem setIntegral_inner_meridionalTest_eq_of_ae {R : ℝ} {l : ℕ} {W W' : ℝ^3 → ℝ^3}
+    (hWm : Measurable W) (hW : IsEquivariantUnderAxisRotation W)
+    (hWint : IntegrableOn W (Metric.ball (0 : ℝ^3) R)) (hW'm : Measurable W')
+    (hW' : IsEquivariantUnderAxisRotation W')
+    (hW'int : IntegrableOn W' (Metric.ball (0 : ℝ^3) R))
+    (h0 : meridianCoefficient W l 0 =ᵐ[volume.restrict (Ioo 0 R)] meridianCoefficient W' l 0)
+    (h1 : meridianCoefficient W l 1 =ᵐ[volume.restrict (Ioo 0 R)] meridianCoefficient W' l 1)
+    {A₁ B₁ : ℝ → ℝ} (hA₁ : Continuous A₁) (hB₁ : Continuous B₁) :
+    ∫ x in Metric.ball (0 : ℝ^3) R, ⟪W x, meridionalTest l A₁ B₁ x⟫ =
+      ∫ x in Metric.ball (0 : ℝ^3) R, ⟪W' x, meridionalTest l A₁ B₁ x⟫ := by
+  rw [setIntegral_inner_meridionalTest hWm hW hWint l hA₁ hB₁,
+    setIntegral_inner_meridionalTest hW'm hW' hW'int l hA₁ hB₁]
+  congr 1
+  refine integral_congr_ae ?_
+  filter_upwards [h0, h1] with r hr0 hr1
+  rw [hr0, hr1]
+
 /-- **The traction of a meridional block vanishes.** Let `u` be a weak eigenfunction of
 meridional parity with equivariant representative `w`, `e` an equivariant field with the
 pairings of the Euler field, and `l ≥ 1`. Let `Z = v(A, B)` be divergence free and solve
@@ -534,33 +553,19 @@ theorem traction_eq_zero_of_weak_eigen {R μ ε : ℝ} (hR : 0 < R) {l : ℕ} (h
       deriv_const_mul _ ((contDiff_polarProfile l hB).differentiable (by simp) r),
       mul_left_comm, mul_deriv_polarProfile hl hdB]
   -- swapping `w`, `e` for `Z`, `E Z` against meridional fields of degree `l`
-  have hswap {W W' : ℝ^3 → ℝ^3} (hWm : Measurable W) (hW : IsEquivariantUnderAxisRotation W)
-      (hWint : IntegrableOn W (Metric.ball (0 : ℝ^3) R)) (hW'm : Measurable W')
-      (hW' : IsEquivariantUnderAxisRotation W')
-      (hW'int : IntegrableOn W' (Metric.ball (0 : ℝ^3) R))
-      (h0 : meridianCoefficient W l 0 =ᵐ[volume.restrict (Ioo 0 R)] meridianCoefficient W' l 0)
-      (h1 : meridianCoefficient W l 1 =ᵐ[volume.restrict (Ioo 0 R)] meridianCoefficient W' l 1)
-      {A₁ B₁ : ℝ → ℝ} (hA₁ : Continuous A₁) (hB₁ : Continuous B₁) :
-      ∫ x in Metric.ball (0 : ℝ^3) R, ⟪W x, meridionalTest l A₁ B₁ x⟫ =
-        ∫ x in Metric.ball (0 : ℝ^3) R, ⟪W' x, meridionalTest l A₁ B₁ x⟫ := by
-    rw [setIntegral_inner_meridionalTest hWm hW hWint l hA₁ hB₁,
-      setIntegral_inner_meridionalTest hW'm hW' hW'int l hA₁ hB₁]
-    congr 1
-    refine integral_congr_ae ?_
-    filter_upwards [h0, h1] with r hr0 hr1
-    rw [hr0, hr1]
   have hswapw {A₁ B₁ : ℝ → ℝ} (hA₁ : Continuous A₁) (hB₁ : Continuous B₁) :
       ∫ x in Metric.ball (0 : ℝ^3) R, ⟪u x, meridionalTest l A₁ B₁ x⟫ =
         ∫ x in Metric.ball (0 : ℝ^3) R, ⟪meridionalTest l A B x, meridionalTest l A₁ B₁ x⟫ := by
-    rw [← hswap hwm hw hwint hZC.continuous.measurable (meridionalTest_axisRotation l A B)
-      (hball hZC.continuous) ha hb hA₁ hB₁]
+    rw [← setIntegral_inner_meridionalTest_eq_of_ae hwm hw hwint hZC.continuous.measurable
+      (meridionalTest_axisRotation l A B) (hball hZC.continuous) ha hb hA₁ hB₁]
     exact integral_congr_ae (by filter_upwards [huw] with x hx; rw [hx])
   have hswape {A₁ B₁ : ℝ → ℝ} (hA₁ : Continuous A₁) (hB₁ : Continuous B₁) :
       ∫ x in Metric.ball (0 : ℝ^3) R, ⟪eulerField Du x, meridionalTest l A₁ B₁ x⟫ =
         ∫ x in Metric.ball (0 : ℝ^3) R, ⟪meridionalTest l (radialEuler ((l : ℝ) + 1) A)
           (radialEuler ((l : ℝ) - 1) B) x, meridionalTest l A₁ B₁ x⟫ := by
     rw [← hepair _ (continuous_meridionalTest l hA₁ hB₁) (meridionalTest_axisRotation l A₁ B₁)]
-    exact hswap hem he heint (contDiff_meridionalTest l hEA hEB).continuous.measurable
+    exact setIntegral_inner_meridionalTest_eq_of_ae hem he heint
+      (contDiff_meridionalTest l hEA hEB).continuous.measurable
       (meridionalTest_axisRotation l _ _) (hball (contDiff_meridionalTest l hEA hEB).continuous)
       he0 he1 hA₁ hB₁
   -- the boundary pairing of every divergence-free test with the traction of `Z`

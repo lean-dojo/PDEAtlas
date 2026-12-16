@@ -50,12 +50,12 @@ theorem exists_smooth_extension_of_amplitude (hn : n < 4) (hk : (n : ℝ) < 2 * 
           Δ (fun z ↦ q (t, z)) y + f (q (t, y)) = 0 := by
   obtain ⟨ρ, hρ, V, hV, hext⟩ :=
     exists_higherSmooth_extension_of_amplitude hv hq hs hf0 hu hb hamp
-  let U := IccExtend ρ.property V
+  let U := IccExtend ρ.val_nonneg V
   let q : C(ℝ × ℝ^n, ℝ) := ⟨fun p ↦ classicalRepresentativeCLM hq (U p.1).1 p.2,
       continuous_eval.comp ((((classicalRepresentativeCLM hq).continuous.comp
         V.continuous.Icc_extend'.fst).comp continuous_fst).prodMk continuous_snd)⟩
   have hzero : U 0 = (mkWkpSpaceOnOfContDiff g hg hgc, mkWkpSpaceOnOfContDiff h hh hhc) :=
-    (IccExtend_of_mem ρ.property V ⟨le_rfl, ρ.property⟩).trans hV.initial_value
+    (IccExtend_of_mem ρ.val_nonneg V ⟨le_rfl, ρ.val_nonneg⟩).trans hV.initial_value
   have hqsmooth : ContDiffOn ℝ (⊤ : ℕ∞) q (Icc 0 (ρ : ℝ) ×ˢ univ) :=
     contDiffOn_infty_higherSmooth_trajectory_of_smoothCompact hn hv hq hs hf0 g h hg hh hgc hhc V hV
   have hd (t : ℝ) (ht : t ∈ Icc 0 (ρ : ℝ)) (y : ℝ^n) :=
@@ -66,7 +66,7 @@ theorem exists_smooth_extension_of_amplitude (hn : n < 4) (hk : (n : ℝ) < 2 * 
     · change classicalRepresentativeCLM hq (U 0).1 y = g y
       rw [hzero]
       exact congrFun (classicalRepresentative_mkWkpSpaceOnOfContDiff hq hg hgc) y
-    · have h := hd 0 ⟨le_rfl, ρ.property⟩ y
+    · have h := hd 0 ⟨le_rfl, ρ.val_nonneg⟩ y
       change HasDerivWithinAt (fun t ↦ q (t, y))
         (classicalRepresentativeCLM hv (U 0).2 y) (Icc 0 (ρ : ℝ)) 0 at h
       simpa only [hzero, classicalRepresentative_mkWkpSpaceOnOfContDiff] using h

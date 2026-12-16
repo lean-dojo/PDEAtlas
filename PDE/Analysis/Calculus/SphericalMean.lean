@@ -125,7 +125,7 @@ theorem hasDerivAt_unitSphereAverage
   have hF : Continuous (fun p : ℝ × Metric.sphere (0 : ℝ^n) 1 ↦ u (x + p.1 • (p.2 : ℝ^n))) :=
     hu.continuous.comp (by fun_prop)
   have hD : Continuous D.uncurry :=
-    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ 1).continuous.comp
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ 1).continuous.comp
       (continuous_radial_integrand_deriv x hu)
   have hd (s : ℝ) (ω : Metric.sphere (0 : ℝ^n) 1) :
       HasFDerivAt (fun t ↦ u (x + t • (ω : ℝ^n))) (D s ω) s :=

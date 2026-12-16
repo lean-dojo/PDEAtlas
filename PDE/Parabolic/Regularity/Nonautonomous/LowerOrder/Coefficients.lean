@@ -63,38 +63,38 @@ variable {n : ℕ} {Ω : Set (ℝ^n)} {μ : Measure ℝ}
 def driftSection (C : BoundedCoefficients n Ω μ) (t : ℝ) (i : Fin n) :
     DerivLp n ∞ Ω :=
   (exists_bounded_Linfty_sections (C.drift_measurable i)
-    C.bound.2 (C.drift_bound i)).choose t
+    C.bound.val_nonneg (C.drift_bound i)).choose t
 
 /-- Bounded spatial sections of the potential. -/
 def potentialSection (C : BoundedCoefficients n Ω μ) (t : ℝ) : DerivLp n ∞ Ω :=
   (exists_bounded_Linfty_sections C.potential_measurable
-    C.bound.2 C.potential_bound).choose t
+    C.bound.val_nonneg C.potential_bound).choose t
 
 /-- Every chosen drift section obeys the coefficient bound. -/
 theorem norm_driftSection_le (C : BoundedCoefficients n Ω μ) (t : ℝ) (i : Fin n) :
     ‖C.driftSection t i‖ ≤ C.bound :=
   (exists_bounded_Linfty_sections (C.drift_measurable i)
-    C.bound.2 (C.drift_bound i)).choose_spec.1 t
+    C.bound.val_nonneg (C.drift_bound i)).choose_spec.1 t
 
 /-- Every chosen potential section obeys the coefficient bound. -/
 theorem norm_potentialSection_le (C : BoundedCoefficients n Ω μ) (t : ℝ) :
     ‖C.potentialSection t‖ ≤ C.bound :=
   (exists_bounded_Linfty_sections C.potential_measurable
-    C.bound.2 C.potential_bound).choose_spec.1 t
+    C.bound.val_nonneg C.potential_bound).choose_spec.1 t
 
 /-- The chosen drift sections represent the given scalar drift almost everywhere. -/
 theorem driftSection_ae (C : BoundedCoefficients n Ω μ) (i : Fin n) :
     ∀ᵐ t ∂μ, (fun x ↦ C.drift i (t, x)) =ᵐ[domainMeasure n Ω]
       (C.driftSection t i : (ℝ^n) → ℝ) :=
   (exists_bounded_Linfty_sections (C.drift_measurable i)
-    C.bound.2 (C.drift_bound i)).choose_spec.2
+    C.bound.val_nonneg (C.drift_bound i)).choose_spec.2
 
 /-- The chosen potential sections represent the given scalar potential almost everywhere. -/
 theorem potentialSection_ae (C : BoundedCoefficients n Ω μ) :
     ∀ᵐ t ∂μ, (fun x ↦ C.potential (t, x)) =ᵐ[domainMeasure n Ω]
       (C.potentialSection t : (ℝ^n) → ℝ) :=
   (exists_bounded_Linfty_sections C.potential_measurable
-    C.bound.2 C.potential_bound).choose_spec.2
+    C.bound.val_nonneg C.potential_bound).choose_spec.2
 
 /-- The lower-order expression as a bounded map from `H¹₀` to `L²`. -/
 def operator (C : BoundedCoefficients n Ω μ) (t : ℝ) :
@@ -109,14 +109,14 @@ def operatorBound (C : BoundedCoefficients n Ω μ) : ℝ≥0 :=
 /-- The lower-order operator is uniformly bounded independently of time and state. -/
 theorem norm_operator_le (C : BoundedCoefficients n Ω μ) (t : ℝ) :
     ‖C.operator t‖ ≤ C.operatorBound := by
-  apply (C.operator t).opNorm_le_bound C.operatorBound.2
+  apply (C.operator t).opNorm_le_bound C.operatorBound.val_nonneg
   intro u
   have hmul (d : DerivLp n ∞ Ω) (hd : ‖d‖ ≤ C.bound)
       (w : DerivLp n 2 Ω) (hw : ‖w‖ ≤ ‖u‖) :
       ‖mulLpLeft d w‖ ≤ C.bound * ‖u‖ :=
     ((mulLpLeft d).le_opNorm w).trans
       (mul_le_mul ((norm_mulLpLeft_le (p := 2) d).trans hd) hw
-        (norm_nonneg _) C.bound.2)
+        (norm_nonneg _) C.bound.val_nonneg)
   change ‖lowerOrderOperator _ _ u‖ ≤ _
   rw [lowerOrderOperator_apply]
   calc

@@ -67,7 +67,7 @@ theorem IsHarmonicPDE.norm_iteratedFDeriv_le_factorial
     calc
       (k : ℝ) ^ k ≤ Real.exp (k : ℝ) * k.factorial := h
       _ = (k.factorial : ℝ) * (Real.exp 1) ^ k := by
-        rw [← Real.exp_nat_mul, mul_one, mul_comm]
+        rw [← Real.exp_natCast_mul, mul_one, mul_comm]
   calc
     ‖iteratedFDeriv ℝ k u x‖ ≤ (n : ℝ) ^ k * M / (R / k) ^ k := hderiv
     _ = M * ((n : ℝ) / R) ^ k * (k : ℝ) ^ k := by

@@ -51,9 +51,9 @@ theorem ae_isWkpOn_of_test_integrals
     (h : ∀ ψ : ℝ → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ → tsupport ψ ⊆ I →
       ∀ α : DerivIndex n k, ∀ φ : TestFunctionOn n Ω,
         (∫ t, ψ t * (∫ x, (u t (baseIndex n k)) x *
-          iteratedPartialDeriv α.toList φ.1.toFun x ∂domainMeasure n Ω) ∂μ) =
+          iteratedPartialDeriv α.toList φ.val.toFun x ∂domainMeasure n Ω) ∂μ) =
         (-1 : ℝ) ^ α.toList.length *
-          ∫ t, ψ t * (∫ x, (u t α) x * φ.1.toFun x ∂domainMeasure n Ω) ∂μ) :
+          ∫ t, ψ t * (∫ x, (u t α) x * φ.val.toFun x ∂domainMeasure n Ω) ∂μ) :
     ∀ᵐ t ∂μ, t ∈ I → IsWkpOn (u t) := by
   apply (wkpSubmoduleOn n k 2 Ω).ae_mem_of_integral_contDiff_smul_mem
     (isClosed_WkpSubmoduleOn n k 2 Ω) hI hu

@@ -84,7 +84,7 @@ noncomputable def flattenedClassicalPiece
     (Boundary.C1ExtensionAtlas.DerivedCutoffs.targetSupportCutoff
       (n := m + 1) (Ω := Ω) i).toFun y *
       (hΩ.boundaryCutoff i).toFun ((hΩ.chart i).symm y) *
-      φ.1.toFun ((hΩ.chart i).symm y)
+      φ.val.toFun ((hΩ.chart i).symm y)
 
 /-- A C¹ chart sends smooth data to C¹ data; the target cutoff supplies
 compact support. -/
@@ -105,14 +105,14 @@ theorem flattenedClassicalPiece_contDiff
       ((hΩ.boundaryCutoff i).contDiff.of_le (by simp)).comp
         (hΩ.chart_symm_contDiff i)
   have hφ : ContDiff ℝ 1
-      (fun y ↦ φ.1.toFun ((hΩ.chart i).symm y)) := by
+      (fun y ↦ φ.val.toFun ((hΩ.chart i).symm y)) := by
     simpa [Function.comp_def] using
-      (φ.1.contDiff.of_le (by simp)).comp (hΩ.chart_symm_contDiff i)
+      (φ.val.contDiff.of_le (by simp)).comp (hΩ.chart_symm_contDiff i)
   change ContDiff ℝ 1 (fun y ↦
     (Boundary.C1ExtensionAtlas.DerivedCutoffs.targetSupportCutoff
       (n := m + 1) (Ω := Ω) i).toFun y *
       (hΩ.boundaryCutoff i).toFun ((hΩ.chart i).symm y) *
-      φ.1.toFun ((hΩ.chart i).symm y))
+      φ.val.toFun ((hΩ.chart i).symm y))
   exact (hη.mul hψ).mul hφ
 
 /-- The flattened classical piece has compact support, inherited from the target cutoff factor. -/
@@ -129,7 +129,7 @@ theorem flattenedClassicalPiece_hasCompactSupport
     (Boundary.C1ExtensionAtlas.DerivedCutoffs.targetSupportCutoff
       (n := m + 1) (Ω := Ω) i).toFun y *
       (hΩ.boundaryCutoff i).toFun ((hΩ.chart i).symm y) *
-      φ.1.toFun ((hΩ.chart i).symm y))
+      φ.val.toFun ((hΩ.chart i).symm y))
   exact hη.mul_right.mul_right
 
 /-- On a physical boundary patch, the flattened classical piece is exactly
@@ -140,7 +140,7 @@ theorem flattenedClassicalPiece_chart_apply
     (i : Fin hΩ.N) (φ : Trace.HalfSpace.GlobalTestFunction m) {x : ℝ^(m + 1)}
     (hx : x ∈ (hΩ.chart i).source ∩ frontier Ω) :
     flattenedClassicalPiece (m := m) (Ω := Ω) i φ (hΩ.chart i x) =
-      (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x := by
+      (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x := by
   have hxSource : x ∈ (hΩ.chart i).source := hx.1
   by_cases hψ : (hΩ.boundaryCutoff i).toFun x = 0
   · simp [flattenedClassicalPiece, (hΩ.chart i).left_inv hxSource, hψ]
@@ -189,20 +189,20 @@ theorem flattenCLM_eq_classicalPiece
   have hU :
       ((((U : GraphSpace.WkpAmbientOn (m + 1) 1 2 Ω)
           (GraphSpace.baseIndex (m + 1) 1) : GraphSpace.DerivLp (m + 1) 2 Ω) :
-          ℝ^(m + 1) → ℝ)) =ᵐ[domainMeasure (m + 1) Ω] φ.1.toFun := by
+          ℝ^(m + 1) → ℝ)) =ᵐ[domainMeasure (m + 1) Ω] φ.val.toFun := by
     rw [show U = GraphSpace.mkWkpSpaceOnOfContDiff
       (n := m + 1) (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Ω)
-      (f := φ.1.toFun) φ.1.contDiff
-      φ.1.hasCompactSupport by
+      (f := φ.val.toFun) φ.val.contDiff
+      φ.val.hasCompactSupport by
         exact globalTestFunctionToDomainW1pLinear_eq_mk
           (m := m) (Ω := Ω) (2 : ℝ≥0∞) φ]
     simpa [GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := m + 1) (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Ω)
-        (f := φ.1.toFun) φ.1.contDiff
-        φ.1.hasCompactSupport (GraphSpace.baseIndex (m + 1) 1))
+        (f := φ.val.toFun) φ.val.contDiff
+        φ.val.hasCompactSupport (GraphSpace.baseIndex (m + 1) 1))
   have hF := Extension.C1.BoundaryPiece.flattenCLM_base_eq_classical_ae
-    (n := m + 1) (p := (2 : ℝ≥0∞)) (Ω := Ω) i U φ.1.toFun hU
+    (n := m + 1) (p := (2 : ℝ≥0∞)) (Ω := Ω) i U φ.val.toFun hU
   have hq := Trace.HalfSpace.CompactSupport.toUpperH1_coordinate_ae q
     (GraphSpace.baseIndex (m + 1) 1)
   have hF' :
@@ -311,7 +311,7 @@ theorem localPhysicalTrace_classical_apply_ae
           (m := m) (Ω := Ω) (2 : ℝ≥0∞) φ) :
       ℝ^(m + 1) → ℝ) =ᵐ[Boundary.Geometry.SurfaceMeasure.surfaceMeasure Ω]
       (chartBoundaryPatch (m := m) (Ω := Ω) i).indicator
-        (fun x ↦ (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x) := by
+        (fun x ↦ (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x) := by
   have h := chartPhysicalization_apply_ae_of_ae 2 i
     (localFlatTrace_classical_apply_ae (m := m) (Ω := Ω) i φ)
   rwa [Set.indicator_congr (s := chartBoundaryPatch (m := m) (Ω := Ω) i) fun x hx ↦
@@ -418,7 +418,7 @@ theorem trace_classical
             (fun z ↦ localFlatTrace (m := m) (Ω := Ω) i u
               (hΩ.chart i z)) x =
           (chartBoundaryPatch (m := m) (Ω := Ω) i).indicator
-            (fun z ↦ (hΩ.boundaryCutoff i).toFun z * φ.1.toFun z) x := by
+            (fun z ↦ (hΩ.boundaryCutoff i).toFun z * φ.val.toFun z) x := by
     apply MeasureTheory.ae_all_iff.2
     intro i
     exact (localPhysicalTrace_apply_ae (m := m) (Ω := Ω) i u).symm.trans
@@ -437,8 +437,8 @@ theorem trace_classical
   simp_rw [hxlocal]
   have hpatch : ∀ i : Fin hΩ.N,
       (chartBoundaryPatch (m := m) (Ω := Ω) i).indicator
-          (fun z ↦ (hΩ.boundaryCutoff i).toFun z * φ.1.toFun z) x =
-        (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x := by
+          (fun z ↦ (hΩ.boundaryCutoff i).toFun z * φ.val.toFun z) x =
+        (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x := by
     intro i
     by_cases hxSource : x ∈ (hΩ.chart i).source
     · have hxPatch : x ∈ chartBoundaryPatch (m := m) (Ω := Ω) i :=
@@ -463,7 +463,7 @@ theorem trace_testFunctionOn_eq_zero
     trace (m := m) (Ω := Ω)
         (GraphSpace.testFunctionToH1
           (n := m + 1) (Ω := Ω) φ) = 0 := by
-  let Φ : Trace.HalfSpace.GlobalTestFunction m := ⟨φ.1, Set.subset_univ _⟩
+  let Φ : Trace.HalfSpace.GlobalTestFunction m := ⟨φ.val, Set.subset_univ _⟩
   have hinput :
       globalTestFunctionToDomainW1pLinear
           (m := m) (Ω := Ω) (2 : ℝ≥0∞) Φ =
@@ -489,9 +489,9 @@ theorem trace_testFunctionOn_eq_zero
   have hxNot : x ∉ Ω := by
     rw [hΩ.isOpen.frontier_eq] at hxfrontier
     exact hxfrontier.2
-  have hφzero : φ.1.toFun x = 0 := by
+  have hφzero : φ.val.toFun x = 0 := by
     by_contra hne
-    exact hxNot (φ.2 (subset_tsupport _ hne))
+    exact hxNot (φ.property (subset_tsupport _ hne))
   exact hφzero
 
 /-- Trace restricted to `H¹₀(Ω)`. -/

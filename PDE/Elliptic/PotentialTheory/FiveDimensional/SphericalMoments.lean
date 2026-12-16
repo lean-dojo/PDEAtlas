@@ -304,7 +304,7 @@ theorem fiveDimensionalHessianAngularRadial_integrable
     have hinter : Continuous (Function.uncurry fun (r : ℝ) (ω : S) ↦
         a ω * φ.toFun (r • (ω : ℝ^5))) :=
       (ha.comp continuous_snd).mul
-        (φ.continuous.comp (continuous_fst.smul (continuous_subtype_val.comp continuous_snd)))
+        (φ.continuous.comp (continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)))
     simpa [A] using continuousOn_univ.mp (continuousOn_integral_of_compact_support (μ := μ)
       (s := Set.univ) (k := Set.univ) isCompact_univ hinter.continuousOn (by simp))
   -- `∫ a = 0`, so `A r = ∫ a ω (φ (r ω) - φ 0)`, of size at most `C r M`

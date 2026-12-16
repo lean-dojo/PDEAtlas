@@ -62,7 +62,7 @@ theorem vectorDirichletForm_testFunction_eq_integral
     vectorDirichletForm u (ofTestFunction φ) =
       ∫ x, ∑ i : Fin m, ∑ j : Fin n,
         (∇ u) x (finProdFinEquiv (i, j)) *
-          (∂[j] (φ i).1.toFun) x ∂μ := by
+          (∂[j] (φ i).val.toFun) x ∂μ := by
   rw [vectorDirichletForm_eq_integral]
   apply integral_congr_ae
   filter_upwards [gradient_ofTestFunction_apply_ae φ] with x hx

@@ -236,7 +236,8 @@ private theorem exists_of_boundedContinuous_symmetric_principal
     (mul_nonneg hC.le (sq_nonneg _)).trans (hAprincipal b ⟨hab.le, le_rfl⟩ w)
   obtain ⟨u, du, hsolution, hderivative, hdu, hstateBoundPreserved⟩ :=
     exists_of_symmetric_principal_ae_approximations_with_remainder T S P hdenseEnergy A Adot R fLp
-      hab hC MB.2 hBmeasIoc hBboundAE hcoercive uInit G' hAAC hAderiv hAdot hA_symm hA_nonneg hR
+      hab hC MB.val_nonneg hBmeasIoc hBboundAE hcoercive uInit G' hAAC hAderiv hAdot hA_symm
+      hA_nonneg hR
   exact ⟨u, du, hsolution.congr_forcing_ae hellAE.symm, hderivative, hdu,
     hstateBoundPreserved _ fun n ↦ ae_norm_ambientTrajectoryLp_le_projected T (S n) (P n) A Adot R
       fLp hab.le hC hcoercive uInit (G' n) hAAC hAderiv hAdot hA_symm hAprincipal hR⟩

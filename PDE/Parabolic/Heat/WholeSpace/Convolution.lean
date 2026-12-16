@@ -111,7 +111,7 @@ theorem heatL2_complexify_eq_convolution (t : ℝ≥0) (ht : 0 < (t : ℝ))
       (by
         funext φ
         apply heatL2_complexify_eq_convolution_of_integrable t ht
-        exact φ.integrable.congr (φ.coeFn_toLp 2 volume).symm)
+        exact φ.integrable.congr (φ.coeFn_toLp two_ne_zero volume).symm)
   exact congrFun hEq u
 
 end HeatEquation.WholeSpace

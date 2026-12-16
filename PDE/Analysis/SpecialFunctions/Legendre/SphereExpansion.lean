@@ -81,12 +81,12 @@ theorem toSphere_symmetryAxis :
   have hclosed : IsClosed symmetryAxis :=
     isClosed_eq (by unfold cylindricalRadius cylindricalRadiusSq; fun_prop) continuous_const
   have hmeas : MeasurableSet {ω : Metric.sphere (0 : ℝ^3) 1 | (ω : ℝ^3) ∈ symmetryAxis} :=
-    measurable_subtype_coe hclosed.measurableSet
+    measurable_subtypeVal hclosed.measurableSet
   rw [toSphere_eq_map_anglePoint, Measure.map_apply measurableEmbedding_anglePoint.measurable hmeas]
   convert measure_empty (μ := angleMeasure)
   ext p
   simp only [mem_preimage, mem_ofPred_eq, mem_empty_iff_false, iff_false]
-  exact radialFrame_notMem_symmetryAxis p.2.1 p.1.2
+  exact radialFrame_notMem_symmetryAxis p.property.1 p.val.2
 
 /-- The meridian profile of an equivariant field that is almost everywhere strongly measurable on
 the unit sphere is almost everywhere strongly measurable for `sin θ dθ` on `(0, π)`. -/
@@ -101,8 +101,8 @@ theorem aestronglyMeasurable_meridian_of_sphere {u : ℝ^3 → ℝ^3}
     fun p ↦ ENNReal.ofReal (Real.sin p.1) with hν
   have h1 : AEStronglyMeasurable (fun q : ℝ × ℝ ↦ u (radialFrame q.1 q.2))
       (ν.restrict angleDomain) := by
-    rw [← map_comap_subtype_coe measurableSet_angleDomain,
-      (MeasurableEmbedding.subtype_coe measurableSet_angleDomain).aestronglyMeasurable_map_iff]
+    rw [← map_comap_subtypeVal measurableSet_angleDomain,
+      (MeasurableEmbedding.subtypeVal measurableSet_angleDomain).aestronglyMeasurable_map_iff]
     exact hm
   have h2 : AEStronglyMeasurable (fun q : ℝ × ℝ ↦ u (radialFrame q.1 q.2))
       (volume.restrict angleDomain) := by

@@ -29,12 +29,13 @@ theorem tendsto_weakSpace_of_tendsto_inner {H ι : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] {l : Filter ι} {v : ι → H} {w : H}
     (hv : ∀ z, Tendsto (fun i ↦ inner ℝ z (v i)) l (𝓝 (inner ℝ z w))) :
     Tendsto (fun i ↦ toWeakSpace ℝ H (v i)) l (𝓝 (toWeakSpace ℝ H w)) := by
-  have hinj : Function.Injective (topDualPairing ℝ H).flip := by
+  have hinj : Function.Injective (WeakSpace.pairing ℝ H) := by
     intro x y h
+    apply (toWeakSpace ℝ H).symm.injective
     apply ext_inner_left ℝ
     intro z
-    exact DFunLike.congr_fun h (innerSL ℝ z)
-  apply (WeakBilin.tendsto_iff_forall_eval_tendsto _ hinj).mpr
+    exact LinearMap.congr_fun h (innerSL ℝ z)
+  apply (LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto hinj).mpr
   intro ell
   change Tendsto (fun i ↦ ell (v i)) l (𝓝 (ell w))
   simpa only [InnerProductSpace.toDual_symm_apply] using

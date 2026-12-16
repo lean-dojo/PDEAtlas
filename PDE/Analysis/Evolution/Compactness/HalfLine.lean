@@ -50,7 +50,7 @@ theorem exists_weak_trajectory_limit_Ici
   let X (k : ℕ) : Type := Icc a (a + k)
   let incl (k : ℕ) (t : X k) : Ici a := ⟨t.val, t.property.1⟩
   have hinc (k : ℕ) : Continuous (incl k) :=
-    continuous_subtype_val.subtype_mk _
+    continuous_subtypeVal.subtype_mk _
   let w (n k : ℕ) : X k →ᵇ H :=
     BoundedContinuousFunction.mkOfCompact ⟨fun t ↦ u n (incl k t), (hu n).comp (hinc k)⟩
   have hwbound : ∀ n k (t : X k), ‖w n k t‖ ≤ M := by
@@ -83,10 +83,10 @@ theorem exists_weak_trajectory_limit_Ici
     have hk : a ≤ a + (k : ℝ) := le_add_of_nonneg_right (Nat.cast_nonneg k)
     have hcont : Continuous (fun s : Ici a ↦
         toWeakSpace ℝ H (p k (projIcc a (a + k) hk s.val))) :=
-      (hc k).comp (continuous_projIcc.comp continuous_subtype_val)
+      (hc k).comp (continuous_projIcc.comp continuous_subtypeVal)
     apply hcont.continuousAt.congr_of_eventuallyEq
     have hnear : ∀ᶠ s : Ici a in 𝓝 t, s.val < a + (k : ℝ) :=
-      (isOpen_lt continuous_subtype_val continuous_const).mem_nhds (hindex t)
+      (isOpen_lt continuous_subtypeVal continuous_const).mem_nhds (hindex t)
     filter_upwards [hnear] with s hs
     rw [projIcc_of_mem hk ⟨s.property, hs.le⟩]
     exact congrArg (toWeakSpace ℝ H) (hagree k ⟨s.val, s.property, hs.le⟩)

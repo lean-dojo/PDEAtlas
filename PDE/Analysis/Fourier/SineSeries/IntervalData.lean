@@ -84,14 +84,14 @@ theorem integral_sine_eq_neg_second_derivative {g : ℝ → ℝ}
 interval `C²` regularity and zero endpoint values. -/
 theorem summable_fourierCoeff_oddIntervalMap {g : ℝ → ℝ}
     (hg : ContDiffOn ℝ 2 g (Icc 0 1)) (hzero : g 0 = 0) (hone : g 1 = 0) :
-    Summable (fourierCoeff (oddIntervalMap g hg.continuousOn hzero hone)) := by
+    Summable (AddCircle.fourierCoeff (oddIntervalMap g hg.continuousOn hzero hone)) := by
   let g'' := derivWithin (derivWithin g (Icc 0 1)) (Icc 0 1)
   have hdc : ContDiffOn ℝ 1 (derivWithin g (Icc 0 1)) (Icc 0 1) :=
     hg.derivWithin uniqueDiffOn_Icc_zero_one (by norm_num)
   obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (hdc.continuousOn_derivWithin uniqueDiffOn_Icc_zero_one (by norm_num))
   have hdecay (k : ℤ) (hk : k ≠ 0) :
-      ‖fourierCoeff (oddIntervalMap g hg.continuousOn hzero hone) k‖ ≤
+      ‖AddCircle.fourierCoeff (oddIntervalMap g hg.continuousOn hzero hone) k‖ ≤
         (M / Real.pi ^ 2) * (1 / (k : ℝ) ^ 2) := by
     have hbound : ‖∫ x in (0 : ℝ)..1, g'' x * Real.sin ((k : ℝ) * Real.pi * x)‖ ≤ M := by
       have h := intervalIntegral.norm_integral_le_of_norm_le_const

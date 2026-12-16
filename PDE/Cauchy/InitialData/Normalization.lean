@@ -86,7 +86,7 @@ def normalizedCoefficients
       ℝ^(d + 1) × (∀ j : Fin k, Sym (Fin (d + 1)) (j : ℕ) → ℝ) → ℝ)
     (G : ℝ^(d + 1) → ℝ)
     (α : T) (z : A → ℝ) : ℝ :=
-  -a α.1 (shiftedArguments k G z) /
+  -a α.val (shiftedArguments k G z) /
     a (Sym.replicate k 0) (shiftedArguments k G z)
 
 /-- The normalized forcing includes all highest derivatives of the data extension. -/
@@ -115,7 +115,7 @@ theorem analyticAt_normalizedCoefficients
   have hc (β : Sym (Fin (d + 1)) k) :
       AnalyticAt ℝ (fun z ↦ a β (shiftedArguments k G z)) 0 :=
     (ha β).comp_of_eq harg (shiftedArguments_zero G)
-  exact (hc α.1).neg.div (hc _) (by rwa [shiftedArguments_zero])
+  exact (hc α.val).neg.div (hc _) (by rwa [shiftedArguments_zero])
 
 /-- The translated forcing is analytic under the same local noncharacteristic
 hypothesis as the normalized coefficients. -/
@@ -145,16 +145,16 @@ theorem analyticAt_normalizedForcing
 private theorem sum_mul_add_eq_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
     (p : ι) (a D E : ι → ℝ) (b : ℝ) (hp : a p ≠ 0) :
     (∑ α, a α * (E α + D α)) = b ↔
-      D p = (∑ α : {α // α ≠ p}, -a α.1 / a p * D α.1) +
+      D p = (∑ α : {α // α ≠ p}, -a α.val / a p * D α.val) +
         (b - ∑ α, a α * E α) / a p := by
   have hsplit : (∑ α, a α * D α) =
-      a p * D p + ∑ α : {α // α ≠ p}, a α.1 * D α.1 := by
+      a p * D p + ∑ α : {α // α ≠ p}, a α.val * D α.val := by
     rw [Fintype.sum_eq_add_sum_compl p]
     congr 1
     exact Finset.sum_subtype _ (by simp) _
-  have hrhs : (∑ α : {α // α ≠ p}, -a α.1 / a p * D α.1) +
+  have hrhs : (∑ α : {α // α ≠ p}, -a α.val / a p * D α.val) +
         (b - ∑ α, a α * E α) / a p =
-      (b - (∑ α, a α * E α) - ∑ α : {α // α ≠ p}, a α.1 * D α.1) / a p := by
+      (b - (∑ α, a α * E α) - ∑ α : {α // α ≠ p}, a α.val * D α.val) / a p := by
     simp only [div_mul_eq_mul_div, neg_mul, ← Finset.sum_div, Finset.sum_neg_distrib]
     ring
   rw [hrhs, eq_div_iff hp]

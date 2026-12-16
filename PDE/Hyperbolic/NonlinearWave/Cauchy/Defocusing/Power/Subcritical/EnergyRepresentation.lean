@@ -46,7 +46,7 @@ theorem exists_continuous_signedPower_load_of_forward_support {r b L S R : ℝ} 
   let J := Icc 0 S
   let K : Compacts (ℝ^3) := ⟨Metric.closedBall 0 (R + S), isCompact_closedBall _ _⟩
   have hc : Continuous (fun z : J × ℝ^3 ↦ u (z.1, z.2)) := hu.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
       (fun z ↦ ⟨by linarith [z.1.property.1], z.1.property.2.trans_lt hSL⟩)
   have hFc : Continuous (fun z : J × ℝ^3 ↦ -Real.signedPower r (u (z.1, z.2))) :=
     ((Real.continuous_signedPower hr).comp hc).neg

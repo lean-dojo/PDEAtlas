@@ -246,7 +246,7 @@ theorem exists_pos_forall_rpow_le (p y : ℝ) (hp : 0 < p) (hy : 0 < y) :
 equals `Real.exp (τ * (1 / (2 * α) - 1))`, and this exponent is nonpositive. -/
 theorem exp_rpow_mul_inv_cube_le_one (α : ℝ) (hα : 1 < α) {τ : ℝ} (hτ : 0 ≤ τ) :
     Real.exp τ ^ (4 * (1 / (2 * α)) - 1) * (Real.exp τ ^ (1 / (2 * α)))⁻¹ ^ 3 ≤ 1 := by
-  rw [← Real.exp_mul, ← Real.exp_mul, ← Real.exp_neg, ← Real.exp_nat_mul, ← Real.exp_add,
+  rw [← Real.exp_mul, ← Real.exp_mul, ← Real.exp_neg, ← exp_natCast_mul, ← Real.exp_add,
     Real.exp_le_one_iff]
   have h3 : τ * (4 * (1 / (2 * α)) - 1) + ((3 : ℕ) : ℝ) * -(τ * (1 / (2 * α))) =
       τ * (1 / (2 * α) - 1) := by push_cast; ring
@@ -1537,7 +1537,7 @@ theorem sqrt_div_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : 0 < Real.sqrt (b / 
 
 /-- For every real `r`, `√(Real.exp (-r)) = Real.exp (-(r / 2))`. -/
 theorem sqrt_exp_neg (r : ℝ) : Real.sqrt (Real.exp (-r)) = Real.exp (-(r / 2)) := by
-  rw [show Real.exp (-r) = Real.exp (-(r / 2)) ^ 2 by rw [← Real.exp_nat_mul]; ring_nf]
+  rw [show Real.exp (-r) = Real.exp (-(r / 2)) ^ 2 by rw [← exp_natCast_mul]; ring_nf]
   exact Real.sqrt_sq (Real.exp_pos _).le
 
 /-- For real `α > 0`, `K ≥ 0`, `τ > 0` and `s ≥ 0`,

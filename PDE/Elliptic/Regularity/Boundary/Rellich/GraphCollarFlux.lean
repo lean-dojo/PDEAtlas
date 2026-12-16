@@ -83,9 +83,9 @@ theorem greenPairing_sq_le_weighted_surfaceIntegral
     (hpatch : tsupport (Ω.indicator u) ⊆ cover.boundaryPatch i)
     (f : DerivLp (m + 1) 2 Ω)
     (hweak : ∀ v : TestFunctionOn (m + 1) Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian v.1.toFun x
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian v.val.toFun x
         ∂domainMeasure (m + 1) Ω) =
-      ∫ x, (f : ℝ^(m + 1) → ℝ) x * v.1.toFun x ∂domainMeasure (m + 1) Ω)
+      ∫ x, (f : ℝ^(m + 1) → ℝ) x * v.val.toFun x ∂domainMeasure (m + 1) Ω)
     {K : Set ℝ^(m + 1)} (hK : IsCompact K) (hKP : K ⊆ cover.boundaryPatch i)
     {φ : ℝ^(m + 1) → ℝ} (hφ : ContDiff ℝ 1 φ) (hsupp : tsupport φ ⊆ K)
     {χ : ℝ → ℝ} {C : ℝ} (hχ : ContDiff ℝ 1 χ) (hχ0 : χ 0 = 1)

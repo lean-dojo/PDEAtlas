@@ -330,7 +330,7 @@ theorem exists_toReal_eLpNorm_similarityVelocity_le (hR : 0 < R) {p q : ℝ≥0�
   obtain ⟨K, hK0, hK⟩ := exists_eLpNorm_correctionField_le D
   have hG : eLpNorm (iteratedFDeriv ℝ 0 (HeatEquation.heatKernelSchwartz 3))
       (ENNReal.youngExponent p q) volume ≠ ∞ :=
-    (SchwartzMap.memLp_iteratedFDeriv _ 0 _).eLpNorm_ne_top
+    SchwartzMap.eLpNorm_iteratedFDeriv_ne_top _ 0 _
   have hloc := D.memLp_localizedDatum hR hp3
   set G := eLpNorm (iteratedFDeriv ℝ 0 (HeatEquation.heatKernelSchwartz 3))
     (ENNReal.youngExponent p q) volume

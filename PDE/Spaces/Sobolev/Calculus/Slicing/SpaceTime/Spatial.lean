@@ -86,7 +86,7 @@ theorem exists_hOne_timeSlices
       · rw [hpair, hpair]
         let ψT : 𝓓((⊤ : Opens ℝ), ℝ) :=
           ⟨ψ, hψ, hc, subset_univ _⟩
-        have hraw := (hweak i).integral_timeSpaceTensor_spatial i ψT hs φ.1
+        have hraw := (hweak i).integral_timeSpaceTensor_spatial i ψT hs φ.val
         simpa only [r, firstOrderRows_baseIndex, firstOrderRows_singleDerivIndex,
           singleDerivIndex_toList, iteratedPartialDeriv, List.length_cons,
           List.length_nil, zero_add, pow_one, neg_one_mul, μ,

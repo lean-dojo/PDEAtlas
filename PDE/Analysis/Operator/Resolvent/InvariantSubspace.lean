@@ -59,12 +59,12 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] 
 def restrictEnd (A : E →ₗ.[𝕜] E) (V : Submodule 𝕜 E) (hV : V ≤ A.domain)
     (hAV : ∀ ⦃x y⦄, (x, y) ∈ A.graph → x ∈ V → y ∈ V) : Module.End 𝕜 V :=
   (A.toFun.comp (Submodule.inclusion hV)).codRestrict V
-    fun v ↦ hAV (A.mem_graph ⟨v, hV v.2⟩) v.2
+    fun v ↦ hAV (A.mem_graph ⟨v, hV v.property⟩) v.property
 
 /-- The part of `A` in `V` acts as `A`. -/
 theorem mem_graph_restrictEnd (v : V) :
     ((v : E), (A.restrictEnd V hV hAV v : E)) ∈ A.graph :=
-  A.mem_graph ⟨v, hV v.2⟩
+  A.mem_graph ⟨v, hV v.property⟩
 
 /-- A vector of `V` killed by `(A|V - μ)^k` is in the generalized eigenspace `ker (A - μ)^k`
 of `A`. -/
@@ -107,7 +107,7 @@ theorem le_iSup_genEigenspace_inf [IsAlgClosed 𝕜] [FiniteDimensional 𝕜 V] 
     _ ≤ ⨆ μ, A.genEigenspace μ (Module.finrank 𝕜 V) ⊓ V := iSup_mono fun μ ↦ by
         rintro _ ⟨v, hv, rfl⟩
         exact ⟨coe_mem_genEigenspace_of_pow_apply_eq_zero hV hAV
-          (LinearMap.mem_ker.mp (Module.End.mem_genEigenspace_nat.mp hv)), v.2⟩
+          (LinearMap.mem_ker.mp (Module.End.mem_genEigenspace_nat.mp hv)), v.property⟩
 
 include hV hAV in
 /-- An operator has finitely many eigenvalues with an eigenvector in a finite-dimensional
@@ -144,7 +144,7 @@ theorem exists_isResolventAtOn_of_finiteDimensional [CompleteSpace 𝕜] {Q : E 
   have hf (v : V) : (((z • (1 : Module.End 𝕜 V) - f) v : V) : E) = z • (v : E) - (f v : V) := by
     simp
   have hinj : Function.Injective (z • (1 : Module.End 𝕜 V) - f) := by
-    refine (injective_iff_map_eq_zero _).mpr fun v hv ↦ Subtype.ext (hz v (hfix v v.2) ?_)
+    refine (injective_iff_map_eq_zero _).mpr fun v hv ↦ Subtype.ext (hz v (hfix v v.property) ?_)
     have h := mem_graph_restrictEnd hQV hAV v
     have h2 : ((f v : V) : E) = z • (v : E) :=
       (sub_eq_zero.mp ((hf v).symm.trans (by rw [hv]; rfl))).symm
@@ -173,6 +173,6 @@ theorem exists_isResolventAtOn_of_finiteDimensional [CompleteSpace 𝕜] {Q : E 
   · refine ContinuousLinearMap.ext fun y ↦ ?_
     have h : Qc (Q y) = Qc y := Subtype.ext (DFunLike.congr_fun hQ.eq y)
     rw [mul_apply_eq_comp, hSy, hSy, h]
-  · exact ContinuousLinearMap.ext fun y ↦ hfix _ (e.symm (Qc y)).2
+  · exact ContinuousLinearMap.ext fun y ↦ hfix _ (e.symm (Qc y)).property
 
 end LinearPMap

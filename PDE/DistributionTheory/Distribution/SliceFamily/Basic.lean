@@ -377,7 +377,7 @@ private def fiberIteratedFDerivNorm
     { toFun := fun y ↦ ‖fiberIteratedFDeriv i Φ x y‖
       continuous_toFun :=
         ((continuous_fiberIteratedFDeriv_uncurry i Φ).comp
-          (continuous_const.prodMk continuous_subtype_val)).norm }
+          (continuous_const.prodMk continuous_subtypeVal)).norm }
 
 @[simp]
 private theorem fiberIteratedFDerivNorm_apply
@@ -729,7 +729,7 @@ def applyDistributionToSliceRight
   toFun := applyToSliceRight T Φ
   contDiff' := contDiff_applyToSliceRight T Φ
   hasCompactSupport' :=
-    HasCompactSupport.of_support_subset_isCompact (leftSupport Φ).2
+    HasCompactSupport.of_support_subset_isCompact (leftSupport Φ).isCompact'
       (support_applyToSliceRight_subset_leftSupport T Φ)
   tsupport_subset' := subset_univ _
 
@@ -753,7 +753,7 @@ theorem tsupport_applyDistributionToSliceRight_subset
       Prod.fst '' tsupport Φ := by
   apply closure_minimal
   · exact support_applyToSliceRight_subset_leftSupport T Φ
-  · exact (leftSupport Φ).2.isClosed
+  · exact (leftSupport Φ).isCompact'.isClosed
 
 /-- Differentiating the distribution-applied slice family in the parameter differentiates the
 product test function in the same coordinate. -/

@@ -55,20 +55,20 @@ def formalRightHandSide
       ((Σ j : Fin k, Sym (Fin (d + 1)) (j : ℕ)) ⊕ Fin (d + 1)) R)
     (u : MvPowerSeries (Fin (d + 1)) R) : MvPowerSeries (Fin (d + 1)) R :=
   (∑ α, subst (formalArguments k u) (a α) *
-    iteratedPDeriv (α.1 : Multiset (Fin (d + 1))) u) +
+    iteratedPDeriv (α.val : Multiset (Fin (d + 1))) u) +
       subst (formalArguments k u) b
 
 private theorem count_time_lt
     (α : {α : Sym (Fin (d + 1)) k // α ≠ Sym.replicate k 0}) :
-    (α.1 : Multiset (Fin (d + 1))).count 0 < k := by
-  have hle := Multiset.count_le_card 0 (α.1 : Multiset (Fin (d + 1)))
+    (α.val : Multiset (Fin (d + 1))).count 0 < k := by
+  have hle := Multiset.count_le_card 0 (α.val : Multiset (Fin (d + 1)))
   rw [Sym.card_coe] at hle
   refine lt_of_le_of_ne hle ?_
   intro he
-  apply α.2
+  apply α.property
   apply Sym.eq_replicate.mpr
-  have hc : (α.1 : Multiset (Fin (d + 1))).count 0 =
-      (α.1 : Multiset (Fin (d + 1))).card := by
+  have hc : (α.val : Multiset (Fin (d + 1))).count 0 =
+      (α.val : Multiset (Fin (d + 1))).card := by
     simpa only [Sym.card_coe] using he
   exact fun i hi ↦ ((Multiset.count_eq_card.mp hc) i hi).symm
 

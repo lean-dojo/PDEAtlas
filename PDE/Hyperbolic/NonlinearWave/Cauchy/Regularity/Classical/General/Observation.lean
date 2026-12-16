@@ -53,7 +53,7 @@ theorem exists_lipschitzOn_observed_composition (hk : (n : ℝ) < 2 * ((k : ℝ)
     ‖f (A u x) - f (A v x)‖ ≤ K * ‖A u x - A v x‖ :=
       hK.dist_le_mul _ (hvalue u hu x) _ (hvalue v hv x)
     _ ≤ K * (‖A‖ * ‖u - v‖) := by
-      apply mul_le_mul_of_nonneg_left _ K.2
+      apply mul_le_mul_of_nonneg_left _ K.val_nonneg
       have he : A u x - A v x = A (u - v) x := by simp
       rw [he]
       exact ((A (u - v)).norm_coe_le_norm x).trans (A.le_opNorm (u - v))

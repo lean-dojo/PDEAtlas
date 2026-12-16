@@ -11,6 +11,7 @@ public import PDE.Hyperbolic.NonlinearWave.GlobalEnergy.SliceSupport
 import PDE.Analysis.Calculus.CompactEnergy.Inequality
 import PDE.FDeriv.PartialDeriv.Support
 import PDE.FDeriv.Calculus
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-!
 # Compact support and differentiation of wave energy
@@ -104,7 +105,7 @@ theorem dense_hasDerivAt_semilinearWaveSpatialEnergy_eq_zero {V : ℝ → ℝ} {
     refine continuous_iff_continuousAt.mpr fun t ↦ ?_
     have hmap : Continuous (fun s : I ↦ timeSpaceCons (s : ℝ) x) :=
       (contDiff_timeSpaceCons_uncurry n (m := 1)).continuous.comp
-        (continuous_subtype_val.prodMk continuous_const)
+        (continuous_subtypeVal.prodMk continuous_const)
     exact (hu t t.property x).continuousAt.comp (f := fun s : I ↦
       timeSpaceCons (s : ℝ) x) hmap.continuousAt
   apply (dense_locally_uniform_spatial_support hc (fun t ↦ hs t t.property)).mono

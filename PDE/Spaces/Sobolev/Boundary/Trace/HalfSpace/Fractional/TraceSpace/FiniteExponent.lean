@@ -61,8 +61,9 @@ def lpTraceSpaceEquivGagliardo :
     (le_of_eq (ker_traceGagliardo n p hp).symm)
   let backward := (traceLpClass n p hp.le).comp
     (mollifiedLifting (standardMollifier n) hp)
-  ContinuousLinearEquiv.equivOfInverse forward backward
-    (by
+  ContinuousLinearEquiv.ofContinuousLinearMap forward backward
+    (ContinuousLinearMap.ext fun g ↦ traceGagliardo_mollifiedLifting (standardMollifier n) hp g)
+    (ContinuousLinearMap.ext (by
       intro q
       obtain ⟨u, rfl⟩ := (traceLp n p hp.le).ker.mkQ_surjective q
       change Submodule.Quotient.mk
@@ -71,10 +72,7 @@ def lpTraceSpaceEquivGagliardo :
       rw [Submodule.Quotient.eq, ← ker_traceGagliardo n p hp]
       change traceGagliardo n p hp
         (mollifiedLifting (standardMollifier n) hp (traceGagliardo n p hp u) - u) = 0
-      rw [map_sub, traceGagliardo_mollifiedLifting, sub_self])
-    (by
-      intro g
-      exact traceGagliardo_mollifiedLifting (standardMollifier n) hp g)
+      rw [map_sub, traceGagliardo_mollifiedLifting, sub_self]))
 
 /-- A quotient class maps to the fractional trace of any representative. -/
 @[simp]

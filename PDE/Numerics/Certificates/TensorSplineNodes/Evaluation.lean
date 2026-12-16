@@ -363,6 +363,32 @@ theorem termCheck_spec {L : ℕ} {lv : ℕ → Level} {bd : Bounds} (h : termChe
     List.mem_range] at h
   exact h m hm
 
+/-- The cell `cellOf s` of a slot `s < slots` lies in the block. -/
+private theorem cellOf_lt_block {ly : Layout} {s : ℕ} (hs : s < ly.slots) :
+    ly.cellOf s < ly.block := by
+  unfold Layout.cellOf
+  unfold Layout.slots at hs
+  exact Nat.div_lt_of_lt_mul (by rwa [mul_comm] at hs)
+
+/-- With the table rows `rows` and the sums `sums` of block `b`, the evaluated block row is the
+merged row of the second stages of the levels. -/
+private theorem blockEval_eq_mergeRows (ly : Layout) {g : Grid ly.n} {L : ℕ} {lv : ℕ → Level}
+    {xw : ℕ → ℕ → ℕ × ℕ} {b : ℕ} (coefs rows : ℕ → Array ℕ) (sums : ℕ → ℕ)
+    (hrows : ∀ m < L, ∀ u < (xw b m).2,
+      (rows m).getD u 0 = xTable ly g lv m b ((xw b m).1 + u))
+    (hsums : ∀ m < L,
+      sums m = Nat.mul (slotBias ly.w₁) (natSum (xw b m).2 fun u ↦ (rows m).getD u 0)) :
+    blockEval ly L (biasRow ly.w₂ ly.slots) coefs rows sums (xw b) =
+      mergeRows ly.w₂ ly.slots L fun m ↦ stageTwo ly.w₁ ly.w₂ ly.slots
+        (fun i ↦ (coefs m).getD i 0) (xTable ly g lv m b) (xw b m).1 (xw b m).2 := by
+  unfold blockEval mergeRows
+  congr 1
+  apply natSum_congr
+  intro m hmL
+  rw [hsums m hmL, packedRowCombinationWith_eq]
+  unfold stageTwo
+  exact packedRowCombination_congr (fun u _ ↦ rfl) (fun u hu ↦ hrows m hmL u hu)
+
 /-- **Soundness of the checked evaluation.** Under the checks, every slot `s` of the merged row
 of block `b` (cell `b * block + cellOf s` below `nCells`) for the cell row `q`, normal order `l`
 and end `f` is within `cellRowError` of `2 ^ (pa + pr + pt)` times
@@ -405,10 +431,7 @@ theorem abs_signedSlot_blockEval_sub_le (ly : Layout) {g : Grid ly.n} {L : ℕ}
         (fun m ↦ rowStageOne ly g lv (cols m) m q l f (yw m)) (fun _ _ ↦ bd.table)
         (fun m ↦ (xw b m).1) (fun m ↦ (xw b m).2) (fun m ↦ (yw m).1) (fun m ↦ (yw m).2) : ℝ) := by
   obtain ⟨hA, hT, h1, h2, hL, hm⟩ := rowCheck_spec hrow
-  have hcell : ly.cellOf s < ly.block := by
-    unfold Layout.cellOf
-    unfold Layout.slots at hs
-    exact Nat.div_lt_of_lt_mul (by rwa [mul_comm] at hs)
+  have hcell : ly.cellOf s < ly.block := cellOf_lt_block hs
   have hN1 : ∀ m < L, (yw m).2 ≤ bd.normalWindow := fun m hmL ↦ (hm m hmL).2.1
   have hN2 : ∀ m < L, (xw b m).2 ≤ bd.tangentialWindow :=
     fun m hmL ↦ (tableCheck_spec htab hb hmL).2.1
@@ -493,17 +516,7 @@ theorem abs_signedSlot_blockEval_sub_le (ly : Layout) {g : Grid ly.n} {L : ℕ}
             _ = _ := by ring
       _ < 2 ^ ly.w₂ := h2
   -- the block row as merged second stages
-  have hblock : blockEval ly L (biasRow ly.w₂ ly.slots) coefs rows sums (xw b) =
-      mergeRows ly.w₂ ly.slots L fun m ↦ stageTwo ly.w₁ ly.w₂ ly.slots
-        (fun i ↦ (coefs m).getD i 0) (xTable ly g lv m b) (xw b m).1 (xw b m).2 := by
-    unfold blockEval mergeRows
-    congr 1
-    apply natSum_congr
-    intro m hmL
-    rw [hsums m hmL, packedRowCombinationWith_eq]
-    unfold stageTwo
-    exact packedRowCombination_congr (fun u _ ↦ rfl) (fun u hu ↦ hrows m hmL u hu)
-  rw [hblock]
+  rw [blockEval_eq_mergeRows ly coefs rows sums hrows hsums]
   refine abs_signedSlot_mergeRows_sub_le lv (wt := fun _ ↦ 1) contDiff_const _ _ _ _
     (ly.orderOf s) (ly.cornerOf s) f hs cols (fun m ↦ rowJets ly g lv m q l f (yw m).1)
     (fun m i ↦ xTable ly g lv m b i) (fun m i ↦ (coefs m).getD i 0) (fun _ _ ↦ bd.table)

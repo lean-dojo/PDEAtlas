@@ -41,7 +41,7 @@ theorem continuous_compSMul_Ici {δ : ℝ} (hδ : 0 < δ) :
     refine continuous_iff_continuousAt.2 fun a₀ ↦ ?_
     rw [ContinuousAt, tendsto_Lp_iff_tendsto_eLpNorm']
     have h := (tendsto_eLpNorm_comp_smul_sub (Lp.memLp u) (by norm_num) (by norm_num)
-      (hδ.trans_le a₀.property).ne').comp (continuous_subtype_val.tendsto a₀)
+      (hδ.trans_le a₀.property).ne').comp (continuous_subtypeVal.tendsto a₀)
     refine h.congr fun a ↦ ?_
     exact (eLpNorm_congr_ae ((coeFn_compSMul μ 2 _ _ u).sub (coeFn_compSMul μ 2 _ _ u))).symm
   · intro a

@@ -108,7 +108,7 @@ theorem exists_tame_smooth_composition_bound {f : ℝ → ℝ} (hf : ContDiff �
           (f ∘ u) (hf.comp hu) (hc.comp_left hf0)).val a‖ ≤
             C * (1 + ‖mkWkpSpaceOnOfContDiff (k := k) (p := 2) (Ω := univ) u hu hc‖) := by
     by_cases ha : a.toList.length = 0
-    · refine ⟨K, K.2, ?_⟩
+    · refine ⟨K, K.val_nonneg, ?_⟩
       intro u hu hc hub
       rw [norm_mkWkpSpaceOnOfContDiff_coordinate_eq_eLpNorm_toReal]
       simp only [List.length_eq_zero_iff.mp ha, iteratedPartialDeriv,
@@ -125,12 +125,12 @@ theorem exists_tame_smooth_composition_bound {f : ℝ → ℝ} (hf : ContDiff �
           lpNorm (fun x ↦ (K : ℝ) * ‖u x‖) 2 volume = K * lpNorm u 2 volume := by
         change lpNorm ((K : ℝ) • fun x ↦ ‖u x‖) 2 volume = _
         rw [lpNorm_const_smul, coe_nnNorm]
-        erw [Real.norm_of_nonneg K.2, lpNorm_norm hum.aestronglyMeasurable]
+        erw [Real.norm_of_nonneg K.val_nonneg, lpNorm_norm hum.aestronglyMeasurable]
         rfl
       rw [he] at hm
       exact hm.trans (mul_le_mul_of_nonneg_left
         ((lpNorm_iteratedPartialDeriv_le_smoothGraph hu hc [] (by simp)).trans
-          (by linarith)) K.2)
+          (by linarith)) K.val_nonneg)
     · obtain ⟨C, hC, hest⟩ := exists_tame_smooth_composition_derivative_bound (n := n)
         hf (Nat.pos_of_ne_zero ha) a.toList_length_le hB
       refine ⟨C, hC, ?_⟩

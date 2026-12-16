@@ -85,7 +85,7 @@ theorem norm_intervalIntegral_coeFn_L2_restrict_Ioc_le
   let ν := volume.restrict (uIoc s t)
   have hνμ : ν ≤ volume.restrict (Ioc a b) := restrict_uIoc_le hs ht
   have hOne : MemLp (fun _ : ℝ ↦ (1 : ℝ)) 2 ν :=
-    (memLp_const_iff (by norm_num) (by norm_num)).2 (Or.inr (by simp [ν]))
+    (memLp_const_iff (by norm_num)).2 (Or.inr (by simp [ν]))
   have hholder := integral_mul_norm_le_Lp_mul_Lq (μ := ν) Real.HolderConjugate.two_two
     (by simpa only [ENNReal.ofReal_ofNat] using ((Lp.memLp f).mono_measure hνμ).norm)
     (by simpa only [ENNReal.ofReal_ofNat] using hOne)
@@ -157,7 +157,7 @@ theorem isCompact_closure_boundedContinuousFunction_of_sqrt_modulus
     · simpa only [ContinuousAt, Real.sqrt_zero, mul_zero] using
         continuousAt_const.fun_mul (f := fun _ : ℝ ↦ C) (Real.continuous_sqrt.continuousAt (x := 0))
     · simpa only [Subtype.dist_eq, dist_eq_norm, norm_sub_rev, Real.norm_eq_abs] using
-        hmod f.1 f.2 t s
+        hmod f.val f.property t s
 
 /--
 The scalar coefficient obtained by pairing a Lions–Magenes representative
@@ -210,9 +210,9 @@ theorem isCompact_closure_range_pairingBoundedContinuousFunction
   apply isCompact_closure_boundedContinuousFunction_of_sqrt_modulus
   · rintro f ⟨j, rfl⟩ t
     exact (abs_real_inner_le_norm _ _).trans
-      (mul_le_mul_of_nonneg_right (hU j t t.2) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_right (hU j t t.property) (norm_nonneg _))
   · rintro f ⟨j, rfl⟩ s t
-    exact ((E j).abs_pairing_sub_le_sqrt_mul v s.2 t.2).trans
+    exact ((E j).abs_pairing_sub_le_sqrt_mul v s.property t.property).trans
       ((mul_le_mul_of_nonneg_left (hD j) (Real.sqrt_nonneg _)).trans_eq (mul_comm _ _))
 
 /--
@@ -358,9 +358,9 @@ theorem
   apply isCompact_closure_boundedContinuousFunction_of_sqrt_modulus
   · rintro f ⟨j, rfl⟩ t
     exact (P.projection.le_opNorm _).trans
-      (mul_le_mul_of_nonneg_left (hU j t t.2) (norm_nonneg P.projection))
+      (mul_le_mul_of_nonneg_left (hU j t t.property) (norm_nonneg P.projection))
   · rintro f ⟨j, rfl⟩ s t
-    exact ((E j).norm_projection_sub_le_sqrt_mul P s.2 t.2).trans
+    exact ((E j).norm_projection_sub_le_sqrt_mul P s.property t.property).trans
       ((mul_le_mul_of_nonneg_left (hD j) (Real.sqrt_nonneg _)).trans_eq (mul_comm _ _))
 
 end PDE.Analysis.Evolution

@@ -308,13 +308,13 @@ theorem l2SobolevRow_testFieldH1_mem_l2Solenoidal {φ : ℝ^3 → ℝ^3} (hφ : 
     IncompressibleFlow.weakDivergencePairing]
   have hrow := Lp.euclideanTuple_apply_ae (fun j ↦ wkpCoordinateCLM (baseIndex 3 1) (T j))
   simp only [domainMeasure, Measure.restrict_univ] at hrow
-  have hψ := ψ.1.contDiff
-  have hψc := ψ.1.hasCompactSupport
-  have hcont : ∀ j : Fin 3, Continuous (PDE.partialDeriv j ψ.1.toFun) := fun j ↦
+  have hψ := ψ.val.contDiff
+  have hψc := ψ.val.hasCompactSupport
+  have hcont : ∀ j : Fin 3, Continuous (PDE.partialDeriv j ψ.val.toFun) := fun j ↦
     (PDE.contDiff_top_partialDeriv (i := j) hψ).continuous
   calc ∫ x, IncompressibleFlow.weakDivergencePairingDensity
-        (fun x ↦ l2SobolevRow (baseIndex 3 1) T x) ψ.1.toFun x =
-      ∫ x, ∑ j, (wkpBaseCoordinateCLM (T j) : ℝ^3 → ℝ) x * PDE.partialDeriv j ψ.1.toFun x := by
+        (fun x ↦ l2SobolevRow (baseIndex 3 1) T x) ψ.val.toFun x =
+      ∫ x, ∑ j, (wkpBaseCoordinateCLM (T j) : ℝ^3 → ℝ) x * PDE.partialDeriv j ψ.val.toFun x := by
         apply integral_congr_ae
         filter_upwards [hrow] with x hx
         rw [IncompressibleFlow.weakDivergencePairingDensity_eq_sum, l2SobolevRow_apply]
@@ -322,7 +322,7 @@ theorem l2SobolevRow_testFieldH1_mem_l2Solenoidal {φ : ℝ^3 → ℝ^3} (hφ : 
         intro j _
         rw [hx j]
         rfl
-    _ = ∑ j, ∫ x, (wkpBaseCoordinateCLM (T j) : ℝ^3 → ℝ) x * PDE.partialDeriv j ψ.1.toFun x := by
+    _ = ∑ j, ∫ x, (wkpBaseCoordinateCLM (T j) : ℝ^3 → ℝ) x * PDE.partialDeriv j ψ.val.toFun x := by
         rw [integral_finsetSum]
         intro j _
         exact integrable_base_mul (T j) (hcont j) (hψc.partialDeriv j)

@@ -36,7 +36,7 @@ theorem integral_volumeIoiPow_eq (k : ℕ) (f : ℝ → F) :
       ∫ r in Ioi (0 : ℝ), r ^ k • f r := by
   simp only [Measure.volumeIoiPow, ENNReal.ofReal]
   rw [integral_withDensity_eq_integral_smul
-    ((measurable_subtype_coe.pow_const k).real_toNNReal)]
+    ((measurable_subtypeVal.pow_const k).real_toNNReal)]
   rw [integral_subtype_comap (μ := (volume : Measure ℝ)) (s := Ioi (0 : ℝ))
     measurableSet_Ioi (fun r : ℝ ↦ Real.toNNReal (r ^ k) • f r)]
   apply setIntegral_congr_fun measurableSet_Ioi
@@ -49,14 +49,14 @@ theorem integrable_volumeIoiPow_iff (k : ℕ) (f : ℝ → F) :
     Integrable (fun r : Ioi (0 : ℝ) ↦ f r) (Measure.volumeIoiPow k) ↔
       IntegrableOn (fun r : ℝ ↦ r ^ k • f r) (Ioi 0) volume := by
   rw [Measure.volumeIoiPow]
-  have hm : Measurable (fun r : Ioi (0 : ℝ) ↦ ENNReal.ofReal (r.1 ^ k)) := by
+  have hm : Measurable (fun r : Ioi (0 : ℝ) ↦ ENNReal.ofReal (r.val ^ k)) := by
     fun_prop
   rw [integrable_withDensity_iff_integrable_smul' hm (Filter.Eventually.of_forall
     (fun _ ↦ ENNReal.ofReal_lt_top))]
   rw [integrableOn_iff_comap_subtypeVal measurableSet_Ioi]
   apply integrable_congr
   filter_upwards [] with r
-  simp [ENNReal.toReal_ofReal (pow_nonneg r.2.le k)]
+  simp [ENNReal.toReal_ofReal (pow_nonneg r.property.le k)]
 
 private theorem integral_abs_pow_smul_split (k : ℕ) (g : ℝ → F)
     (hp : IntegrableOn (fun r : ℝ ↦ r ^ k • g r) (Ioi 0))

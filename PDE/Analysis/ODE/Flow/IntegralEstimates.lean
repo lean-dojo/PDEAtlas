@@ -68,7 +68,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 /-- The clamped extension of a function continuous on `[a, b]` is continuous. -/
 private theorem continuous_comp_projIcc {a b : ℝ} (hab : a ≤ b) {A : ℝ → ℝ}
     (hA : ContinuousOn A (Icc a b)) : Continuous fun y ↦ A (projIcc a b hab y) :=
-  hA.comp_continuous (continuous_subtype_val.comp continuous_projIcc) fun y ↦ (projIcc a b hab y).2
+  hA.comp_continuous (continuous_subtypeVal.comp continuous_projIcc) fun y ↦
+    (projIcc a b hab y).property
 
 /-- Integrals of the clamped extension over subintervals of `[a, b]` are integrals of the
 function. -/
@@ -394,7 +395,7 @@ theorem hasDerivWithinAt_of_forall_apply {f : ℝ → E →L[ℝ] F} {f' : E →
         ((LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord i)).smulRight
           (f' (Module.finBasis ℝ E i))) s x :=
     HasFDerivAt.comp_hasDerivWithinAt x
-      (ContinuousLinearMap.smulRightL ℝ E F
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F
         (LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord i))).hasFDerivAt
       (h (Module.finBasis ℝ E i))
   have hsum := HasDerivWithinAt.sum (u := Finset.univ) fun i _ ↦ hterm i

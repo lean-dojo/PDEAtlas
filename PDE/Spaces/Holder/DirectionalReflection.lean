@@ -112,7 +112,7 @@ theorem enorm_le_iSup_mul_of_odd (hD : ∀ x ∈ D, coordinateReflection i x ∈
       rcases eq_or_ne (α : ℝ) 0 with hα | hα
       · simp [hα]
       · exact (ENNReal.rpow_pos (eNorm_pos.2 hy.2.ne') eNorm_ne_top).ne'
-    have htop : ‖y i‖ₑ ^ (α : ℝ) ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg α.2 eNorm_ne_top
+    have htop : ‖y i‖ₑ ^ (α : ℝ) ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg α.val_nonneg eNorm_ne_top
     exact (ENNReal.div_le_iff hpos htop).1
       (le_iSup₂ (f := fun y _ ↦ ‖f y‖ₑ / ‖y i‖ₑ ^ (α : ℝ)) y hy)
   rcases lt_trichotomy (x i) 0 with hneg | hzero | hpos

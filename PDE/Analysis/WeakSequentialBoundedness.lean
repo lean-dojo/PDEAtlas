@@ -42,7 +42,7 @@ theorem isBounded_range_of_tendsto_weak
     Bornology.IsBounded (range u) := by
   have hpoint (f : StrongDual 𝕜 X) : ∃ C : ℝ, ∀ j, ‖f (u j)‖ ≤ C := by
     have hf : Tendsto (fun j ↦ f (u j)) atTop (𝓝 (f uLimit)) :=
-      (WeakBilin.eval_continuous (topDualPairing 𝕜 X).flip f).continuousAt.tendsto.comp hu
+      (LinearMap.IsWeak.continuous_eval (WeakSpace.pairing 𝕜 X) f).continuousAt.tendsto.comp hu
     obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.mp
       (Metric.isBounded_range_of_tendsto _ hf)
     exact ⟨C, fun j ↦ hC _ (mem_range_self j)⟩

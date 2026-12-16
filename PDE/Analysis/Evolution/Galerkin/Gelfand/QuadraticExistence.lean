@@ -124,12 +124,13 @@ theorem exists_gelfandGalerkin_quadratic_on_Icc_of_bounds
   have hPL : IsPicardLindelof (gelfandGalerkinQuadraticVectorField T S A N ell)
       (tmin := a) (tmax := b) ⟨a, le_rfl, hab⟩ u₀ R 0 L K := by
     refine ⟨fun t ht ↦ LipschitzOnWith.of_dist_le_mul fun x hx y hy ↦ ?_,
-      fun x _ ↦ continuousOn_gelfandGalerkinQuadraticVectorField T S hAcont hNcont hNnorm MN.2
-        hellcont continuousOn_const, fun t ht x hx ↦ ?_, ?_⟩
+      fun x _ ↦ continuousOn_gelfandGalerkinQuadraticVectorField T S hAcont hNcont hNnorm
+        MN.val_nonneg hellcont continuousOn_const, fun t ht x hx ↦ ?_, ?_⟩
     · rw [dist_eq_norm, dist_eq_norm]
       calc _ ≤ ‖(trialMassEquiv T S).symm.toContinuousLinearMap‖ *
             (‖A t‖ + (MN : ℝ) * (‖x‖ + ‖y‖)) * ‖x - y‖ :=
-          norm_gelfandGalerkinQuadraticVectorField_sub_le T S A N ell t x y (hNnorm t ht) MN.2
+          norm_gelfandGalerkinQuadraticVectorField_sub_le T S A N ell t x y (hNnorm t ht)
+            MN.val_nonneg
         _ ≤ ‖(trialMassEquiv T S).symm.toContinuousLinearMap‖ *
             ((MA : ℝ) + (MN : ℝ) * (2 * (‖u₀‖ + (R : ℝ)))) * ‖x - y‖ := by
           gcongr
@@ -139,12 +140,12 @@ theorem exists_gelfandGalerkin_quadratic_on_Icc_of_bounds
       have := hellnorm t ht
       have := hAnorm t ht
       refine (norm_gelfandGalerkinQuadraticVectorField_le T S A N ell t x (hNnorm t ht)
-        MN.2).trans (le_trans ?_ hL)
+        MN.val_nonneg).trans (le_trans ?_ hL)
       gcongr
     · simpa [max_eq_left (sub_nonneg.mpr hab)] using htime
   obtain ⟨u, hu₀, hu⟩ := hPL.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
   exact ⟨u, fun t ↦ gelfandGalerkinQuadraticVectorField T S A N ell t (u t), hu₀, hu,
-    continuousOn_gelfandGalerkinQuadraticVectorField T S hAcont hNcont hNnorm MN.2 hellcont
+    continuousOn_gelfandGalerkinQuadraticVectorField T S hAcont hNcont hNnorm MN.val_nonneg hellcont
       (HasDerivWithinAt.continuousOn hu),
     fun t _ v ↦ gelfandGalerkinQuadraticVectorField_equation T S A N ell t (u t) v⟩
 
@@ -316,7 +317,7 @@ theorem exists_gelfandGalerkin_quadratic_on_Icc_of_energy_pairing
     ((Mell : ℝ) + (MA : ℝ) * ((X : ℝ) + 1) + (MN : ℝ) * ((X : ℝ) + 1) ^ 2), by positivity⟩
   -- a partition of `[a, b]` into `cells` intervals of length `d` with `L d ≤ 1`
   obtain ⟨cells, hcells_large⟩ := exists_nat_gt (1 + (L : ℝ) * (b - a))
-  have hLba : 0 ≤ (L : ℝ) * (b - a) := mul_nonneg L.2 (sub_nonneg.mpr hab)
+  have hLba : 0 ≤ (L : ℝ) * (b - a) := mul_nonneg L.val_nonneg (sub_nonneg.mpr hab)
   have hcells : 0 < (cells : ℝ) := by linarith
   let d : ℝ := (b - a) / cells
   have hd : 0 ≤ d := div_nonneg (sub_nonneg.mpr hab) hcells.le
@@ -340,7 +341,7 @@ theorem exists_gelfandGalerkin_quadratic_on_Icc_of_energy_pairing
       push_cast
       linarith
   refine ⟨u, _, hu₀, hdu, continuousOn_gelfandGalerkinQuadraticVectorField T S hAcont hNcont
-    hNnorm MN.2 hellcont (HasDerivWithinAt.continuousOn hdu),
+    hNnorm MN.val_nonneg hellcont (HasDerivWithinAt.continuousOn hdu),
     fun t _ v ↦ gelfandGalerkinQuadraticVectorField_equation T S A N ell t (u t) v,
     fun t ht ↦ ?_⟩
   simpa [energy, bound, hu₀] using huenergy t ht

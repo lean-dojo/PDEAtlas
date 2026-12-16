@@ -36,32 +36,32 @@ theorem lintegral_fun_norm_addHaar (μ : Measure E) [μ.IsAddHaarMeasure]
         ∫⁻ r in Ioi (0 : ℝ), ENNReal.ofReal (r ^ (Module.finrank ℝ E - 1)) * f r := by
   calc
     (∫⁻ x : E, f ‖x‖ ∂μ) =
-        ∫⁻ x : ({(0 : E)}ᶜ : Set E), f ‖x.1‖ ∂(μ.comap (↑)) := by
+        ∫⁻ x : ({(0 : E)}ᶜ : Set E), f ‖x.val‖ ∂(μ.comap (↑)) := by
       rw [lintegral_subtype_comap (measurableSet_singleton _).compl
         (fun x : E ↦ f ‖x‖),
         restrict_compl_singleton]
-    _ = ∫⁻ z : Metric.sphere (0 : E) 1 × Ioi (0 : ℝ), f z.2.1
+    _ = ∫⁻ z : Metric.sphere (0 : E) 1 × Ioi (0 : ℝ), f z.2.val
         ∂(μ.toSphere.prod (Measure.volumeIoiPow (Module.finrank ℝ E - 1))) := by
       simpa only [Function.comp_def, homeomorphUnitSphereProd_apply_snd_coe] using
         μ.measurePreserving_homeomorphUnitSphereProd.lintegral_comp
-          (hf.comp (measurable_subtype_coe.comp measurable_snd))
+          (hf.comp (measurable_subtypeVal.comp measurable_snd))
     _ = μ.toSphere univ *
-        ∫⁻ r : Ioi (0 : ℝ), f r.1
+        ∫⁻ r : Ioi (0 : ℝ), f r.val
           ∂(Measure.volumeIoiPow (Module.finrank ℝ E - 1)) := by
       rw [lintegral_prod
-        (fun z : Metric.sphere (0 : E) 1 × Ioi (0 : ℝ) ↦ f z.2.1)
-        (hf.comp (measurable_subtype_coe.comp measurable_snd)).aemeasurable]
+        (fun z : Metric.sphere (0 : E) 1 × Ioi (0 : ℝ) ↦ f z.2.val)
+        (hf.comp (measurable_subtypeVal.comp measurable_snd)).aemeasurable]
       simp [mul_comm]
     _ = _ := by
       congr 1
       rw [Measure.volumeIoiPow]
       calc
         _ = ∫⁻ r : Ioi (0 : ℝ),
-            ENNReal.ofReal (r.1 ^ (Module.finrank ℝ E - 1)) * f r.1
+            ENNReal.ofReal (r.val ^ (Module.finrank ℝ E - 1)) * f r.val
               ∂(Measure.comap Subtype.val volume) :=
           lintegral_withDensity_eq_lintegral_mul _
-            (measurable_subtype_coe.pow_const _).ennreal_ofReal
-            (hf.comp measurable_subtype_coe)
+            (measurable_subtypeVal.pow_const _).ennreal_ofReal
+            (hf.comp measurable_subtypeVal)
         _ = _ := lintegral_subtype_comap measurableSet_Ioi
           (fun r ↦ ENNReal.ofReal (r ^ (Module.finrank ℝ E - 1)) * f r)
 

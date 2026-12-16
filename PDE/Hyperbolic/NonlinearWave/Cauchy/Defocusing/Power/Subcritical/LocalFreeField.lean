@@ -27,7 +27,7 @@ namespace PDE.Hyperbolic.NonlinearWave.Cauchy.Defocusing.Power.Subcritical
 
 /-- The inclusion of the compact normalized cone as a bounded continuous map. -/
 def coneCoordinates : Cone →ᵇ (ℝ × ℝ^3) :=
-  mkOfCompact ⟨Subtype.val, continuous_subtype_val⟩
+  mkOfCompact ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- A physical field evaluated simultaneously at every point of a backward cone. -/
 def coneField (H : C(ℝ × ℝ^3, ℝ)) (p : ℝ × ℝ^3) : Cone →ᵇ ℝ :=

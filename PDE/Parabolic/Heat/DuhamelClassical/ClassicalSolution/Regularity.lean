@@ -55,7 +55,7 @@ theorem nonhomogeneousSolution_regularity_classical
     isClosed_Ici.isClosedEmbedding_subtypeVal.prodMap
       (Topology.IsClosedEmbedding.id (X := ℝ^n))
   have hrestrict : Continuous (fun p : Ici (0 : ℝ) × ℝ^n ↦ ((p.1 : ℝ), p.2)) :=
-    (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+    (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
   exact nonhomogeneousSolution_regularity_of_forward_spatial_jets f
     ((hf2.comp (contDiff_timeSpaceCons_uncurry n)).continuous.comp hrestrict)
     (fun s _ ↦ hf2.comp (contDiff_timeSpaceCons_spatial n s))

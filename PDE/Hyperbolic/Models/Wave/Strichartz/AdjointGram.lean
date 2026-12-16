@@ -34,20 +34,20 @@ theorem measurable_compactTensorSchwartzSection :
   simp only [SchwartzMap.compactTensorSchwartzLinearMap, Finsupp.linearCombination_apply,
     Finsupp.sum, Finset.sum_apply, Pi.smul_apply, sum_apply, smul_apply, smul_eq_mul]
   exact (continuous_finsetSum a.support fun z _ ↦
-    continuous_const.mul ((z.1.1.continuous.comp continuous_fst).mul
-      (z.2.1.continuous.comp continuous_snd))).measurable
+    continuous_const.mul ((z.1.val.continuous.comp continuous_fst).mul
+      (z.2.val.continuous.comp continuous_snd))).measurable
 
 /-- Every physical spatial section has compact support. -/
 theorem hasCompactSupport_compactTensorSchwartzSection (t : ℝ) :
     HasCompactSupport (SchwartzMap.compactTensorSchwartzLinearMap a t : ℝ^3 → ℝ) := by
   have he : (SchwartzMap.compactTensorSchwartzLinearMap a t : ℝ^3 → ℝ) =
-      ∑ z ∈ a.support, fun x ↦ a z • (z.1.1 t • z.2.1 x) := by
+      ∑ z ∈ a.support, fun x ↦ a z • (z.1.val t • z.2.val x) := by
     funext x
     simp only [SchwartzMap.compactTensorSchwartzLinearMap, Finsupp.linearCombination_apply,
       Finsupp.sum, Finset.sum_apply, Pi.smul_apply, sum_apply, smul_apply]
   rw [he]
   exact HasCompactSupport.finset_sum fun z _ ↦
-    (z.2.2.smul_left (f := fun _ ↦ z.1.1 t)).smul_left (f := fun _ ↦ a z)
+    (z.2.property.smul_left (f := fun _ ↦ z.1.val t)).smul_left (f := fun _ ↦ a z)
 
 /-- The finite physical section represents the dense quotient tensor map. -/
 theorem compactTensorSchwartzSection_ae_eq :
@@ -56,7 +56,8 @@ theorem compactTensorSchwartzSection_ae_eq :
   filter_upwards [SchwartzMap.compactTensorLpLinearMap_ae_eq
     (4 / 3) (12 / 11) volume volume a] with t ht
   rw [ht]
-  exact ((SchwartzMap.compactTensorSchwartzLinearMap a t).coeFn_toLp (12 / 11) volume).symm
+  exact ((SchwartzMap.compactTensorSchwartzLinearMap a t).coeFn_toLp
+    (p := 12 / 11) (by norm_num) volume).symm
 
 /-- The raw mixed norm is finite because it is the norm of the quotient class. -/
 theorem memLp_eLpNorm_compactTensorSchwartzSection :
@@ -70,8 +71,7 @@ theorem memLp_eLpNorm_compactTensorSchwartzSection :
     apply eLpNorm_congr_ae
     filter_upwards [compactTensorSchwartzSection_ae_eq a] with t ht
     exact (eLpNorm_congr_ae ht).trans (Lp.eNorm_def (u t)).symm
-  change eLpNorm _ _ _ < ∞
-  rw [he]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), he]
   exact eNorm_lt_top
 
 /-- The Fourier energy integral of a compact tensor sum is Bochner integrable. -/
@@ -80,19 +80,19 @@ theorem integrable_frequencyEnergyDatum_compactTensor :
       (𝓕 ((SchwartzMap.compactTensorSchwartzLinearMap a t).postcompCLM Complex.ofRealCLM)) t) := by
   have he (t : ℝ) : frequencyEnergyDatum
       (𝓕 ((SchwartzMap.compactTensorSchwartzLinearMap a t).postcompCLM Complex.ofRealCLM)) t =
-      ∑ z ∈ a.support, (a z * z.1.1 t) •
-        frequencyEnergyDatum (𝓕 (z.2.1.postcompCLM Complex.ofRealCLM)) t := by
+      ∑ z ∈ a.support, (a z * z.1.val t) •
+        frequencyEnergyDatum (𝓕 (z.2.val.postcompCLM Complex.ofRealCLM)) t := by
     let L := (frequencyEnergyDatumLinearMap t).comp
       ((SchwartzMap.fourierTransformCLM ℝ).toLinearMap.comp
         (SchwartzMap.postcompCLM Complex.ofRealCLM).toLinearMap)
     change L (SchwartzMap.compactTensorSchwartzLinearMap a t) =
-      ∑ z ∈ a.support, (a z * z.1.1 t) • L z.2.1
+      ∑ z ∈ a.support, (a z * z.1.val t) • L z.2.val
     simp only [SchwartzMap.compactTensorSchwartzLinearMap, Finsupp.linearCombination_apply,
       Finsupp.sum, Finset.sum_apply, Pi.smul_apply, map_sum, map_smul, smul_smul]
   simp_rw [he]
   exact integrable_finsetSum a.support fun z _ ↦
-    integrable_smul_frequencyEnergyDatum _ (continuous_const.mul z.1.1.continuous)
-      (z.1.2.mul_left (f := fun _ ↦ a z))
+    integrable_smul_frequencyEnergyDatum _ (continuous_const.mul z.1.val.continuous)
+      (z.1.property.mul_left (f := fun _ ↦ a z))
 
 end WaveEquation.Strichartz
 

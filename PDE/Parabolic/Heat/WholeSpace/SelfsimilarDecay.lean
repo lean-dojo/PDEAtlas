@@ -63,7 +63,7 @@ theorem norm_besselSymbol_dilation_mul_heatSymbol_le (k : ℕ) (τ : ℝ≥0) (�
       selfsimilarBesselConstant k * ‖besselSymbol n (k : ℝ) ξ‖ := by
   let t : ℝ := selfsimilarHeatTime τ
   let q : ℝ := t * ‖ξ‖ ^ 2
-  have ht : 0 ≤ t := (selfsimilarHeatTime τ).property
+  have ht : 0 ≤ t := (selfsimilarHeatTime τ).val_nonneg
   have hq : 0 ≤ q := mul_nonneg ht (sq_nonneg _)
   have ha : selfsimilarFactor τ ^ 2 = 1 + t := by
     rw [selfsimilarFactor_sq]
@@ -170,7 +170,7 @@ theorem selfsimilar_jacobian_factor (n : ℕ) (τ : ℝ≥0) :
         |((selfsimilarFactor τ)⁻¹ ^ n)⁻¹| ^ (1 / (2 : ℝ≥0∞)).toReal =
       Real.exp (((2 : ℝ) - n) * τ / 4) := by
   have hexp (x : ℝ) : |Real.exp x| = Real.exp x := abs_of_pos (Real.exp_pos _)
-  simp only [selfsimilarFactor, ← Real.exp_nat_mul, ← Real.exp_neg, hexp]
+  simp only [selfsimilarFactor, ← Real.exp_natCast_mul, ← Real.exp_neg, hexp]
   rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
   norm_num
   rw [← Real.exp_add, ← Real.exp_add]
@@ -183,7 +183,7 @@ theorem selfsimilar_volume_factor (n : ℕ) (τ : ℝ≥0) :
         (1 / (2 : ℝ≥0∞)).toReal =
       Real.exp (((2 : ℝ) - n) * τ / 4) := by
   have hexp (x : ℝ) : |Real.exp x| = Real.exp x := abs_of_pos (Real.exp_pos _)
-  simp only [selfsimilarFactor, ← Real.exp_nat_mul, ← Real.exp_neg, hexp]
+  simp only [selfsimilarFactor, ← Real.exp_natCast_mul, ← Real.exp_neg, hexp]
   rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
   norm_num
   rw [← Real.exp_add]
@@ -193,7 +193,7 @@ theorem selfsimilar_volume_factor (n : ℕ) (τ : ℝ≥0) :
 /-- Integer powers of the similarity factor have their literal exponential value. -/
 theorem selfsimilarFactor_pow (m : ℕ) (τ : ℝ≥0) :
     selfsimilarFactor τ ^ m = Real.exp ((m : ℝ) * τ / 2) := by
-  rw [selfsimilarFactor, ← Real.exp_nat_mul]
+  rw [selfsimilarFactor, ← Real.exp_natCast_mul]
   congr 1
   ring
 

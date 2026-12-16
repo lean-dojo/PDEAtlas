@@ -35,13 +35,13 @@ private theorem load_single_test
     (f : Lp (ℝ^n) 2 (domainMeasure n Ω))
     (j : Fin n) (φ : TestFunctionOn n (Ω : Set (ℝ^n))) :
     ⟪f, toLp (ofTestFunction (Pi.single j φ))⟫ =
-      ∫ x in (Ω : Set (ℝ^n)), f x j * φ.1 x := by
+      ∫ x in (Ω : Set (ℝ^n)), f x j * φ.val x := by
   classical
   rw [L2.inner_def]
   apply integral_congr_ae
   filter_upwards [toLp_ofTestFunction_apply_ae (Pi.single j φ)] with x hx
   have hval : toLp (ofTestFunction (Pi.single j φ)) x =
-      EuclideanSpace.single j (φ.1 x) := by
+      EuclideanSpace.single j (φ.val x) := by
     ext i
     rw [hx i]
     by_cases hij : i = j
@@ -78,7 +78,7 @@ theorem exists_linearMap_partialDeriv_eq_neg_residual_of_minimizes_energy
   obtain ⟨q, hq⟩ := Q.exists_extend
   refine ⟨q, fun j φ hφ ↦ ?_⟩
   let ψ : TestFunctionOn n (Ω : Set (ℝ^n)) := ⟨φ, hφ⟩
-  have hderiv : (ψ.iteratedPartialDeriv [j]).1 =
+  have hderiv : (ψ.iteratedPartialDeriv [j]).val =
       TestFunction.lineDerivCLM ℝ (EuclideanSpace.single j (1 : ℝ)) φ := by
     ext x
     rw [TestFunction.lineDerivCLM_apply_eq_fderiv]
@@ -94,7 +94,7 @@ theorem exists_linearMap_partialDeriv_eq_neg_residual_of_minimizes_energy
   have hqeq := congrArg
     (fun L : TestFunctionOn n (Ω : Set (ℝ^n)) →ₗ[ℝ] ℝ ↦
       L (ψ.iteratedPartialDeriv [j])) hq
-  change q (ψ.iteratedPartialDeriv [j]).1 =
+  change q (ψ.iteratedPartialDeriv [j]).val =
     g (baseCoordCLM (testFunctionToH10Linear (ψ.iteratedPartialDeriv [j]))) at hqeq
   rw [hderiv, hbase, ← divergence_ofTestFunction_single] at hqeq
   have hgtest := congrArg (fun L : H¹₀(Ω; ℝ^n) →ₗ[ℝ] ℝ ↦

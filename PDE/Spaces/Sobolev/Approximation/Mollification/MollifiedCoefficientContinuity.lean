@@ -99,7 +99,7 @@ theorem continuousOn_mollifierRowCLM_coefficientDerivative_mul
     exact add_comm _ _
   have hLip (t : X) (ht : t ∈ s) : LipschitzWith L (M t) := by
     apply ContinuousLinearMap.lipschitzWith_of_opNorm_le
-    apply (M t).opNorm_le_bound L.prop
+    apply (M t).opNorm_le_bound L.val_nonneg
     intro w
     calc
       ‖M t w‖ ≤ ‖da t • w‖ := norm_mollifierRowCLM_apply_le μ hε _
@@ -115,6 +115,6 @@ theorem continuousOn_mollifierRowCLM_coefficientDerivative_mul
   · intro t ht
     exact (hLip t ht).lipschitzOnWith
   · rintro _ ⟨U, rfl⟩
-    exact hdense U.1
+    exact hdense U.val
 
 end SobolevSpace.Approximation

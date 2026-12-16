@@ -40,12 +40,12 @@ def ofOrderZero (f : C0GammaOn (closure Ω) γ) : CKGammaOn n 0 Ω γ :=
 theorem norm_orderZero (f : CKGammaOn n 0 Ω γ) :
     ‖f‖ = ‖f.topDerivative default‖ := by
   apply le_antisymm _ (f.norm_topDerivative_le default)
-  change ‖f.1‖ ≤ ‖f.topDerivative default‖
+  change ‖f.val‖ ≤ ‖f.topDerivative default‖
   apply norm_prod_le_iff.mpr
   constructor
   · apply (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr
     intro a
-    have ha : a = (default : MultiIndex.Top n 0).1 := Subsingleton.elim _ _
+    have ha : a = (default : MultiIndex.Top n 0).val := Subsingleton.elim _ _
     change ‖f.derivative a‖ ≤ _
     rw [ha, ← topDerivative_toBoundedContinuousFunction]
     exact (f.topDerivative default).norm_toBoundedContinuousFunction_le

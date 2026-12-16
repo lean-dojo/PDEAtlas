@@ -65,12 +65,12 @@ def ModifiedHelmholtzTestIdentity
   ∀ φ : TestFunctionOn n Ω,
     (∑ i : Fin n,
       ∫ x, (derivCoordCLM (n := n) (Ω := Ω) i u :
-          ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+          ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
         ∂domainMeasure n Ω) +
         lam * ∫ x, (baseCoordCLM (n := n) (Ω := Ω) u :
-          ℝ^n → ℝ) x * φ.1.toFun x
+          ℝ^n → ℝ) x * φ.val.toFun x
           ∂domainMeasure n Ω =
-      ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x
+      ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x
         ∂domainMeasure n Ω
 
 /-- The distributional weak formulation of the homogeneous-Dirichlet modified
@@ -91,12 +91,12 @@ instance {lam : ℝ} {f : L2} {u : H¹₀(Ω)} :
       (fun _ ↦ ∀ φ : TestFunctionOn n Ω,
         (∑ i : Fin n,
           ∫ x, (derivCoordCLM (n := n) (Ω := Ω) i u :
-              ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+              ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
             ∂domainMeasure n Ω) +
             lam * ∫ x, (baseCoordCLM (n := n) (Ω := Ω) u :
-              ℝ^n → ℝ) x * φ.1.toFun x
+              ℝ^n → ℝ) x * φ.val.toFun x
               ∂domainMeasure n Ω =
-          ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x
+          ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x
             ∂domainMeasure n Ω) where
   coe h := h.equation
 

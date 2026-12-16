@@ -45,8 +45,8 @@ theorem eq_classical_higherSmooth_trajectory_of_smoothCompact (hn : n < 4)
     (hpos : ∀ x, u (timeSpaceCons 0 x) = g x)
     (hvel : ∀ x, derivWithin (fun t ↦ u (timeSpaceCons t x)) (Ici 0) 0 = h x) :
     ∀ t ∈ Ico 0 (τ : ℝ), ∀ x, u (timeSpaceCons t x) =
-      classicalRepresentativeCLM hq (IccExtend τ.property V t).1 x := by
-  let U := IccExtend τ.property V
+      classicalRepresentativeCLM hq (IccExtend τ.val_nonneg V t).1 x := by
+  let U := IccExtend τ.val_nonneg V
   let q : ℝ × ℝ^n → ℝ := fun p ↦ classicalRepresentativeCLM hq (U p.1).1 p.2
   let v : ℝ^(n + 1) → ℝ := fun p ↦ q (timeSpaceContinuousLinearEquiv n p)
   have hslice (t : ℝ) (x : ℝ^n) : v (timeSpaceCons t x) = q (t, x) :=
@@ -59,7 +59,7 @@ theorem eq_classical_higherSmooth_trajectory_of_smoothCompact (hn : n < 4)
   have hvi : ContDiffOn ℝ 2 v {p | p 0 ∈ Ioo 0 (τ : ℝ)} :=
     (hvs.of_le (by simp)).mono (fun _ hp ↦ ⟨hp.1.le, hp.2⟩)
   have hzero : U 0 = (mkWkpSpaceOnOfContDiff g hg hgc, mkWkpSpaceOnOfContDiff h hh hhc) :=
-    (IccExtend_of_mem τ.property V ⟨le_rfl, τ.property⟩).trans hV.initial_value
+    (IccExtend_of_mem τ.val_nonneg V ⟨le_rfl, τ.val_nonneg⟩).trans hV.initial_value
   have hvpos (x : ℝ^n) : v (timeSpaceCons 0 x) = g x := by
     rw [hslice]
     change classicalRepresentativeCLM hq (U 0).1 x = g x
@@ -69,7 +69,7 @@ theorem eq_classical_higherSmooth_trajectory_of_smoothCompact (hn : n < 4)
       HasDerivWithinAt (fun t ↦ v (timeSpaceCons t x)) (h x) (Ici 0) 0 := by
     simp only [hslice]
     have hd := (hasDerivWithinAt_classical_higherSmooth_trajectory
-      hk hv hq hs hf0 V hV ⟨le_rfl, τ.property⟩ x).1
+      hk hv hq hs hf0 V hV ⟨le_rfl, τ.val_nonneg⟩ x).1
     change HasDerivWithinAt (fun t ↦ q (t, x))
       (classicalRepresentativeCLM hv (U 0).2 x) (Icc 0 (τ : ℝ)) 0 at hd
     rw [hzero, classicalRepresentative_mkWkpSpaceOnOfContDiff] at hd

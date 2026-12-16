@@ -53,8 +53,8 @@ theorem exists_controlled_mild_abs_rpow_three {p : ℝ} (hp : 1 < p)
     simpa only [Real.norm_eq_abs] using
       (contDiff_norm_rpow hp : ContDiff ℝ 1 (fun x : ℝ ↦ ‖x‖ ^ p)).continuous⟩
   have hcone (q : {q : ℝ × ℝ^3 | |q.1| < T₀}) :
-      physicalCone hv.continuousOn q = freeField g.toContinuousMap q.1 +
-        q.1.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv.continuousOn q)) :=
+      physicalCone hv.continuousOn q = freeField g.toContinuousMap q.val +
+        q.val.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv.continuousOn q)) :=
     physicalCone_eq_of_integral_eq hv.continuousOn f g.toContinuousMap heq q
   obtain ⟨T, hT, hTT, hcontrol⟩ :=
     exists_time_uniform_cone_control hp hT₀ hv.continuousOn hzero g hcone

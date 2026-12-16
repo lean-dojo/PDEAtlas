@@ -87,9 +87,9 @@ theorem inner_l2Dilation_left (a : ℝ) (ha : a ≠ 0) (u v : WholeSpaceL2 n) :
 /-- Pull back a compact smooth scalar test by an invertible scalar dilation. -/
 def dilatedTest (a : ℝ) (ha : a ≠ 0) (φ : TestFunctionOn n Set.univ) :
     TestFunctionOn n Set.univ :=
-  ⟨TestFunction.mk (fun x ↦ φ.1.toFun (a • x))
-    (φ.1.contDiff.comp (contDiff_id.const_smul a))
-    (φ.1.hasCompactSupport.comp_homeomorph
+  ⟨TestFunction.mk (fun x ↦ φ.val.toFun (a • x))
+    (φ.val.contDiff.comp (contDiff_id.const_smul a))
+    (φ.val.hasCompactSupport.comp_homeomorph
       (ContinuousLinearEquiv.smulLeft (Units.mk0 a ha) : ℝ^n ≃L[ℝ] ℝ^n).toHomeomorph)
     (Set.subset_univ _), Set.subset_univ _⟩
 
@@ -104,12 +104,12 @@ theorem l2Dilation_testGradient (a : ℝ) (ha : a ≠ 0) (φ : TestFunctionOn n 
   apply PiLp.ext
   intro i
   rw [hd, hsm, Pi.smul_apply, PiLp.smul_apply, hg i, hs i]
-  change fderiv ℝ φ.1.toFun (a • x) (EuclideanSpace.single i (1 : ℝ)) =
-    a⁻¹ * fderiv ℝ (fun y ↦ φ.1.toFun (a • y)) x (EuclideanSpace.single i (1 : ℝ))
-  have hφ : DifferentiableAt ℝ φ.1.toFun (a • x) :=
-    (φ.1.contDiff.differentiable (by simp)).differentiableAt
-  have hchain : HasFDerivAt (fun y ↦ φ.1.toFun (a • y))
-      ((fderiv ℝ φ.1.toFun (a • x)).comp (a • ContinuousLinearMap.id ℝ (ℝ^n))) x :=
+  change fderiv ℝ φ.val.toFun (a • x) (EuclideanSpace.single i (1 : ℝ)) =
+    a⁻¹ * fderiv ℝ (fun y ↦ φ.val.toFun (a • y)) x (EuclideanSpace.single i (1 : ℝ))
+  have hφ : DifferentiableAt ℝ φ.val.toFun (a • x) :=
+    (φ.val.contDiff.differentiable (by simp)).differentiableAt
+  have hchain : HasFDerivAt (fun y ↦ φ.val.toFun (a • y))
+      ((fderiv ℝ φ.val.toFun (a • x)).comp (a • ContinuousLinearMap.id ℝ (ℝ^n))) x :=
     hφ.hasFDerivAt.comp x ((hasFDerivAt_id x).const_smul a)
   rw [hchain.fderiv]
   simp only [ContinuousLinearMap.comp_apply, smul_apply,

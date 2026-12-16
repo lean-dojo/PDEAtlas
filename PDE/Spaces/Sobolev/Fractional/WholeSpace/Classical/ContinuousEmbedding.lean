@@ -36,7 +36,7 @@ continuous functions. -/
 def c1RepresentativeLinearMap (hs : (n : ℝ) < 2 * (s - 1)) :
     HsSpaceReal n s →ₗ[ℝ] (ℝ^n →ᵇ ℝ) where
   toFun f := Complex.reCLM.compLeftContinuousBounded (ℝ^n)
-    (BesselPotentialSpace.c1Representative (by simpa using hs) f.1)
+    (BesselPotentialSpace.c1Representative (by simpa using hs) f.val)
   map_add' f g := by
     have hs0 : 0 ≤ s := by have hn := Nat.cast_nonneg (α := ℝ) n; linarith
     apply DFunLike.coe_injective

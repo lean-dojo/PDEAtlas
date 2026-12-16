@@ -70,9 +70,10 @@ theorem eLpNorm_comp_smul {f : E → F} (hf : AEStronglyMeasurable f μ) {a : �
 /-- Dilation preserves `Lᵖ`. -/
 theorem MemLp.comp_smul {f : E → F} {p : ℝ≥0∞} (hf : MemLp f p μ) {a : ℝ} (ha : a ≠ 0) :
     MemLp (fun x ↦ f (a • x)) p μ := by
-  change eLpNorm (fun x ↦ f (a • x)) p μ < ∞
-  rw [eLpNorm_comp_smul hf.aestronglyMeasurable ha]
-  exact ENNReal.mul_lt_top (dilationFactor_ne_top a p).lt_top hf.eLpNorm_lt_top
+  have hmem : MemLp f p (Measure.map (a • ·) μ) := by
+    rw [Measure.map_addHaar_smul μ ha]
+    exact hf.smul_measure ENNReal.ofReal_ne_top
+  exact hmem.comp_of_map (continuous_const_smul a).measurable.aemeasurable
 
 end MeasureTheory
 

@@ -143,10 +143,12 @@ def equivGagliardoOfExtension (hs0 : 0 < s) (hs1 : s < 1)
     (hE : (GagliardoSpace.restrictCLM (Set.subset_univ Ω)).comp E =
       ContinuousLinearMap.id ℝ (W^{s,2}(Ω; ℝ))) :
     HsRestrictionSpace n s hs0.le Ω ≃L[ℝ] W^{s,2}(Ω; ℝ) :=
-  ContinuousLinearEquiv.equivOfInverse (toGagliardoCLM hs0 hs1 Ω)
+  ContinuousLinearEquiv.ofContinuousLinearMap (toGagliardoCLM hs0 hs1 Ω)
     (GagliardoSpace.toHsRestrictionCLMOfExtension hs0 hs1 E)
-    (GagliardoSpace.toHsRestrictionCLMOfExtension_toGagliardoCLM hs0 hs1 E hE)
-    (GagliardoSpace.toGagliardoCLM_toHsRestrictionCLMOfExtension hs0 hs1 E hE)
+    (ContinuousLinearMap.ext
+      (GagliardoSpace.toGagliardoCLM_toHsRestrictionCLMOfExtension hs0 hs1 E hE))
+    (ContinuousLinearMap.ext
+      (GagliardoSpace.toHsRestrictionCLMOfExtension_toGagliardoCLM hs0 hs1 E hE))
 
 variable (hs0 : 0 < s) (hs1 : s < 1)
     (E : W^{s,2}(Ω; ℝ) →L[ℝ]

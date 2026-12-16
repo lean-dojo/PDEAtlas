@@ -34,7 +34,7 @@ theorem sum_inner_deriv_test_eq_neg_integral_laplacian
     {n : ℕ} {Ω : Set ℝ^n} (u : H¹(Ω)) (φ : TestFunctionOn n Ω) :
     (∑ i : Fin n, ⟪(u : WkpAmbientOn n 1 2 Ω) (singleDerivIndex n i),
       derivCoordCLM i (testFunctionToH10 φ)⟫_ℝ) =
-        -(∫ x, baseRepresentative u x * laplacian φ.1.toFun x ∂domainMeasure n Ω) := by
+        -(∫ x, baseRepresentative u x * laplacian φ.val.toFun x ∂domainMeasure n Ω) := by
   let du (i : Fin n) : DerivLp n 2 Ω :=
     (u : WkpAmbientOn n 1 2 Ω) (singleDerivIndex n i)
   have hw (i : Fin n) :
@@ -42,34 +42,34 @@ theorem sum_inner_deriv_test_eq_neg_integral_laplacian
     simpa only [baseRepresentative, du, firstDerivIndex_one] using
       u.property.hasWeakDerivativeOn_first (by norm_num) i
   let dφ (i : Fin n) : 𝓓((⊤ : Opens (ℝ^n)), ℝ) := {
-    toFun := (∂[i] φ.1.toFun)
+    toFun := (∂[i] φ.val.toFun)
     contDiff' := by
       simpa only [iteratedPartialDeriv, TestFunction.toFun_eq_coe] using
-        PDE.contDiff_top_iteratedPartialDeriv φ.1.contDiff [i]
+        PDE.contDiff_top_iteratedPartialDeriv φ.val.contDiff [i]
     hasCompactSupport' := by
       simpa only [iteratedPartialDeriv] using
-        iteratedPartialDeriv_hasCompactSupport φ.1 [i]
+        iteratedPartialDeriv_hasCompactSupport φ.val [i]
     tsupport_subset' := subset_univ _
   }
   have hdφ (i : Fin n) : tsupport (dφ i).toFun ⊆ Ω :=
-    (show tsupport (∂[i] φ.1.toFun) ⊆ tsupport φ.1.toFun by
+    (show tsupport (∂[i] φ.val.toFun) ⊆ tsupport φ.val.toFun by
       simpa only [iteratedPartialDeriv] using
-        tsupport_iteratedPartialDeriv_subset_tsupport [i] φ.1.toFun).trans φ.2
+        tsupport_iteratedPartialDeriv_subset_tsupport [i] φ.val.toFun).trans φ.property
   have hi (i : Fin n) :
       Integrable (fun x ↦ baseRepresentative u x *
-        (∂[i] (∂[i] φ.1.toFun)) x) (domainMeasure n Ω) := by
+        (∂[i] (∂[i] φ.val.toFun)) x) (domainMeasure n Ω) := by
     simpa only [iteratedPartialDeriv] using
       (hw i).integrable_mul_iteratedPartialDeriv (dφ i) (hdφ i)
   have hpair (i : Fin n) :
       ⟪du i, derivCoordCLM i (testFunctionToH10 φ)⟫_ℝ =
         -(∫ x, baseRepresentative u x *
-          (∂[i] (∂[i] φ.1.toFun)) x ∂domainMeasure n Ω) := by
+          (∂[i] (∂[i] φ.val.toFun)) x ∂domainMeasure n Ω) := by
     have h := hw i (dφ i) (hdφ i)
     simp only [iteratedPartialDeriv, List.length_cons, List.length_nil,
       Nat.zero_add, pow_one, neg_one_mul] at h
     have hinner :
         ⟪du i, derivCoordCLM i (testFunctionToH10 φ)⟫_ℝ =
-          ∫ x, (du i : ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+          ∫ x, (du i : ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
             ∂domainMeasure n Ω := by
       rw [L2.inner_def]
       apply integral_congr_ae
@@ -79,9 +79,9 @@ theorem sum_inner_deriv_test_eq_neg_integral_laplacian
     rw [hinner, h]
     simp only [neg_neg, dφ]
   have hsum :
-      (∫ x, baseRepresentative u x * laplacian φ.1.toFun x ∂domainMeasure n Ω) =
+      (∫ x, baseRepresentative u x * laplacian φ.val.toFun x ∂domainMeasure n Ω) =
         ∑ i : Fin n, ∫ x, baseRepresentative u x *
-          (∂[i] (∂[i] φ.1.toFun)) x ∂domainMeasure n Ω := by
+          (∂[i] (∂[i] φ.val.toFun)) x ∂domainMeasure n Ω := by
     simp only [laplacian, Finset.mul_sum]
     exact integral_finsetSum _ (fun i _ ↦ hi i)
   change (∑ i, ⟪du i, derivCoordCLM i (testFunctionToH10 φ)⟫_ℝ) = _

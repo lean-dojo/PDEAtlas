@@ -53,7 +53,7 @@ private theorem continuous_clamped_characteristic_integrand
     change c (X x (projIcc 0 T hT s)) s = c (X x s) s
     rw [projIcc_of_mem hT ⟨hs.1, hs.2.trans t.property.2⟩]
   have htime : Continuous (fun p : ℝ × ℝ ↦ (projIcc 0 T hT p.2 : ℝ)) :=
-    continuous_subtype_val.comp ((continuous_projIcc (h := hT)).comp continuous_snd)
+    continuous_subtypeVal.comp ((continuous_projIcc (h := hT)).comp continuous_snd)
   have hJ := (intervalIntegral.continuous_parametric_primitive_of_continuous
     (μ := volume) (a₀ := (0 : ℝ)) hk).rexp.comp (continuous_fst.prodMk htime)
   simpa only [Function.comp_def, hint, Z, Function.uncurry, Pi.mul_def] using

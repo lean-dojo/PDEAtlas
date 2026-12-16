@@ -208,6 +208,312 @@ def pdeCleanLemmas : List Name :=
     ``add_zero, ``one_mul, ``mul_one, ``zero_mul, ``mul_zero, ``zero_add, ``sub_zero, ``neg_mul,
     ``Real.exp_zero, ``neg_zero, ``zero_div]
 
+/-- The name of the derivative `u_suffix` of the function `u`, such as `u_t` or `u_xx`. -/
+def derivName (u : TSyntax `ident) (suffix : String) : Name :=
+  Name.mkSimple (u.getId.toString (escape := false) ++ suffix)
+
+/-- A univariate verified expression as term syntax. -/
+def quoteUnivariate (source : Verified.Expr (Fin 1)) : TermElabM (TSyntax `term) := do
+  exprToSyntax (← quoteVerifiedExpr source)
+
+/-- The tactic that evaluates a verified expression at `![t, x, u t x, …]`. -/
+def evalSimpTactic : TermElabM (TSyntax `tactic) :=
+  `(tactic| simp only [Verified.Expr.eval, Matrix.cons_val, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.head_cons, Int.cast_ofNat, Int.cast_neg, Nat.cast_ofNat,
+    Nat.cast_one, Nat.cast_zero, Int.cast_one, Int.cast_zero])
+
+/-- `∀ u t x, (E = 0 at (t, x)) ↔ target`, where `lead` is the leading coefficient of `E`. -/
+def pointBridgeOf (u t x : TSyntax `ident) (equationAt target : TSyntax `term) (lead : ℚ) :
+    TermElabM (TSyntax `term) := do
+  let leadT ← real lead
+  let evalSimp ← evalSimpTactic
+  let statement ← `(∀ $u:ident : ℝ → ℝ → ℝ, ∀ $t:ident $x:ident, ($equationAt) ↔ $target)
+  let proofT ← `(by
+    intro $u:ident $t:ident $x:ident
+    $evalSimp:tactic
+    push_cast
+    constructor
+    · intro h
+      linear_combination (1 / $leadT) * h
+    · intro h
+      linear_combination ($leadT) * h)
+  exprToSyntax (← elabPDE statement proofT)
+
+/-- The pointwise bridge of `pointBridgeOf` for all `t` and `x`. -/
+def bridgeOnLine (u t x : TSyntax `ident) (pointBridge : TSyntax `term) :
+    TermElabM (TSyntax `term) := do
+  let (uT, tT, xT) : TSyntax `term × TSyntax `term × TSyntax `term := (⟨u.raw⟩, ⟨t.raw⟩, ⟨x.raw⟩)
+  `(fun $u:ident : ℝ → ℝ → ℝ ↦ forall_congr' (fun $t:ident : ℝ ↦
+    forall_congr' (fun $x:ident : ℝ ↦ $pointBridge $uT $tT $xT)))
+
+/-- `∑ b sin (ω x) = f x`, the initial data matched with the sine terms. -/
+def sumEq (x : TSyntax `ident) (terms pick fT : TSyntax `term) : TermElabM (TSyntax `term) := do
+  let xT : TSyntax `term := ⟨x.raw⟩
+  let evalSimp ← evalSimpTactic
+  let statement ← `(∀ $x:ident,
+    (List.map $pick $terms).sum = Verified.Expr.univariateEval $fT $xT)
+  let proofT ← `(by
+    intro $x:ident
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      Verified.Expr.univariateEval, Verified.Expr.euclideanSingle_eq_const]
+    $evalSimp:tactic
+    push_cast
+    ring_nf)
+  exprToSyntax (← elabPDE statement proofT)
+
+/-- A proof of `sin (ω L) = 0` for `ω = q π^k` and `L = Lq π^Lk`, or an error. -/
+def sinProof (ωT LT : TSyntax `term) (q : ℚ) (k : Nat) (Lq : ℚ) (Lk : Nat) :
+    TermElabM (TSyntax `term) := do
+  let m := q * Lq
+  unless k + Lk = 1 && m.den = 1 do
+    throwError "pdesolve: sin (ω L) = 0 fails for the frequency \
+      {q}{if k = 1 then "π" else ""}"
+  let mT : TSyntax `term ← `(($(← ratSyntax m) : ℤ))
+  `(by
+    change Real.sin ($ωT * $LT) = 0
+    rw [show $ωT * $LT = (($mT : ℤ) : ℝ) * Real.pi by push_cast; ring]
+    exact Real.sin_int_mul_pi _)
+
+/-- The heat equation `aT u_t + aXX u_xx = 0` on `[0, L]`: the sine series solves the problem and
+every `C²` solution equals it. -/
+def heatProof (u t x : TSyntax `ident) (equationAt equation : TSyntax `term)
+    (f : Verified.Expr (Fin 1)) (interval : Option (ℚ × Nat)) (aT aXX : ℚ) :
+    TermElabM Lean.Expr := do
+  let (uT, tT, xT) : TSyntax `term × TSyntax `term × TSyntax `term := (⟨u.raw⟩, ⟨t.raw⟩, ⟨x.raw⟩)
+  let some (Lq, Lk) := interval
+    | throwError "pdesolve: the heat equation is solved on an interval [0, L] with \
+        u t 0 = 0 and u t L = 0"
+  let some ts := sineTerms f
+    | throwError "pdesolve: the initial value must be a finite sum of terms b sin (ω x)"
+  let ts := mergeTerms ts
+  let fT ← quoteUnivariate f
+  let κ := -aXX / aT
+  let κT ← real κ
+  let LT ← piSyntax Lq Lk
+  let mut entries : Array (TSyntax `term) := #[]
+  let mut sinProofs : List (TSyntax `term) := []
+  for (b, (q, k)) in ts do
+    let ωT ← piSyntax q k
+    entries := entries.push (← `(($(← real b), $ωT)))
+    sinProofs := sinProofs ++ [← sinProof ωT LT q k Lq Lk]
+  let TERMS ← `([$entries,*])
+  let hsin ← forallMemSyntax sinProofs
+  let targetAt ← `(deriv (fun s ↦ $uT s $xT) $tT =
+    $κT * deriv (fun y ↦ deriv (fun z ↦ $uT $tT z) y) $xT)
+  let pbridge ← pointBridgeOf u t x equationAt targetAt aT
+  let bridge ← bridgeOnLine u t x pbridge
+  let hfeq ← sumEq x TERMS (← `(fun e ↦ e.1 * Real.sin (e.2 * $xT))) fT
+  let statement ← `((∀ $u:ident : ℝ → ℝ → ℝ,
+    (∀ $t:ident $x:ident, $uT $tT $xT = ClassicalPDE.heatSum $κT $TERMS $tT $xT) →
+      ($equation) ∧ (∀ $t:ident, $uT $tT 0 = 0) ∧ (∀ $t:ident, $uT $tT $LT = 0) ∧
+        ∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ∧
+    ∀ $u:ident : ℝ → ℝ → ℝ, ContDiff ℝ 2 (Function.uncurry $uT) →
+      (∀ $t:ident > 0, ∀ $x:ident ∈ Set.Ioo 0 $LT, $equationAt) →
+      (∀ $t:ident ≥ 0, $uT $tT 0 = 0) → (∀ $t:ident ≥ 0, $uT $tT $LT = 0) →
+      (∀ $x:ident ∈ Set.Icc 0 $LT, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) →
+      ∀ $t:ident ≥ 0, ∀ $x:ident ∈ Set.Icc 0 $LT,
+        $uT $tT $xT = ClassicalPDE.heatSum $κT $TERMS $tT $xT)
+  let body ← `(⟨fun $u:ident hu ↦ by
+      have hu' : $uT = fun $t:ident $x:ident ↦ ClassicalPDE.heatSum $κT $TERMS $tT $xT :=
+        funext fun $t:ident ↦ funext (hu $tT)
+      subst hu'
+      obtain ⟨hpde, h0, hL, hinit⟩ := ClassicalPDE.heatSum_solves $κT $LT $TERMS $hsin
+      exact ⟨($bridge _).mpr hpde, h0, hL, fun $x:ident ↦ (hinit $xT).trans ($hfeq $xT)⟩,
+    fun $u:ident hu hpde h0 hL hinit ↦ ClassicalPDE.heatSum_unique (by norm_num)
+      (by positivity) $TERMS $hsin hu
+      (fun $t:ident ht $x:ident hx ↦ ($pbridge $uT $tT $xT).mp (hpde $tT ht $xT hx)) h0 hL
+      (fun $x:ident hx ↦ (hinit $xT hx).trans ($hfeq $xT).symm)⟩)
+  elabPDE statement body
+
+/-- The wave equation `aTT u_tt + aXX u_xx = 0`: the sine series on `[0, L]` with uniqueness among
+`C²` solutions, or d'Alembert's formula on the line. -/
+def waveProof (u t x : TSyntax `ident) (equationAt equation : TSyntax `term)
+    (f : Verified.Expr (Fin 1)) (velocity : Option (Verified.Expr (Fin 1)))
+    (interval : Option (ℚ × Nat)) (aTT aXX : ℚ) : TermElabM Lean.Expr := do
+  let (uT, tT, xT) : TSyntax `term × TSyntax `term × TSyntax `term := (⟨u.raw⟩, ⟨t.raw⟩, ⟨x.raw⟩)
+  let c2 := -aXX / aTT
+  let (cn, cm) := (squareFactor c2.num.toNat, squareFactor c2.den)
+  unless cn.2 = 1 && cm.2 = 1 do
+    throwError "pdesolve: the wave speed √{c2} must be rational"
+  let c : ℚ := (cn.1 : ℚ) / cm.1
+  let cT ← real c
+  let some g := velocity
+    | throwError "pdesolve: give the initial velocity {derivName u "_t"} 0 {x.getId} = g"
+  unless conditionFree g do
+    throwError "pdesolve: the initial velocity must be built from polynomials, exp, sin \
+      and cos"
+  let fT ← quoteUnivariate f
+  let hcfF ← certified (← `(Verified.Expr.conditionFree $fT = true))
+  let gT ← quoteUnivariate g
+  let hcfG ← certified (← `(Verified.Expr.conditionFree $gT = true))
+  let targetAt ← `(deriv (fun s ↦ deriv (fun r ↦ $uT r $xT) s) $tT =
+      $cT ^ 2 * deriv (fun y ↦ deriv (fun z ↦ $uT $tT z) y) $xT)
+  let pbridge ← pointBridgeOf u t x equationAt targetAt aTT
+  let bridge ← bridgeOnLine u t x pbridge
+  match interval with
+  | some (Lq, Lk) =>
+      let some fs := sineTerms f
+        | throwError "pdesolve: the initial value must be a finite sum of terms b sin (ω x)"
+      let some gs := sineTerms g
+        | throwError "pdesolve: the initial velocity must be a finite sum of terms \
+            b sin (ω x)"
+      let fs := mergeTerms fs
+      let gs := mergeTerms gs
+      let freqs := (fs.map (·.2) ++ gs.map (·.2)).eraseDups
+      let LT ← piSyntax Lq Lk
+      let mut entries : Array (TSyntax `term) := #[]
+      let mut sinProofs : List (TSyntax `term) := []
+      let mut nonzero : List (TSyntax `term) := []
+      for (q, k) in freqs do
+        let a := ((fs.find? (·.2 == (q, k))).map (·.1)).getD 0
+        let b := ((gs.find? (·.2 == (q, k))).map (·.1)).getD 0
+        let ωT ← piSyntax q k
+        entries := entries.push (← `(($(← real a), $(← real b), $ωT)))
+        sinProofs := sinProofs ++ [← sinProof ωT LT q k Lq Lk]
+        nonzero := nonzero ++ [← `(by
+          change $cT * $ωT ≠ 0
+          first | positivity | norm_num [Real.pi_ne_zero])]
+      let TERMS ← `([$entries,*])
+      let hsin ← forallMemSyntax sinProofs
+      let hω ← forallMemSyntax nonzero
+      let hfeq ← sumEq x TERMS (← `(fun e ↦ e.1 * Real.sin (e.2.2 * $xT))) fT
+      let hgeq ← sumEq x TERMS (← `(fun e ↦ e.2.1 * Real.sin (e.2.2 * $xT))) gT
+      let statement ← `((∀ $u:ident : ℝ → ℝ → ℝ,
+        (∀ $t:ident $x:ident, $uT $tT $xT = ClassicalPDE.waveSum $cT $TERMS $tT $xT) →
+          ($equation) ∧ (∀ $t:ident, $uT $tT 0 = 0) ∧ (∀ $t:ident, $uT $tT $LT = 0) ∧
+            (∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ∧
+            ∀ $x:ident, deriv (fun s ↦ $uT s $xT) 0 =
+              Verified.Expr.univariateEval $gT $xT) ∧
+        ∀ $u:ident : ℝ → ℝ → ℝ, ContDiff ℝ 2 (Function.uncurry $uT) →
+          (∀ $t:ident > 0, ∀ $x:ident ∈ Set.Ioo 0 $LT, $equationAt) →
+          (∀ $t:ident ≥ 0, $uT $tT 0 = 0) → (∀ $t:ident ≥ 0, $uT $tT $LT = 0) →
+          (∀ $x:ident ∈ Set.Icc 0 $LT, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) →
+          (∀ $x:ident ∈ Set.Icc 0 $LT, deriv (fun s ↦ $uT s $xT) 0 =
+            Verified.Expr.univariateEval $gT $xT) →
+          ∀ $t:ident ≥ 0, ∀ $x:ident ∈ Set.Icc 0 $LT,
+            $uT $tT $xT = ClassicalPDE.waveSum $cT $TERMS $tT $xT)
+      let body ← `(⟨fun $u:ident hu ↦ by
+          have hu' : $uT = fun $t:ident $x:ident ↦
+              ClassicalPDE.waveSum $cT $TERMS $tT $xT :=
+            funext fun $t:ident ↦ funext (hu $tT)
+          subst hu'
+          obtain ⟨hpde, h0, hL, hinit, hvel⟩ :=
+            ClassicalPDE.waveSum_solves $cT $LT $TERMS $hω $hsin
+          exact ⟨($bridge _).mpr hpde, h0, hL, fun $x:ident ↦ (hinit $xT).trans ($hfeq $xT),
+            fun $x:ident ↦ (hvel $xT).trans ($hgeq $xT)⟩,
+        fun $u:ident hu hpde h0 hL hinit hvel ↦ ClassicalPDE.waveSum_unique (by positivity)
+          $TERMS $hω $hsin hu
+          (fun $t:ident ht $x:ident hx ↦ ($pbridge $uT $tT $xT).mp (hpde $tT ht $xT hx)) h0 hL
+          (fun $x:ident hx ↦ (hinit $xT hx).trans ($hfeq $xT).symm)
+          (fun $x:ident hx ↦ (hvel $xT hx).trans ($hgeq $xT).symm)⟩)
+      elabPDE statement body
+  | none =>
+      -- d'Alembert.
+      let G ← DSolveOrder.primitiveIn "pdesolve" g "the initial velocity"
+      let GT ← quoteUnivariate G
+      let routeG ← certified (← `((IntegrationCheck.route (0 : Fin 1) $gT $GT).rhs = 0))
+      let certG ← `((IntegrationCheck.AntiderivativeCert.mk $GT $routeG :
+        IntegrationCheck.AntiderivativeCert (0 : Fin 1) $gT))
+      let reqG ← certified (← `(($certG).requirements.nonzero.isEmpty &&
+        ($certG).requirements.positive.isEmpty = true))
+      let df ← quoteUnivariate (f.diff 0)
+      let hcfDF ← certified (← `(Verified.Expr.conditionFree $df = true))
+      let derivOf (ex hcf : TSyntax `term) : TermElabM (TSyntax `term) :=
+        `(fun w ↦ Verified.Expr.hasDerivAt_univariateEval $ex w
+          (Verified.Expr.validAt_of_conditionFree _ $ex $hcf))
+      let hf ← derivOf fT hcfF
+      let hf₁ ← derivOf df hcfDF
+      let hg ← derivOf gT hcfG
+      let hG ← `(fun w ↦ LinearODE.hasDerivAt_of_cert $certG $reqG w)
+      let formula ← `((Verified.Expr.univariateEval $fT ($xT + $cT * $tT) +
+          Verified.Expr.univariateEval $fT ($xT - $cT * $tT)) / 2 +
+        (Verified.Expr.univariateEval $GT ($xT + $cT * $tT) -
+          Verified.Expr.univariateEval $GT ($xT - $cT * $tT)) / (2 * $cT))
+      let statement ← `(∀ $u:ident : ℝ → ℝ → ℝ,
+        (∀ $t:ident $x:ident, $uT $tT $xT = $formula) →
+          ($equation) ∧ (∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ∧
+            ∀ $x:ident, deriv (fun s ↦ $uT s $xT) 0 =
+              Verified.Expr.univariateEval $gT $xT)
+      let body ← `(fun $u:ident hu ↦ by
+        obtain ⟨hpde, h0, h1⟩ := ClassicalPDE.dalembert_solves $cT (by norm_num)
+          $hf $hf₁ $hG $hg $uT hu
+        exact ⟨($bridge _).mpr hpde, h0, h1⟩)
+      elabPDE statement body
+
+/-- The proof for an equation `E = 0` of the given kind, before the cleanup of the statement. -/
+def solutionProof {N : Nat} (u t x : TSyntax `ident) (E : Verified.Expr (Fin N)) (kind : String)
+    (aU aT aX aTT aXX : ℚ) (f : Verified.Expr (Fin 1)) (velocity : Option (Verified.Expr (Fin 1)))
+    (interval : Option (ℚ × Nat)) : TermElabM Lean.Expr := do
+  let (uT, tT, xT) : TSyntax `term × TSyntax `term × TSyntax `term := (⟨u.raw⟩, ⟨t.raw⟩, ⟨x.raw⟩)
+  let ET ← exprToSyntax (← quoteVerifiedExpr E)
+  let env ← envSyntax uT tT xT
+  let equationAt ← `(Verified.Expr.eval $env $ET = 0)
+  let equation ← `(∀ $t:ident $x:ident, $equationAt)
+  if kind = "transport" then
+    let fT ← quoteUnivariate f
+    let hcfF ← certified (← `(Verified.Expr.conditionFree $fT = true))
+    let c := aX / aT
+    let d := aU / aT
+    let cT ← real c
+    let dT ← real d
+    let targetAt ← `(deriv (fun s ↦ $uT s $xT) $tT +
+      $cT * deriv (fun y ↦ $uT $tT y) $xT + $dT * $uT $tT $xT = 0)
+    let bridge ← bridgeOnLine u t x (← pointBridgeOf u t x equationAt targetAt aT)
+    let statement ← `(∀ $u:ident : ℝ → ℝ → ℝ, Differentiable ℝ (Function.uncurry $uT) →
+      ((($equation) ∧ ∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ↔
+        ∀ $t:ident $x:ident, $uT $tT $xT =
+          Real.exp (-($dT * $tT)) * Verified.Expr.univariateEval $fT ($xT - $cT * $tT)))
+    let body ← `(fun $u:ident hu ↦ (and_congr_left' ($bridge $uT)).trans
+      (ClassicalPDE.transport_iff $cT $dT
+        ((Verified.Expr.contDiff_of_conditionFree $hcfF 1).differentiable (by norm_num)) hu))
+    elabPDE statement body
+  else if kind = "heat" then
+    heatProof u t x equationAt equation f interval aT aXX
+  else
+    waveProof u t x equationAt equation f velocity interval aTT aXX
+
+/-- Read the initial value, the initial velocity and the boundary points from the conditions. -/
+def parseConditions (u t x : TSyntax `ident) (kind : String)
+    (conditions : Array (TSyntax `term)) :
+    CommandElabM (Option (Verified.Expr (Fin 1)) × Option (Verified.Expr (Fin 1)) ×
+      List (ℚ × Nat)) := do
+  let uName := u.getId
+  let mut initial : Option (Verified.Expr (Fin 1)) := none
+  let mut velocity : Option (Verified.Expr (Fin 1)) := none
+  let mut boundary : List (ℚ × Nat) := []
+  for condition in conditions do
+    match condition with
+    | `($f:ident $a:term $b:term = $v:term) =>
+        let isX := b.raw.isIdent && b.raw.getId == x.getId
+        let isT := a.raw.isIdent && a.raw.getId == t.getId
+        if f.getId == uName && isX then
+          if initial.isSome then
+            throwErrorAt condition "pdesolve: give the initial value only once"
+          unless (← parseRational "pdesolve" a) = 0 do
+            throwErrorAt condition "pdesolve: initial values are given at t = 0"
+          initial := some (← functionOf x v)
+        else if f.getId == derivName u "_t" && isX then
+          unless kind = "wave" do
+            throwErrorAt condition "pdesolve: initial velocity is supported only for the wave \
+              equation"
+          if velocity.isSome then
+            throwErrorAt condition "pdesolve: give the initial velocity only once"
+          unless (← parseRational "pdesolve" a) = 0 do
+            throwErrorAt condition "pdesolve: initial values are given at t = 0"
+          velocity := some (← functionOf x v)
+        else if f.getId == uName && isT then
+          if kind = "transport" then
+            throwErrorAt condition "pdesolve: transport is solved on the line without boundary \
+              values"
+          unless (← parseRational "pdesolve" v) = 0 do
+            throwErrorAt condition "pdesolve: only zero boundary values are treated"
+          boundary := boundary ++ [← constantOf x b]
+        else throwErrorAt condition "pdesolve: expected {uName} 0 {x.getId} = f, \
+          {derivName u "_t"} 0 {x.getId} = g or {uName} {t.getId} L = 0"
+    | _ =>
+        throwErrorAt condition "pdesolve: expected a condition such as {uName} 0 {x.getId} = f"
+  return (initial, velocity, boundary)
+
 /-- Run `#cas [pdesolve u t x, conditions] equation`. -/
 def logPDE (ref : Syntax) (u t x : TSyntax `ident) (conditions : Array (TSyntax `term))
     (input : Syntax) : CommandElabM Unit := do
@@ -219,9 +525,8 @@ def logPDE (ref : Syntax) (u t x : TSyntax `ident) (conditions : Array (TSyntax 
     if [`pi, `Real.pi, `π, `e].contains binder.getId then
       throwErrorAt binder "pdesolve: '{binder.getId}' is reserved for a constant"
   let uName := u.getId
-  let named (suffix : String) : Name :=
-    Name.mkSimple (uName.toString (escape := false) ++ suffix)
-  let names := [t.getId, x.getId, uName, named "_t", named "_x", named "_tt", named "_xx"]
+  let names := [t.getId, x.getId, uName, derivName u "_t", derivName u "_x", derivName u "_tt",
+    derivName u "_xx"]
   unless names.Nodup do
     throwErrorAt ref "pdesolve: use distinct names for the function, coordinates and derivatives"
   let reified ← parseExact (← `($lhs - $rhs)) names
@@ -255,40 +560,7 @@ def logPDE (ref : Syntax) (u t x : TSyntax `ident) (conditions : Array (TSyntax 
     else throwErrorAt input "pdesolve: the equation is not of transport, heat or wave type with \
       the right signs"
   -- Parse only the conditions this equation uses.
-  let mut initial : Option (Verified.Expr (Fin 1)) := none
-  let mut velocity : Option (Verified.Expr (Fin 1)) := none
-  let mut boundary : List (ℚ × Nat) := []
-  for condition in conditions do
-    match condition with
-    | `($f:ident $a:term $b:term = $v:term) =>
-        let isX := b.raw.isIdent && b.raw.getId == x.getId
-        let isT := a.raw.isIdent && a.raw.getId == t.getId
-        if f.getId == uName && isX then
-          if initial.isSome then
-            throwErrorAt condition "pdesolve: give the initial value only once"
-          unless (← parseRational "pdesolve" a) = 0 do
-            throwErrorAt condition "pdesolve: initial values are given at t = 0"
-          initial := some (← functionOf x v)
-        else if f.getId == named "_t" && isX then
-          unless kind = "wave" do
-            throwErrorAt condition "pdesolve: initial velocity is supported only for the wave \
-              equation"
-          if velocity.isSome then
-            throwErrorAt condition "pdesolve: give the initial velocity only once"
-          unless (← parseRational "pdesolve" a) = 0 do
-            throwErrorAt condition "pdesolve: initial values are given at t = 0"
-          velocity := some (← functionOf x v)
-        else if f.getId == uName && isT then
-          if kind = "transport" then
-            throwErrorAt condition "pdesolve: transport is solved on the line without boundary \
-              values"
-          unless (← parseRational "pdesolve" v) = 0 do
-            throwErrorAt condition "pdesolve: only zero boundary values are treated"
-          boundary := boundary ++ [← constantOf x b]
-        else throwErrorAt condition "pdesolve: expected {uName} 0 {x.getId} = f, \
-          {named "_t"} 0 {x.getId} = g or {uName} {t.getId} L = 0"
-    | _ =>
-        throwErrorAt condition "pdesolve: expected a condition such as {uName} 0 {x.getId} = f"
+  let (initial, velocity, boundary) ← parseConditions u t x kind conditions
   let some f := initial
     | throwErrorAt ref "pdesolve: give the initial value {uName} 0 {x.getId} = f"
   unless conditionFree f do
@@ -302,236 +574,8 @@ def logPDE (ref : Syntax) (u t x : TSyntax `ident) (conditions : Array (TSyntax 
         else if b₂ = (0, 0) && b₁.1 > 0 then pure (some b₁)
         else throwErrorAt ref "pdesolve: the boundary values must be given at 0 and at L > 0"
     | _ => throwErrorAt ref "pdesolve: give the boundary values at 0 and at L"
-  let uT : TSyntax `term := ⟨u.raw⟩
-  let tT : TSyntax `term := ⟨t.raw⟩
-  let xT : TSyntax `term := ⟨x.raw⟩
-  let proof ← liftTermElabM do
-    let certified (prop : TSyntax `term) : TermElabM (TSyntax `term) := do
-      let type ← elabType prop
-      synthesizeSyntheticMVarsNoPostponing
-      let type ← instantiateMVars type
-      exprToSyntax (← CAS.CEGA.Elaboration.decideClosedCertificate type false)
-    let quote (source : Verified.Expr (Fin 1)) : TermElabM (TSyntax `term) := do
-      exprToSyntax (← quoteVerifiedExpr source)
-    let ET ← exprToSyntax (← quoteVerifiedExpr E)
-    let env ← envSyntax uT tT xT
-    let equationAt ← `(Verified.Expr.eval $env $ET = 0)
-    let equation ← `(∀ $t:ident $x:ident, $equationAt)
-    let evalSimp ← `(tactic| simp only [Verified.Expr.eval, Matrix.cons_val, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Int.cast_ofNat, Int.cast_neg, Nat.cast_ofNat,
-      Nat.cast_one, Nat.cast_zero, Int.cast_one, Int.cast_zero])
-    let sumClose ← `(tactic| (
-      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-        Verified.Expr.univariateEval, Verified.Expr.euclideanSingle_eq_const]
-      $evalSimp:tactic
-      push_cast
-      ring_nf))
-    let pointBridgeOf (target : TSyntax `term) (lead : ℚ) : TermElabM (TSyntax `term) := do
-      let leadT ← real lead
-      let statement ← `(∀ $u:ident : ℝ → ℝ → ℝ, ∀ $t:ident $x:ident, ($equationAt) ↔ $target)
-      let proofT ← `(by
-        intro $u:ident $t:ident $x:ident
-        $evalSimp:tactic
-        push_cast
-        constructor
-        · intro h
-          linear_combination (1 / $leadT) * h
-        · intro h
-          linear_combination ($leadT) * h)
-      exprToSyntax (← elabPDE statement proofT)
-    let bridgeOnLine (pointBridge : TSyntax `term) : TermElabM (TSyntax `term) :=
-      `(fun $u:ident : ℝ → ℝ → ℝ ↦ forall_congr' (fun $t:ident : ℝ ↦
-        forall_congr' (fun $x:ident : ℝ ↦ $pointBridge $uT $tT $xT)))
-    -- `∑ b sin (ω x) = f x`, the initial data matched with the sine terms.
-    let sumEq (terms : TSyntax `term) (pick : TSyntax `term) (fT : TSyntax `term) :
-        TermElabM (TSyntax `term) := do
-      let statement ← `(∀ $x:ident,
-        (List.map $pick $terms).sum = Verified.Expr.univariateEval $fT $xT)
-      let proofT ← `(by
-        intro $x:ident
-        $sumClose:tactic)
-      exprToSyntax (← elabPDE statement proofT)
-    let fT ← quote f
-    let hcfF ← certified (← `(Verified.Expr.conditionFree $fT = true))
-    let sinProof (ωT LT : TSyntax `term) (q : ℚ) (k : Nat) (Lq : ℚ) (Lk : Nat) :
-        TermElabM (TSyntax `term) := do
-      let m := q * Lq
-      unless k + Lk = 1 && m.den = 1 do
-        throwError "pdesolve: sin (ω L) = 0 fails for the frequency \
-          {q}{if k = 1 then "π" else ""}"
-      let mT : TSyntax `term ← `(($(← ratSyntax m) : ℤ))
-      `(by
-        change Real.sin ($ωT * $LT) = 0
-        rw [show $ωT * $LT = (($mT : ℤ) : ℝ) * Real.pi by push_cast; ring]
-        exact Real.sin_int_mul_pi _)
-    if kind = "transport" then
-      let c := aX / aT
-      let d := aU / aT
-      let cT ← real c
-      let dT ← real d
-      let targetAt ← `(deriv (fun s ↦ $uT s $xT) $tT +
-        $cT * deriv (fun y ↦ $uT $tT y) $xT + $dT * $uT $tT $xT = 0)
-      let bridge ← bridgeOnLine (← pointBridgeOf targetAt aT)
-      let statement ← `(∀ $u:ident : ℝ → ℝ → ℝ, Differentiable ℝ (Function.uncurry $uT) →
-        ((($equation) ∧ ∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ↔
-          ∀ $t:ident $x:ident, $uT $tT $xT =
-            Real.exp (-($dT * $tT)) * Verified.Expr.univariateEval $fT ($xT - $cT * $tT)))
-      let body ← `(fun $u:ident hu ↦ (and_congr_left' ($bridge $uT)).trans
-        (ClassicalPDE.transport_iff $cT $dT
-          ((Verified.Expr.contDiff_of_conditionFree $hcfF 1).differentiable (by norm_num)) hu))
-      elabPDE statement body
-    else if kind = "heat" then
-      let some (Lq, Lk) := interval
-        | throwError "pdesolve: the heat equation is solved on an interval [0, L] with \
-            u t 0 = 0 and u t L = 0"
-      let some ts := sineTerms f
-        | throwError "pdesolve: the initial value must be a finite sum of terms b sin (ω x)"
-      let ts := mergeTerms ts
-      let κ := -aXX / aT
-      let κT ← real κ
-      let LT ← piSyntax Lq Lk
-      let mut entries : Array (TSyntax `term) := #[]
-      let mut sinProofs : List (TSyntax `term) := []
-      for (b, (q, k)) in ts do
-        let ωT ← piSyntax q k
-        entries := entries.push (← `(($(← real b), $ωT)))
-        sinProofs := sinProofs ++ [← sinProof ωT LT q k Lq Lk]
-      let TERMS ← `([$entries,*])
-      let hsin ← forallMemSyntax sinProofs
-      let targetAt ← `(deriv (fun s ↦ $uT s $xT) $tT =
-        $κT * deriv (fun y ↦ deriv (fun z ↦ $uT $tT z) y) $xT)
-      let pbridge ← pointBridgeOf targetAt aT
-      let bridge ← bridgeOnLine pbridge
-      let hfeq ← sumEq TERMS (← `(fun e ↦ e.1 * Real.sin (e.2 * $xT))) fT
-      let statement ← `((∀ $u:ident : ℝ → ℝ → ℝ,
-        (∀ $t:ident $x:ident, $uT $tT $xT = ClassicalPDE.heatSum $κT $TERMS $tT $xT) →
-          ($equation) ∧ (∀ $t:ident, $uT $tT 0 = 0) ∧ (∀ $t:ident, $uT $tT $LT = 0) ∧
-            ∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ∧
-        ∀ $u:ident : ℝ → ℝ → ℝ, ContDiff ℝ 2 (Function.uncurry $uT) →
-          (∀ $t:ident > 0, ∀ $x:ident ∈ Set.Ioo 0 $LT, $equationAt) →
-          (∀ $t:ident ≥ 0, $uT $tT 0 = 0) → (∀ $t:ident ≥ 0, $uT $tT $LT = 0) →
-          (∀ $x:ident ∈ Set.Icc 0 $LT, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) →
-          ∀ $t:ident ≥ 0, ∀ $x:ident ∈ Set.Icc 0 $LT,
-            $uT $tT $xT = ClassicalPDE.heatSum $κT $TERMS $tT $xT)
-      let body ← `(⟨fun $u:ident hu ↦ by
-          have hu' : $uT = fun $t:ident $x:ident ↦ ClassicalPDE.heatSum $κT $TERMS $tT $xT :=
-            funext fun $t:ident ↦ funext (hu $tT)
-          subst hu'
-          obtain ⟨hpde, h0, hL, hinit⟩ := ClassicalPDE.heatSum_solves $κT $LT $TERMS $hsin
-          exact ⟨($bridge _).mpr hpde, h0, hL, fun $x:ident ↦ (hinit $xT).trans ($hfeq $xT)⟩,
-        fun $u:ident hu hpde h0 hL hinit ↦ ClassicalPDE.heatSum_unique (by norm_num)
-          (by positivity) $TERMS $hsin hu
-          (fun $t:ident ht $x:ident hx ↦ ($pbridge $uT $tT $xT).mp (hpde $tT ht $xT hx)) h0 hL
-          (fun $x:ident hx ↦ (hinit $xT hx).trans ($hfeq $xT).symm)⟩)
-      elabPDE statement body
-    else
-      -- The wave equation.
-      let c2 := -aXX / aTT
-      let (cn, cm) := (squareFactor c2.num.toNat, squareFactor c2.den)
-      unless cn.2 = 1 && cm.2 = 1 do
-        throwError "pdesolve: the wave speed √{c2} must be rational"
-      let c : ℚ := (cn.1 : ℚ) / cm.1
-      let cT ← real c
-      let some g := velocity
-        | throwError "pdesolve: give the initial velocity {named "_t"} 0 {x.getId} = g"
-      unless conditionFree g do
-        throwError "pdesolve: the initial velocity must be built from polynomials, exp, sin \
-          and cos"
-      let gT ← quote g
-      let hcfG ← certified (← `(Verified.Expr.conditionFree $gT = true))
-      let targetAt ← `(deriv (fun s ↦ deriv (fun r ↦ $uT r $xT) s) $tT =
-          $cT ^ 2 * deriv (fun y ↦ deriv (fun z ↦ $uT $tT z) y) $xT)
-      let pbridge ← pointBridgeOf targetAt aTT
-      let bridge ← bridgeOnLine pbridge
-      match interval with
-      | some (Lq, Lk) =>
-          let some fs := sineTerms f
-            | throwError "pdesolve: the initial value must be a finite sum of terms b sin (ω x)"
-          let some gs := sineTerms g
-            | throwError "pdesolve: the initial velocity must be a finite sum of terms \
-                b sin (ω x)"
-          let fs := mergeTerms fs
-          let gs := mergeTerms gs
-          let freqs := (fs.map (·.2) ++ gs.map (·.2)).eraseDups
-          let LT ← piSyntax Lq Lk
-          let mut entries : Array (TSyntax `term) := #[]
-          let mut sinProofs : List (TSyntax `term) := []
-          let mut nonzero : List (TSyntax `term) := []
-          for (q, k) in freqs do
-            let a := ((fs.find? (·.2 == (q, k))).map (·.1)).getD 0
-            let b := ((gs.find? (·.2 == (q, k))).map (·.1)).getD 0
-            let ωT ← piSyntax q k
-            entries := entries.push (← `(($(← real a), $(← real b), $ωT)))
-            sinProofs := sinProofs ++ [← sinProof ωT LT q k Lq Lk]
-            nonzero := nonzero ++ [← `(by
-              change $cT * $ωT ≠ 0
-              first | positivity | norm_num [Real.pi_ne_zero])]
-          let TERMS ← `([$entries,*])
-          let hsin ← forallMemSyntax sinProofs
-          let hω ← forallMemSyntax nonzero
-          let hfeq ← sumEq TERMS (← `(fun e ↦ e.1 * Real.sin (e.2.2 * $xT))) fT
-          let hgeq ← sumEq TERMS (← `(fun e ↦ e.2.1 * Real.sin (e.2.2 * $xT))) gT
-          let statement ← `((∀ $u:ident : ℝ → ℝ → ℝ,
-            (∀ $t:ident $x:ident, $uT $tT $xT = ClassicalPDE.waveSum $cT $TERMS $tT $xT) →
-              ($equation) ∧ (∀ $t:ident, $uT $tT 0 = 0) ∧ (∀ $t:ident, $uT $tT $LT = 0) ∧
-                (∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ∧
-                ∀ $x:ident, deriv (fun s ↦ $uT s $xT) 0 =
-                  Verified.Expr.univariateEval $gT $xT) ∧
-            ∀ $u:ident : ℝ → ℝ → ℝ, ContDiff ℝ 2 (Function.uncurry $uT) →
-              (∀ $t:ident > 0, ∀ $x:ident ∈ Set.Ioo 0 $LT, $equationAt) →
-              (∀ $t:ident ≥ 0, $uT $tT 0 = 0) → (∀ $t:ident ≥ 0, $uT $tT $LT = 0) →
-              (∀ $x:ident ∈ Set.Icc 0 $LT, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) →
-              (∀ $x:ident ∈ Set.Icc 0 $LT, deriv (fun s ↦ $uT s $xT) 0 =
-                Verified.Expr.univariateEval $gT $xT) →
-              ∀ $t:ident ≥ 0, ∀ $x:ident ∈ Set.Icc 0 $LT,
-                $uT $tT $xT = ClassicalPDE.waveSum $cT $TERMS $tT $xT)
-          let body ← `(⟨fun $u:ident hu ↦ by
-              have hu' : $uT = fun $t:ident $x:ident ↦
-                  ClassicalPDE.waveSum $cT $TERMS $tT $xT :=
-                funext fun $t:ident ↦ funext (hu $tT)
-              subst hu'
-              obtain ⟨hpde, h0, hL, hinit, hvel⟩ :=
-                ClassicalPDE.waveSum_solves $cT $LT $TERMS $hω $hsin
-              exact ⟨($bridge _).mpr hpde, h0, hL, fun $x:ident ↦ (hinit $xT).trans ($hfeq $xT),
-                fun $x:ident ↦ (hvel $xT).trans ($hgeq $xT)⟩,
-            fun $u:ident hu hpde h0 hL hinit hvel ↦ ClassicalPDE.waveSum_unique (by positivity)
-              $TERMS $hω $hsin hu
-              (fun $t:ident ht $x:ident hx ↦ ($pbridge $uT $tT $xT).mp (hpde $tT ht $xT hx)) h0 hL
-              (fun $x:ident hx ↦ (hinit $xT hx).trans ($hfeq $xT).symm)
-              (fun $x:ident hx ↦ (hvel $xT hx).trans ($hgeq $xT).symm)⟩)
-          elabPDE statement body
-      | none =>
-          -- d'Alembert.
-          let G ← DSolveOrder.primitiveIn "pdesolve" g "the initial velocity"
-          let GT ← quote G
-          let routeG ← certified (← `((IntegrationCheck.route (0 : Fin 1) $gT $GT).rhs = 0))
-          let certG ← `((IntegrationCheck.AntiderivativeCert.mk $GT $routeG :
-            IntegrationCheck.AntiderivativeCert (0 : Fin 1) $gT))
-          let reqG ← certified (← `(($certG).requirements.nonzero.isEmpty &&
-            ($certG).requirements.positive.isEmpty = true))
-          let df ← quote (f.diff 0)
-          let hcfDF ← certified (← `(Verified.Expr.conditionFree $df = true))
-          let derivOf (ex hcf : TSyntax `term) : TermElabM (TSyntax `term) :=
-            `(fun w ↦ Verified.Expr.hasDerivAt_univariateEval $ex w
-              (Verified.Expr.validAt_of_conditionFree _ $ex $hcf))
-          let hf ← derivOf fT hcfF
-          let hf₁ ← derivOf df hcfDF
-          let hg ← derivOf gT hcfG
-          let hG ← `(fun w ↦ LinearODE.hasDerivAt_of_cert $certG $reqG w)
-          let formula ← `((Verified.Expr.univariateEval $fT ($xT + $cT * $tT) +
-              Verified.Expr.univariateEval $fT ($xT - $cT * $tT)) / 2 +
-            (Verified.Expr.univariateEval $GT ($xT + $cT * $tT) -
-              Verified.Expr.univariateEval $GT ($xT - $cT * $tT)) / (2 * $cT))
-          let statement ← `(∀ $u:ident : ℝ → ℝ → ℝ,
-            (∀ $t:ident $x:ident, $uT $tT $xT = $formula) →
-              ($equation) ∧ (∀ $x:ident, $uT 0 $xT = Verified.Expr.univariateEval $fT $xT) ∧
-                ∀ $x:ident, deriv (fun s ↦ $uT s $xT) 0 =
-                  Verified.Expr.univariateEval $gT $xT)
-          let body ← `(fun $u:ident hu ↦ by
-            obtain ⟨hpde, h0, h1⟩ := ClassicalPDE.dalembert_solves $cT (by norm_num)
-              $hf $hf₁ $hG $hg $uT hu
-            exact ⟨($bridge _).mpr hpde, h0, h1⟩)
-          elabPDE statement body
+  let proof ← liftTermElabM <|
+    solutionProof u t x E kind aU aT aX aTT aXX f velocity interval
   let proof ← liftTermElabM do
     let cleaned ← Digits.cleanProof proof pdeCleanLemmas
       [``Verified.Expr.univariateEval, ``ClassicalPDE.heatSum, ``ClassicalPDE.heatTerm,

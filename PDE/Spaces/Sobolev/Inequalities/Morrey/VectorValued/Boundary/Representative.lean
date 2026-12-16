@@ -80,7 +80,7 @@ def closureLipschitzEmbedding
     (E : W^{1,∞}(Ω; F) →L[ℝ] W^{1,∞}(ℝ^n; F)) :
     W^{1,∞}(Ω; F) →L[ℝ] (closure (Ω : Set ℝ^n) →ᵇ F) :=
   (BoundedContinuousFunction.compContinuousCLM F ℝ
-    ⟨Subtype.val, continuous_subtype_val⟩).comp (lipschitzEmbedding.comp E)
+    ⟨Subtype.val, continuous_subtypeVal⟩).comp (lipschitzEmbedding.comp E)
 
 /-- Evaluation uses the whole-space representative of the extended class. -/
 @[simp] theorem closureLipschitzEmbedding_apply
@@ -106,7 +106,7 @@ theorem lipschitzWith_closureLipschitzEmbedding
   change LipschitzWith _ (lipschitzRepresentative (E U) ∘ Subtype.val)
   simpa only [mul_one] using
     (lipschitzWith_lipschitzRepresentative (E U)).comp
-      (LipschitzWith.subtype_val (closure (Ω : Set ℝ^n)))
+      (LipschitzWith.subtypeVal (closure (Ω : Set ℝ^n)))
 
 /-- The extension norm supplies the geometric factor in the Euclidean Lipschitz bound. -/
 theorem lipschitzWith_closureLipschitzEmbedding_norm
@@ -116,14 +116,14 @@ theorem lipschitzWith_closureLipschitzEmbedding_norm
   have h := (lipschitzWith_lipschitzRepresentative_norm (E U)).weaken
     (mul_le_mul_of_nonneg_left (E.le_opNNNorm U) (show 0 ≤ (n : ℝ≥0) from zero_le))
   simpa only [mul_one, mul_assoc] using
-    h.comp (LipschitzWith.subtype_val (closure (Ω : Set ℝ^n)))
+    h.comp (LipschitzWith.subtypeVal (closure (Ω : Set ℝ^n)))
 
 /-- Uniform boundedness follows from the base bound for the extended class. -/
 theorem norm_closureLipschitzEmbedding_apply_le
     (E : W^{1,∞}(Ω; F) →L[ℝ] W^{1,∞}(ℝ^n; F)) (U : W^{1,∞}(Ω; F)) :
     ‖closureLipschitzEmbedding E U‖ ≤ ‖E‖ * ‖U‖ :=
   (BoundedContinuousFunction.norm_compContinuous_le (lipschitzRepresentative (E U))
-    ⟨Subtype.val, continuous_subtype_val⟩).trans
+    ⟨Subtype.val, continuous_subtypeVal⟩).trans
       ((norm_lipschitzRepresentative_le (E U)).trans (E.le_opNorm U))
 
 /-- The closure embedding has operator norm bounded by the chosen extension norm. -/

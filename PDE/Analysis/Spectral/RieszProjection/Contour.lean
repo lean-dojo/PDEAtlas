@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
 # Circle integrals of the resolvent
@@ -189,7 +191,7 @@ theorem not_circleIntegrable_resolvent {r : ℝ} {p w : ℂ} (hp : ‖p‖ = r)
   -- the first angle `θp ≥ θ₀` at which the circle meets the spectrum
   set F : Set ℝ := circleMap 0 r ⁻¹' spectrum ℂ a ∩ Ici θ₀
   have hFclosed : IsClosed F :=
-    ((spectrum.isClosed a).preimage (continuous_circleMap 0 r)).inter isClosed_Ici
+    ((spectrum.isClosed ℂ a).preimage (continuous_circleMap 0 r)).inter isClosed_Ici
   obtain ⟨n, hn⟩ := exists_nat_ge ((θ₀ - θ₁) / (2 * π))
   have hFne : F.Nonempty := by
     refine ⟨θ₁ + n * (2 * π), ?_, ?_⟩

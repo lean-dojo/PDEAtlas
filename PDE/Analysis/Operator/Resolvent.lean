@@ -7,6 +7,7 @@ Authors: PDEAtlas Team
 module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.LinearAlgebra.LinearPMap
 
 /-!
 # Resolvent identities for partially defined operators

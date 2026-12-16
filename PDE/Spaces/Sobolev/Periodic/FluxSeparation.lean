@@ -32,14 +32,14 @@ theorem inner_coordinate_base_test (q : Lp (ℝ^n) 2 (volume.restrict Ω))
     (i : Fin n) (φ : TestFunctionOn n Ω) :
     ⟪(EuclideanSpace.proj (𝕜 := ℝ) i).compLp q,
       baseCoordCLM (testFunctionToH10 φ)⟫_ℝ =
-    ⟪q, testFunctionLpTop (Ω := Ω) φ.1 •
+    ⟪q, testFunctionLpTop (Ω := Ω) φ.val •
       Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ))⟫_ℝ := by
   rw [L2.inner_def, L2.inner_def]
   apply integral_congr_ae
   filter_upwards [(EuclideanSpace.proj (𝕜 := ℝ) i).coeFn_compLp q,
-    baseCoordCLM_testFunction_apply_ae φ, testFunctionLpTop_apply_ae (Ω := Ω) φ.1,
+    baseCoordCLM_testFunction_apply_ae φ, testFunctionLpTop_apply_ae (Ω := Ω) φ.val,
     Lp.coeFn_const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ)),
-    Lp.coeFn_lpSMul (r := 2) (testFunctionLpTop (Ω := Ω) φ.1)
+    Lp.coeFn_lpSMul (r := 2) (testFunctionLpTop (Ω := Ω) φ.val)
       (Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ)))]
     with x hp hb hφ hc hm
   rw [hp, hb, hm, Pi.smul_apply', hφ, hc]
@@ -52,9 +52,9 @@ on an open domain. Density is inherited from the canonical zero-boundary Sobolev
 theorem eq_of_inner_weighted_const_eq (hΩo : IsOpen Ω)
     (P Q : Lp (ℝ^n) 2 (volume.restrict Ω))
     (h : ∀ (i : Fin n) (φ : TestFunctionOn n Ω),
-      ⟪P, testFunctionLpTop (Ω := Ω) φ.1 •
+      ⟪P, testFunctionLpTop (Ω := Ω) φ.val •
         Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ))⟫_ℝ =
-      ⟪Q, testFunctionLpTop (Ω := Ω) φ.1 •
+      ⟪Q, testFunctionLpTop (Ω := Ω) φ.val •
         Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ))⟫_ℝ) : P = Q := by
   have hd := (baseCoordCLM_denseRange hΩo).comp denseRange_testFunctionToH10Linear
     (baseCoordCLM (n := n) (Ω := Ω)).continuous

@@ -65,8 +65,8 @@ def higherLipschitzRepresentative (U : W^{k + 1,∞}(Ω)) :
     intro x
     exact lipschitzDerivativeField_eqOn_finiteMorrey hp
       (Real.HolderConjugate.conjExponent hp1) a.derivIndex.toList
-      (Nat.add_le_add_right a.derivIndex.toList_length_le 1) U x.2
-  refine ⟨(fun a ↦ (G a).toBoundedContinuousFunction, fun a ↦ G a.1), ?_, ?_⟩
+      (Nat.add_le_add_right a.derivIndex.toList_length_le 1) U x.property
+  refine ⟨(fun a ↦ (G a).toBoundedContinuousFunction, fun a ↦ G a.val), ?_, ?_⟩
   · intro a
     rfl
   · intro a ha x hx

@@ -83,7 +83,7 @@ theorem toL2FunCLM_surjective_zero_dimensional (hs : 0 ≤ s) :
     ⟨v, mem_HsRealSubmodule_iff.mpr (hv.symm ▸ hg)⟩
   refine ⟨u, ?_⟩
   apply Lp.ext
-  have hu : SobolevSpace.Fractional.toL2Fun hs u.1 = g :=
+  have hu : SobolevSpace.Fractional.toL2Fun hs u.val = g :=
     (toL2Fun_eq_toLp_zero_dimensional hs v).trans hv
   filter_upwards [toL2FunCLM_apply_ae hs u,
     Complex.ofRealCLM.coeFn_compLpL f] with x hr hc

@@ -38,7 +38,8 @@ namespace NavierStokes.Stationary
 theorem memLp_mul_H1 (W U : H¹(ℝ^3)) :
     MemLp (fun x ↦ baseRepresentative W x * baseRepresentative U x) 2 volume := by
   obtain ⟨C, _, hC⟩ := SobolevSpace.Inequalities.exists_eLpNorm_mul_le_H1
-  exact lt_of_le_of_lt (hC W U) ENNReal.ofReal_lt_top
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (lt_of_le_of_lt (hC W U) ENNReal.ofReal_lt_top)
 
 /-- Multiplication by a fixed three-dimensional `H¹` function, from `H¹` into `L²`. -/
 def mulH1 (W : H¹(ℝ^3)) : H¹(ℝ^3) →L[ℝ] DerivLp 3 2 univ :=

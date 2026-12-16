@@ -99,7 +99,7 @@ theorem contDiffOn_succ_of_space_time_derivatives {f : ℝ × ℝ → ℝ} {dx d
   have hU : UniqueDiffOn ℝ S := uniqueDiffOn_univ.prod hIu
   let R : ℝ → ℝ →L[ℝ] ℝ := fun c ↦ ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) c
   have hR : Continuous R :=
-    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous
   have hderiv : ∀ z ∈ S, HasFDerivWithinAt f (D z) S z := by
     intro z hz
     rw [hasFDerivWithinAt_iff_isLittleO]

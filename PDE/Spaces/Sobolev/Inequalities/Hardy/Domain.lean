@@ -71,7 +71,7 @@ variable [hΩ : Boundary.C1ExtensionAtlas n Ω]
 noncomputable def interiorDistanceQuotient
     (φ : GraphSpace.TestFunctionOn n Ω) : ℝ^n → ℝ :=
   fun x ↦
-    hΩ.interiorCutoff.toFun x * φ.1.toFun x /
+    hΩ.interiorCutoff.toFun x * φ.val.toFun x /
       Metric.infDist x (frontier Ω)
 
 private theorem interiorDistanceQuotient_aestronglyMeasurable
@@ -79,7 +79,7 @@ private theorem interiorDistanceQuotient_aestronglyMeasurable
     AEStronglyMeasurable
       (interiorDistanceQuotient (n := n) (Ω := Ω) φ)
       (domainMeasure n Ω) :=
-  ((hΩ.interiorCutoff.continuous.mul φ.1.continuous).continuousOn.div
+  ((hΩ.interiorCutoff.continuous.mul φ.val.continuous).continuousOn.div
     (Metric.continuous_infDist_pt (frontier Ω)).continuousOn fun _ hx ↦
       (Trace.C1.infDist_frontier_pos_of_mem (n := n) (Ω := Ω) hx).ne').aestronglyMeasurable
     hΩ.isOpen.measurableSet
@@ -108,12 +108,12 @@ theorem exists_eLpNorm_interiorDistanceQuotient_le_graphNorm
   refine ⟨ENNReal.ofReal (M / δ), ENNReal.ofReal_ne_top, fun φ ↦ ?_⟩
   set U := GraphSpace.testFunctionToWkp (n := n) (k := 1) (p := p) (Ω := Ω) φ
   have hbase : ((U : GraphSpace.WkpAmbientOn n 1 p Ω) (GraphSpace.baseIndex n 1) :
-      ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] φ.1.toFun := by
+      ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] φ.val.toFun := by
     simpa [U, GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       GraphSpace.testFunctionToWkp_coordinate_ae (n := n) (k := 1) (p := p) (Ω := Ω) φ
         (GraphSpace.baseIndex n 1)
   have hpoint (x : ℝ^n) (hxΩ : x ∈ Ω) :
-      ‖interiorDistanceQuotient (n := n) (Ω := Ω) φ x‖ ≤ M / δ * ‖φ.1.toFun x‖ := by
+      ‖interiorDistanceQuotient (n := n) (Ω := Ω) φ x‖ ≤ M / δ * ‖φ.val.toFun x‖ := by
     by_cases hxK : x ∈ Boundary.C1ExtensionAtlas.DerivedCutoffs.interiorSupport (n := n) (Ω := Ω)
     · have hd := Trace.C1.infDist_frontier_pos_of_mem (n := n) (Ω := Ω) hxΩ
       rw [interiorDistanceQuotient, norm_div, norm_mul, Real.norm_of_nonneg hd.le,
@@ -124,7 +124,7 @@ theorem exists_eLpNorm_interiorDistanceQuotient_le_graphNorm
         norm_zero]
       positivity
   calc eLpNorm (interiorDistanceQuotient (n := n) (Ω := Ω) φ) p (domainMeasure n Ω)
-      ≤ ENNReal.ofReal (M / δ) * eLpNorm φ.1.toFun p (domainMeasure n Ω) :=
+      ≤ ENNReal.ofReal (M / δ) * eLpNorm φ.val.toFun p (domainMeasure n Ω) :=
         eLpNorm_le_mul_eLpNorm_of_ae_le_mul
           (interiorDistanceQuotient_aestronglyMeasurable (n := n) (Ω := Ω) φ)
           (ae_restrict_of_forall_mem hΩ.isOpen.measurableSet hpoint) p
@@ -138,7 +138,7 @@ theorem exists_eLpNorm_interiorDistanceQuotient_le_graphNorm
 /-- A smooth test function divided by physical boundary distance. -/
 noncomputable def domainDistanceQuotient
     (φ : GraphSpace.TestFunctionOn n Ω) : ℝ^n → ℝ :=
-  fun x ↦ φ.1.toFun x / Metric.infDist x (frontier Ω)
+  fun x ↦ φ.val.toFun x / Metric.infDist x (frontier Ω)
 
 private theorem boundaryDistanceQuotient_support_subset_chartSource
     (i : Fin hΩ.N) (φ : GraphSpace.TestFunctionOn n Ω) :
@@ -147,11 +147,11 @@ private theorem boundaryDistanceQuotient_support_subset_chartSource
       (Boundary.C1ExtensionAtlas.Charts.chartOnΩ
         (n := n) (Ω := Ω) i).source := by
   intro x hx
-  have hnum : (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x ≠ 0 := fun h ↦
+  have hnum : (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x ≠ 0 := fun h ↦
     hx (by rw [boundaryDistanceQuotient, h, zero_div])
   rw [Boundary.C1ExtensionAtlas.Charts.chartOnΩ_source]
   exact ⟨hΩ.boundaryCutoff_support i (subset_tsupport _ (left_ne_zero_of_mul hnum)),
-    φ.2 (subset_tsupport _ (right_ne_zero_of_mul hnum))⟩
+    φ.property (subset_tsupport _ (right_ne_zero_of_mul hnum))⟩
 
 private theorem domainDistanceQuotient_ae_partition
     (φ : GraphSpace.TestFunctionOn n Ω) :
@@ -175,7 +175,7 @@ private theorem boundaryDistanceQuotient_aestronglyMeasurable
     AEStronglyMeasurable
       (boundaryDistanceQuotient (n := n) (Ω := Ω) i φ)
       (domainMeasure n Ω) :=
-  (((hΩ.boundaryCutoff i).continuous.mul φ.1.continuous).continuousOn.div
+  (((hΩ.boundaryCutoff i).continuous.mul φ.val.continuous).continuousOn.div
     (Metric.continuous_infDist_pt (frontier Ω)).continuousOn fun _ hx ↦
       (Trace.C1.infDist_frontier_pos_of_mem (n := n) (Ω := Ω) hx).ne').aestronglyMeasurable
     hΩ.isOpen.measurableSet

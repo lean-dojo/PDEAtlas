@@ -146,9 +146,9 @@ def backwardDuhamelOperator
   let I (u : Iic a →ᵇ F) : C(Iic a, E) :=
     { toFun t := Real.exp (-(η * (t : ℝ))) • backwardDuhamel K (ancientLift β u) a t
       continuous_toFun :=
-        (Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val).neg).smul
+        (Real.continuous_exp.comp (continuous_const.mul continuous_subtypeVal).neg).smul
           ((continuous_backwardDuhamel hKcont (ancientLift β u).continuous a).comp
-            continuous_subtype_val) }
+            continuous_subtypeVal) }
   have hI (u : Iic a →ᵇ F) (t : Iic a) : ‖I u t‖ ≤ C * ‖u‖ :=
     norm_weighted_backwardDuhamel_le hκ hgap hM (norm_nonneg u) t.property hK
       (fun s _ ↦ norm_ancientLift_le β u s)

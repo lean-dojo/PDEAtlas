@@ -112,7 +112,7 @@ index.  In particular, `Fin.last m` selects the original order-`m` jet.
 -/
 def iteratedTimeDerivative :
     {m : ℕ} → (F : SobolevTimeJet n m Omega t0 t1) → (r : Fin (m + 1)) →
-      SobolevTimeJet n r.1 Omega t0 t1
+      SobolevTimeJet n r.val Omega t0 t1
   | 0, F, r => Fin.lastCases F (fun i ↦ Fin.elim0 i) r
   | m + 1, F, r =>
       Fin.lastCases F (fun i : Fin (m + 1) ↦ iteratedTimeDerivative F.timeDerivative i) r

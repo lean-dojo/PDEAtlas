@@ -55,7 +55,7 @@ theorem measurableSet_radialCone
   have hpre : MeasurableSet (h ⁻¹' (s ×ˢ R)) := h.measurable hprod
   have hcoe : MeasurableEmbedding
       (Subtype.val : (({0}ᶜ : Set E)) → E) :=
-    MeasurableEmbedding.subtype_coe (measurableSet_singleton (0 : E)).compl
+    MeasurableEmbedding.subtypeVal (measurableSet_singleton (0 : E)).compl
   have himage : MeasurableSet
       ((Subtype.val : (({0}ᶜ : Set E)) → E) '' (h ⁻¹' (s ×ˢ R))) :=
     hcoe.measurableSet_image' hpre
@@ -101,11 +101,11 @@ def sphereLinearIsometryEquiv (e : E ≃ₗᵢ[ℝ] E) :
   measurable_toFun := by
     apply Continuous.measurable
     apply Continuous.subtype_mk
-    exact e.continuous.comp continuous_subtype_val
+    exact e.continuous.comp continuous_subtypeVal
   measurable_invFun := by
     apply Continuous.measurable
     apply Continuous.subtype_mk
-    exact e.symm.continuous.comp continuous_subtype_val
+    exact e.symm.continuous.comp continuous_subtypeVal
 
 omit [FiniteDimensional ℝ E] in
 /-- The restricted isometry acts on points of the sphere by the underlying map `e`. -/

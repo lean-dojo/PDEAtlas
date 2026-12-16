@@ -36,12 +36,12 @@ theorem physicalCone_eq_of_free_integral_eq {T : ℝ} {v : ℝ × ℝ^3 → ℝ}
     (heq : ∀ p : ℝ × ℝ^3, p.1 ∈ Ico 0 T → v p = H p + p.1 ^ 2 * ∫ s : I,
       (1 - (s : ℝ)) * ((∫ θ : Direction, f (v (p.1 * (s : ℝ), p.2 + p.1 •
       ((1 - (s : ℝ)) • (θ : ℝ^3)))) ∂((volume : Measure (ℝ^3)).toSphere)) / unitSphereArea 3))
-    (p : {p : ℝ × ℝ^3 | |p.1| < T}) (hp : 0 ≤ p.1.1) :
-    physicalCone hv p = coneField H p.1 + p.1.1 ^ 2 •
+    (p : {p : ℝ × ℝ^3 | |p.1| < T}) (hp : 0 ≤ p.val.1) :
+    physicalCone hv p = coneField H p.val + p.val.1 ^ 2 •
       duhamelOperator (composeCompact f (physicalCone hv p)) := by
   ext q
-  have hq : (physicalPoint p.1 q).1 ∈ Ico 0 T := ⟨mul_nonneg hp (coneTime_mem q).1,
-      (le_abs_self _).trans_lt ((abs_physicalPoint_time_le p.1 q).trans_lt p.2)⟩
+  have hq : (physicalPoint p.val q).1 ∈ Ico 0 T := ⟨mul_nonneg hp (coneTime_mem q).1,
+      (le_abs_self _).trans_lt ((abs_physicalPoint_time_le p.val q).trans_lt p.property)⟩
   rw [physicalCone_apply, heq _ hq]
   simp only [add_apply, smul_apply,
     coneField_apply, duhamelOperator_apply, composeCompact_apply, physicalCone_apply,

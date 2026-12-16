@@ -327,7 +327,7 @@ theorem eLpNorm_iteratedFDeriv_gaussianFlow_le (k : ℕ) {p r : ℝ≥0∞} (hp 
         C * ENNReal.ofReal (t ^ (-(k / 2 : ℝ) - n / 2 * (p⁻¹.toReal - r⁻¹.toReal))) *
           eLpNorm f p volume :=
   ⟨eLpNorm (iteratedFDeriv ℝ k (heatKernelSchwartz n)) (ENNReal.youngExponent p r) volume,
-    (memLp_iteratedFDeriv _ k _).eLpNorm_ne_top,
+    eLpNorm_iteratedFDeriv_ne_top _ k _,
     fun ht _ hf ↦ eLpNorm_iteratedFDeriv_gaussianFlow_le_of_young hp
       (ENNReal.one_le_youngExponent hpr) (ENNReal.inv_add_inv_youngExponent r hp) ht hf k⟩
 
@@ -336,6 +336,7 @@ theorem memLp_iteratedFDeriv_gaussianFlow {t : ℝ} (ht : 0 < t) {p r : ℝ≥0�
     (hpr : p ≤ r) (hf : MemLp f p volume) (k : ℕ) :
     MemLp (iteratedFDeriv ℝ k (gaussianFlow t f)) r volume := by
   obtain ⟨C, hC, hbound⟩ := eLpNorm_iteratedFDeriv_gaussianFlow_le (n := n) (E := E) k hp hpr
+  refine (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le (hp.trans hpr)).ne').2 ?_
   exact (hbound ht hf).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top hC.lt_top
     ENNReal.ofReal_lt_top) hf.eLpNorm_lt_top)
 

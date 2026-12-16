@@ -46,7 +46,7 @@ theorem exists_isFixedPt_of_isCompact_convex_euclidean {n : ℕ} {K : Set (ℝ^n
   let q : C(closedBall (0 : ℝ^n) 1, K) :=
     ⟨fun x ↦ ⟨p (R • (x : ℝ^n)), hpK _⟩,
       (hp.continuous.comp
-        ((continuous_const (y := R)).smul continuous_subtype_val)).subtype_mk _⟩
+        ((continuous_const (y := R)).smul continuous_subtypeVal)).subtype_mk _⟩
   have hball (x : closedBall (0 : ℝ^n) 1) :
       R⁻¹ • (f (q x) : ℝ^n) ∈ closedBall (0 : ℝ^n) 1 := by
     rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
@@ -58,7 +58,7 @@ theorem exists_isFixedPt_of_isCompact_convex_euclidean {n : ℕ} {K : Set (ℝ^n
   let T : C(closedBall (0 : ℝ^n) 1, closedBall (0 : ℝ^n) 1) :=
     ⟨fun x ↦ ⟨R⁻¹ • (f (q x) : ℝ^n), hball x⟩,
       ((continuous_const (y := R⁻¹)).smul
-        (f.continuous.subtype_val.comp q.continuous)).subtype_mk _⟩
+        (f.continuous.subtypeVal.comp q.continuous)).subtype_mk _⟩
   obtain ⟨x, hx⟩ := exists_isFixedPt_unitClosedBall n T
   have hscale := congrArg (fun y : closedBall (0 : ℝ^n) 1 ↦ R • (y : ℝ^n)) hx
   change R • (R⁻¹ • (f (q x) : ℝ^n)) = R • (x : ℝ^n) at hscale

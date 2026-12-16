@@ -219,7 +219,7 @@ theorem measurePreserving_equivIoc_val :
     MeasurePreserving (fun t : AddCircle (1 : ℝ) ↦ ((AddCircle.equivIoc 1 0 t : Ioc (0 : ℝ)
         (0 + 1)) : ℝ))
       volume (volume.restrict (Ioc (0 : ℝ) (0 + 1))) :=
-  (measurePreserving_subtype_coe measurableSet_Ioc).comp (AddCircle.measurePreserving_equivIoc 1)
+  (measurePreserving_subtypeVal measurableSet_Ioc).comp (AddCircle.measurePreserving_equivIoc 1)
 
 /-- For a σ-finite measure `μ` and any function `c : α → ℝ≥0∞`, measurable or not, there is a
 measurable `c' ≤ c` such that every measurable `h ≤ c` satisfies `h ≤ᵐ[μ] c'`. The proof applies the

@@ -80,7 +80,8 @@ theorem classicalWave_estimate {b : ℝ} (hb : 0 < b) (g h : 𝓢(ℝ^3, ℝ))
       ENNReal.toReal_ofNat, ENNReal.toReal_add eNorm_ne_top eNorm_ne_top, toReal_eNorm] at hreal
     exact hreal.trans (mul_le_mul_of_nonneg_left hdata (by positivity))
   have h4 := eLpNorm_classicalWave_le g h fc hu hU hU₂ hdu hdU hu₂ hpos hvel hrc
-  have hM : MemLp (fun t ↦ eLpNorm (u t) 12 volume) 4 μ := lt_of_le_of_lt h4 ENNReal.ofReal_lt_top
+  have hM : MemLp (fun t ↦ eLpNorm (u t) 12 volume) 4 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt h4 ENNReal.ofReal_lt_top)
   have hnorm : eLpNorm (fun t ↦ lpNorm (u t) 12 volume) 4 μ =
       eLpNorm (fun t ↦ eLpNorm (u t) 12 volume) 4 μ := by
     apply eLpNorm_congr_eNorm_ae

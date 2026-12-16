@@ -314,7 +314,7 @@ theorem isClosed_sobolevReflectionParitySubmodule
         (U : GraphSpace.WkpAmbientOn n k p Set.univ) a) :=
     (PiLp.proj (𝕜 := ℝ) (p := p)
       (β := fun _ : GraphSpace.DerivIndex n k ↦
-        GraphSpace.DerivLp n p Set.univ) a).continuous.comp continuous_subtype_val
+        GraphSpace.DerivLp n p Set.univ) a).continuous.comp continuous_subtypeVal
   have hclosed (a : GraphSpace.DerivIndex n k) :
       IsClosed {U : W^{k,p}(ℝ^n) |
         coordinateReflectionLpLinearIsometry p i

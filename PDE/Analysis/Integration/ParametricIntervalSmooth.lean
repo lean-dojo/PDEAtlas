@@ -40,7 +40,7 @@ theorem continuousOn_intervalIntegral
   let G : S → ℝ → Y := fun x t ↦ H (x.val, (π t).val)
   have hG : Continuous G.uncurry :=
     hH.comp_continuous
-      (continuous_fst.subtype_val.prodMk (hπ.subtype_val.comp continuous_snd))
+      (continuous_fst.subtypeVal.prodMk (hπ.subtypeVal.comp continuous_snd))
       (fun p ↦ ⟨p.1.property, (π p.2).property⟩)
   have hI : Continuous (fun x : S ↦ ∫ t in a..b, G x t) :=
     intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'

@@ -55,12 +55,12 @@ theorem exists_harnack_comparison_on_isCompact
   apply hchain u hnonneg
   intro x y hxy
   obtain ⟨r, hr, hr₁, hdist, _, hyball⟩ := hxy
-  have hball : ball y.1 ((2 * r) * (16 * ((n : ℝ) + 2))) ⊆ U := by
+  have hball : ball y.val ((2 * r) * (16 * ((n : ℝ) + 2))) ⊆ U := by
     have heq : (2 * r) * (16 * ((n : ℝ) + 2)) = (32 * ((n : ℝ) + 2)) * r := by
       ring
     rw [heq]
     exact ball_subset_closedBall.trans hyball
-  apply hlocal a b c y.1 (2 * r) (by positivity) (by linarith)
+  apply hlocal a b c y.val (2 * r) (by positivity) (by linarith)
     (fun z hz ↦ ha z (hball hz)) (fun z hz ↦ hell z (hball hz))
     (fun z hz ↦ htrace z (hball hz)) (fun z hz ↦ hdrift z (hball hz))
     (fun z hz ↦ hpotential z (hball hz)) u

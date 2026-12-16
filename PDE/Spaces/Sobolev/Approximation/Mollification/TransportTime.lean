@@ -229,7 +229,7 @@ theorem tendsto_eLpNorm_mollifierTransportCommutatorCLM
   let M : ℝ := ∫ x, ‖x‖ * ‖(∂[j] μ.ρ) x‖
   have hM : 0 ≤ M := integral_nonneg fun _ ↦ mul_nonneg (norm_nonneg _) (norm_nonneg _)
   let C : ℝ := (L : ℝ) * M + L
-  have hC : 0 ≤ C := add_nonneg (mul_nonneg L.prop hM) L.prop
+  have hC : 0 ≤ C := add_nonneg (mul_nonneg L.val_nonneg hM) L.val_nonneg
   have hderiv (t : ℝ) (ht : t ∈ Icc a b) :
       ‖(A t : WkpAmbientOn n 1 ∞ univ) (singleDerivIndex n j)‖ ≤ L :=
     (Finset.single_le_sum (fun l _ ↦ norm_nonneg

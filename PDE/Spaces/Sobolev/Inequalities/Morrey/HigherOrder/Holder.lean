@@ -31,7 +31,7 @@ variable {n k : ℕ}
 /-- The symmetric Sobolev index with these coordinate multiplicities. -/
 def derivIndex (a : MultiIndex n k) : SobolevSpace.GraphSpace.DerivIndex n k :=
   ⟨⟨a.order, Nat.lt_succ_of_le a.order_le⟩,
-    (Sym.equivNatSumOfFintype (Fin n) a.order).symm ⟨a.1, rfl⟩⟩
+    (Sym.equivNatSumOfFintype (Fin n) a.order).symm ⟨a.val, rfl⟩⟩
 
 /-- The derivative word has the original multiindex order. -/
 theorem derivIndex_length (a : MultiIndex n k) :
@@ -40,10 +40,10 @@ theorem derivIndex_length (a : MultiIndex n k) :
 
 /-- Coordinate multiplicities are preserved by the symmetric-index conversion. -/
 theorem derivIndex_count (a : MultiIndex n k) (i : Fin n) :
-    a.derivIndex.toList.count i = a.1 i := by
+    a.derivIndex.toList.count i = a.val i := by
   rw [SobolevSpace.GraphSpace.DerivIndex.toList_count]
   change ((Sym.equivNatSumOfFintype (Fin n) a.order)
-    ((Sym.equivNatSumOfFintype (Fin n) a.order).symm ⟨a.1, rfl⟩)).1 i = a.1 i
+    ((Sym.equivNatSumOfFintype (Fin n) a.order).symm ⟨a.val, rfl⟩)).val i = a.val i
   simp
 
 /-- The empty multiindex corresponds to the base function. -/
@@ -140,7 +140,7 @@ def finiteHigherHolderRepresentative
     (U : W^{k + 1,ENNReal.ofReal p}(Ω)) :
     CKGammaOn n k Ω (finiteMorreyHolderExponent n p Fact.out hp) := by
   let F (a : MultiIndex n k) := C0GammaOn.restrict (closure Ω) (higherMorreyField hp hpq U a)
-  refine ⟨(fun a ↦ (F a).toBoundedContinuousFunction, fun a ↦ F a.1), ?_, ?_⟩
+  refine ⟨(fun a ↦ (F a).toBoundedContinuousFunction, fun a ↦ F a.val), ?_, ?_⟩
   · intro a
     rfl
   · intro a ha x hx

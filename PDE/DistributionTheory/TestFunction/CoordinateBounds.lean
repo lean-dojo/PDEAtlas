@@ -28,12 +28,12 @@ theorem norm_mul_coordinate_le_of_tsupport_subset_closedBall {n : ℕ}
     (χ : 𝓓((⊤ : Opens (ℝ^n)), ℝ)) (R : ℝ) (hR : 0 ≤ R)
     (hsupp : tsupport (χ : ℝ^n → ℝ) ⊆ Metric.closedBall 0 R)
     (i : Fin n) (x : ℝ^n) :
-    ‖χ x * x i‖ ≤ ‖(χ : ℝ^n →ᵇ ℝ)‖ * R := by
+    ‖χ x * x i‖ ≤ ‖χ.toBoundedContinuousFunction‖ * R := by
   by_cases hx : x ∈ tsupport (χ : ℝ^n → ℝ)
   · have hxR : ‖x‖ ≤ R := by
       simpa only [Metric.mem_closedBall, dist_zero_right] using hsupp hx
     rw [norm_mul]
-    exact mul_le_mul ((χ : ℝ^n →ᵇ ℝ).norm_coe_le_norm x)
+    exact mul_le_mul (χ.toBoundedContinuousFunction.norm_coe_le_norm x)
       ((PiLp.norm_apply_le x i).trans hxR) (norm_nonneg _) (norm_nonneg _)
   · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul, norm_zero]
     exact mul_nonneg (norm_nonneg _) hR

@@ -208,7 +208,7 @@ theorem exists_minty_variational_inequality_of_isCompact
   have hclosed (v : K) : IsClosed (H v) := by
     have heval : Continuous (fun w : WeakSpace ℝ E ↦
         (A v - f) ((toWeakSpace ℝ E).symm w)) :=
-      WeakBilin.eval_continuous (topDualPairing ℝ E).flip (A v - f)
+      LinearMap.IsWeak.continuous_eval (WeakSpace.pairing ℝ E) (A v - f)
     have hdifference : Continuous (fun w : WeakSpace ℝ E ↦
         (A v - f) (v : E) - (A v - f) ((toWeakSpace ℝ E).symm w)) :=
       continuous_const.sub heval
@@ -222,14 +222,15 @@ theorem exists_minty_variational_inequality_of_isCompact
     · obtain ⟨u, hu⟩ := hne
       exact ⟨toWeakSpace ℝ E u, ⟨u, hu, rfl⟩, by simp⟩
     · let : Nonempty t := ⟨⟨ht.choose, ht.choose_spec⟩⟩
-      let v : t → E := fun i ↦ i.1.1
+      let v : t → E := fun i ↦ i.val.val
       let a : t → StrongDual ℝ E := fun i ↦ A (v i) - f
       have hmonotone (i j : t) : 0 ≤ (a i - a j) (v i - v j) := by
-        simpa only [a, sub_sub_sub_cancel_right] using hmono (v i) i.1.2 (v j) j.1.2
+        simpa only [a, sub_sub_sub_cancel_right] using
+          hmono (v i) i.val.property (v j) j.val.property
       obtain ⟨u, hu, htest⟩ :=
         exists_mem_convexHull_forall_pairing_nonneg v a hmonotone
       have huK : u ∈ K :=
-        convexHull_min (by rintro _ ⟨i, rfl⟩; exact i.1.2) hconvex hu
+        convexHull_min (by rintro _ ⟨i, rfl⟩; exact i.val.property) hconvex hu
       refine ⟨toWeakSpace ℝ E u, ⟨u, huK, rfl⟩, ?_⟩
       simp only [mem_iInter]
       intro v hv

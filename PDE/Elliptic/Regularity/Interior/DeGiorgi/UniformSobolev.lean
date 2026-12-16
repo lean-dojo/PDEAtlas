@@ -93,8 +93,10 @@ private theorem exists_uniform_eLpNorm_le_gradient_on_subdomains_of_isOpen
   refine ⟨C, hC, ?_⟩
   intro V hV hVΩ u
   obtain ⟨hmem, hs⟩ := hSob (ZeroTrace.zeroExtendH10ToSuperset hV hΩ hVΩ u)
+  have hq0 : q ≠ 0 := (lt_of_lt_of_le two_pos hq2).ne'
   refine ⟨?_, ?_⟩
-  · change eLpNorm (wkpCoordinateCLM (baseIndex n 1) (u : H¹(V)))
+  · rw [memLp_iff_eLpNorm_of_ne_zero hq0] at hmem ⊢
+    change eLpNorm (wkpCoordinateCLM (baseIndex n 1) (u : H¹(V)))
       q (domainMeasure n V) < ∞
     rw [← eLpNorm_zeroExtend_coordinate hV hΩ hVΩ]
     exact hmem

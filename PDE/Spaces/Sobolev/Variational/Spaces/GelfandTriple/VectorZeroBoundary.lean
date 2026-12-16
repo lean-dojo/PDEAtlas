@@ -192,8 +192,8 @@ theorem denseRange_ofTestFunction :
 /-- Smooth vector test tuples have their prescribed pointwise values almost everywhere. -/
 theorem toLp_ofTestFunction_apply_ae
     (φ : Fin m → TestFunctionOn n Ω) :
-    ∀ᵐ x ∂μ, ∀ i, toLp (ofTestFunction φ) x i = (φ i).1 x := by
-  have hφ : ∀ᵐ x ∂μ, ∀ i, baseCoordCLM (testFunctionToH10 (φ i)) x = (φ i).1 x :=
+    ∀ᵐ x ∂μ, ∀ i, toLp (ofTestFunction φ) x i = (φ i).val x := by
+  have hφ : ∀ᵐ x ∂μ, ∀ i, baseCoordCLM (testFunctionToH10 (φ i)) x = (φ i).val x :=
     ae_all_iff.mpr fun i ↦ baseCoordCLM_testFunction_apply_ae (φ i)
   filter_upwards [toLp_apply_ae (ofTestFunction φ), hφ] with x hx hy
   exact fun i ↦ (hx i).trans (hy i)
@@ -202,9 +202,9 @@ theorem toLp_ofTestFunction_apply_ae
 theorem gradient_ofTestFunction_apply_ae
     (φ : Fin m → TestFunctionOn n Ω) :
     ∀ᵐ x ∂μ, ∀ i j, (∇ (ofTestFunction φ)) x
-      (finProdFinEquiv (i, j)) = (∂[j] (φ i).1.toFun) x := by
+      (finProdFinEquiv (i, j)) = (∂[j] (φ i).val.toFun) x := by
   have hφ : ∀ᵐ x ∂μ, ∀ i j, derivCoordCLM j (testFunctionToH10 (φ i)) x =
-      (∂[j] (φ i).1.toFun) x :=
+      (∂[j] (φ i).val.toFun) x :=
     ae_all_iff.mpr fun i ↦ ae_all_iff.mpr fun j ↦ derivCoordCLM_testFunction_apply_ae j (φ i)
   filter_upwards [gradient_apply_ae (ofTestFunction φ), hφ] with x hx hy
   exact fun i j ↦ (hx i j).trans (hy i j)

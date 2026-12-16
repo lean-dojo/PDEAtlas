@@ -29,9 +29,9 @@ private def incomingPoint (z : NodalParameter) : ℝ × ℝ^3 :=
   ((z.1 : ℝ), (1 - (z.1 : ℝ)) • (z.2 : ℝ^3))
 
 private theorem continuous_incomingPoint : Continuous incomingPoint :=
-  (continuous_subtype_val.comp continuous_fst).prodMk
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-      (continuous_subtype_val.comp continuous_snd))
+  (continuous_subtypeVal.comp continuous_fst).prodMk
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+      (continuous_subtypeVal.comp continuous_snd))
 
 private theorem incomingPoint_on_cone (z : NodalParameter) :
     (incomingPoint z).1 + ‖(incomingPoint z).2‖ = 1 := by

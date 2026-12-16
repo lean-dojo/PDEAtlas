@@ -40,6 +40,7 @@ theorem exists_integral_norm_cube_le {H : Type*} [NormedAddCommGroup H]
   have hq : ((6 : NNReal) : ℝ)⁻¹ = ((2 : NNReal) : ℝ)⁻¹ - ((3 : ℕ) : ℝ)⁻¹ := by norm_num
   have hf6 : MemLp f 6 volume := by
     exact_mod_cast memLp_of_memLp_fderiv_inner volume hf hf2' hDf' (by norm_num) (by norm_num) hq
+      (by norm_num)
   have hsob : (eLpNorm f 6 volume).toReal ≤ K * (eLpNorm (fderiv ℝ f) 2 volume).toReal := by
     exact_mod_cast eLpNorm_toReal_le_eLpNorm_fderiv_of_memLp_inner volume hf hf2' hDf'
       (by norm_num) (by norm_num) hq

@@ -30,16 +30,16 @@ open scoped Topology
 
 private theorem norm_fourierCoeffOn_le {F : ℝ → ℂ} {M : ℝ}
     (hF : ∀ x ∈ Icc (0 : ℝ) 2, ‖F x‖ ≤ M) (n : ℤ) :
-    ‖fourierCoeffOn (by norm_num : (0 : ℝ) < 2) F n‖ ≤ M := by
+    ‖AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 2) F n‖ ≤ M := by
   have h := intervalIntegral.norm_integral_le_of_norm_le_const
     (a := (0 : ℝ)) (b := 2)
-    (f := fun x ↦ fourier (-n) (x : AddCircle ((2 : ℝ) - 0)) • F x) (C := M) ?_
-  · rw [fourierCoeffOn_eq_integral, norm_smul]
+    (f := fun x ↦ AddCircle.fourier (-n) (x : AddCircle ((2 : ℝ) - 0)) • F x) (C := M) ?_
+  · rw [AddCircle.fourierCoeffOn_eq_integral, norm_smul]
     norm_num only [sub_zero, norm_div, norm_one, Real.norm_ofNat]
     rw [show |(2 : ℝ) - 0| = 2 by norm_num] at h
     nlinarith [h]
   · intro x hx
-    rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+    rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
     simp only [uIoc_of_le (by norm_num : (0 : ℝ) ≤ 2), mem_Ioc] at hx
     exact hF x ⟨hx.1.le, hx.2⟩
 
@@ -48,7 +48,7 @@ of its Fourier coefficients. The proof uses two integrations by parts and the `p
 series estimate. -/
 theorem summable_fourierCoeff_of_contDiff_two (f : C(AddCircle (2 : ℝ), ℂ))
     (hf : ContDiff ℝ 2 (fun x : ℝ ↦ f (x : AddCircle (2 : ℝ)))) :
-    Summable (fourierCoeff f) := by
+    Summable (AddCircle.fourierCoeff f) := by
   let F : ℝ → ℂ := fun x ↦ f (x : AddCircle (2 : ℝ))
   have hF : ContDiff ℝ 2 F := hf
   have hF' : ContDiff ℝ 1 (deriv F) := hF.deriv'
@@ -58,20 +58,20 @@ theorem summable_fourierCoeff_of_contDiff_two (f : C(AddCircle (2 : ℝ), ℂ))
   have hper' : Function.Periodic (deriv F) 2 := hper.deriv
   obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (hF'.continuous_deriv_one.continuousOn (s := Icc (0 : ℝ) 2))
-  have hcoeff (n : ℤ) : fourierCoeff f n =
-      fourierCoeffOn (by norm_num : (0 : ℝ) < 2) F n := by
-    rw [fourierCoeff_eq_intervalIntegral _ _ 0, fourierCoeffOn_eq_integral]
-    simp only [fourier_coe_apply, zero_add, sub_zero, F]
+  have hcoeff (n : ℤ) : AddCircle.fourierCoeff f n =
+      AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 2) F n := by
+    rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ 0, AddCircle.fourierCoeffOn_eq_integral]
+    simp only [AddCircle.fourier_coe_apply, zero_add, sub_zero, F]
   have hparts (G : ℝ → ℂ) (hG : Differentiable ℝ G)
       (hG' : Continuous (deriv G)) (hp : Function.Periodic G 2) (n : ℤ) (hn : n ≠ 0) :
-      fourierCoeffOn (by norm_num : (0 : ℝ) < 2) G n =
+      AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 2) G n =
         (1 / (-2 * Real.pi * Complex.I * n)) *
-          (-2 * fourierCoeffOn (by norm_num : (0 : ℝ) < 2) (deriv G) n) := by
-    have h := fourierCoeffOn_of_hasDerivAt (by norm_num : (0 : ℝ) < 2) hn
+          (-2 * AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 2) (deriv G) n) := by
+    have h := AddCircle.fourierCoeffOn_of_hasDerivAt (by norm_num : (0 : ℝ) < 2) hn
       (fun x _ ↦ (hG x).hasDerivAt) (hG'.intervalIntegrable 0 2)
     simpa [show G 2 = G 0 by simpa using hp 0] using h
   have hdecay (n : ℤ) (hn : n ≠ 0) :
-      ‖fourierCoeff f n‖ ≤ (M / Real.pi ^ 2) * (1 / (n : ℝ) ^ 2) := by
+      ‖AddCircle.fourierCoeff f n‖ ≤ (M / Real.pi ^ 2) * (1 / (n : ℝ) ^ 2) := by
     rw [hcoeff, hparts F (hF.differentiable (by norm_num))
       (hF.continuous_deriv (by norm_num)) hper n hn,
       hparts (deriv F) hF'.differentiable_one hF'.continuous_deriv_one hper' n hn]
@@ -82,7 +82,7 @@ theorem summable_fourierCoeff_of_contDiff_two (f : C(AddCircle (2 : ℝ), ℂ))
     calc
       1 / (2 * Real.pi * |(n : ℝ)|) *
           (2 * (1 / (2 * Real.pi * |(n : ℝ)|) *
-            (2 * ‖fourierCoeffOn (by norm_num : (0 : ℝ) < 2) (deriv (deriv F)) n‖))) ≤
+            (2 * ‖AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 2) (deriv (deriv F)) n‖))) ≤
         1 / (2 * Real.pi * |(n : ℝ)|) *
           (2 * (1 / (2 * Real.pi * |(n : ℝ)|) * (2 * M))) := by
             gcongr
@@ -121,11 +121,11 @@ theorem periodicCoefficient_eq_integral (g : ℝ → ℝ) (hg : Continuous g)
     periodicCoefficient g hg hper n =
       2 * ∫ x in (0 : ℝ)..1, g x * PDE.Representations.intervalDirichletSineMode n x := by
   have hkernel (k : ℤ) (x : ℝ) :
-      (fourier (-k) (x : AddCircle (2 : ℝ)) * (g x : ℂ)).im =
+      (AddCircle.fourier (-k) (x : AddCircle (2 : ℝ)) * (g x : ℂ)).im =
         -(g x * Real.sin ((k : ℝ) * Real.pi * x)) := by
-    have he : fourier (-k) (x : AddCircle (2 : ℝ)) =
+    have he : AddCircle.fourier (-k) (x : AddCircle (2 : ℝ)) =
         Complex.exp (((-(k : ℝ) * Real.pi * x : ℝ) : ℂ) * Complex.I) := by
-      rw [fourier_coe_apply]
+      rw [AddCircle.fourier_coe_apply]
       congr 1
       push_cast
       ring
@@ -136,12 +136,12 @@ theorem periodicCoefficient_eq_integral (g : ℝ → ℝ) (hg : Continuous g)
       Real.exp_zero, one_mul, neg_mul, Real.sin_neg]
     ring
   have hcoeff (k : ℤ) :
-      (fourierCoeff (periodicMap g hg hper) k).im =
+      (AddCircle.fourierCoeff (periodicMap g hg hper) k).im =
         -(1 / 2 : ℝ) * ∫ x in (-1 : ℝ)..1, g x * Real.sin ((k : ℝ) * Real.pi * x) := by
     have hc : Continuous (fun x : ℝ ↦
-        fourier (-k) (x : AddCircle (2 : ℝ)) * (g x : ℂ)) := by
+        AddCircle.fourier (-k) (x : AddCircle (2 : ℝ)) * (g x : ℂ)) := by
       fun_prop
-    rw [fourierCoeff_eq_intervalIntegral _ _ (-1)]
+    rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ (-1)]
     simp only [periodicMap_coe, show (-1 : ℝ) + 2 = 1 by norm_num, smul_eq_mul]
     simp only [Complex.real_smul, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       zero_mul, add_zero]

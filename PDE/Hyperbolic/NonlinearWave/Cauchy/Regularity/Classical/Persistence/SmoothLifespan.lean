@@ -78,7 +78,7 @@ theorem classical_time_le_higherSmooth_mildLifespan_of_smoothCompact (hn : n < 4
     V hV hu hu₀ hwave hpos hvel t ⟨ht, htτ'⟩ y
   have hU := StronglyContinuousSemigroup.maximalMildSolution_eqOn hlocal hV ⟨ht, htτ'.le⟩
   change ‖classicalRepresentativeCLM hq (U t).1 y‖ ≤ B
-  rw [show U t = IccExtend τ.property V t from hU, ← heq]
+  rw [show U t = IccExtend τ.val_nonneg V t from hU, ← heq]
   exact hbound t ⟨ht, ((ENNReal.ofReal_lt_iff_lt_toReal ht hfinite).mp htl).le⟩ y
 
 end PDE.Hyperbolic.NonlinearWave.Cauchy

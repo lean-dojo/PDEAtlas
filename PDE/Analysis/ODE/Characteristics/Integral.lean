@@ -131,7 +131,7 @@ theorem deriv_characteristic_integral {T K C : ℝ} {X c φ φ' G G' : ℝ → �
   let κ : ℝ → ℝ := fun r ↦ c (X a₀ (projIcc 0 T hT r)) (projIcc 0 T hT r)
   have hκ : Continuous κ :=
     hc.comp (((hX.comp ((continuous_const (y := a₀)).prodMk (continuous_projIcc (h := hT)))).prodMk
-      (continuous_subtype_val.comp (continuous_projIcc (h := hT)))))
+      (continuous_subtypeVal.comp (continuous_projIcc (h := hT)))))
   have hκeq (s : ℝ) (hs : s ∈ Icc 0 T) :
       ∫ r in 0..s, c (X a₀ r) r = ∫ r in 0..s, κ r :=
     intervalIntegral.integral_congr fun r hr ↦ by

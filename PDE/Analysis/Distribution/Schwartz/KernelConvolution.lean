@@ -308,12 +308,15 @@ theorem enorm_iteratedFDeriv_convolution_le {F : Type uF} {G : Type uG}
     simpa only [eNorm_eq_nnNorm, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnNorm] using
       ContinuousLinearMap.norm_precompL_le (ℝ^n) L
 
-/-- Every derivative of a Schwartz function lies in every `Lᵠ(ℝ^n)`. -/
+/-- Every derivative of a Schwartz function lies in every `Lᵠ(ℝ^n)` with `q ≠ 0`. (Since
+Mathlib v4.37, `MemLp f 0` also asks for a support of finite measure, which a Schwartz function
+need not have.) -/
 theorem memLp_iteratedFDeriv {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (K : 𝓢(ℝ^n, F)) (m : ℕ) (q : ℝ≥0∞) : MemLp (iteratedFDeriv ℝ m K) q volume := by
+    (K : 𝓢(ℝ^n, F)) (m : ℕ) (q : ℝ≥0∞) (hq : q ≠ 0) :
+    MemLp (iteratedFDeriv ℝ m K) q volume := by
   induction m generalizing F K with
   | zero =>
-    refine (K.memLp q volume).of_le
+    refine (K.memLp q hq volume).of_le
       ((K.smooth ⊤).continuous_iteratedFDeriv (by exact_mod_cast le_top)).aestronglyMeasurable
       (Filter.Eventually.of_forall fun x ↦ ?_)
     rw [norm_iteratedFDeriv_zero]
@@ -323,5 +326,14 @@ theorem memLp_iteratedFDeriv {F : Type uF} [NormedAddCommGroup F] [NormedSpace �
       (Filter.Eventually.of_forall fun x ↦ ?_)
     rw [show ((fderivCLM ℝ (ℝ^n) F K : 𝓢(ℝ^n, ℝ^n →L[ℝ] F)) : ℝ^n → ℝ^n →L[ℝ] F) =
       fderiv ℝ K from funext fun z ↦ fderivCLM_apply ℝ K z, norm_iteratedFDeriv_fderiv]
+
+/-- Every derivative of a Schwartz function has finite `Lᵠ(ℝ^n)` norm, for every `q`. -/
+theorem eLpNorm_iteratedFDeriv_ne_top {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (K : 𝓢(ℝ^n, F)) (m : ℕ) (q : ℝ≥0∞) : eLpNorm (iteratedFDeriv ℝ m K) q volume ≠ (⊤ : ℝ≥0∞) := by
+  rcases eq_or_ne q 0 with rfl | hq
+  · rw [eLpNorm_exponent_zero ((K.smooth ⊤).continuous_iteratedFDeriv (m := m)
+      (by exact_mod_cast le_top)).aestronglyMeasurable]
+    exact ENNReal.zero_ne_top
+  · exact (memLp_iteratedFDeriv K m q hq).eLpNorm_ne_top
 
 end SchwartzMap

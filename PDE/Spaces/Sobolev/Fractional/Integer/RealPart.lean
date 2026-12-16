@@ -54,9 +54,9 @@ theorem hasWeakDerivativeOn_re_of_lineDeriv_eq
   simp only [TemperedDistribution.lineDerivOp_apply_apply, map_neg,
     Lp.toTemperedDistribution_apply, smul_eq_mul] at hpair
   have hL : Integrable (fun x ↦ (∂_{e} ψ) x * u x) volume :=
-    ((∂_{e} ψ).memLp 2 volume).integrable_mul (Lp.memLp u)
+    ((∂_{e} ψ).memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp u)
   have hR : Integrable (fun x ↦ ψ x * g x) volume :=
-    (ψ.memLp 2 volume).integrable_mul (Lp.memLp g)
+    (ψ.memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp g)
   have hreal := congrArg Complex.reCLM hpair
   rw [map_neg, ← Complex.reCLM.integral_comp_comm hR,
     ← Complex.reCLM.integral_comp_comm hL] at hreal

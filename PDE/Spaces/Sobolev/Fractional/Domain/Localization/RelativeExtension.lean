@@ -161,7 +161,7 @@ theorem memGagliardo_indicator_of_gap
     MemGagliardo n s B (A.indicator u) (p := p) := by
   have hbase := memLp_indicator_of_subset hA hAB hu.1
   refine ⟨hbase, ?_⟩
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hptop
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp0 hptop
     (aestronglyMeasurable_diffQuot hbase.aestronglyMeasurable)]
   apply (lintegral_diffQuot_indicator_le_of_gap hs hδ hA hB hAB hgap hp0 hptop).trans_lt
   have hbaseEnergy := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp0 hptop

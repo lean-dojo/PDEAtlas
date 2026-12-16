@@ -140,7 +140,7 @@ private theorem sphereIntegral_classicalWaveConeBoundaryFlux {u : ℝ^(n + 1) �
         sphereIntegral n (fun x ↦ classicalWaveEnergyDensity u (timeSpaceCons t x)) c r := by
   have hboundary : Continuous
       (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ c + r • (ω : ℝ^n)) := by
-    have hval : Continuous (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ (ω : ℝ^n)) := continuous_subtype_val
+    have hval : Continuous (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ (ω : ℝ^n)) := continuous_subtypeVal
     exact continuous_const.add (hval.const_smul r)
   have hnormal : Continuous
       (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ energyNormalFlux u c t (c + r • (ω : ℝ^n))) := by
@@ -156,7 +156,7 @@ private theorem sphereIntegral_classicalWaveConeBoundaryFlux {u : ℝ^(n + 1) �
     intro i _
     exact ((contDiff_classicalWaveEnergyFlux hu i).continuous.comp
       ((contDiff_timeSpaceCons_spatial n t (m := 1)).continuous.comp hboundary)).mul
-        ((EuclideanSpace.proj i).continuous.comp continuous_subtype_val)
+        ((EuclideanSpace.proj i).continuous.comp continuous_subtypeVal)
   have henergy : Continuous (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦
         classicalWaveEnergyDensity u (timeSpaceCons t (c + r • (ω : ℝ^n)))) :=
     (contDiff_classicalWaveEnergyDensity hu).continuous.comp

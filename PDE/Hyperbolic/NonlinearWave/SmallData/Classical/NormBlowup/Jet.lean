@@ -39,7 +39,7 @@ theorem exists_jet_of_higher_mild (hk : (n : ℝ) < 2 * ((k : ℝ) - 1))
     ∃ U : C(ℝ, W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)),
       ∃ A : C(ℝ, W^{k,2}(ℝ^n)),
         U 0 = (0, lowerOrderCLM (Nat.le_succ (k + 1)) H) ∧
-        (∀ t, 0 ≤ t → U t = IccExtend τ.property V t) ∧
+        (∀ t, 0 ≤ t → U t = IccExtend τ.val_nonneg V t) ∧
         (∀ t < (τ : ℝ),
           HasDerivAt (fun s ↦ lowerOrderCLM (Nat.le_succ (k + 1)) (U s).1)
             (U t).2 t) ∧
@@ -47,10 +47,10 @@ theorem exists_jet_of_higher_mild (hk : (n : ℝ) < 2 * ((k : ℝ) - 1))
           HasDerivAt (fun s ↦ lowerOrderCLM (Nat.le_succ k) (U s).2) (A t) t) ∧
         ∀ t ∈ Ico 0 (τ : ℝ), A t = higherSmoothAcceleration hk hf hf0 (U t).1 := by
   let W : C(ℝ, W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)) :=
-    ⟨IccExtend τ.property V, V.continuous.Icc_extend'⟩
+    ⟨IccExtend τ.val_nonneg V, V.continuous.Icc_extend'⟩
   have hW0 : W 0 = (0, lowerOrderCLM (Nat.le_succ (k + 1)) H) := by
-    change IccExtend τ.property V 0 = _
-    rw [IccExtend_of_mem τ.property V ⟨le_rfl, τ.property⟩]
+    change IccExtend τ.val_nonneg V 0 = _
+    rw [IccExtend_of_mem τ.val_nonneg V ⟨le_rfl, τ.val_nonneg⟩]
     exact hV.initial_value
   let B : C(ℝ, W^{k,2}(ℝ^n)) := ⟨fun t ↦ higherSmoothAcceleration hk hf hf0 (W t).1,
       (continuous_higherSmoothAcceleration hk hf hf0).comp W.continuous.fst⟩

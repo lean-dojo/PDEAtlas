@@ -82,10 +82,10 @@ noncomputable def hardyUpperHalfSpaceTestQuotient
     simp [PDE.Common.lastIndex]
   simpa [hlast] using
     (@memLp_div_last_of_hasCompactSupport
-      (n + 1) hdim φ.1.toFun p
+      (n + 1) hdim φ.val.toFun p
       (lt_of_lt_of_le zero_lt_one (ENNReal.one_le_ofReal.mp hp1))
-      φ.1.contDiff.continuous φ.1.hasCompactSupport φ.2).toLp
-      (fun x ↦ φ.1.toFun x / x (Fin.last n))
+      φ.val.contDiff.continuous φ.val.hasCompactSupport φ.property).toLp
+      (fun x ↦ φ.val.toFun x / x (Fin.last n))
 
 private theorem lastIndex_succ : PDE.Common.lastIndex (n := n + 1) = Fin.last n :=
   Fin.ext (by simp [PDE.Common.lastIndex])
@@ -100,7 +100,7 @@ theorem hardyUpperHalfSpaceTestQuotient_apply_ae
     ((hardyUpperHalfSpaceTestQuotient n p φ :
       Lp ℝ (ENNReal.ofReal p) (volume : Measure (ℝ^(n + 1)))) :
         ℝ^(n + 1) → ℝ) =ᵐ[volume]
-      fun x ↦ φ.1.toFun x / x (Fin.last n) := by
+      fun x ↦ φ.val.toFun x / x (Fin.last n) := by
   have hp1 : 1 ≤ ENNReal.ofReal p := Fact.out
   let hdim : Fact (0 < n + 1) := ⟨Nat.zero_lt_succ n⟩
   have hlast :
@@ -109,9 +109,9 @@ theorem hardyUpperHalfSpaceTestQuotient_apply_ae
     simp [PDE.Common.lastIndex]
   simpa [hardyUpperHalfSpaceTestQuotient, hlast] using
     (@memLp_div_last_of_hasCompactSupport
-      (n + 1) hdim φ.1.toFun p
+      (n + 1) hdim φ.val.toFun p
       (lt_of_lt_of_le zero_lt_one (ENNReal.one_le_ofReal.mp hp1))
-      φ.1.contDiff.continuous φ.1.hasCompactSupport φ.2).coeFn_toLp
+      φ.val.contDiff.continuous φ.val.hasCompactSupport φ.property).coeFn_toLp
 
 /-- The normal-coordinate Hardy quotient on the smooth test core. -/
 noncomputable def hardyUpperHalfSpaceTestQuotientLinear
@@ -144,17 +144,17 @@ theorem memLp_normalDerivative_of_testFunction
     (φ : GraphSpace.TestFunctionOn (n + 1) (HalfSpace.upper (n + 1))) :
     MemLp
       (fun x ↦
-        (∂[Fin.last n] φ.1.toFun) x)
+        (∂[Fin.last n] φ.val.toFun) x)
       p volume :=
-  ((φ.1.contDiff.continuous_fderiv (by norm_num)).clm_apply
+  ((φ.val.contDiff.continuous_fderiv (by norm_num)).clm_apply
     continuous_const).memLp_of_hasCompactSupport
-    (φ.1.hasCompactSupport.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single (Fin.last n) (1 : ℝ)))
+    (φ.val.hasCompactSupport.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single (Fin.last n) (1 : ℝ)))
 
 /-- The normal derivative of a test function on the upper half-space vanishes off it. -/
 private theorem support_normalDerivative_subset
     (φ : GraphSpace.TestFunctionOn (n + 1) (HalfSpace.upper (n + 1))) :
-    Function.support (fun x ↦ (∂[Fin.last n] φ.1.toFun) x) ⊆ HalfSpace.upper (n + 1) :=
-  (subset_tsupport _).trans ((tsupport_fderiv_apply_subset ℝ _).trans φ.2)
+    Function.support (fun x ↦ (∂[Fin.last n] φ.val.toFun) x) ⊆ HalfSpace.upper (n + 1) :=
+  (subset_tsupport _).trans ((tsupport_fderiv_apply_subset ℝ _).trans φ.property)
 
 omit [Fact (1 ≤ ENNReal.ofReal p)] in
 /--
@@ -166,7 +166,7 @@ theorem norm_normalDerivative_eq_testFunctionToWkp_coordinate
     ‖(memLp_normalDerivative_of_testFunction
         (n := n) (ENNReal.ofReal p) φ).toLp
         (fun x ↦
-          (∂[Fin.last n] φ.1.toFun) x)‖ =
+          (∂[Fin.last n] φ.val.toFun) x)‖ =
       ‖((GraphSpace.testFunctionToWkp
           (n := n + 1) (k := 1) (p := ENNReal.ofReal p)
           (Ω := HalfSpace.upper (n + 1)) φ :
@@ -197,21 +197,22 @@ theorem hardyUpperHalfSpaceTestQuotientLinear_bound_normal
                 (ENNReal.ofReal p) (HalfSpace.upper (n + 1)))
           (GraphSpace.singleDerivIndex
             (n := n + 1) (Fin.last n)))‖ := by
-  let q : ℝ^(n + 1) → ℝ := fun x ↦ φ.1.toFun x / x (Fin.last n)
-  let d : ℝ^(n + 1) → ℝ := fun x ↦ (∂[Fin.last n] φ.1.toFun) x
+  let q : ℝ^(n + 1) → ℝ := fun x ↦ φ.val.toFun x / x (Fin.last n)
+  let d : ℝ^(n + 1) → ℝ := fun x ↦ (∂[Fin.last n] φ.val.toFun) x
   have hp0 : 0 < p := zero_lt_one.trans hp
   have hconst : 0 < p / (p - 1) := by positivity
   let hq : MemLp q (ENNReal.ofReal p) volume := by
     simpa [q, lastIndex_succ] using @memLp_div_last_of_hasCompactSupport (n + 1)
-      ⟨Nat.zero_lt_succ n⟩ φ.1.toFun p hp0 φ.1.contDiff.continuous φ.1.hasCompactSupport φ.2
+      ⟨Nat.zero_lt_succ n⟩ φ.val.toFun p hp0 φ.val.contDiff.continuous φ.val.hasCompactSupport
+      φ.property
   let hd := memLp_normalDerivative_of_testFunction (n := n) (ENNReal.ofReal p) φ
   have hqIntegral : (∫ x, |q x| ^ p) =
-      ∫ x in HalfSpace.upper (n + 1), |φ.1.toFun x| ^ p * (x (Fin.last n)) ^ (-p) :=
+      ∫ x in HalfSpace.upper (n + 1), |φ.val.toFun x| ^ p * (x (Fin.last n)) ^ (-p) :=
     (integral_abs_rpow_eq_integral_set_of_support_subset hp0
-      fun x hx ↦ φ.2 (subset_tsupport _ (div_ne_zero_iff.1 hx).1)).trans <|
+      fun x hx ↦ φ.property (subset_tsupport _ (div_ne_zero_iff.1 hx).1)).trans <|
       setIntegral_congr_fun (@HalfSpace.measurableSet_upper (n + 1) ⟨Nat.zero_lt_succ n⟩)
         fun x (hx : 0 < x (Fin.last n)) ↦ by
-          change |φ.1.toFun x / x (Fin.last n)| ^ p = _
+          change |φ.val.toFun x / x (Fin.last n)| ^ p = _
           rw [abs_div, abs_of_pos hx, Real.div_rpow (abs_nonneg _) hx.le, Real.rpow_neg hx.le]
           ring
   have hnorm : ‖hq.toLp q‖ ≤ p / (p - 1) * ‖hd.toLp d‖ := by
@@ -221,7 +222,8 @@ theorem hardyUpperHalfSpaceTestQuotientLinear_bound_normal
       norm_toLp_rpow_eq_integral_abs hp0 hd, hqIntegral,
       integral_abs_rpow_eq_integral_set_of_support_subset hp0 (support_normalDerivative_subset φ)]
     exact hardy_upperHalfSpace_lp_of_hasCompactSupport (n := n) hp
-      (φ.1.contDiff.of_le (show (1 : WithTop ℕ∞) ≤ (⊤ : ℕ∞) by simp)) φ.1.hasCompactSupport φ.2
+      (φ.val.contDiff.of_le (show (1 : WithTop ℕ∞) ≤ (⊤ : ℕ∞) by simp)) φ.val.hasCompactSupport
+      φ.property
   rw [show hardyUpperHalfSpaceTestQuotientLinear n p φ = hq.toLp q from
       Lp.ext ((hardyUpperHalfSpaceTestQuotient_apply_ae n p φ).trans hq.coeFn_toLp.symm),
     ← norm_normalDerivative_eq_testFunctionToWkp_coordinate φ]

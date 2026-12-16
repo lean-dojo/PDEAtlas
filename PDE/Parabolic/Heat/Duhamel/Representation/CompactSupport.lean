@@ -62,7 +62,7 @@ theorem continuous_initialValueSolution_compact_family
       initialValueSolution (u p.1) p.2.1 p.2.2) := by
   have hfamily : Continuous (fun p : I × ℝ^n ↦ u p.1 p.2) :=
     hu.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
       (fun p ↦ ⟨p.1.property, mem_univ _⟩)
   obtain ⟨M, hM⟩ := (hI.prod hK).exists_bound_of_continuousOn
     (hu.mono (prod_mono_right (subset_univ K)))
@@ -116,7 +116,7 @@ theorem eq_initialValueSolution_add_integral_heatResidual
     rw [continuousOn_iff_continuous_domRestrict]
     exact (continuous_initialValueSolution_compact_family isCompact_Icc hK hv hvs).comp
       (continuous_id.prodMk (continuous_const.prodMk
-        (continuous_const.sub continuous_subtype_val)))
+        (continuous_const.sub continuous_subtypeVal)))
   have hF := hcont u hu hsupport
   have hR := hcont (fun s y ↦ D s y - laplacian (u s) y) (hD.sub hL) hRsupport
   have hderiv (s : ℝ) (hs : s ∈ Ioo a b) :

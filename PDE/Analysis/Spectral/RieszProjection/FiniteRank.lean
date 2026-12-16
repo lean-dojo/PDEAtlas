@@ -40,10 +40,10 @@ theorem finiteDimensional_of_isCompactOperator_of_eqOn {Q : X →L[ℂ] X}
   obtain ⟨Kc, hKc, hpre⟩ := hQ
   refine ⟨Subtype.val ⁻¹' Kc, hV.isClosedEmbedding_subtypeVal.isCompact_preimage hKc, ?_⟩
   have hpre' : (Q : X → X) ⁻¹' Kc ∈ 𝓝 ((0 : V) : X) := by simpa using hpre
-  refine Filter.mem_of_superset (continuous_subtype_val.continuousAt.preimage_mem_nhds hpre')
+  refine Filter.mem_of_superset (continuous_subtypeVal.continuousAt.preimage_mem_nhds hpre')
     fun y hy ↦ ?_
   simp only [mem_preimage, id_eq] at hy ⊢
-  rwa [hfix y y.2] at hy
+  rwa [hfix y y.property] at hy
 
 variable [CompleteSpace X]
 

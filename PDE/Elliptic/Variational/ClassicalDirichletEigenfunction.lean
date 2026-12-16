@@ -173,7 +173,7 @@ theorem eq_smul_of_first_dirichlet_eigenfunctions_of_pos_dimension
     ∃ c : ℝ, v = c • u := by
   have hne : Ω.Nonempty := by
     obtain ⟨w, hw, -⟩ := hleast.1
-    refine nonempty_iff_ne_empty.mpr fun hempty ↦ hw (baseCoordCLM_injective hΩ (Lp.ext ?_))
+    refine ne_empty_iff_nonempty.mp fun hempty ↦ hw (baseCoordCLM_injective hΩ (Lp.ext ?_))
     refine ae_iff.mpr (measure_mono_null (subset_univ _) ?_)
     simp [domainMeasure, hempty]
   exact eq_smul_of_first_dirichlet_eigenfunctions hΩ hconn hne lambda hleast

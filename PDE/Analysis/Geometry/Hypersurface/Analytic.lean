@@ -58,20 +58,8 @@ def levelCoordinateEquiv (ℓ : ℝ^n →L[ℝ] ℝ) (i : Fin n)
     ContinuousLinearMap.id ℝ _ +
       ((ℓ e)⁻¹ • (EuclideanSpace.proj i - ℓ)).smulRight e
   have he : ℓ e ≠ 0 := hi
-  ContinuousLinearEquiv.equivOfInverse A B (by
-    intro x
-    change x + (ℓ x - x i) • e +
-      ((ℓ e)⁻¹ * ((x + (ℓ x - x i) • e) i -
-        ℓ (x + (ℓ x - x i) • e))) • e = x
-    have hei : e i = 1 := by simp [e]
-    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, hei, mul_one, map_add,
-      map_smul]
-    rw [add_assoc, ← add_smul]
-    have hz : ℓ x - x i +
-        (ℓ e)⁻¹ * (x i + (ℓ x - x i) - (ℓ x + (ℓ x - x i) * ℓ e)) = 0 := by
-      field_simp [he]
-      ring
-    rw [hz, zero_smul, add_zero]) (by
+  ContinuousLinearEquiv.ofContinuousLinearMap A B
+    (ContinuousLinearMap.ext (show Function.RightInverse B A from by
     intro x
     change x + ((ℓ e)⁻¹ * (x i - ℓ x)) • e +
       (ℓ (x + ((ℓ e)⁻¹ * (x i - ℓ x)) • e) -
@@ -85,7 +73,21 @@ def levelCoordinateEquiv (ℓ : ℝ^n →L[ℝ] ℝ) (i : Fin n)
           (x i + (ℓ e)⁻¹ * (x i - ℓ x))) = 0 := by
       field_simp [he]
       ring
-    rw [hz, zero_smul, add_zero])
+    rw [hz, zero_smul, add_zero]))
+    (ContinuousLinearMap.ext (show Function.LeftInverse B A from by
+    intro x
+    change x + (ℓ x - x i) • e +
+      ((ℓ e)⁻¹ * ((x + (ℓ x - x i) • e) i -
+        ℓ (x + (ℓ x - x i) • e))) • e = x
+    have hei : e i = 1 := by simp [e]
+    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, hei, mul_one, map_add,
+      map_smul]
+    rw [add_assoc, ← add_smul]
+    have hz : ℓ x - x i +
+        (ℓ e)⁻¹ * (x i + (ℓ x - x i) - (ℓ x + (ℓ x - x i) * ℓ e)) = 0 := by
+      field_simp [he]
+      ring
+    rw [hz, zero_smul, add_zero]))
 
 /-- The coordinate isomorphism acts by the same replacement as the chart's
 linearization. -/

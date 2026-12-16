@@ -86,7 +86,7 @@ theorem sineEvolution_schwartz_ae (h : 𝓢(V, ℂ)) (t : ℝ) :
     rw [SchwartzMap.toLp_fourier_eq]
     filter_upwards [sinePropagator_coeFn (ω := fun ξ : V ↦ 2 * Real.pi * ‖ξ‖)
         (continuous_const.mul continuous_norm).measurable t ((𝓕 h : 𝓢(V, ℂ)).toLp 2 volume),
-      (𝓕 h : 𝓢(V, ℂ)).coeFn_toLp 2 volume] with ξ hs hh
+      (𝓕 h : 𝓢(V, ℂ)).coeFn_toLp (p := 2) two_ne_zero volume] with ξ hs hh
     rw [hs, hh]
     simp only [waveValue, zero_apply, smul_zero, zero_add]
   exact (PDE.Analysis.Fourier.fourierInvIntegral_eq_L2_ae

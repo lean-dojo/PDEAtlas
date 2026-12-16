@@ -37,7 +37,7 @@ variable {n : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Set ℝ^n}
 Sobolev space at every finite exponent. -/
 theorem nonneg_on_wkp0_of_nonneg_testFunctions
     (hΩ : IsOpen Ω) (hp : p ≠ ∞) (ℓ : W^{1,p}(Ω) →L[ℝ] ℝ)
-    (hℓ : ∀ φ : TestFunctionOn n Ω, (∀ x, 0 ≤ φ.1.toFun x) →
+    (hℓ : ∀ φ : TestFunctionOn n Ω, (∀ x, 0 ≤ φ.val.toFun x) →
       0 ≤ ℓ (testFunctionToWkp (k := 1) (p := p) φ))
     (u : W₀^{1,p}(Ω))
     (hu : ∀ᵐ x ∂domainMeasure n Ω,
@@ -66,12 +66,12 @@ theorem nonneg_on_wkp0_of_nonneg_testFunctions
     intro j
     let F := PDE.Analysis.Calculus.smoothAbs (ε j)
     let ψ : TestFunctionOn n Ω :=
-      ⟨_root_.TestFunction.mk (F ∘ φ.1.toFun)
-        ((PDE.Analysis.Calculus.contDiff_smoothAbs (hε j)).comp φ.1.contDiff)
-        (φ.1.hasCompactSupport.comp_left
+      ⟨_root_.TestFunction.mk (F ∘ φ.val.toFun)
+        ((PDE.Analysis.Calculus.contDiff_smoothAbs (hε j)).comp φ.val.contDiff)
+        (φ.val.hasCompactSupport.comp_left
           (PDE.Analysis.Calculus.smoothAbs_zero _ (hε j).le)) (subset_univ _),
         (tsupport_comp_subset
-          (PDE.Analysis.Calculus.smoothAbs_zero _ (hε j).le) φ.1.toFun).trans φ.2⟩
+          (PDE.Analysis.Calculus.smoothAbs_zero _ (hε j).le) φ.val.toFun).trans φ.property⟩
     let V := smoothComposition
       ((PDE.Analysis.Calculus.contDiff_smoothAbs (hε j)).of_le (by simp))
       (PDE.Analysis.Calculus.hasDerivAt_smoothAbs (hε j))

@@ -74,18 +74,18 @@ theorem continuousOn_continuousDirichletHeat (f : DerivLp n 2 Ω) {g : ℝ^n →
         (baseCoordCLM (testFunctionToH10 φ)) p.2 p.1) < ε
     rw [dist_eq_norm]
     exact (S.norm_classicalPower_sub_le hopen hbounded hgraph hγ f
-      (baseCoordCLM (testFunctionToH10 φ)) hg φ.1.continuous.continuousOn hzero
+      (baseCoordCLM (testFunctionToH10 φ)) hg φ.val.continuous.continuousOn hzero
       (fun y hy ↦ testFunction_zero_on_frontier hopen φ hy) hf
       (baseCoordCLM_testFunction_apply_ae φ) (half_pos hε).le
       (fun y hy ↦ by
-        change ‖g y - φ.1.toFun y‖ ≤ _
+        change ‖g y - φ.val.toFun y‖ ≤ _
         rw [norm_sub_rev, Real.norm_eq_abs]
         exact (hnear y hy).le)
       ht hp.1).trans_lt (half_lt_self hε)
   · have hz : p.2 = 0 := le_antisymm (le_of_not_gt ht) hp.2.1
     rw [hz, S.continuousDirichletHeat_zero hopen hbounded hgraph hγ,
       S.testHeat_zero hopen hbounded hgraph hγ 2 φ hp.1]
-    exact (show dist (g p.1) (φ.1.toFun p.1) < ε / 2 by
+    exact (show dist (g p.1) (φ.val.toFun p.1) < ε / 2 by
       simpa only [Real.dist_eq, abs_sub_comm] using hnear p.1 hp.1).trans (half_lt_self hε)
 
 /-- The closed-time representative attains the initial data uniformly from positive time. -/

@@ -37,7 +37,7 @@ theorem continuousOn_extend_zero (f : s →ᵇ F) :
     ContinuousOn (Function.extend Subtype.val f 0) s := by
   apply continuousOn_iff_continuous_domRestrict.mpr
   have heq : s.domRestrict (Function.extend Subtype.val f 0) = f :=
-    funext fun x ↦ extend_zero_apply f x.2
+    funext fun x ↦ extend_zero_apply f x.property
   rw [heq]
   exact f.continuous
 

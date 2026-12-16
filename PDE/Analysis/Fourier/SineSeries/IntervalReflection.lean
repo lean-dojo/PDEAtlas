@@ -148,12 +148,12 @@ private theorem integral_mul_oddIntervalMap {g : ℝ → ℝ}
 
 /-- The odd part of a Fourier character is its sine component. -/
 theorem fourier_sub_reflection (k : ℤ) (x : ℝ) :
-    fourier (-k) (x : AddCircle (2 : ℝ)) -
-      fourier (-k) ((-x : ℝ) : AddCircle (2 : ℝ)) =
+    AddCircle.fourier (-k) (x : AddCircle (2 : ℝ)) -
+      AddCircle.fourier (-k) ((-x : ℝ) : AddCircle (2 : ℝ)) =
     -2 * Complex.I * (Real.sin ((k : ℝ) * Real.pi * x) : ℂ) := by
-  have he (y : ℝ) : fourier (-k) (y : AddCircle (2 : ℝ)) =
+  have he (y : ℝ) : AddCircle.fourier (-k) (y : AddCircle (2 : ℝ)) =
       Complex.exp (((-(k : ℝ) * Real.pi * y : ℝ) : ℂ) * Complex.I) := by
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     push_cast
     ring
@@ -171,12 +171,12 @@ theorem fourier_sub_reflection (k : ℤ) (x : ℝ) :
 The normalization uses Haar measure of total mass one on the circle of length two. -/
 theorem fourierCoeff_oddIntervalMap {g : ℝ → ℝ} (hg : ContinuousOn g (Icc 0 1))
     (hzero : g 0 = 0) (hone : g 1 = 0) (k : ℤ) :
-    fourierCoeff (oddIntervalMap g hg hzero hone) k =
+    AddCircle.fourierCoeff (oddIntervalMap g hg hzero hone) k =
       -Complex.I * (∫ x in (0 : ℝ)..1, g x * Real.sin ((k : ℝ) * Real.pi * x) : ℝ) := by
-  rw [fourierCoeff_eq_intervalIntegral _ _ (-1)]
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ (-1)]
   simp only [show (-1 : ℝ) + 2 = 1 by norm_num, smul_eq_mul]
   rw [integral_mul_oddIntervalMap hg hzero hone
-    (fun x ↦ fourier (-k) (x : AddCircle (2 : ℝ))) (by fun_prop)]
+    (fun x ↦ AddCircle.fourier (-k) (x : AddCircle (2 : ℝ))) (by fun_prop)]
   simp_rw [fourier_sub_reflection]
   have hmul (x : ℝ) :
       -2 * Complex.I * (Real.sin ((k : ℝ) * Real.pi * x) : ℂ) * (g x : ℂ) =

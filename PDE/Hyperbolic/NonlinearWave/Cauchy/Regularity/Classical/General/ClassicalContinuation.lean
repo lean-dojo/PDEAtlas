@@ -50,8 +50,9 @@ theorem exists_classical_extension_of_bounded_higherSmooth (hk : (n : ℝ) < 2 *
           Δ (fun z ↦ q (t, z)) y + f (q (t, y)) = 0 := by
   obtain ⟨ρ, hρ, V, hV, hext⟩ := exists_higherSmooth_extension_of_bounded hv hs hf0 hu hb hR hbound
   let U : C(ℝ, W^{k + 2,2}(ℝ^n) × W^{k + 1,2}(ℝ^n)) :=
-    ⟨IccExtend ρ.property V, V.continuous.Icc_extend'⟩
-  have hU₀ : U 0 = x := (IccExtend_of_mem ρ.property V ⟨le_rfl, ρ.property⟩).trans hV.initial_value
+    ⟨IccExtend ρ.val_nonneg V, V.continuous.Icc_extend'⟩
+  have hU₀ : U 0 = x :=
+    (IccExtend_of_mem ρ.val_nonneg V ⟨le_rfl, ρ.val_nonneg⟩).trans hV.initial_value
   obtain ⟨e, he⟩ := exists_energySolution hf hf0
     (lowerOrderCLM (by omega : 1 ≤ k + 2) x.1, wkpBaseCoordinateCLM x.2)
   have hproj := he.eq_higherSmooth_mild_projection hv hs hf hf0 x V hV
@@ -71,7 +72,7 @@ theorem exists_classical_extension_of_bounded_higherSmooth (hk : (n : ℝ) < 2 *
   · intro y
     refine ⟨(hzero y).1, ?_⟩
     rw [← (hzero y).2]
-    exact ((hfield 0 ⟨le_rfl, ρ.property⟩).2.2.2 y).1
+    exact ((hfield 0 ⟨le_rfl, ρ.val_nonneg⟩).2.2.2 y).1
   · intro t ht y
     have htρ : t ∈ Icc 0 (ρ : ℝ) := ⟨ht.1, ht.2.le.trans hρ.le⟩
     have hUeq : U t = u t := hext ht

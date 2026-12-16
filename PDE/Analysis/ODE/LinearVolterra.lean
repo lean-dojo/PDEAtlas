@@ -80,37 +80,37 @@ theorem norm_volterraLinearMap_pow_apply_le
   classical
   let R (h : C(ℝ, A)) : C(Icc 0 t, A) := h.restrict (Icc 0 t)
   let P : C(Icc 0 t, A) → C(Icc 0 t, A) := fun u ↦
-    ⟨fun s ↦ ∫ r in 0..s.1,
+    ⟨fun s ↦ ∫ r in 0..s.val,
         K r * Set.IccExtend ht u r,
       (intervalIntegral.differentiable_integral_of_continuous
         (K.continuous.mul
           (u.continuous.Icc_extend' (h := ht)))).continuous.comp
-        continuous_subtype_val⟩
+        continuous_subtypeVal⟩
   let g (u : C(Icc 0 t, A)) : ℝ → A :=
     fun r ↦ K r * Set.IccExtend ht u r
   have hg (u : C(Icc 0 t, A)) : IntegrableOn (g u) (Icc 0 t) volume :=
     (K.continuous.mul
       (u.continuous.Icc_extend' (h := ht))).integrableOn_Icc
   have hP (u : C(Icc 0 t, A)) (s : Icc 0 t) :
-      P u s = (0 : A) + ∫ r in 0..s.1, g u r :=
+      P u s = (0 : A) + ∫ r in 0..s.val, g u r :=
     (zero_add _).symm
   have hLip (u v : C(Icc 0 t, A)) (s : Icc 0 t) :
       ‖g u s - g v s‖ ≤ B * dist (u s) (v s) := by
     dsimp only [g]
-    rw [Set.IccExtend_of_mem ht u s.2,
-      Set.IccExtend_of_mem ht v s.2,
+    rw [Set.IccExtend_of_mem ht u s.property,
+      Set.IccExtend_of_mem ht v s.property,
       ← mul_sub, dist_eq_norm]
     exact (norm_mul_le _ _).trans
-      (mul_le_mul_of_nonneg_right (hK s s.2) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_right (hK s s.property) (norm_nonneg _))
   -- Restriction commutes with the integral operator and hence with all its iterates.
   have hR (h : C(ℝ, A)) : R (volterraLinearMap K h) = P (R h) := by
     ext s
-    change volterraLinearMap K h s.1 = ∫ r in 0..s.1,
+    change volterraLinearMap K h s.val = ∫ r in 0..s.val,
       K r * Set.IccExtend ht (R h) r
     rw [volterraLinearMap_apply]
     apply intervalIntegral.integral_congr
     intro r hr
-    have hrI : r ∈ Icc 0 t := Set.uIcc_subset_Icc ⟨le_rfl, ht⟩ s.2 hr
+    have hrI : r ∈ Icc 0 t := Set.uIcc_subset_Icc ⟨le_rfl, ht⟩ s.property hr
     change K r * h r =
       K r * Set.IccExtend ht (R h) r
     rw [Set.IccExtend_of_mem ht (R h) hrI]
@@ -129,14 +129,14 @@ theorem norm_volterraLinearMap_pow_apply_le
     change dist ((volterraLinearMap K ^ k) f t)
       ((volterraLinearMap K ^ k) (0 : C(ℝ, A)) t) ≤
         ((B * |t - 0|) ^ k / k.factorial) * dist (R f) (R 0) at h
-    simpa only [map_zero, ContinuousMap.zero_apply, dist_zero_right,
+    simpa only [map_zero, zero_apply, dist_zero_right,
       sub_zero, abs_of_nonneg ht] using h
   have hC : 0 ≤ C := (norm_nonneg (f 0)).trans (hf 0 ⟨le_rfl, ht⟩)
   have hinit : dist (R f) (R 0) ≤ C := by
     apply (ContinuousMap.dist_le hC).2
     intro s
     change dist (f s) (0 : A) ≤ C
-    simpa only [dist_zero_right] using hf s s.2
+    simpa only [dist_zero_right] using hf s s.property
   calc
     ‖(volterraLinearMap K ^ k) f t‖ ≤
         ((B * t) ^ k / k.factorial) * dist (R f) (R 0) := hpoint

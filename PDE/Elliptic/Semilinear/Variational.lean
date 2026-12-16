@@ -6,7 +6,7 @@ Authors: PDEAtlas Team
 
 module
 
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 public import PDE.Analysis.Variational.QuadraticEnergy
 import PDE.Analysis.Convex.Differentiable.Supporting
 public import Mathlib.Analysis.Calculus.FDeriv.Defs

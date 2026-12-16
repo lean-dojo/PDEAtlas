@@ -34,7 +34,7 @@ private theorem inner_load_single
     (f : Lp (ℝ^n) 2 (domainMeasure n Ω))
     (j : Fin n) (φ : TestFunctionOn n Ω) :
     ⟪f, toLp (ofTestFunction (Pi.single j φ))⟫ =
-      ∫ x, f x j * φ.1 x ∂domainMeasure n Ω := by
+      ∫ x, f x j * φ.val x ∂domainMeasure n Ω := by
   classical
   rw [L2.inner_def]
   apply integral_congr_ae
@@ -42,7 +42,7 @@ private theorem inner_load_single
     (Pi.single j φ)] with x hx
   have hval :
       toLp (ofTestFunction (Pi.single j φ)) x =
-        EuclideanSpace.single j (φ.1 x) := by
+        EuclideanSpace.single j (φ.val x) := by
     apply PiLp.ext
     intro i
     rw [hx i]
@@ -63,11 +63,11 @@ theorem antisymmetric_test_identity_of_minimizes_energy
       energy f u ≤ energy f w)
     (i j : Fin n) (φ : TestFunctionOn n Ω) :
     (∑ k : Fin n, ∫ x, derivCoordCLM k (u j) x *
-      (∂[k] (∂[i] φ.1.toFun)) x ∂domainMeasure n Ω) -
+      (∂[k] (∂[i] φ.val.toFun)) x ∂domainMeasure n Ω) -
       (∑ k : Fin n, ∫ x, derivCoordCLM k (u i) x *
-        (∂[k] (∂[j] φ.1.toFun)) x ∂domainMeasure n Ω) =
-      (∫ x, f x j * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) -
-        ∫ x, f x i * (∂[j] φ.1.toFun) x ∂domainMeasure n Ω := by
+        (∂[k] (∂[j] φ.val.toFun)) x ∂domainMeasure n Ω) =
+      (∫ x, f x j * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) -
+        ∫ x, f x i * (∂[j] φ.val.toFun) x ∂domainMeasure n Ω := by
   have h := stationary_of_minimizes_energy f u hu hmin (antisymmetricTest i j φ)
     (divergence_antisymmetricTest i j φ)
   simp only [antisymmetricTest, map_sub, inner_sub_right,

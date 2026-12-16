@@ -62,9 +62,9 @@ expressed using specified almost-everywhere representatives. -/
 theorem integral_greenPairing_eq_zero_of_H10
     (z : H¹(Ω)) (f : DerivLp (m + 1) 2 Ω)
     (hweak : ∀ φ : TestFunctionOn (m + 1) Ω,
-      (∫ x, baseRepresentative z x * PDE.laplacian φ.1.toFun x
+      (∫ x, baseRepresentative z x * PDE.laplacian φ.val.toFun x
         ∂domainMeasure (m + 1) Ω) =
-      ∫ x, (f : ℝ^(m + 1) → ℝ) x * φ.1.toFun x ∂domainMeasure (m + 1) Ω)
+      ∫ x, (f : ℝ^(m + 1) → ℝ) x * φ.val.toFun x ∂domainMeasure (m + 1) Ω)
     (v : H¹₀(Ω)) {v₀ : ℝ^(m + 1) → ℝ} {v₁ : ℝ^(m + 1) → ℝ^(m + 1)}
     (hv₀ : baseRepresentative (v : H¹(Ω)) =ᵐ[domainMeasure (m + 1) Ω] v₀)
     (hv₁ : (wkpGradientCLM (v : H¹(Ω)) : ℝ^(m + 1) → ℝ^(m + 1))

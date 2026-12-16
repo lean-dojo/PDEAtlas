@@ -35,7 +35,7 @@ theorem exists_wkpSpaceOn_re_of_memSobolev
       (wkpBaseCoordinateCLM U : ℝ^n → ℝ) =ᵐ[volume] fun x ↦ (u x).re := by
   obtain ⟨U, hU⟩ := (exists_complexWkSpace_iff_memSobolev u).mpr hu
   refine ⟨U.re, ?_⟩
-  have hr := Complex.reCLM.coeFn_compLpL (U.1 (baseIndex n k))
+  have hr := Complex.reCLM.coeFn_compLpL (U.val (baseIndex n k))
   simp only [domainMeasure, Measure.restrict_univ] at hr
   filter_upwards [hr, hU] with x hx hy
   exact hx.trans (congrArg Complex.re hy)

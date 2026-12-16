@@ -174,7 +174,7 @@ theorem exists_minimizer_mixedWkpIntegral_prescribed_boundary
     intro w hw
     let l : Filter S := comap (Subtype.val : S → WeakSpace ℝ V) (𝓝 w)
     have : l.NeBot := mem_closure_iff_comap_neBot.mp hw
-    let family (v : S) : V := (toWeakSpace ℝ V).symm v.1
+    let family (v : S) : V := (toWeakSpace ℝ V).symm v.val
     let w₀ : V := (toWeakSpace ℝ V).symm w
     have hfamily : Bornology.IsBounded (range family) :=
       (hJbounded r).subset (by

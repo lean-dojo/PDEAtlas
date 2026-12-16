@@ -106,7 +106,7 @@ private theorem exists_lpNorm_iteratedFDeriv_annulusExtension_sq_le {k : ℕ} (h
         C * ∑ i ∈ Finset.range (k + 1),
           lpNorm (iteratedFDeriv ℝ i v) 2 (volume.restrict (unitAnnulus E)) ^ 2 := by
   obtain ⟨C, hC⟩ := exists_lintegral_iteratedFDeriv_annulusExtension_le (E := E) (F := F) hk
-  refine ⟨C, C.2, fun v hv ↦ ?_⟩
+  refine ⟨C, C.val_nonneg, fun v hv ↦ ?_⟩
   have hk2 : (k : WithTop ℕ∞) ≤ 2 := by exact_mod_cast hk
   have hcW : Continuous (iteratedFDeriv ℝ k (annulusExtension v)) :=
     (contDiff_annulusExtension hv).continuous_iteratedFDeriv hk2
@@ -250,7 +250,7 @@ private theorem exists_lpNorm_sub_setAverage_le :
           (volume.restrict (unitAnnulus (ℝ^3))) ≤
         C * eLpNorm (fderiv ℝ v) 2 (volume.restrict (unitAnnulus (ℝ^3))) :=
     exists_eLpNorm_sub_average_le_unitAnnulus 1 2
-  refine ⟨CP, CP.2, fun v hv ↦ ?_⟩
+  refine ⟨CP, CP.val_nonneg, fun v hv ↦ ?_⟩
   have h' := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.coe_ne_top
     (memLp_restrict_unitAnnulus (hv.continuous_fderiv one_ne_zero) 2).eLpNorm_ne_top) (hP v hv)
   rwa [ENNReal.toReal_mul, ENNReal.coe_toReal] at h'

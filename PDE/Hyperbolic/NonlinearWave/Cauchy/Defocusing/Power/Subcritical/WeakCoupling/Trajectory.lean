@@ -65,7 +65,7 @@ theorem exists_weakCoupling_cone_trajectory_of_lipschitz {f : ℝ → ℝ}
   let Hκ : ℝ → C(ℝ × ℝ^3, ℝ) := fun κ ↦
     ⟨fun p ↦ H (κ, p), hH.continuous.comp (continuous_const.prodMk continuous_id)⟩
   let coordinates : Cone →ᵇ (ℝ × (ℝ × ℝ^3)) :=
-    mkOfCompact ⟨fun q ↦ (0, q.val), continuous_const.prodMk continuous_subtype_val⟩
+    mkOfCompact ⟨fun q ↦ (0, q.val), continuous_const.prodMk continuous_subtypeVal⟩
   let B : ℝ × (ℝ × ℝ^3) → Cone →ᵇ (ℝ × (ℝ × ℝ^3)) := fun z ↦
     constCLM Cone ℝ (ℝ × (ℝ × ℝ^3)) (z.1, (0, z.2.2)) + z.2.1 • coordinates
   have hB : ContDiff ℝ 1 B :=

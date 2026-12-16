@@ -38,7 +38,7 @@ theorem contDiff_retardedSourceKernel {m : ℕ} {F : ℝ × ℝ^3 → ℝ}
       F (z.1.2, z.1.1.2 + (z.1.1.1 - z.1.2) • z.2)) := hF.comp (contDiff_fst.snd.prodMk
       (contDiff_fst.fst.snd.add ((contDiff_fst.fst.fst.sub contDiff_fst.snd).smul contDiff_snd)))
   exact (contDiff_fst.fst.sub contDiff_snd).mul ((contDiff_integral_compact_parametrization
-      (μ := (volume : Measure (ℝ^3)).toSphere) hc continuous_subtype_val).div_const _)
+      (μ := (volume : Measure (ℝ^3)).toSphere) hc continuous_subtypeVal).div_const _)
 
 /-- All waves emitted before `a`, evaluated at time `a + p.1`. -/
 def retardedHistory (a : ℝ) (F : ℝ × ℝ^3 → ℝ) (p : ℝ × ℝ^3) : ℝ :=

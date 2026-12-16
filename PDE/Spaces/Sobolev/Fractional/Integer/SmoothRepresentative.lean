@@ -49,7 +49,7 @@ variable {n : ℕ}
 /-- **A real `L²` function with finite energy of order `k` is in the real space `H^k`.** -/
 theorem exists_hsSpaceReal_of_besselEnergy_lt_top {k : ℕ} (g : Lp ℂ 2 (volume : Measure (ℝ^n)))
     (hg : IsRealL2 g) (h : besselEnergy (k : ℝ) (fun _ : Unit ↦ g) < ⊤) :
-    ∃ F : HsSpaceReal n (k : ℝ), toL2Fun (Nat.cast_nonneg k) F.1 = g := by
+    ∃ F : HsSpaceReal n (k : ℝ), toL2Fun (Nat.cast_nonneg k) F.val = g := by
   obtain ⟨u, hL2⟩ := exists_toL2Fun_eq_of_besselEnergy_lt_top (Nat.cast_nonneg k) g h
   have hreal : IsRealL2 (toL2Fun (Nat.cast_nonneg k) u) := by
     rw [hL2]

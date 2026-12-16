@@ -41,8 +41,8 @@ theorem continuous_integral (hG : IsSmoothFamilyOn 0 G (Icc a b)) (ht : t ∈ Ic
   have hab : a ≤ b := ht.1.trans ht.2
   have hc : Continuous fun p : E × ℝ ↦ G (projIcc a b hab p.2) p.1 :=
     (isSmoothFamilyOn_zero_iff.mp hG).comp_continuous
-      ((continuous_subtype_val.comp ((continuous_projIcc (h := hab)).comp continuous_snd)).prodMk
-        continuous_fst) fun p ↦ ⟨(projIcc a b hab p.2).2, mem_univ _⟩
+      ((continuous_subtypeVal.comp ((continuous_projIcc (h := hab)).comp continuous_snd)).prodMk
+        continuous_fst) fun p ↦ ⟨(projIcc a b hab p.2).property, mem_univ _⟩
   have hi := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
     (f := fun y ρ ↦ G (projIcc a b hab ρ) y) hc t r (μ := volume)
   refine hi.congr fun y ↦ intervalIntegral.integral_congr fun ρ hρ ↦ ?_

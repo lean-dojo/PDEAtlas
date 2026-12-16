@@ -67,7 +67,7 @@ theorem inner_toLp_selfsimilarHeat_eq_integral (φ : 𝓢(ℝ^n, ℂ)) (τ : ℝ
   have h1 : (fun k ↦ inner ℂ ((((𝓕 φ).toLp 2 volume : Lp ℂ 2 volume) : ℝ^n → ℂ) k)
       (((Lp.compSMul volume 2 a⁻¹ (inv_ne_zero ha.ne') h : Lp ℂ 2 volume) : ℝ^n → ℂ) k)) =ᵐ[volume]
       fun k ↦ conj ((𝓕 φ : 𝓢(ℝ^n, ℂ)) k) * (h : ℝ^n → ℂ) (a⁻¹ • k) := by
-    filter_upwards [(𝓕 φ).coeFn_toLp 2 volume,
+    filter_upwards [(𝓕 φ).coeFn_toLp (p := 2) two_ne_zero volume,
       Lp.coeFn_compSMul volume 2 a⁻¹ (inv_ne_zero ha.ne') h] with k hk1 hk2
     rw [hk1, hk2]
     simp only [RCLike.inner_apply]
@@ -130,7 +130,7 @@ theorem hasDerivAt_selfsimilarTestSymbol {F : ℝ^n → ℂ} (hF : Differentiabl
   rw [hfun]
   convert hprod using 1
   have hsq : Real.exp (s / 2) ^ 2 = Real.exp s := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     ring_nf
   have hnorm : ‖Real.exp (s / 2) • k‖ ^ 2 = Real.exp s * ‖k‖ ^ 2 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), mul_pow, hsq]
@@ -448,7 +448,8 @@ theorem memLp_of_test {f : ℝ^n → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (
 /-- The adjoint of a real test function is square integrable. -/
 theorem memLp_selfsimilarAdjoint {f : ℝ^n → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (hcs : HasCompactSupport f) : MemLp (selfsimilarAdjoint f) 2 volume := by
-  have h := ((selfsimilarAdjointSchwartz (complexTestSchwartz hf hcs)).memLp 2 volume).re
+  have h := ((selfsimilarAdjointSchwartz (complexTestSchwartz hf hcs)).memLp 2 two_ne_zero
+    volume).re
   refine MemLp.ae_eq (Filter.Eventually.of_forall fun x ↦ ?_) h
   simp only [selfsimilarAdjointSchwartz_complexTestSchwartz_apply, RCLike.re_to_complex,
     Complex.ofReal_re]
@@ -533,12 +534,13 @@ theorem vectorSelfsimilarHeat_tested (f : Fin n → ℝ^n → ℝ)
   · intro j
     apply Lp.ext
     filter_upwards [coeFn_baseL2_vectorOfMemLp f _ j,
-      (complexTestSchwartz (hf j) (hcs j)).coeFn_toLp 2 volume] with x hx1 hx2
+      (complexTestSchwartz (hf j) (hcs j)).coeFn_toLp (p := 2) two_ne_zero volume] with x hx1 hx2
     rw [hx1, hx2, complexTestSchwartz_apply]
   · intro j
     apply Lp.ext
     filter_upwards [coeFn_baseL2_vectorOfMemLp (fun j ↦ selfsimilarAdjoint (f j)) _ j,
-      (selfsimilarAdjointSchwartz (complexTestSchwartz (hf j) (hcs j))).coeFn_toLp 2 volume]
+      (selfsimilarAdjointSchwartz (complexTestSchwartz (hf j) (hcs j))).coeFn_toLp (p := 2)
+        two_ne_zero volume]
       with x hx1 hx2
     rw [hx1, hx2, selfsimilarAdjointSchwartz_complexTestSchwartz_apply]
 

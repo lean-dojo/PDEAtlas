@@ -34,7 +34,8 @@ theorem re_inner_realSchwartz_eq_integral {n : ℕ} (φ : 𝓢(ℝ^n, ℝ))
   change RCLike.re (∫ x, inner ℂ _ _) = _
   rw [← integral_re hi]
   apply integral_congr_ae
-  filter_upwards [(φ.postcompCLM Complex.ofRealCLM).coeFn_toLp 2 volume, hU] with x hφ hx
+  filter_upwards [(φ.postcompCLM Complex.ofRealCLM).coeFn_toLp two_ne_zero volume,
+    hU] with x hφ hx
   rw [hφ, ← hx]
   change (inner ℂ (φ x : ℂ) (U x)).re = _
   rw [RCLike.inner_apply', Complex.conj_ofReal, Complex.mul_re]

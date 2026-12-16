@@ -177,10 +177,10 @@ def generator : X →ₗ.[ℂ] X where
       zero_mem' := T.generatorPMap.domain.zero_mem
       smul_mem' := fun c _ ⟨Ax, hx⟩ ↦ ⟨c • Ax, hT.hasGeneratorAt_smul c hx⟩ }
   toFun :=
-    { toFun := fun x ↦ T.generatorPMap ⟨x.1, x.2⟩
-      map_add' := fun x y ↦ T.generatorPMap.map_add ⟨x.1, x.2⟩ ⟨y.1, y.2⟩
-      map_smul' := fun c x ↦ (T.hasGeneratorAt_generatorPMap ⟨c • x.1, (c • x).2⟩).unique
-        (hT.hasGeneratorAt_smul c (T.hasGeneratorAt_generatorPMap ⟨x.1, x.2⟩)) }
+    { toFun := fun x ↦ T.generatorPMap ⟨x.val, x.property⟩
+      map_add' := fun x y ↦ T.generatorPMap.map_add ⟨x.val, x.property⟩ ⟨y.val, y.property⟩
+      map_smul' := fun c x ↦ (T.hasGeneratorAt_generatorPMap ⟨c • x.val, (c • x).property⟩).unique
+        (hT.hasGeneratorAt_smul c (T.hasGeneratorAt_generatorPMap ⟨x.val, x.property⟩)) }
 
 /-- **The graph of the generator is the generator relation**: `(x, y)` is in the graph exactly
 when the orbit of `x` has the right derivative `y` at time zero. -/
@@ -188,7 +188,7 @@ theorem mem_graph_generator_iff : (x, y) ∈ hT.generator.graph ↔ T.HasGenerat
   rw [LinearPMap.mem_graph_iff]
   constructor
   · rintro ⟨u, rfl, rfl⟩
-    exact T.hasGeneratorAt_generatorPMap ⟨u.1, u.2⟩
+    exact T.hasGeneratorAt_generatorPMap ⟨u.val, u.property⟩
   · intro h
     exact ⟨⟨x, ⟨y, h⟩⟩, rfl, (T.hasGeneratorAt_generatorPMap ⟨x, ⟨y, h⟩⟩).unique h⟩
 

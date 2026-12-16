@@ -41,28 +41,28 @@ theorem inner_rescale_gradient_eq_zero {n : ℕ} {Ω : Set (ℝ^n)}
     change ⟪q, GraphSpace.gradientCLM (GraphSpace.testFunctionToH10 φ)⟫_ℝ = 0
     rw [L2.inner_def]
     have htest : (GraphSpace.gradientCLM (GraphSpace.testFunctionToH10 φ) : ℝ^n → ℝ^n)
-        =ᵐ[domainMeasure n Ω] ∇ φ.1.toFun := by
+        =ᵐ[domainMeasure n Ω] ∇ φ.val.toFun := by
       have hd : ∀ᵐ x ∂domainMeasure n Ω, ∀ i : Fin n,
           GraphSpace.derivCoordCLM i (GraphSpace.testFunctionToH10 φ) x =
-            (∂[i] φ.1.toFun) x :=
+            (∂[i] φ.val.toFun) x :=
         ae_all_iff.mpr fun i ↦ GraphSpace.derivCoordCLM_testFunction_apply_ae i φ
       filter_upwards [GraphSpace.gradientCLM_apply_ae (GraphSpace.testFunctionToH10 φ), hd]
         with x hx hy
       ext i
       exact (hx i).trans ((hy i).trans (PDE.gradient_apply_eq_partialDeriv _ _ _).symm)
     calc
-      _ = ∫ x in Ω, ⟪v (toTorus n (ε⁻¹ • x)), ∇ φ.1.toFun x⟫_ℝ := by
+      _ = ∫ x in Ω, ⟪v (toTorus n (ε⁻¹ • x)), ∇ φ.val.toFun x⟫_ℝ := by
         apply integral_congr_ae
         filter_upwards [rescaleLp_ae hΩ ε hε hε1 v, htest] with x hx hy
         rw [show q x = _ from hx, hy]
-      _ = ∫ x, ⟪v (toTorus n (ε⁻¹ • x)), ∇ φ.1.toFun x⟫_ℝ := by
+      _ = ∫ x, ⟪v (toTorus n (ε⁻¹ • x)), ∇ φ.val.toFun x⟫_ℝ := by
         apply setIntegral_eq_integral_of_forall_compl_eq_zero
         intro x hx
-        have hz : ∇ φ.1.toFun x = 0 := by
-          rw [gradient, fderiv_of_notMem_tsupport ℝ (fun h ↦ hx (φ.2 h)), map_zero]
+        have hz : ∇ φ.val.toFun x = 0 := by
+          rw [gradient, fderiv_of_notMem_tsupport ℝ (fun h ↦ hx (φ.property h)), map_zero]
         rw [hz, inner_zero_right]
       _ = 0 := integral_inner_gradient_toTorus_smul_eq_zero v hv ε⁻¹
-        (inv_ne_zero hε.ne') (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport
+        (inv_ne_zero hε.ne') (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport
 
 /-- The canonical divergence residual of a rescaled periodic solenoidal field vanishes. -/
 theorem weakDivergenceFunctional_rescale_eq_zero {n : ℕ} {Ω : Set (ℝ^n)}

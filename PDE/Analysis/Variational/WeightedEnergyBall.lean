@@ -443,24 +443,24 @@ theorem exists_solution_of_weighted_energy_transport_on_submodule
   have : CompleteSpace S := hS.completeSpace_coe
   -- The transport form with the reconstruction built in, so that only `S` enters.
   obtain ⟨u, hu, heq⟩ := exists_solution_of_weighted_energy_transport
-    (mass.comp S.subtypeL) (gradient.comp S.subtypeL) (fun u ↦ hnorm u u.2)
+    (mass.comp S.subtypeL) (gradient.comp S.subtypeL) (fun u ↦ hnorm u u.property)
     (PDE.Analysis.Evolution.restrictForm S B)
     (ContinuousTrilinearForm.restrict transport (R.comp S.subtypeL) S.subtypeL S.subtypeL)
-    (ContinuousLinearMap.id ℝ S) (fun u v ↦ hcancel u u.2 v v.2) (e.comp S.subtypeL)
-    (fun u v huv ↦ Subtype.ext (he u.2 v.2 huv)) (hcompact.comp_clm S.subtypeL)
+    (ContinuousLinearMap.id ℝ S) (fun u v ↦ hcancel u u.property v v.property) (e.comp S.subtypeL)
+    (fun u v huv ↦ Subtype.ext (he u.property v.property huv)) (hcompact.comp_clm S.subtypeL)
     (fun u ↦ PDE.Analysis.Evolution.restrictFunctional S (N u))
     (PDE.Analysis.Evolution.restrictFunctional S ell) ha hb hη hηb hr hM
     (fun u ↦ by
       rw [PDE.Analysis.Evolution.restrictForm_apply]
-      exact hcoercive u u.2)
-    (fun v ↦ hell v v.2) (fun u hu v ↦ hN u u.2 hu v v.2)
+      exact hcoercive u u.property)
+    (fun v ↦ hell v v.property) (fun u hu v ↦ hN u u.property hu v v.property)
     (fun u v ↦ (PDE.Analysis.Evolution.norm_restrictFunctional_le S _).trans
-      (htransport u u.2 v v.2))
+      (htransport u u.property v v.property))
     (fun u hu v hv ↦
       (PDE.Analysis.Evolution.norm_restrictFunctional_le S (N u - N v)).trans
-        (hNcontinuous u u.2 hu v v.2 hv))
+        (hNcontinuous u u.property hu v v.property hv))
     hbudget
-  exact ⟨u, u.2, hu, fun v hv ↦ heq ⟨v, hv⟩⟩
+  exact ⟨u, u.property, hu, fun v hv ↦ heq ⟨v, hv⟩⟩
 
 omit [CompleteSpace V] in
 /-- **The refined bound at a solution** (Hou, Wang and Yang, (4.42) and (4.43)). Let `u` solve

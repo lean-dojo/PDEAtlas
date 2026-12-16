@@ -112,9 +112,9 @@ theorem nonempty_fundamentalSolution [CompleteSpace A] {B : ℝ → A} (hB : Con
 /-- Construct inverse fundamental paths for a coefficient known only on a compact interval.
 Outside the interval the coefficient is clamped to its endpoint values. -/
 def fundamentalSolutionOn [CompleteSpace A] {a b : ℝ} (B : C(Icc a b, A)) (t₀ : Icc a b) :
-    FundamentalSolution (IccExtend (t₀.2.1.trans t₀.2.2) B) t₀ :=
+    FundamentalSolution (IccExtend (t₀.property.1.trans t₀.property.2) B) t₀ :=
   Classical.choice (nonempty_fundamentalSolution
-    (B.continuous.Icc_extend' (h := t₀.2.1.trans t₀.2.2))
+    (B.continuous.Icc_extend' (h := t₀.property.1.trans t₀.property.2))
     (K := ‖B‖₊) (fun _ ↦ B.norm_coe_le_norm _) t₀)
 
 namespace FundamentalSolution

@@ -42,30 +42,30 @@ theorem dist_iterate_volterra_apply_le
     (P : C(Set.Icc a b, E) → C(Set.Icc a b, E))
     (g : C(Set.Icc a b, E) → ℝ → E) (x₀ : E) (K : NNReal)
     (hg : ∀ u, IntegrableOn (g u) (Icc a b) volume)
-    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.1..t.1, g u s)
+    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.val..t.val, g u s)
     (hK : ∀ u v (t : Set.Icc a b),
       ‖g u t - g v t‖ ≤ (K : ℝ) * dist (u t) (v t))
     (u v : C(Set.Icc a b, E)) (n : ℕ) (t : Set.Icc a b) :
     dist ((P^[n]) u t) ((P^[n]) v t) ≤
-      (((K : ℝ) * |t.1 - t₀.1|) ^ n / n.factorial) * dist u v := by
+      (((K : ℝ) * |t.val - t₀.val|) ^ n / n.factorial) * dist u v := by
   induction n generalizing t with
   | zero =>
       simpa using ContinuousMap.dist_apply_le_dist
         (f := u) (g := v) t
   | succ n hn =>
       have huInt := ((hg ((P^[n]) u)).mono_set
-        (Set.uIcc_subset_Icc t₀.2 t.2)).intervalIntegrable
+        (Set.uIcc_subset_Icc t₀.property t.property)).intervalIntegrable
       have hvInt := ((hg ((P^[n]) v)).mono_set
-        (Set.uIcc_subset_Icc t₀.2 t.2)).intervalIntegrable
+        (Set.uIcc_subset_Icc t₀.property t.property)).intervalIntegrable
       rw [iterate_succ_apply', iterate_succ_apply']
       rw [hP, hP, dist_eq_norm, add_sub_add_left_eq_sub,
         ← intervalIntegral.integral_sub huInt hvInt]
       calc
-        ‖∫ s in t₀.1..t.1,
+        ‖∫ s in t₀.val..t.val,
             g ((P^[n]) u) s -
               g ((P^[n]) v) s‖ ≤
-            ∫ s in Set.uIoc t₀.1 t.1,
-              ((K : ℝ) ^ (n + 1) * |s - t₀.1| ^ n /
+            ∫ s in Set.uIoc t₀.val t.val,
+              ((K : ℝ) ^ (n + 1) * |s - t₀.val| ^ n /
                 n.factorial) * dist u v := by
           rw [intervalIntegral.norm_intervalIntegral_eq]
           apply MeasureTheory.norm_integral_le_of_norm_le
@@ -74,7 +74,7 @@ theorem dist_iterate_volterra_apply_le
           intro s hs
           have hsI : s ∈ Set.Icc a b :=
             subset_trans Set.uIoc_subset_uIcc
-              (Set.uIcc_subset_Icc t₀.2 t.2) hs
+              (Set.uIcc_subset_Icc t₀.property t.property) hs
           calc
             ‖g ((P^[n]) u) s -
                 g ((P^[n]) v) s‖ ≤
@@ -83,13 +83,13 @@ theorem dist_iterate_volterra_apply_le
                     (((P^[n]) v) ⟨s, hsI⟩) :=
               hK _ _ ⟨s, hsI⟩
             _ ≤ (K : ℝ) *
-                ((((K : ℝ) * |s - t₀.1|) ^ n / n.factorial) *
+                ((((K : ℝ) * |s - t₀.val|) ^ n / n.factorial) *
                   dist u v) := by
               gcongr
               exact hn ⟨s, hsI⟩
-            _ = (((K : ℝ) ^ (n + 1) * |s - t₀.1| ^ n /
+            _ = (((K : ℝ) ^ (n + 1) * |s - t₀.val| ^ n /
                 n.factorial) * dist u v) := by ring
-        _ ≤ (((K : ℝ) * |t.1 - t₀.1|) ^ (n + 1) /
+        _ ≤ (((K : ℝ) * |t.val - t₀.val|) ^ (n + 1) /
               (n + 1).factorial) * dist u v := by
           apply le_of_abs_le
           rw [← intervalIntegral.abs_intervalIntegral_eq,
@@ -109,18 +109,19 @@ theorem dist_iterate_volterra_le
     (P : C(Set.Icc a b, E) → C(Set.Icc a b, E))
     (g : C(Set.Icc a b, E) → ℝ → E) (x₀ : E) (K : NNReal)
     (hg : ∀ u, IntegrableOn (g u) (Icc a b) volume)
-    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.1..t.1, g u s)
+    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.val..t.val, g u s)
     (hK : ∀ u v (t : Set.Icc a b),
       ‖g u t - g v t‖ ≤ (K : ℝ) * dist (u t) (v t))
     (u v : C(Set.Icc a b, E)) (n : ℕ) :
     dist ((P^[n]) u) ((P^[n]) v) ≤
       (((K : ℝ) * (b - a)) ^ n / n.factorial) * dist u v := by
-  have hab : a ≤ b := t₀.2.1.trans t₀.2.2
+  have hab : a ≤ b := t₀.property.1.trans t₀.property.2
   rw [ContinuousMap.dist_le (by positivity)]
   intro t
   apply le_trans (dist_iterate_volterra_apply_le t₀ P g x₀ K hg hP hK u v n t)
   gcongr
-  exact abs_le.mpr ⟨by linarith [t.2.1, t₀.2.2], by linarith [t.2.2, t₀.2.1]⟩
+  exact abs_le.mpr
+    ⟨by linarith [t.property.1, t₀.property.2], by linarith [t.property.2, t₀.property.1]⟩
 
 omit [CompleteSpace E] in
 /-- A factorial denominator eventually beats every fixed interval length. -/
@@ -129,11 +130,11 @@ theorem exists_contractingWith_iterate_volterra
     (P : C(Set.Icc a b, E) → C(Set.Icc a b, E))
     (g : C(Set.Icc a b, E) → ℝ → E) (x₀ : E) (K : NNReal)
     (hg : ∀ u, IntegrableOn (g u) (Icc a b) volume)
-    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.1..t.1, g u s)
+    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.val..t.val, g u s)
     (hK : ∀ u v (t : Set.Icc a b),
       ‖g u t - g v t‖ ≤ (K : ℝ) * dist (u t) (v t))
     : ∃ (n : ℕ) (C : NNReal), ContractingWith C (P^[n]) := by
-  have hab : a ≤ b := t₀.2.1.trans t₀.2.2
+  have hab : a ≤ b := t₀.property.1.trans t₀.property.2
   obtain ⟨n, hn⟩ :=
     FloorSemiring.tendsto_pow_div_factorial_atTop ((K : ℝ) * (b - a))
       |>.eventually (gt_mem_nhds zero_lt_one) |>.exists
@@ -150,7 +151,7 @@ theorem existsUnique_isFixedPt_volterra
     (P : C(Set.Icc a b, E) → C(Set.Icc a b, E))
     (g : C(Set.Icc a b, E) → ℝ → E) (x₀ : E) (K : NNReal)
     (hg : ∀ u, IntegrableOn (g u) (Icc a b) volume)
-    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.1..t.1, g u s)
+    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.val..t.val, g u s)
     (hK : ∀ u v (t : Set.Icc a b),
       ‖g u t - g v t‖ ≤ (K : ℝ) * dist (u t) (v t))
     : ∃! u : C(Set.Icc a b, E), IsFixedPt P u := by

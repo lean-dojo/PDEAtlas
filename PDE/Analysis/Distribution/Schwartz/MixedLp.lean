@@ -37,7 +37,7 @@ theorem memLp_eLpNorm_of_continuous_hasCompactSupport {p q : ℝ≥0∞} [Fact (
     (L.continuous.comp hf).memLp_of_hasCompactSupport (hfc.comp_left L.map_zero)
   have he (t : α) : ‖L (f t)‖ₑ = eLpNorm (f t) q ν := by
     rw [Lp.eNorm_def]
-    exact eLpNorm_congr_ae ((f t).coeFn_toLp q ν)
+    exact eLpNorm_congr_ae ((f t).coeFn_toLp (zero_lt_one.trans_le Fact.out).ne' ν)
   simpa only [he] using h.eNorm
 
 /-- Finite time-weighted sums of Schwartz functions have finite mixed norm when

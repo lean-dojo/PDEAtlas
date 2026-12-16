@@ -47,10 +47,10 @@ namespace PDE.Analysis
 class in `L²` has zero coordinates in the Fourier basis, and a continuous function is determined
 by its class. -/
 theorem eq_zero_of_fourierCoeff_eq_zero {T : ℝ} [hT : Fact (0 < T)] {f : C(AddCircle T, ℂ)}
-    (h : ∀ n : ℤ, fourierCoeff f n = 0) : f = 0 := by
+    (h : ∀ n : ℤ, AddCircle.fourierCoeff f n = 0) : f = 0 := by
   have h2 : ContinuousMap.toLp (E := ℂ) 2 AddCircle.haarAddCircle ℂ f = 0 := by
-    refine fourierBasis.repr.injective (lp.ext (funext fun n ↦ ?_))
-    rw [fourierBasis_repr, fourierCoeff_toLp, h n, map_zero]
+    refine AddCircle.fourierBasis.repr.injective (lp.ext (funext fun n ↦ ?_))
+    rw [AddCircle.fourierBasis_repr, AddCircle.fourierCoeff_toLp, h n, map_zero]
     rfl
   exact ContinuousMap.toLp_injective AddCircle.haarAddCircle (h2.trans (map_zero _).symm)
 
@@ -77,9 +77,9 @@ theorem eq_zero_of_intervalIntegral_exp_smul_eq_zero {E : Type*} [NormedAddCommG
     have h1 := φ.intervalIntegral_comp_comm (hint (-n))
     rw [h (-n), map_zero] at h1
     simp only [map_smul, smul_eq_mul] at h1
-    change fourierCoeff (AddCircle.liftIco p 0 fun s ↦ φ (u s)) n = 0
-    rw [fourierCoeff_liftIco_eq, fourierCoeffOn_eq_integral]
-    simp only [fourier_coe_apply, zero_add, sub_zero, smul_eq_mul]
+    change AddCircle.fourierCoeff (AddCircle.liftIco p 0 fun s ↦ φ (u s)) n = 0
+    rw [AddCircle.fourierCoeff_liftIco_eq, AddCircle.fourierCoeffOn_eq_integral]
+    simp only [AddCircle.fourier_coe_apply, zero_add, sub_zero, smul_eq_mul]
     rw [h1, smul_zero]
   have hval : ∀ r ∈ Ico (0 : ℝ) p, φ (u r) = 0 := fun r hr ↦ by
     have h1 : AddCircle.liftIco p 0 (fun s ↦ φ (u s)) ((r : ℝ) : AddCircle p) = 0 :=

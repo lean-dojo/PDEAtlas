@@ -29,13 +29,13 @@ namespace WaveEquation.SmallData.Classical.LocalPower
 /-- The point on the initial slice reached from each cone point and direction. -/
 def initialDirection : (Cone × Direction) →ᵇ ℝ^3 :=
   mkOfCompact ⟨fun p ↦ coneSpace p.1 + coneTime p.1 • (p.2 : ℝ^3),
-    (continuous_subtype_val.snd.comp continuous_fst).add
-      ((continuous_subtype_val.fst.comp continuous_fst).smul
-        (continuous_subtype_val.comp continuous_snd))⟩
+    (continuous_subtypeVal.snd.comp continuous_fst).add
+      ((continuous_subtypeVal.fst.comp continuous_fst).smul
+        (continuous_subtypeVal.comp continuous_snd))⟩
 
 /-- The radius factor of the homogeneous Kirchhoff potential. -/
 def timeWeight : Cone →ᵇ ℝ :=
-  mkOfCompact ⟨coneTime, continuous_subtype_val.fst⟩
+  mkOfCompact ⟨coneTime, continuous_subtypeVal.fst⟩
 
 /-- Kirchhoff's potential, simultaneously on every point of a normalized
 backward cone with physical time and center `p`. -/

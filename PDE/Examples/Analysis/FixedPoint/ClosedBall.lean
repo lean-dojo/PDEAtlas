@@ -46,7 +46,7 @@ theorem absoluteDiskMap_fixedPoint :
     ∃ x ∈ closedBall (0 : ℝ^2) 1, absoluteDiskMap x = x := by
   let f : C(closedBall (0 : ℝ^2) 1, closedBall (0 : ℝ^2) 1) :=
     ⟨fun x ↦ ⟨absoluteDiskMap x, absoluteDiskMap_mem_ball x.property⟩,
-      (continuous_absoluteDiskMap.comp continuous_subtype_val).subtype_mk _⟩
+      (continuous_absoluteDiskMap.comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨x, hx⟩ := PDE.FixedPoint.exists_isFixedPt_unitClosedBall 2 f
   exact ⟨x, x.property, congrArg Subtype.val hx⟩
 
@@ -81,7 +81,7 @@ theorem axisReflection_fixedPoint : ∃ x ∈ axisSegment, axisReflection x = x 
       |>.add (continuous_id.smul continuous_const))
   let f : C(axisSegment, axisSegment) :=
     ⟨fun x ↦ ⟨axisReflection x, axisReflection_mapsTo x.property⟩,
-      ((continuous_const.sub continuous_id).comp continuous_subtype_val).subtype_mk _⟩
+      ((continuous_const.sub continuous_id).comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨x, hx⟩ := PDE.FixedPoint.exists_isFixedPt_of_isCompact_convex_finiteDimensional
     ⟨0, left_mem_segment ℝ _ _⟩ hcompact (convex_segment _ _) f
   exact ⟨x, x.property, congrArg Subtype.val hx⟩
@@ -104,7 +104,7 @@ theorem absoluteSquareMap_fixedPoint :
     linarith
   let f : C(closedBall (0 : Fin 2 → ℝ) 1, closedBall (0 : Fin 2 → ℝ) 1) :=
     ⟨fun x ↦ ⟨absoluteSquareMap x, hmap x.property⟩,
-      (hcont.comp continuous_subtype_val).subtype_mk _⟩
+      (hcont.comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨x, hx⟩ := PDE.FixedPoint.exists_isFixedPt_closedBall 0 zero_le_one f
   exact ⟨x, x.property, congrArg Subtype.val hx⟩
 

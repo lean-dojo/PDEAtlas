@@ -55,8 +55,8 @@ theorem exists_pos_tolerance_of_compact_neutral_family (ι : Type*) [Finite ι] 
     obtain ⟨b, eig, horder, hdiag, hnonzero⟩ := hfamily t ht.1
     refine ⟨b, eig, horder, hdiag, fun i ↦ ?_⟩
     change b.repr ((H t + θ • B t) (b i) (b i)) i ≠ 0
-    simpa only [add_apply, smul_apply, map_add, map_smul, Finsupp.add_apply,
-      Finsupp.smul_apply, smul_eq_mul, (hnonzero i).2, mul_zero, add_zero] using (hnonzero i).1
+    simpa only [add_apply, smul_apply, map_add, map_smul,
+      smul_eq_mul, (hnonzero i).2, mul_zero, add_zero] using (hnonzero i).1
   obtain ⟨ε, hε, hthickening⟩ := @IsCompact.exists_thickening_subset_open
     ((E →L[ℝ] E) × (E →L[ℝ] E →L[ℝ] E)) (inferInstance : PseudoMetricSpace
       ((E →L[ℝ] E) × (E →L[ℝ] E →L[ℝ] E))).toPseudoEMetricSpace (J '' (K ×ˢ Icc (0 : ℝ) 1))

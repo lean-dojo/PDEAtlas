@@ -202,9 +202,9 @@ theorem advective_add_gradient_rieszPressure {u : ℝ^n → ℝ^n} (hu : ContDif
   have hsol : A + G ∈ l2Solenoidal n := by
     rw [mem_l2Solenoidal_iff_inner]
     intro φ
-    set ψ : ℝ^n → ℝ := φ.1.toFun with hψdef
-    have hψ : ContDiff ℝ (⊤ : ℕ∞) ψ := φ.1.contDiff
-    have hψc : HasCompactSupport ψ := φ.1.hasCompactSupport
+    set ψ : ℝ^n → ℝ := φ.val.toFun with hψdef
+    have hψ : ContDiff ℝ (⊤ : ℕ∞) ψ := φ.val.contDiff
+    have hψc : HasCompactSupport ψ := φ.val.hasCompactSupport
     have hgradφ := l2TestGradient_apply_ae φ
     simp only [domainMeasure, Measure.restrict_univ] at hgradφ
     -- the convection term

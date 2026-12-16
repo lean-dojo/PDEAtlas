@@ -294,13 +294,13 @@ theorem responseIntegral_toSpanSingleton (κ : ℝ → E) (a : ℝ → ℝ) (t :
 /-- If `κ` is integrable on `s`, so is the kernel `τ ↦ toSpanSingleton ℝ (κ τ)`. -/
 theorem integrableOn_toSpanSingleton {κ : ℝ → E} {s : Set ℝ} (h : IntegrableOn κ s) :
     IntegrableOn (fun τ ↦ ContinuousLinearMap.toSpanSingleton ℝ (κ τ)) s :=
-  (ContinuousLinearMap.smulRightL ℝ ℝ E 1).integrable_comp h
+  (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ E 1).integrable_comp h
 
 /-- If `κ` is a.e. strongly measurable, so is the kernel `τ ↦ toSpanSingleton ℝ (κ τ)`. -/
 theorem aestronglyMeasurable_toSpanSingleton {κ : ℝ → E} {μ : Measure ℝ}
     (h : AEStronglyMeasurable κ μ) :
     AEStronglyMeasurable (fun τ ↦ ContinuousLinearMap.toSpanSingleton ℝ (κ τ)) μ :=
-  (ContinuousLinearMap.smulRightL ℝ ℝ E 1).continuous.comp_aestronglyMeasurable h
+  (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ E 1).continuous.comp_aestronglyMeasurable h
 
 /-- `G` is the primitive of `G'` on `[0, ∞)` up to one jump `J` at the time `T`:
 `G(τ) = G(0) + ∫₀^τ G' + 1_{T ≤ τ} J` for `τ ≥ 0`, with `G'` integrable on bounded intervals.

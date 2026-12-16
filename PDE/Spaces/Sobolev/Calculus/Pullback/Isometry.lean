@@ -445,14 +445,14 @@ theorem velocityIsometry_apply (h : ℝ^n ≃ₗᵢ[ℝ] ℝ^n) (hΩ : IsIsometr
 /-- The pullback `φ ∘ h⁻¹` of a test function supported in an invariant set. -/
 def isometryTestOn (h : ℝ^n ≃ₗᵢ[ℝ] ℝ^n) (hΩ : IsIsometryInvariant h Ω)
     (φ : TestFunctionOn n Ω) : TestFunctionOn n Ω :=
-  ⟨_root_.TestFunction.mk (fun x ↦ φ.1.toFun (h.symm x)) (φ.1.contDiff.comp h.symm.contDiff)
-    (φ.1.hasCompactSupport.comp_homeomorph h.symm.toHomeomorph) (subset_univ _), by
+  ⟨_root_.TestFunction.mk (fun x ↦ φ.val.toFun (h.symm x)) (φ.val.contDiff.comp h.symm.contDiff)
+    (φ.val.hasCompactSupport.comp_homeomorph h.symm.toHomeomorph) (subset_univ _), by
     intro x hx
-    have hts : tsupport (fun y ↦ φ.1.toFun (h.symm y)) = h.symm ⁻¹' tsupport φ.1.toFun :=
-      tsupport_comp_eq_preimage φ.1.toFun h.symm.toHomeomorph
-    change x ∈ tsupport (fun y ↦ φ.1.toFun (h.symm y)) at hx
+    have hts : tsupport (fun y ↦ φ.val.toFun (h.symm y)) = h.symm ⁻¹' tsupport φ.val.toFun :=
+      tsupport_comp_eq_preimage φ.val.toFun h.symm.toHomeomorph
+    change x ∈ tsupport (fun y ↦ φ.val.toFun (h.symm y)) at hx
     rw [hts] at hx
-    exact (hΩ.symm.mem_iff x).mp (φ.2 hx)⟩
+    exact (hΩ.symm.mem_iff x).mp (φ.property hx)⟩
 
 /-- Composition with `h⁻¹` maps the `H¹` class of a test function to that of its pullback. -/
 theorem h1CompSymmCLM_testFunctionToH1 (h : ℝ^n ≃ₗᵢ[ℝ] ℝ^n) (hΩ : IsIsometryInvariant h Ω)

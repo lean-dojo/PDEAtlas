@@ -53,7 +53,7 @@ theorem tendsto_eLpNorm_iteratedFDeriv_gaussianFlow_one_dilate_sub (hf : MemLp f
   have hw (τ : ℝ) := PDE.integrable_polynomialWeight_smul_of_memLp hp1 (hg τ)
   set q := ENNReal.youngExponent p r
   set C := eLpNorm (iteratedFDeriv ℝ k (heatKernelSchwartz n)) q volume
-  have hC : C ≠ ∞ := (memLp_iteratedFDeriv _ k _).eLpNorm_ne_top
+  have hC : C ≠ ∞ := eLpNorm_iteratedFDeriv_ne_top _ k _
   have hbound (τ : ℝ) : eLpNorm (iteratedFDeriv ℝ k (gaussianFlow 1 (g τ)) -
       iteratedFDeriv ℝ k (gaussianFlow 1 (g τ₀))) r volume ≤
       C * eLpNorm (g τ - g τ₀) p volume := by
@@ -146,8 +146,8 @@ theorem norm_gaussianFlowOneDilateWkp_le [Fact (1 ≤ r)] (f : ℝ^n → ℝ^n)
     (ENNReal.one_le_youngExponent hpr) (ENNReal.inv_add_inv_youngExponent r hp1)
     (memLp_dilate hf τ) m
   rw [eLpNorm_dilate hf.aestronglyMeasurable τ, finrank_euclideanSpace_fin] at hyoung
-  have hC := (memLp_iteratedFDeriv (heatKernelSchwartz n) m
-    (ENNReal.youngExponent p r)).eLpNorm_ne_top
+  have hC := eLpNorm_iteratedFDeriv_ne_top (heatKernelSchwartz n) m
+    (ENNReal.youngExponent p r)
   have hfin : eLpNorm (iteratedFDeriv ℝ m (heatKernelSchwartz n)) (ENNReal.youngExponent p r)
       volume * (ENNReal.ofReal (Real.exp (τ / 2 * (1 - n * p⁻¹.toReal))) *
         eLpNorm f p volume) ≠ ∞ :=

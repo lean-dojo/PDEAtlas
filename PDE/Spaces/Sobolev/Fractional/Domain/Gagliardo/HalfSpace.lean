@@ -118,10 +118,10 @@ theorem toLp_halfSpaceToRestrictionCLM (hs0 : 0 < s) (hs1 : s < 1)
 as real Banach spaces, through their physical `L²` realization. -/
 def halfSpaceEquivHsRestrictionSpace (hs0 : 0 < s) (hs1 : s < 1) :
     W^{s,2}(ℝ^n₊) ≃L[ℝ] HsRestrictionSpace n s hs0.le (upper n) :=
-  ContinuousLinearEquiv.equivOfInverse (halfSpaceToRestrictionCLM hs0 hs1)
+  ContinuousLinearEquiv.ofContinuousLinearMap (halfSpaceToRestrictionCLM hs0 hs1)
     (HsRestrictionSpace.toGagliardoCLM hs0 hs1 (upper n))
-    (toGagliardoCLM_halfSpaceToRestrictionCLM hs0 hs1)
-    (halfSpaceToRestrictionCLM_toGagliardoCLM hs0 hs1)
+    (ContinuousLinearMap.ext (halfSpaceToRestrictionCLM_toGagliardoCLM hs0 hs1))
+    (ContinuousLinearMap.ext (toGagliardoCLM_halfSpaceToRestrictionCLM hs0 hs1))
 
 /-- The forward equivalence has the bound provided by even reflection. -/
 theorem norm_halfSpaceEquivHsRestrictionSpace_le (hs0 : 0 < s) (hs1 : s < 1) :

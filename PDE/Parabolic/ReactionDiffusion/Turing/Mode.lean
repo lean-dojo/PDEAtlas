@@ -103,7 +103,7 @@ theorem cosineMode_isSolution (C : Coefficients) (rate frequency scale : ℝ)
       (cosineMode rate frequency (scale * vector 1)) := by
   have h₀ := congrFun hvector.apply_eq_smul 0
   have h₁ := congrFun hvector.apply_eq_smul 1
-  simp only [Matrix.toLin'_apply, Coefficients.modeMatrix, Matrix.mulVec,
+  simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Coefficients.modeMatrix, Matrix.mulVec,
     dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul] at h₀ h₁
   change (C.a - C.diffusion₁ * frequency ^ 2) * vector 0 + C.b * vector 1 =
     rate * vector 0 at h₀

@@ -30,7 +30,7 @@ namespace WaveEquation.SmallData.Classical.LocalPower.LowerPower
 /-- The scalar spatial coordinate used in the radial one-dimensional equation. -/
 def lineSpace : Cone →ᵇ ℝ :=
   mkOfCompact ⟨fun q ↦ coneSpace q 0,
-    (EuclideanSpace.proj (0 : Fin 3)).continuous.comp continuous_subtype_val.snd⟩
+    (EuclideanSpace.proj (0 : Fin 3)).continuous.comp continuous_subtypeVal.snd⟩
 
 /-- Evaluation of the scalar spatial coordinate. -/
 theorem lineSpace_apply (q : Cone) : lineSpace q = coneSpace q 0 := rfl
@@ -39,8 +39,8 @@ theorem lineSpace_apply (q : Cone) : lineSpace q = coneSpace q 0 := rfl
 def segmentInitialDirection : (Cone × I) →ᵇ ℝ :=
   mkOfCompact ⟨fun p ↦ lineSpace p.1 + coneTime p.1 * (2 * (p.2 : ℝ) - 1),
     (lineSpace.continuous.comp continuous_fst).add
-      ((continuous_subtype_val.fst.comp continuous_fst).mul
-        ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).sub continuous_const))⟩
+      ((continuous_subtypeVal.fst.comp continuous_fst).mul
+        ((continuous_const.mul (continuous_subtypeVal.comp continuous_snd)).sub continuous_const))⟩
 
 /-- The free zero-displacement one-dimensional wave on every subcone. -/
 def segmentFreeField (h : C(ℝ, ℝ)) (p : ℝ × ℝ) : Cone →ᵇ ℝ :=

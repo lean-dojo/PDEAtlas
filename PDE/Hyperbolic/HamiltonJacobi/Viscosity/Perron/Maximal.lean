@@ -62,7 +62,7 @@ theorem exists_greatest_subsolution_between {H : E → E → ℝ} {U : Set (E ×
     IsSpatialViscositySubsolution H U v ∧ ∀ x ∈ U, l x ≤ v x ∧ v x ≤ b x}
   let i₀ : A := ⟨l, hl, hlsub, fun x hx ↦ ⟨le_rfl, hlb x hx⟩⟩
   have : Nonempty A := ⟨i₀⟩
-  let v : A → E × ℝ → ℝ := fun i ↦ i.1
+  let v : A → E × ℝ → ℝ := fun i ↦ i.val
   let u : E × ℝ → ℝ := fun x ↦ limsup (fun y ↦ ⨆ i, v i y) (𝓝[U] x)
   have hbound : ∀ x ∈ U, ∃ c, ∀ᶠ y in 𝓝[U] x, ∀ i, v i y ≤ c := by
     intro x hx

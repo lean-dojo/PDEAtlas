@@ -208,7 +208,7 @@ theorem gagDouble_schwartz_lt_top (hs0 : 0 < s) (hs1 : s < 1) (φ : 𝓢(ℝ^n, 
   have h := gagDouble_toL2Fun_lt_top hs0 hs1
     (SchwartzMap.memSobolev (s := s) φ).toBesselPotentialSpace
   rw [toL2Fun_ofSchwartz hs0.le φ] at h
-  rwa [gagDouble_congr (s := s) (SchwartzMap.coeFn_toLp φ 2 volume)] at h
+  rwa [gagDouble_congr (s := s) (SchwartzMap.coeFn_toLp φ two_ne_zero volume)] at h
 
 /-- `gagDouble_schwartz_lt_top` written as the explicit double integral over `ℝ^n × ℝ^n`. -/
 theorem lintegral_schwartz_diffQuot_lt_top (hs0 : 0 < s) (hs1 : s < 1) (φ : 𝓢(ℝ^n, ℂ)) :

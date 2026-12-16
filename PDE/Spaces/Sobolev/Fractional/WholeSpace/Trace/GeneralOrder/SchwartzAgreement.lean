@@ -44,7 +44,7 @@ theorem wholeSpaceTraceCLM_ofSchwartz {n : ℕ} {s : ℝ} (hs : 1 / 2 < s)
     have h := coeFn_fourier_toLp hr
       (SchwartzMap.memSobolev (p := 2) (s := r) g).toBesselPotentialSpace
     rw [toL2Fun_ofSchwartz, SchwartzMap.toLp_fourier_eq] at h
-    filter_upwards [h, (𝓕 g : 𝓢(ℝ^d, ℂ)).coeFn_toLp 2] with ξ h1 h2
+    filter_upwards [h, (𝓕 g : 𝓢(ℝ^d, ℂ)).coeFn_toLp two_ne_zero] with ξ h1 h2
     rw [h1, h2]
   let u := (SchwartzMap.memSobolev (p := 2) (s := s) f).toBesselPotentialSpace
   let A := splitFrequencyLI n (𝓕 (toLp u))
@@ -115,7 +115,7 @@ theorem toL2FunCLM_wholeSpaceTraceRealCLM_ofSchwartz {n : ℕ} {s : ℝ}
     change toL2Fun _ (wholeSpaceTraceCLM n hs u.val) = _
     rw [hu', toL2Fun_wholeSpaceTraceCLM_ofSchwartz hs]
   filter_upwards [HsSpaceReal.toL2FunCLM_apply_ae (by linarith : 0 ≤ s - 1 / 2)
-    (wholeSpaceTraceRealCLM n hs u), (schwartzBoundaryCLM n f).coeFn_toLp 2]
+    (wholeSpaceTraceRealCLM n hs u), (schwartzBoundaryCLM n f).coeFn_toLp two_ne_zero]
     with y h1 h2
   rw [h1, hphysical, h2, schwartzBoundaryCLM_apply]
 

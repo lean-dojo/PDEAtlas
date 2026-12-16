@@ -304,10 +304,10 @@ theorem exists_gelfandGalerkin_nonauto_on_Icc_with_energy
   obtain ⟨u, du, hu₀, hdu, hducont, heq⟩ :=
     exists_gelfandGalerkin_nonauto_on_Icc T S B ell hab
       hBcont hellcont MB Mell hBnorm hellnorm u₀
-  have henergy := gelfandGalerkin_energy_bound T S B hab ell u du hC Mell.2
+  have henergy := gelfandGalerkin_energy_bound T S B hab ell u du hC Mell.val_nonneg
     hdu hcoercive hellnorm heq
   have hintegrated := gelfandGalerkin_integrated_energy_bound
-    T S B ell u du hC Mell.2 hdu hBcont hellcont hcoercive hellnorm heq
+    T S B ell u du hC Mell.val_nonneg hdu hBcont hellcont hcoercive hellnorm heq
   refine ⟨u, du, hu₀, hdu, hducont, heq, ?_, ?_⟩
   · simpa [hu₀] using henergy
   · simpa [hu₀] using hintegrated

@@ -48,9 +48,9 @@ theorem scaledBallSobolevPullback_mem_H10 (z : ℝ^n) {a : ℝ} (ha : 0 < a) (r 
   · intro φ
     let ψ : TestFunctionOn n (ball (0 : ℝ^n) r) :=
       ⟨TestFunction.precompProper (ballHomeomorph z ha)
-        (contDiff_scaledBallChart z ha r ⊤) (ballHomeomorph z ha).isProperMap φ.1, by
+        (contDiff_scaledBallChart z ha r ⊤) (ballHomeomorph z ha).isProperMap φ.val, by
           intro y hy
-          have hh := φ.2 (tsupport_comp_subset_preimage φ.1
+          have hh := φ.property (tsupport_comp_subset_preimage φ.val
             (ballHomeomorph z ha).continuous hy)
           exact (preimage_ball_mul z ha r).subset hh⟩
     have he : P (testFunctionToH10 φ : H¹(ball z (a * r))) =

@@ -32,7 +32,7 @@ private def restrictToIcc
     (hlower : lower ≤ T lower) (hupper : T upper ≤ upper) :
     Set.Icc lower upper →o Set.Icc lower upper where
   toFun u :=
-    ⟨T u, hlower.trans (hT u.2.1), (hT u.2.2).trans hupper⟩
+    ⟨T u, hlower.trans (hT u.property.1), (hT u.property.2).trans hupper⟩
   monotone' _ _ huv := hT huv
 
 /-- In a conditionally complete lattice, a monotone self-map of a nonempty
@@ -50,7 +50,7 @@ theorem exists_least_fixed_point_Icc
   let u : Set.Icc lower upper := S.lfp
   have hufixed : Function.IsFixedPt S u :=
     S.isFixedPt_lfp
-  refine ⟨u, u.2, ?_, ?_⟩
+  refine ⟨u, u.property, ?_, ?_⟩
   · exact congrArg Subtype.val hufixed
   · intro v hv hvfixed
     let v' : Set.Icc lower upper := ⟨v, hv⟩

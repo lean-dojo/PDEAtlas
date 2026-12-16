@@ -113,7 +113,7 @@ theorem spectralHeatPower_add (m : ℕ) (f : H) {s : ℝ} (hs : 0 < s) (t : ℝ�
   apply b.repr.injective
   apply lp.ext
   funext i
-  erw [spectralHeatPower_repr b lambda hlambda m f (add_pos_of_pos_of_nonneg hs t.2),
+  erw [spectralHeatPower_repr b lambda hlambda m f (add_pos_of_pos_of_nonneg hs t.val_nonneg),
     spectralHeatSemigroup_apply, spectralHeatEvolution_repr,
     spectralHeatPower_repr b lambda hlambda m f hs, mul_add, Real.exp_add]
   change lambda i ^ m * (Real.exp (-lambda i * s) * Real.exp (-lambda i * t)) * b.repr f i =
@@ -130,7 +130,7 @@ theorem spectralHeatSemigroup_hasGeneratorAt_power (m : ℕ) (f : H) {t : ℝ} (
       (-spectralHeatPower b lambda hlambda (m + 1) f t) := by
   apply spectralHeatSemigroup_hasGeneratorAt_of_repr
   intro i
-  rw [map_neg, lp.coeFn_neg, Pi.neg_apply, spectralHeatPower_repr b lambda hlambda m f ht,
+  rw [map_neg, FunLike.coe_neg, Pi.neg_apply, spectralHeatPower_repr b lambda hlambda m f ht,
     spectralHeatPower_repr b lambda hlambda (m + 1) f ht, pow_succ]
   ring
 

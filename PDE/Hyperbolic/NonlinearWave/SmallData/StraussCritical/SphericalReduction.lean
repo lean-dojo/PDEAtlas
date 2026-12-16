@@ -46,7 +46,7 @@ theorem contDiff_radiusMean {u : ℝ^4 → ℝ} {k : ℕ} (hu : ContDiff ℝ k u
       exact h₀.prodMk hs
     exact (contDiff_timeSpaceCons_uncurry 3).comp hp
   have hi := (PDE.contDiff_integral_compact_parametrization
-    (μ := (volume : Measure (ℝ^3)).toSphere) hfamily continuous_subtype_val).div_const
+    (μ := (volume : Measure (ℝ^3)).toSphere) hfamily continuous_subtypeVal).div_const
       (unitSphereArea 3)
   have hc : ContDiff ℝ k (fun z : ℝ^2 ↦ z 1) := contDiff_piLp_apply 2
   unfold radiusMean waveSphericalMean unitSphereAverage

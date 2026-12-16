@@ -362,7 +362,7 @@ private theorem norm_cutoffEnergyError_le {n : ℕ} (nse : Problem n) {u : ℝ^(
   set z := timeSpaceCons τ x with hz
   set ν : ℝ := (nse.kinematicViscosity : ℝ)
   set D := ‖fderiv ℝ (velocitySlice u τ) x‖
-  have hν : 0 < ν := nse.kinematicViscosity.2
+  have hν : 0 < ν := nse.kinematicViscosity.property
   have hCR : 0 ≤ C / R := (norm_nonneg _).trans (hC x)
   have hχ : ∀ j : Fin n, ‖(∂[j.succ] (spacetimeCutoff n R)) z‖ ≤ C / R := fun j ↦ by
     rw [hz, partialDeriv_succ_spacetimeCutoff, spatialPartCLM_timeSpaceCons]
@@ -462,7 +462,7 @@ private theorem norm_integral_cutoffEnergyError_le {nse : Problem 3} {u : ℝ^(3
   have hDU := hclass.gradient_memLp τ hτ
   have hP := hclass.pressure_memLp τ ⟨hτ0.le, hτT.le⟩
   set ν : ℝ := (nse.kinematicViscosity : ℝ)
-  have hν : 0 < ν := nse.kinematicViscosity.2
+  have hν : 0 < ν := nse.kinematicViscosity.property
   have hCR : 0 ≤ C / R := (norm_nonneg _).trans (hC 0)
   obtain ⟨i2, hcube⟩ := hC₃ _ (hclass.slice_contDiff τ hτ) hU hDU
   have i1 : Integrable fun x ↦ ‖velocitySlice u τ x‖ * ‖fderiv ℝ (velocitySlice u τ) x‖ :=
@@ -506,7 +506,7 @@ private theorem tendsto_intervalIntegral_cutoffEnergyError {nse : Problem 3}
   obtain ⟨C₃, hC₃0, hC₃⟩ := SobolevSpace.Inequalities.exists_integral_norm_cube_le (H := ℝ^3)
   obtain ⟨B, hB⟩ := hclass.velocity_bounded
   set ν : ℝ := (nse.kinematicViscosity : ℝ)
-  have hν : 0 < ν := nse.kinematicViscosity.2
+  have hν : 0 < ν := nse.kinematicViscosity.property
   set M := max B 0
   set K := 3 * C * (ν * M + 1 / 2 * (C₃ * M ^ (3 / 2 : ℝ)) + M)
   set H : ℝ → ℝ := fun τ ↦ 1 + (eLpNorm (fderiv ℝ (velocitySlice u τ)) 2 volume).toReal ^ 2 +

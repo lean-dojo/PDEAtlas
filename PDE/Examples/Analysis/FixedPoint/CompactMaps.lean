@@ -109,7 +109,7 @@ theorem oscillatoryRankOne_fixedPoint_in_segment (ℓ : E →L[ℝ] ℝ) (w v : 
     ∃ x ∈ rankOneSegment w v, IsFixedPt (oscillatoryRankOne ℓ w v) x := by
   let f : C(rankOneSegment w v, rankOneSegment w v) :=
     ⟨fun x ↦ ⟨oscillatoryRankOne ℓ w v x, oscillatoryRankOne_mem_segment ℓ w v x⟩,
-      ((continuous_oscillatoryRankOne ℓ w v).comp continuous_subtype_val).subtype_mk _⟩
+      ((continuous_oscillatoryRankOne ℓ w v).comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨x, hx⟩ := PDE.FixedPoint.exists_isFixedPt_of_isCompact_convex
     (rankOneSegment_nonempty w v) (isCompact_rankOneSegment w v)
     (convex_rankOneSegment w v) f

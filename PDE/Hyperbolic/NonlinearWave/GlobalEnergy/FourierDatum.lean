@@ -43,12 +43,13 @@ theorem norm_initialEnergyDatum_sq_le_two_mul_energy (g h : 𝓢(ℝ^3, ℝ)) {u
       rw [← partialDeriv_timeSpaceCons_spatial i u t x (hu x)]
       exact congrArg (fun f : ℝ^3 → ℝ ↦ (∂[i] f) x) (funext hpos).symm
     simp only [hp, classicalWaveSpatialGradient_apply]
-  have hd : MemLp (fderiv ℝ g) 2 volume := (SchwartzMap.fderivCLM ℝ (ℝ^3) ℝ g).memLp 2 volume
+  have hd : MemLp (fderiv ℝ g) 2 volume :=
+    (SchwartzMap.fderivCLM ℝ (ℝ^3) ℝ g).memLp 2 two_ne_zero volume
   have hgI : ∫ x, ‖fderiv ℝ g x‖ ^ 2 = lpNorm (fderiv ℝ g) 2 volume ^ 2 := by
     simpa only [lpNorm_norm hd.aestronglyMeasurable] using hd.norm.integral_sq_eq_lpNorm_sq
-  have hhI := (h.memLp 2 volume).integral_sq_eq_lpNorm_sq
+  have hhI := (h.memLp 2 two_ne_zero volume).integral_sq_eq_lpNorm_sq
   have hgint := hd.integrable_norm_pow (by norm_num : (2 : ℕ) ≠ 0)
-  have hhint := (h.memLp 2 volume).integrable_sq
+  have hhint := (h.memLp 2 two_ne_zero volume).integrable_sq
   rw [norm_initialEnergyDatum_real_sq, ← hgI, ← hhI, ← integral_add hgint hhint]
   calc
     _ ≤ ∫ x, 2 * semilinearWaveSpatialEnergyDensity V u t x := by

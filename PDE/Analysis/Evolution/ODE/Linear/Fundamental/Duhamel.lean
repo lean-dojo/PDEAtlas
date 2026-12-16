@@ -69,7 +69,7 @@ theorem solution_eq_propagator_add_integral {f : ℝ → E}
     (s : ℝ) (x : E) (t : ℝ) :
     S.solution f s x t =
       S.propagator t s x + ∫ r in s..t, S.propagator t r (f r) := by
-  let L : E ≃L[ℝ] E := ContinuousLinearEquiv.equivOfInverse' (S.forward t) (S.backward t)
+  let L : E ≃L[ℝ] E := ContinuousLinearEquiv.ofContinuousLinearMap (S.forward t) (S.backward t)
     (S.forward_backward t) (S.backward_forward t)
   have hL : S.forward t (∫ r in s..t, S.backward r (f r)) =
       ∫ r in s..t, S.forward t (S.backward r (f r)) := by

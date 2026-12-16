@@ -67,7 +67,8 @@ theorem exists_eLpNorm_baseRepresentative_le_of_dimension_lt (hk : (n : ℝ) < 2
     rw [add_mul, one_mul, ENNReal.ofReal_add (norm_nonneg u)
       (mul_nonneg ((zero_le_one).trans hC1) (norm_nonneg u))]
     exact add_le_add htwo htop
-  exact ⟨lt_of_le_of_lt hle ENNReal.ofReal_lt_top, hle⟩
+  exact ⟨(memLp_iff_eLpNorm_of_pos (zero_lt_two.trans_le hq)).2 <|
+    lt_of_le_of_lt hle ENNReal.ofReal_lt_top, hle⟩
 
 /-- Above the continuity threshold `n < 2k`, the field of base representatives of a vector
 field `v` with components in `W^{k,2}(ℝⁿ)` lies in every `Lᵠ`, `2 ≤ q ≤ ∞`, with
@@ -103,6 +104,7 @@ theorem exists_eLpNorm_toLp_baseRepresentative_le_of_dimension_lt (hk : (n : ℝ
       _ = ENNReal.ofReal (n * C * ‖v‖) := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
           mul_assoc, ENNReal.ofReal_mul (Nat.cast_nonneg n), ENNReal.ofReal_natCast]
-  exact ⟨lt_of_le_of_lt hle ENNReal.ofReal_lt_top, hle⟩
+  exact ⟨(memLp_iff_eLpNorm_of_pos (zero_lt_two.trans_le hq)).2 <|
+    lt_of_le_of_lt hle ENNReal.ofReal_lt_top, hle⟩
 
 end SobolevSpace.GraphSpace

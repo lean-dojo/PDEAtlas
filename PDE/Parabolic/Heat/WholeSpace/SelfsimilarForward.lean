@@ -228,15 +228,15 @@ def vectorSelfsimilarHeatGainPath (n k : ℕ) (ω : ℝ) (hω : ((2 : ℝ) - n) 
       (Real.sqrt t * Real.exp (-(ω * t))) • vectorSelfsimilarHeatGainKernel n k t u) := by
     have hK : Continuous (fun t : Ioi (0 : ℝ) ↦ vectorSelfsimilarHeatGainKernel n k t u) := by
       refine (continuousOn_vectorSelfsimilarHeatGainKernel_apply (n := n) (k := k)).comp_continuous
-        (continuous_subtype_val.prodMk continuous_const) ?_
+        (continuous_subtypeVal.prodMk continuous_const) ?_
       intro t
-      exact ⟨t.2, mem_univ _⟩
+      exact ⟨t.property, mem_univ _⟩
     exact (show Continuous fun t : Ioi (0 : ℝ) ↦ Real.sqrt t * Real.exp (-(ω * t)) by
       fun_prop).smul hK
   let T : VectorH n k →ₗ[ℝ] (Ioi (0 : ℝ) →ᵇ VectorH n (k + 1)) :=
     { toFun u := BoundedContinuousFunction.ofNormedAddCommGroup _ (hcont u)
         (singularSelfsimilarConstant n k ω * ‖u‖)
-        (fun t ↦ norm_weighted_vectorSelfsimilarHeatGainKernel_le hω t.2 u)
+        (fun t ↦ norm_weighted_vectorSelfsimilarHeatGainKernel_le hω t.property u)
       map_add' u v := by
         refine BoundedContinuousFunction.ext fun t ↦ ?_
         change (Real.sqrt t * Real.exp (-(ω * t))) •
@@ -253,7 +253,7 @@ def vectorSelfsimilarHeatGainPath (n k : ℕ) (ω : ℝ) (hω : ((2 : ℝ) - n) 
   exact T.mkContinuous (singularSelfsimilarConstant n k ω) fun u ↦
     BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _
       (mul_nonneg (singularSelfsimilarConstant_nonneg n k ω) (norm_nonneg u))
-      (fun t ↦ norm_weighted_vectorSelfsimilarHeatGainKernel_le hω t.2 u)
+      (fun t ↦ norm_weighted_vectorSelfsimilarHeatGainKernel_le hω t.property u)
 
 /-- For `(2 - n) / 4 < ω` and `t > 0`, the value at `t` of the path
 `vectorSelfsimilarHeatGainPath n k ω hω u` is
@@ -273,6 +273,6 @@ theorem norm_vectorSelfsimilarHeatGainPath_apply_le {ω : ℝ} (hω : ((2 : ℝ)
   refine (BoundedContinuousFunction.norm_le
     (mul_nonneg (singularSelfsimilarConstant_nonneg n k ω) (norm_nonneg u))).mpr fun t ↦ ?_
   rw [vectorSelfsimilarHeatGainPath_apply]
-  exact norm_weighted_vectorSelfsimilarHeatGainKernel_le hω t.2 u
+  exact norm_weighted_vectorSelfsimilarHeatGainKernel_le hω t.property u
 
 end HeatEquation.WholeSpace

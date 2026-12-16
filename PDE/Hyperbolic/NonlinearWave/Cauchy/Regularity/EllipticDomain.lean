@@ -73,8 +73,9 @@ theorem laplacian_complexifyL2_inclusion (u : H¹(ℝ^n)) (g : DerivLp n 2 univ)
         |>.trans ((φ.contDiffAt 2).laplacian_CLM_comp_left)
     simpa only [hlap, SchwartzMap.postcompCLM_apply] using hφ
   have hL : Integrable (fun x ↦ (Δ φ) x * z x) volume :=
-    ((Δ φ).memLp 2 volume).integrable_mul (Lp.memLp z)
-  have hR : Integrable (fun x ↦ φ x * b x) volume := (φ.memLp 2 volume).integrable_mul (Lp.memLp b)
+    ((Δ φ).memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp z)
+  have hR : Integrable (fun x ↦ φ x * b x) volume :=
+    (φ.memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp b)
   have hreal (l : ℂ →L[ℝ] ℝ) :
       l (∫ x, (Δ φ) x * z x) = l (∫ x, φ x * b x) := by
     rw [← l.integral_comp_comm hL, ← l.integral_comp_comm hR]

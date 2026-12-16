@@ -87,10 +87,10 @@ theorem exists_heat_solution_of_continuous_linear_perturbation
   let K : ℝ≥0 := ⟨((1 + (n : ℝ) / ε) * Real.exp (b - a)) * M ^ 2, by positivity⟩
   have hP (v w : X) (t : Icc a b) :
       dist (P v t) (P w t) ^ 2 ≤
-        (K : ℝ) * ∫ s in a..t.1, dist (e v s) (e w s) ^ 2 := by
-    have hnon : 0 ≤ (K : ℝ) * ∫ s in a..t.1, dist (e v s) (e w s) ^ 2 :=
+        (K : ℝ) * ∫ s in a..t.val, dist (e v s) (e w s) ^ 2 := by
+    have hnon : 0 ≤ (K : ℝ) * ∫ s in a..t.val, dist (e v s) (e w s) ^ 2 :=
       mul_nonneg K.coe_nonneg
-        (intervalIntegral.integral_nonneg t.2.1 fun _ _ ↦ sq_nonneg _)
+        (intervalIntegral.integral_nonneg t.property.1 fun _ _ ↦ sq_nonneg _)
     apply (Real.sqrt_le_sqrt_iff hnon).mp
     rw [Real.sqrt_sq (dist_nonneg)]
     apply (dist_pi_le_iff (Real.sqrt_nonneg _)).mpr
@@ -99,7 +99,7 @@ theorem exists_heat_solution_of_continuous_linear_perturbation
     have hb := heat_solution_sub_norm_sq_le_past_forcing hε (u v i) (u w i)
       (g v i) (g w i) (R v i) (R w i) (heq v i) (heq w i) (hw v i) (hw w i)
       (z v i) (z w i) (hc v i) (hc w i) (hr v i) (hr w i)
-      ((hi v i).trans (hi w i).symm) t t.2
+      ((hi v i).trans (hi w i).symm) t t.property
     rw [dist_eq_norm]
     apply hb.trans
     have hdiff : (fun s ↦ (R v i - R w i) s) =ᵐ[μ]
@@ -109,30 +109,30 @@ theorem exists_heat_solution_of_continuous_linear_perturbation
       rw [hs, Pi.sub_apply, hsv, hsw, map_sub, Pi.sub_apply]
       abel
     have hint :
-        (∫ s in a..t.1, ‖(R v i - R w i) s‖ ^ 2) ≤
-          M ^ 2 * ∫ s in a..t.1, dist (e v s) (e w s) ^ 2 := by
-      rw [← intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le t.2.1,
-        intervalIntegral.integral_of_le t.2.1]
+        (∫ s in a..t.val, ‖(R v i - R w i) s‖ ^ 2) ≤
+          M ^ 2 * ∫ s in a..t.val, dist (e v s) (e w s) ^ 2 := by
+      rw [← intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le t.property.1,
+        intervalIntegral.integral_of_le t.property.1]
       refine integral_mono_ae (((Lp.memLp (R v i - R w i)).integrable_norm_pow
         (by norm_num : (2 : ℕ) ≠ 0)).mono_measure
-          (volume.restrict_mono_set (Ioc_subset_Ioc_right t.2.2)))
+          (volume.restrict_mono_set (Ioc_subset_Ioc_right t.property.2)))
         ((Continuous.integrableOn_Icc (by fun_prop)).mono_set Ioc_subset_Icc_self) ?_
       filter_upwards [hdiff.filter_mono (ae_mono (volume.restrict_mono_set
-        (Ioc_subset_Ioc_right t.2.2))), ae_restrict_mem measurableSet_Ioc] with s hs hst
+        (Ioc_subset_Ioc_right t.property.2))), ae_restrict_mem measurableSet_Ioc] with s hs hst
       rw [hs, dist_eq_norm, ← mul_pow]
       gcongr
       exact (norm_le_pi_norm _ i).trans ((B s).le_opNorm _ |>.trans
-        (mul_le_mul_of_nonneg_right (hBM s ⟨hst.1.le, hst.2.trans t.2.2⟩) (norm_nonneg _)))
-    have hI := intervalIntegral.integral_nonneg (μ := volume) t.2.1
+        (mul_le_mul_of_nonneg_right (hBM s ⟨hst.1.le, hst.2.trans t.property.2⟩) (norm_nonneg _)))
+    have hI := intervalIntegral.integral_nonneg (μ := volume) t.property.1
       (fun s _ ↦ sq_nonneg (dist (e v s) (e w s)))
     calc
-      _ ≤ ((1 + (n : ℝ) / ε) * Real.exp (t.1 - a)) *
-          (M ^ 2 * ∫ s in a..t.1, dist (e v s) (e w s) ^ 2) := by gcongr
+      _ ≤ ((1 + (n : ℝ) / ε) * Real.exp (t.val - a)) *
+          (M ^ 2 * ∫ s in a..t.val, dist (e v s) (e w s) ^ 2) := by gcongr
       _ ≤ ((1 + (n : ℝ) / ε) * Real.exp (b - a)) *
-          (M ^ 2 * ∫ s in a..t.1, dist (e v s) (e w s) ^ 2) := by
+          (M ^ 2 * ∫ s in a..t.val, dist (e v s) (e w s) ^ 2) := by
         gcongr
-        exact t.2.2
-      _ = (K : ℝ) * ∫ s in a..t.1, dist (e v s) (e w s) ^ 2 := (mul_assoc _ _ _).symm
+        exact t.property.2
+      _ = (K : ℝ) * ∫ s in a..t.val, dist (e v s) (e w s) ^ 2 := (mul_assoc _ _ _).symm
   obtain ⟨v, hv, _⟩ :=
     PDE.Analysis.ODE.existsUnique_isFixedPt_of_integral_dist_sq_le hab.le P K hP
   have hfix (t : ℝ) (ht : t ∈ Icc a b) (i : ι) : e v t i = z v i t := by

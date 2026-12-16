@@ -46,7 +46,7 @@ theorem eq_traceLp_of_classical [hΩ : C1ExtensionAtlas (m + 1) Ω]
       Lp ℝ (ENNReal.ofReal p) (surfaceMeasure Ω))
     (hT : ∀ φ : HalfSpace.GlobalTestFunction m,
       T (mkWkpSpaceOnOfContDiff (n := m + 1) (k := 1) (p := ENNReal.ofReal p)
-        (Ω := Ω) φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport) =
+        (Ω := Ω) φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport) =
         globalTestFunctionBoundaryLpLinear (Ω := Ω) (ENNReal.ofReal p) φ) :
     T = traceLp p := by
   have heq := (denseRange_globalTestFunctionToDomainW1pLinear

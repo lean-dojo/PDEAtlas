@@ -46,7 +46,7 @@ theorem kirchhoffFormula_eq_mean_add_sphericalCauchyTrace {g h : ℝ^3 → ℝ} 
       h (x + d • (ω : ℝ^3))) ((volume : Measure (ℝ^3)).toSphere) := hi (hh.comp hp)
   have hdint : Integrable (fun ω : Metric.sphere (0 : ℝ^3) 1 ↦
       fderiv ℝ g (x + d • (ω : ℝ^3)) (ω : ℝ^3)) ((volume : Measure (ℝ^3)).toSphere) :=
-    hi ((hg.continuous_fderiv_apply one_ne_zero).comp (hp.prodMk continuous_subtype_val))
+    hi ((hg.continuous_fderiv_apply one_ne_zero).comp (hp.prodMk continuous_subtypeVal))
   have hd := ((hasDerivAt_id d).fun_mul (hasDerivAt_unitSphereAverage g x d hg)).deriv
   simp only [one_mul, id_eq] at hd
   rw [kirchhoffFormula_eq_sphericalMean hg hh, hd]

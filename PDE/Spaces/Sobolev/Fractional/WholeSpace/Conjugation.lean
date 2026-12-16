@@ -118,8 +118,8 @@ theorem star_toLp (φ : 𝓢(ℝ^n, ℂ)) :
     star (φ.toLp 2 (volume : Measure (ℝ^n))) = (conjSchwartz n φ).toLp 2 volume := by
   refine Lp.ext ?_
   filter_upwards [Lp.coeFn_star (φ.toLp 2 (volume : Measure (ℝ^n))),
-    φ.coeFn_toLp 2 (volume : Measure (ℝ^n)),
-    (conjSchwartz n φ).coeFn_toLp 2 (volume : Measure (ℝ^n))] with x h1 h2 h3
+    φ.coeFn_toLp two_ne_zero (volume : Measure (ℝ^n)),
+    (conjSchwartz n φ).coeFn_toLp two_ne_zero (volume : Measure (ℝ^n))] with x h1 h2 h3
   rw [h1, h3, Pi.star_apply, h2, conjSchwartz_apply]
   rfl
 
@@ -137,9 +137,10 @@ theorem fourier_star (f : Lp ℂ 2 (volume : Measure (ℝ^n))) :
       simp only [Function.comp_apply, SchwartzMap.toLpCLM_apply]
       rw [star_toLp, SchwartzMap.toLp_fourier_eq, SchwartzMap.toLp_fourier_eq, star_toLp]
       refine Lp.ext ?_
-      filter_upwards [(𝓕 (conjSchwartz n φ)).coeFn_toLp 2 (volume : Measure (ℝ^n)),
+      filter_upwards [(𝓕 (conjSchwartz n φ)).coeFn_toLp two_ne_zero (volume : Measure (ℝ^n)),
         coeFn_reflL2 ((conjSchwartz n (𝓕 φ)).toLp 2 (volume : Measure (ℝ^n))),
-        ae_neg ((conjSchwartz n (𝓕 φ)).coeFn_toLp 2 (volume : Measure (ℝ^n)))] with x h1 h2 h3
+        ae_neg ((conjSchwartz n (𝓕 φ)).coeFn_toLp two_ne_zero (volume : Measure (ℝ^n)))]
+        with x h1 h2 h3
       rw [h1, h2, h3, conjSchwartz_apply, SchwartzMap.fourier_coe, SchwartzMap.fourier_coe]
       exact fourier_conj (φ : ℝ^n → ℂ) x
   exact congrFun key f
@@ -272,8 +273,8 @@ This is the preferred elimination lemma for `u : HsSpaceReal n s` when
 nonnegativity while exposing the function representative needed by the
 weak-derivative and graph-space APIs. -/
 theorem HsSpaceReal.isRealL2_toL2Fun (hs : (0 : ℝ) ≤ s) (u : HsSpaceReal n s) :
-    IsRealL2 (toL2Fun hs u.1) :=
-  (mem_HsRealSubmodule_iff_toL2Fun hs).mp u.2
+    IsRealL2 (toL2Fun hs u.val) :=
+  (mem_HsRealSubmodule_iff_toL2Fun hs).mp u.property
 
 /-- Package an element whose physical `L²` representative is real into the
 canonical real fractional Sobolev space. -/
@@ -304,15 +305,15 @@ theorem HsSpaceReal.toL2FunCLM_apply_ae (hs : (0 : ℝ) ≤ s)
     (u : HsSpaceReal n s) :
     (HsSpaceReal.toL2FunCLM n hs u : ℝ^n → ℝ)
       =ᵐ[(volume : Measure (ℝ^n))]
-        fun x ↦ ((toL2Fun hs u.1 : ℝ^n → ℂ) x).re := by
+        fun x ↦ ((toL2Fun hs u.val : ℝ^n → ℂ) x).re := by
   simpa [HsSpaceReal.toL2FunCLM] using
-    (Complex.reCLM.coeFn_compLpL (toL2Fun hs u.1))
+    (Complex.reCLM.coeFn_compLpL (toL2Fun hs u.val))
 
 namespace HsSpaceReal
 
 /-- Complexifying the real physical representative recovers the complex physical class. -/
 theorem ofReal_toL2FunCLM (hs : 0 ≤ s) (u : HsSpaceReal n s) :
-    Complex.ofRealCLM.compLpL 2 volume (toL2FunCLM n hs u) = toL2Fun hs u.1 := by
+    Complex.ofRealCLM.compLpL 2 volume (toL2FunCLM n hs u) = toL2Fun hs u.val := by
   apply Lp.ext
   filter_upwards [Complex.ofRealCLM.coeFn_compLpL (toL2FunCLM n hs u),
     toL2FunCLM_apply_ae hs u, isRealL2_toL2Fun hs u] with x hc hr hi
@@ -329,7 +330,7 @@ theorem toL2FunCLM_injective (hs : 0 ≤ s) :
 
 /-- Taking real physical representatives preserves the physical complex `L²` norm. -/
 theorem norm_toL2FunCLM_eq (hs : 0 ≤ s) (u : HsSpaceReal n s) :
-    ‖toL2FunCLM n hs u‖ = ‖toL2Fun hs u.1‖ := by
+    ‖toL2FunCLM n hs u‖ = ‖toL2Fun hs u.val‖ := by
   rw [Lp.norm_def, Lp.norm_def]
   congr 1
   apply eLpNorm_congr_norm_ae (Lp.aestronglyMeasurable _) (Lp.aestronglyMeasurable _)

@@ -110,12 +110,12 @@ theorem integral_radialPlane (g : ℝ → ℝ) :
 /-- Integration against `volumeIoiPow 1` is integration against the radial
 density `r` on the positive half-line. -/
 theorem integral_volumeIoiPow_one (g : ℝ → ℝ) :
-    (∫ r : Set.Ioi (0 : ℝ), g r.1 ∂Measure.volumeIoiPow 1) =
+    (∫ r : Set.Ioi (0 : ℝ), g r.val ∂Measure.volumeIoiPow 1) =
       ∫ r in Set.Ioi (0 : ℝ), r * g r := by
   simp only [Measure.volumeIoiPow, ENNReal.ofReal]
   rw [integral_withDensity_eq_integral_smul
-    ((measurable_subtype_coe.pow_const 1).real_toNNReal)
-    (fun r : Set.Ioi (0 : ℝ) ↦ g r.1)]
+    ((measurable_subtypeVal.pow_const 1).real_toNNReal)
+    (fun r : Set.Ioi (0 : ℝ) ↦ g r.val)]
   rw [integral_subtype_comap measurableSet_Ioi
     (fun r : ℝ ↦ Real.toNNReal (r ^ 1) • g r)]
   apply setIntegral_congr_fun measurableSet_Ioi
@@ -125,7 +125,7 @@ theorem integral_volumeIoiPow_one (g : ℝ → ℝ) :
 /-- Integrability against `volumeIoiPow 1` is the usual positive-half-line
 integrability after inserting the radial Jacobian. -/
 theorem integrable_volumeIoiPow_one_iff (g : ℝ → ℝ) :
-    Integrable (fun r : Set.Ioi (0 : ℝ) ↦ g r.1)
+    Integrable (fun r : Set.Ioi (0 : ℝ) ↦ g r.val)
         (Measure.volumeIoiPow 1) ↔
       IntegrableOn (fun r : ℝ ↦ r * g r) (Set.Ioi 0) := by
   rw [integrableOn_iff_comap_subtypeVal, Measure.volumeIoiPow,
@@ -146,19 +146,19 @@ theorem integrable_cylindricalLift_of_integrable_meridian
     (hmeas : AEStronglyMeasurable
       (fun p : ℝ^2 × ℝ ↦ f ‖p.1‖ p.2) (volume.prod volume))
     (hmeridian : Integrable
-      (fun q : MeridianHalfPlane ↦ f q.1.1 q.2)
+      (fun q : MeridianHalfPlane ↦ f q.1.val q.2)
       axisymmetricMeridianMeasure) :
     Integrable (cylindricalLift f) := by
   have hmeridian' : Integrable
-      (fun q : Set.Ioi (0 : ℝ) × ℝ ↦ f q.1.1 q.2)
+      (fun q : Set.Ioi (0 : ℝ) × ℝ ↦ f q.1.val q.2)
       ((Measure.volumeIoiPow 1).prod volume) := by
     simpa [axisymmetricMeridianMeasure] using hmeridian
   have hradial : ∀ᵐ z ∂volume,
-      Integrable (fun r : Set.Ioi (0 : ℝ) ↦ f r.1 z)
+      Integrable (fun r : Set.Ioi (0 : ℝ) ↦ f r.val z)
         (Measure.volumeIoiPow 1) :=
     hmeridian'.prod_left_ae
   have houter : Integrable
-      (fun z : ℝ ↦ ∫ r : Set.Ioi (0 : ℝ), ‖f r.1 z‖
+      (fun z : ℝ ↦ ∫ r : Set.Ioi (0 : ℝ), ‖f r.val z‖
         ∂Measure.volumeIoiPow 1) volume :=
     hmeridian'.integral_norm_prod_right
   have hplane : ∀ᵐ z ∂volume,
@@ -196,7 +196,7 @@ theorem memLp_two_cylindricalLift_of_integrable_meridian_norm_sq
     (hsplitMeas : AEStronglyMeasurable
       (fun p : ℝ^2 × ℝ ↦ ‖f ‖p.1‖ p.2‖ ^ 2) (volume.prod volume))
     (hmeridian : Integrable
-      (fun q : MeridianHalfPlane ↦ ‖f q.1.1 q.2‖ ^ 2)
+      (fun q : MeridianHalfPlane ↦ ‖f q.1.val q.2‖ ^ 2)
       axisymmetricMeridianMeasure) :
     MemLp (cylindricalLift f) 2 volume := by
   rw [memLp_two_iff_integrable_sq_norm hmeas]
@@ -211,9 +211,9 @@ theorem memLp_two_cylindricalLift_of_integrable_meridian_norm_sq
 theorem integral_axisymmetricMeridianMeasure_eq_iterated
     (f : ℝ → ℝ → ℝ)
     (hf : Integrable
-      (fun q : MeridianHalfPlane ↦ f q.1.1 q.2)
+      (fun q : MeridianHalfPlane ↦ f q.1.val q.2)
       axisymmetricMeridianMeasure) :
-    (∫ q : MeridianHalfPlane, f q.1.1 q.2
+    (∫ q : MeridianHalfPlane, f q.1.val q.2
         ∂axisymmetricMeridianMeasure) =
       ∫ z : ℝ, ∫ r in Set.Ioi (0 : ℝ), r * f r z := by
   rw [axisymmetricMeridianMeasure, integral_prod_symm _ hf]
@@ -268,11 +268,11 @@ theorem integral_cylindricalLift
     (f : ℝ → ℝ → ℝ)
     (hf : Integrable (cylindricalLift f))
     (hmeridian : Integrable
-      (fun q : MeridianHalfPlane ↦ f q.1.1 q.2)
+      (fun q : MeridianHalfPlane ↦ f q.1.val q.2)
       axisymmetricMeridianMeasure) :
     (∫ x : ℝ^3, cylindricalLift f x) =
       2 * Real.pi *
-        ∫ q : MeridianHalfPlane, f q.1.1 q.2
+        ∫ q : MeridianHalfPlane, f q.1.val q.2
           ∂axisymmetricMeridianMeasure := by
   rw [integral_cylindricalLift_iterated f hf,
     integral_axisymmetricMeridianMeasure_eq_iterated f hmeridian]

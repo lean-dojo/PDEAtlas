@@ -158,14 +158,15 @@ theorem lintegral_lintegral_ofReal_eq {h : ℝ → ℝ → ℝ} {x₀ x₁ z₀ 
   have hH : Continuous fun p : ℝ × ℝ ↦ H p.1 p.2 := by
     have hp : Continuous fun p : ℝ × ℝ ↦
         ((projIcc x₀ x₁ hx p.1 : ℝ), (projIcc z₀ z₁ hz p.2 : ℝ)) :=
-      (continuous_subtype_val.comp (continuous_projIcc.comp continuous_fst)).prodMk
-        (continuous_subtype_val.comp (continuous_projIcc.comp continuous_snd))
-    exact hc.comp_continuous hp fun p ↦ ⟨(projIcc x₀ x₁ hx p.1).2, (projIcc z₀ z₁ hz p.2).2⟩
+      (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_fst)).prodMk
+        (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_snd))
+    exact hc.comp_continuous hp fun p ↦
+      ⟨(projIcc x₀ x₁ hx p.1).property, (projIcc z₀ z₁ hz p.2).property⟩
   have hHeq : ∀ s₁ ∈ Icc x₀ x₁, ∀ s₂ ∈ Icc z₀ z₁, H s₁ s₂ = h s₁ s₂ := by
     intro s₁ hs₁ s₂ hs₂
     simp only [H, projIcc_of_mem hx hs₁, projIcc_of_mem hz hs₂]
   have hH0 : ∀ s₁ s₂, 0 ≤ H s₁ s₂ := fun s₁ s₂ ↦
-    h0 _ (projIcc x₀ x₁ hx s₁).2 _ (projIcc z₀ z₁ hz s₂).2
+    h0 _ (projIcc x₀ x₁ hx s₁).property _ (projIcc z₀ z₁ hz s₂).property
   have hinner : ∀ s₂ ∈ Ioc z₀ z₁, ∫⁻ s₁ in Ioc x₀ x₁, ENNReal.ofReal (h s₁ s₂) =
       ENNReal.ofReal (∫ s₁ in x₀..x₁, H s₁ s₂) := by
     intro s₂ hs₂

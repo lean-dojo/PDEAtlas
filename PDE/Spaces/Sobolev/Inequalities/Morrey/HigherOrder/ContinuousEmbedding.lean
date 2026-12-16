@@ -50,7 +50,8 @@ theorem toBoundedContinuousFunction_eq_of_ae_eq
     (g.derivative 0).continuousOn_extend_zero subset_closure Subset.rfl
   apply BoundedContinuousFunction.ext
   intro x
-  simpa only [toBoundedContinuousFunction, interiorDerivative_apply _ _ x.2] using hc x.2
+  simpa only [toBoundedContinuousFunction, interiorDerivative_apply _ _ x.property] using
+    hc x.property
 
 /-- Almost-everywhere equality on an open domain determines its classical Hölder function. -/
 theorem ext_of_ae_eq (hΩ : IsOpen Ω) {f g : CKGammaOn n m Ω γ}
@@ -114,7 +115,7 @@ def holderEmbeddingCLMOfExists [IsFiniteMeasure (domainMeasure n Ω)] (hΩ : IsO
   intro u x y hux huy
   have hfield : Tendsto (fun j ↦ (inclusion (u j)).derivative 0)
       atTop (𝓝 (y.derivative 0)) :=
-    (((continuous_apply 0).comp continuous_fst).comp continuous_subtype_val).tendsto y
+    (((continuous_apply 0).comp continuous_fst).comp continuous_subtypeVal).tendsto y
       |>.comp huy
   have hpoint := (BoundedContinuousFunction.tendstoUniformly_extend_zero hfield).tendsto_at
   have htarget := tendstoInMeasure_of_tendsto_ae

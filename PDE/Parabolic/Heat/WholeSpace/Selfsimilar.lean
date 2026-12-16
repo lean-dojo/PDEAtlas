@@ -31,7 +31,7 @@ variable {n k : ℕ}
 
 /-- The physical heat time corresponding to a nonnegative similarity time. -/
 def selfsimilarHeatTime (τ : ℝ≥0) : ℝ≥0 :=
-  ⟨Real.exp τ - 1, sub_nonneg.2 (Real.one_le_exp_iff.2 τ.property)⟩
+  ⟨Real.exp τ - 1, sub_nonneg.2 (Real.one_le_exp_iff.2 τ.val_nonneg)⟩
 
 /-- As a real number, the heat time `selfsimilarHeatTime τ` is `Real.exp τ - 1`. -/
 @[simp]
@@ -125,9 +125,8 @@ theorem selfsimilarHeatSobolev_add (s t : ℝ≥0) (u : W^{k,2}(ℝ^n)) :
 theorem continuous_selfsimilarHeatSobolev (u : W^{k,2}(ℝ^n)) :
     Continuous (fun τ : ℝ≥0 ↦ selfsimilarHeatSobolev n k τ u) := by
   have hfactor : Continuous selfsimilarFactor := by unfold selfsimilarFactor; fun_prop
-  have htime : Continuous selfsimilarHeatTime := by
-    apply Continuous.subtype_mk
-    fun_prop
+  have htime : Continuous selfsimilarHeatTime :=
+    (by fun_prop : Continuous fun τ : ℝ≥0 ↦ Real.exp τ - 1).nonnegMk _
   have hdilation := continuous_dilationWkpCLM_Ici (n := n) (k := k) (by norm_num : (0 : ℝ) < 1)
   have hpair : Continuous (fun τ : ℝ≥0 ↦
       (heatSobolev n k (selfsimilarHeatTime τ) u,

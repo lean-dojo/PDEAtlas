@@ -56,7 +56,7 @@ theorem dAlembertDuhamelSolution_eq_segment (F : ℝ^2 → ℝ) {p : ℝ^2} (hp 
   simp only [← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with s
-  have hs : 0 ≤ (p 0) * (s : ℝ) := mul_nonneg hp s.2.1
+  have hs : 0 ≤ (p 0) * (s : ℝ) := mul_nonneg hp s.property.1
   dsimp only [g]
   rw [dAlembertFormula_zero_eq_segment, max_eq_right hs]
   have he : p 0 - p 0 * (s : ℝ) = p 0 * (1 - (s : ℝ)) := by cas

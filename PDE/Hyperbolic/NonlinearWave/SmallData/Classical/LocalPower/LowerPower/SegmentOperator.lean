@@ -26,18 +26,18 @@ namespace WaveEquation.SmallData.Classical.LocalPower.LowerPower
 /-- A point of the segment joining the two one-dimensional characteristics. -/
 def segmentRim (s a : I) : Cone :=
   ⟨((s : ℝ), EuclideanSpace.single (0 : Fin 3) ((1 - (s : ℝ)) * (2 * (a : ℝ) - 1))),
-    s.2, by
+    s.property, by
       rw [PiLp.norm_single, Real.norm_eq_abs, abs_mul,
-        abs_of_nonneg (sub_nonneg.mpr s.2.2)]
-      have ha : |2 * (a : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [a.2.1],
-        by linarith [a.2.2]⟩
+        abs_of_nonneg (sub_nonneg.mpr s.property.2)]
+      have ha : |2 * (a : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [a.property.1],
+        by linarith [a.property.2]⟩
       simpa only [mul_one] using
-        mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr s.2.2)⟩
+        mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr s.property.2)⟩
 
 /-- Segment parametrization is continuous up to both characteristics. -/
 theorem continuous_segmentRim : Continuous (fun p : I × I ↦ segmentRim p.1 p.2) := by
   apply Continuous.subtype_mk
-  apply (continuous_subtype_val.comp continuous_fst).prodMk
+  apply (continuous_subtypeVal.comp continuous_fst).prodMk
   apply (PiLp.continuous_toLp 2 (fun _ : Fin 3 ↦ ℝ)).comp
   refine continuous_pi fun i ↦ ?_
   by_cases hi : i = 0

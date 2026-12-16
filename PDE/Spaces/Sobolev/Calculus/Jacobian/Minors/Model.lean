@@ -76,7 +76,8 @@ theorem coeFn_wkpJacobianMinorLp (σ : Fin m → Fin n) (u : Fin m → W^{1,p}(�
     wkpJacobianMinorLp σ u =ᵐ[μΩ] fun x ↦
       Matrix.det (Matrix.of fun i j ↦
         wkpCoordinateCLM (singleDerivIndex n (σ j)) (u i) x) := by
-  filter_upwards [Lp.coeFn_matrixDet (wkpSelectedJacobianCLM σ u),
+  filter_upwards [Lp.coeFn_matrixDet (wkpSelectedJacobianCLM σ u)
+      (Or.inl (zero_lt_one.trans_le (Fact.out : (1 : ℝ≥0∞) ≤ p)).ne'),
     wkpSelectedJacobianCLM_apply_ae σ u] with x hx hg
   rw [show wkpJacobianMinorLp σ u x = (wkpSelectedJacobianCLM σ u x).det from hx]
   exact congrArg Matrix.det (Matrix.ext fun i j ↦ hg i j)

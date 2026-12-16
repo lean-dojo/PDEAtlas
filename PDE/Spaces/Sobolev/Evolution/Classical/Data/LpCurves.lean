@@ -75,7 +75,7 @@ theorem hasDerivAt_derivativeLpCurve (hopen : IsOpen Ω)
   let D (s : ℝ) (x : ℝ^n) : ℝ →L[ℝ] ℝ :=
     (1 : ℝ →L[ℝ] ℝ).smulRight (derivativeSlice hopen hf (0 :: α) s x)
   have hD : Continuous D.uncurry :=
-    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ 1).continuous.comp
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ 1).continuous.comp
       (continuous_derivativeSlice hopen hf (0 :: α))
   have hd := hasFDerivAt_compactCurry_of_eventually K (derivativeSlice hopen hf α) D
     (continuous_derivativeSlice hopen hf α) hD t (by

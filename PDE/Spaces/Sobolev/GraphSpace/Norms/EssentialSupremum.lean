@@ -33,7 +33,7 @@ theorem norm_top_le_of_ae_rows (U : W^{k,∞}(Ω)) {C : ℝ} (hC : 0 ≤ C)
   have : Nonempty (DerivIndex n k) := ⟨baseIndex n k⟩
   change ‖U.val‖ ≤ C
   rw [PiLp.norm_eq_ciSup]
-  exact ciSup_le fun a ↦ Lp.norm_top_le_of_ae_bound hC (hU a)
+  exact ciSup_le fun a ↦ Lp.norm_le_of_ae_bound_top hC (hU a)
 
 /-- Uniform Lipschitz estimates for derivative-row representatives give
 a Lipschitz map into the Wᵏ∞ graph space. -/

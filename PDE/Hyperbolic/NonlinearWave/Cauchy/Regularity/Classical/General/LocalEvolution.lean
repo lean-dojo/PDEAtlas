@@ -107,21 +107,21 @@ theorem IsEnergySolution.eq_higherSmooth_mild_projection
     {τ : ℝ≥0} (V : C(Icc (0 : ℝ) (τ : ℝ), W^{k + 1,2}(ℝ^n) × W^{k,2}(ℝ^n)))
     (hV : (higherLinearSemigroup n k).IsMildSolutionOn (higherSmoothMap hk hs hf0) x τ V) :
     ∀ t ∈ Icc 0 (τ : ℝ),
-      (lowerOrderCLM (by omega : 1 ≤ k + 1) (IccExtend τ.property V t).1,
-        wkpBaseCoordinateCLM (IccExtend τ.property V t).2) = u t := by
+      (lowerOrderCLM (by omega : 1 ≤ k + 1) (IccExtend τ.val_nonneg V t).1,
+        wkpBaseCoordinateCLM (IccExtend τ.val_nonneg V t).2) = u t := by
   let v : C(Icc (0 : ℝ) (τ : ℝ), EnergyState n) :=
     ⟨fun t ↦ higherEnergyInclusionCLM n k (V t),
       (higherEnergyInclusionCLM n k).continuous.comp V.continuous⟩
   let w : C(Icc (0 : ℝ) (τ : ℝ), EnergyState n) :=
-    ⟨fun t ↦ (C).symm (u t), (C).symm.continuous.comp (u.continuous.comp continuous_subtype_val)⟩
+    ⟨fun t ↦ (C).symm (u t), (C).symm.continuous.comp (u.continuous.comp continuous_subtypeVal)⟩
   have hv : (linearSemigroup n).IsMildSolutionOn (nonlinearMap hf hf0)
       (higherEnergyInclusionCLM n k x) τ v := by
     intro t
     have heq := congrArg (higherEnergyInclusionCLM n k) (hV t)
     rw [map_add, higherEnergyInclusionCLM_higherLinearSemigroup] at heq
     have hd := higherEnergyInclusionCLM_duhamel n k
-      (F := fun s ↦ higherSmoothMap hk hs hf0 (IccExtend τ.property V s))
-      ((higherSmoothMap hk hs hf0).continuous.comp (V.continuous.Icc_extend' (h := τ.property))) t
+      (F := fun s ↦ higherSmoothMap hk hs hf0 (IccExtend τ.val_nonneg V s))
+      ((higherSmoothMap hk hs hf0).continuous.comp (V.continuous.Icc_extend' (h := τ.val_nonneg))) t
     erw [hd] at heq
     change v t = _ at heq
     rw [heq]
@@ -141,7 +141,7 @@ theorem IsEnergySolution.eq_higherSmooth_mild_projection
     apply (linearSemigroup n).duhamel_congr t.property.1
     intro s hst
     dsimp only
-    erw [IccExtend_of_mem τ.property w ⟨hst.1, hst.2.trans t.property.2⟩]
+    erw [IccExtend_of_mem τ.val_nonneg w ⟨hst.1, hst.2.trans t.property.2⟩]
     change (C).symm (0, _) = (C).symm (0, source hf hf0 (C ((C).symm (u s))).1)
     rw [ContinuousLinearEquiv.apply_symm_apply]
   obtain ⟨K, hK⟩ := nonlinearMap_lipschitz (n := n) hf hf0
@@ -150,7 +150,7 @@ theorem IsEnergySolution.eq_higherSmooth_mild_projection
   have heq := congrArg (fun z : C(Icc (0 : ℝ) (τ : ℝ), EnergyState n) ↦ C (z ⟨t, ht⟩)) hvw
   change C (higherEnergyInclusionCLM n k (V ⟨t, ht⟩)) = C ((C).symm (u t)) at heq
   rw [coordinates_higherEnergyInclusionCLM, ContinuousLinearEquiv.apply_symm_apply] at heq
-  rw [IccExtend_of_mem τ.property V ht]
+  rw [IccExtend_of_mem τ.val_nonneg V ht]
   exact heq
 
 /-- Higher Sobolev regularity of the data yields a positive interval on which every
@@ -172,9 +172,9 @@ theorem IsEnergySolution.exists_local_higherOrder_smoothReaction
   obtain ⟨τ, hτ, V, hV, _⟩ :=
     S.exists_pos_existsUnique_mildSolutionOn_of_locallyLipschitz_unrestricted hF x
   let U : C(ℝ, W^{k + 1,2}(ℝ^n) × W^{k,2}(ℝ^n)) :=
-    ⟨IccExtend τ.property V, V.continuous.Icc_extend'⟩
+    ⟨IccExtend τ.val_nonneg V, V.continuous.Icc_extend'⟩
   refine ⟨τ, hτ, U, ?_, ?_⟩
-  · exact (IccExtend_of_mem τ.property V ⟨le_rfl, τ.property⟩).trans hV.initial_value
+  · exact (IccExtend_of_mem τ.val_nonneg V ⟨le_rfl, τ.val_nonneg⟩).trans hV.initial_value
   · exact h.eq_higherSmooth_mild_projection hk hs hf hf0 x V hV
 
 /-- If the higher Sobolev mild lifespan of the data is infinite, every energy solution from

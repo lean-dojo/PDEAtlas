@@ -74,24 +74,24 @@ theorem abs_control_cost_sub_le (h : E → A → ℝ) (hh : Measurable (fun p : 
   let D := dist x y * Real.exp ((K : ℝ) * (b - a))
   have hd (t : ℝ) (ht : t ∈ Icc a b) : dist (X hab α x t) (X hab α y t) ≤ D :=
     (dist_control_response_le f hf K M hK hM hab α x y ht).trans (mul_le_mul_of_nonneg_left
-        (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2 a) K.property))
+        (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2 a) K.val_nonneg))
         (dist_nonneg))
   have hr : |R h hab α x - R h hab α y| ≤ (L : ℝ) * D * (b - a) := by
     have hi (z : E) := intervalIntegrable_control_runningCost f hf K M hK hM h hh C hC hab α z
-    change |(∫ t in a..b, h (X hab α x t) (α.1 t)) - (∫ t in a..b, h (X hab α y t) (α.1 t))| ≤ _
+    change |(∫ t in a..b, h (X hab α x t) (α.val t)) - (∫ t in a..b, h (X hab α y t) (α.val t))| ≤ _
     rw [← intervalIntegral.integral_sub (hi x) (hi y)]
     have hn := intervalIntegral.norm_integral_le_of_norm_le_const
       (a := a) (b := b) (C := (L : ℝ) * D)
-      (f := fun t ↦ h (X hab α x t) (α.1 t) - h (X hab α y t) (α.1 t))
+      (f := fun t ↦ h (X hab α x t) (α.val t) - h (X hab α y t) (α.val t))
       (fun t ht ↦ by
         rw [uIoc_of_le hab] at ht
         simpa only [Real.norm_eq_abs, ← Real.dist_eq] using
-          ((hL (α.1 t)).dist_le_mul (X hab α x t) (X hab α y t)).trans
-            (mul_le_mul_of_nonneg_left (hd t (Ioc_subset_Icc_self ht)) L.property))
+          ((hL (α.val t)).dist_le_mul (X hab α x t) (X hab α y t)).trans
+            (mul_le_mul_of_nonneg_left (hd t (Ioc_subset_Icc_self ht)) L.val_nonneg))
     simpa only [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hab)] using hn
   have hg : |g (X hab α x b) - g (X hab α y b)| ≤ (G : ℝ) * D := by
     simpa only [← Real.dist_eq] using (hG.dist_le_mul (X hab α x b) (X hab α y b)).trans
-        (mul_le_mul_of_nonneg_left (hd b ⟨hab, le_rfl⟩) G.property)
+        (mul_le_mul_of_nonneg_left (hd b ⟨hab, le_rfl⟩) G.val_nonneg)
   calc
     |J h g hab α x - J h g hab α y| =
         |(R h hab α x - R h hab α y) + (g (X hab α x b) - g (X hab α y b))| := by
@@ -133,7 +133,7 @@ theorem lipschitzWith_control_value (h : E → A → ℝ) (hh : Measurable (fun 
     (g : E → ℝ) (hg : BddBelow (range g)) (G : NNReal) (hG : LipschitzWith G g) {a b : ℝ}
     (hab : a ≤ b) :
     LipschitzWith ⟨((L : ℝ) * (b - a) + (G : ℝ)) * Real.exp ((K : ℝ) * (b - a)),
-      mul_nonneg (add_nonneg (mul_nonneg L.property (sub_nonneg.mpr hab)) G.property)
+      mul_nonneg (add_nonneg (mul_nonneg L.val_nonneg (sub_nonneg.mpr hab)) G.val_nonneg)
       (Real.exp_pos _).le⟩ (V h g hab) := by
   refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
   change dist (V h g hab x) (V h g hab y) ≤
@@ -153,7 +153,8 @@ theorem abs_control_value_time_sub_le (h : E → A → ℝ) (hh : Measurable (fu
   let B := ((L : ℝ) * (b - c) + (G : ℝ)) * Real.exp ((K : ℝ) * (b - c))
   let d := ((C : ℝ) + B * (M : ℝ)) * (c - a)
   let S : Set ℝ := range (fun α : ControlOn A a c ↦ R h hac α x + V h g hcb (X hac α x c))
-  have hB : 0 ≤ B := mul_nonneg (add_nonneg (mul_nonneg L.property (sub_nonneg.mpr hcb)) G.property)
+  have hB : 0 ≤ B :=
+    mul_nonneg (add_nonneg (mul_nonneg L.val_nonneg (sub_nonneg.mpr hcb)) G.val_nonneg)
       (Real.exp_pos _).le
   have hbound (α : ControlOn A a c) :
       |R h hac α x + V h g hcb (X hac α x c) - V h g hcb x| ≤ d := by
@@ -206,7 +207,7 @@ theorem abs_control_value_sub_terminal_le (h : E → A → ℝ) (C : NNReal)
         (control_response_lipschitz f hf K M hK hM hab α x).dist_le_mul b a
     have hg : |g (X hab α x b) - g x| ≤ (G : ℝ) * ((M : ℝ) * (b - a)) := by
       simpa only [← Real.dist_eq] using
-        (hG.dist_le_mul (X hab α x b) x).trans (mul_le_mul_of_nonneg_left hx G.property)
+        (hG.dist_le_mul (X hab α x b) x).trans (mul_le_mul_of_nonneg_left hx G.val_nonneg)
     have hr := abs_control_runningCost_le f hf K M hK hM h C hC hab α x
     calc
       |J h g hab α x - g x| = |R h hab α x + (g (X hab α x b) - g x)| := by
@@ -254,50 +255,56 @@ theorem lipschitzWith_control_value_slab (h : E → A → ℝ)
     (hL : ∀ v, LipschitzWith L (fun x ↦ h x v)) (g : E → ℝ) (hg : BddBelow (range g)) (G : NNReal)
     (hG : LipschitzWith G g) {a b : ℝ} (hab : a ≤ b) :
     LipschitzWith (Real.toNNReal ((1 + (M : ℝ)) * ((L : ℝ) * (b - a) + (G : ℝ)) *
-      Real.exp ((K : ℝ) * (b - a)) + (C : ℝ))) (fun z : E × Icc a b ↦ V h g z.2.2.2 z.1) := by
+      Real.exp ((K : ℝ) * (b - a)) + (C : ℝ)))
+      (fun z : E × Icc a b ↦ V h g z.2.property.2 z.1) := by
   let B := ((L : ℝ) * (b - a) + (G : ℝ)) * Real.exp ((K : ℝ) * (b - a))
-  have hB : 0 ≤ B := mul_nonneg (add_nonneg (mul_nonneg L.property (sub_nonneg.mpr hab)) G.property)
+  have hB : 0 ≤ B :=
+    mul_nonneg (add_nonneg (mul_nonneg L.val_nonneg (sub_nonneg.mpr hab)) G.val_nonneg)
       (Real.exp_pos _).le
-  have hmono (t : Icc a b) : ((L : ℝ) * (b - t.1) + (G : ℝ)) *
-        Real.exp ((K : ℝ) * (b - t.1)) ≤ B := by
+  have hmono (t : Icc a b) : ((L : ℝ) * (b - t.val) + (G : ℝ)) *
+        Real.exp ((K : ℝ) * (b - t.val)) ≤ B := by
     apply mul_le_mul
-    · exact add_le_add (mul_le_mul_of_nonneg_left (sub_le_sub_left t.2.1 b) L.property) (le_refl _)
-    · exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sub_le_sub_left t.2.1 b) K.property)
+    · exact add_le_add
+        (mul_le_mul_of_nonneg_left (sub_le_sub_left t.property.1 b) L.val_nonneg) (le_refl _)
+    · exact Real.exp_le_exp.mpr
+        (mul_le_mul_of_nonneg_left (sub_le_sub_left t.property.1 b) K.val_nonneg)
     · exact (Real.exp_pos _).le
-    · exact add_nonneg (mul_nonneg L.property (sub_nonneg.mpr hab)) G.property
-  have hordered (z w : E × Icc a b) (hzw : z.2.1 ≤ w.2.1) :
-      dist (V h g z.2.2.2 z.1) (V h g w.2.2.2 w.1) ≤
+    · exact add_nonneg (mul_nonneg L.val_nonneg (sub_nonneg.mpr hab)) G.val_nonneg
+  have hordered (z w : E × Icc a b) (hzw : z.2.val ≤ w.2.val) :
+      dist (V h g z.2.property.2 z.1) (V h g w.2.property.2 w.1) ≤
         (B + ((C : ℝ) + B * (M : ℝ))) * dist z w := by
-    have hs : dist (V h g z.2.2.2 z.1) (V h g z.2.2.2 w.1) ≤ B * dist z.1 w.1 := by
+    have hs : dist (V h g z.2.property.2 z.1) (V h g z.2.property.2 w.1) ≤ B * dist z.1 w.1 := by
       rw [Real.dist_eq]
-      exact (abs_control_value_sub_le f hf K M hK hM h hh C L hC hL g hg G hG z.2.2.2 z.1 w.1).trans
+      exact (abs_control_value_sub_le f hf K M hK hM h hh C L hC hL g hg G hG
+          z.2.property.2 z.1 w.1).trans
           (mul_le_mul_of_nonneg_right (hmono z.2) dist_nonneg)
-    have ht : dist (V h g z.2.2.2 w.1) (V h g w.2.2.2 w.1) ≤
-        ((C : ℝ) + B * (M : ℝ)) * (w.2.1 - z.2.1) := by
+    have ht : dist (V h g z.2.property.2 w.1) (V h g w.2.property.2 w.1) ≤
+        ((C : ℝ) + B * (M : ℝ)) * (w.2.val - z.2.val) := by
       rw [Real.dist_eq]
       exact (abs_control_value_time_sub_le f hf K M hK hM
-        h hh C L hC hL g hg G hG hzw w.2.2.2 w.1).trans (mul_le_mul_of_nonneg_right
-            (add_le_add (le_refl _) (mul_le_mul_of_nonneg_right (hmono w.2) M.property))
+        h hh C L hC hL g hg G hG hzw w.2.property.2 w.1).trans (mul_le_mul_of_nonneg_right
+            (add_le_add (le_refl _) (mul_le_mul_of_nonneg_right (hmono w.2) M.val_nonneg))
             (sub_nonneg.mpr hzw))
     have hspace : dist z.1 w.1 ≤ dist z w := le_max_left _ _
-    have htime : w.2.1 - z.2.1 ≤ dist z w := by
-      have heq : w.2.1 - z.2.1 = dist z.2 w.2 := by
-        change w.2.1 - z.2.1 = |z.2.1 - w.2.1|
+    have htime : w.2.val - z.2.val ≤ dist z w := by
+      have heq : w.2.val - z.2.val = dist z.2 w.2 := by
+        change w.2.val - z.2.val = |z.2.val - w.2.val|
         rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hzw)]
       rw [heq]
       exact le_max_right _ _
     calc
-      dist (V h g z.2.2.2 z.1) (V h g w.2.2.2 w.1) ≤ dist (V h g z.2.2.2 z.1) (V h g z.2.2.2 w.1) +
-            dist (V h g z.2.2.2 w.1) (V h g w.2.2.2 w.1) := dist_triangle _ _ _
-      _ ≤ B * dist z.1 w.1 + ((C : ℝ) + B * (M : ℝ)) * (w.2.1 - z.2.1) := add_le_add hs ht
+      dist (V h g z.2.property.2 z.1) (V h g w.2.property.2 w.1) ≤
+          dist (V h g z.2.property.2 z.1) (V h g z.2.property.2 w.1) +
+            dist (V h g z.2.property.2 w.1) (V h g w.2.property.2 w.1) := dist_triangle _ _ _
+      _ ≤ B * dist z.1 w.1 + ((C : ℝ) + B * (M : ℝ)) * (w.2.val - z.2.val) := add_le_add hs ht
       _ ≤ B * dist z w + ((C : ℝ) + B * (M : ℝ)) * dist z w :=
         add_le_add (mul_le_mul_of_nonneg_left hspace hB) (mul_le_mul_of_nonneg_left htime
-            (add_nonneg C.property (mul_nonneg hB M.property)))
+            (add_nonneg C.val_nonneg (mul_nonneg hB M.val_nonneg)))
       _ = (B + ((C : ℝ) + B * (M : ℝ))) * dist z w := by ring
   refine LipschitzWith.of_dist_le' fun z w ↦ ?_
   have hc : B + ((C : ℝ) + B * (M : ℝ)) = (1 + (M : ℝ)) * ((L : ℝ) * (b - a) + (G : ℝ)) *
           Real.exp ((K : ℝ) * (b - a)) + (C : ℝ) := by dsimp only [B]; ring
-  rcases le_total z.2.1 w.2.1 with hzw | hwz
+  rcases le_total z.2.val w.2.val with hzw | hwz
   · simpa only [hc] using hordered z w hzw
   · simpa only [dist_comm, hc] using hordered w z hwz
 

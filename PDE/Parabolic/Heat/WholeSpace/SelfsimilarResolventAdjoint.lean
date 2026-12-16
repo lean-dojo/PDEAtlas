@@ -108,7 +108,7 @@ theorem hasDerivAt_adjointFlow (μ : ℝ) (φ : 𝓢(ℝ^n, ℂ)) (η : ℝ^n) (
   have hprod := (hE.ofReal_comp).mul hcomp
   refine hprod.congr_deriv ?_
   have hnorm : ‖Real.exp (s / 2) • η‖ ^ 2 = Real.exp s * ‖η‖ ^ 2 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), mul_pow, ← Real.exp_nat_mul]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), mul_pow, ← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring
@@ -187,7 +187,8 @@ theorem exp_mul_inner_fourier_selfsimilarHeatSobolev_eq (μ : ℝ) {s : ℝ} (hs
       ∫ ξ, (starRingEnd ℂ) (𝓕 ψ ξ) * ((c ξ : ℂ) * fh (Real.exp (-(s / 2)) • ξ)) := by
     rw [L2.inner_def]
     apply integral_congr_ae
-    filter_upwards [(𝓕 ψ).coeFn_toLp 2 (volume : Measure (ℝ^n)), hformula] with ξ h1 h2
+    filter_upwards [(𝓕 ψ).coeFn_toLp (p := 2) two_ne_zero (volume : Measure (ℝ^n)), hformula]
+      with ξ h1 h2
     rw [h1, h2, RCLike.inner_apply']
   set H : ℝ^n → ℂ := fun η ↦ (starRingEnd ℂ) (𝓕 ψ (Real.exp (s / 2) • η)) *
     ((c (Real.exp (s / 2) • η) : ℂ) * fh η)
@@ -201,7 +202,7 @@ theorem exp_mul_inner_fourier_selfsimilarHeatSobolev_eq (μ : ℝ) {s : ℝ} (hs
   simp_rw [hH]
   rw [Measure.integral_comp_smul, finrank_euclideanSpace_fin]
   have hjac : |(Real.exp (-(s / 2)) ^ n)⁻¹| = Real.exp (n * s / 2) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_neg, abs_of_pos (Real.exp_pos _)]
+    rw [← Real.exp_natCast_mul, ← Real.exp_neg, abs_of_pos (Real.exp_pos _)]
     congr 1
     ring
   rw [hjac, Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul, ← integral_const_mul]
@@ -211,7 +212,7 @@ theorem exp_mul_inner_fourier_selfsimilarHeatSobolev_eq (μ : ℝ) {s : ℝ} (hs
   have hweight : Real.exp (-μ * s) * Real.exp (n * s / 2) * c (Real.exp (s / 2) • η) =
       adjointFlowWeight μ s η := by
     have hnorm : ‖Real.exp (s / 2) • η‖ ^ 2 = Real.exp s * ‖η‖ ^ 2 := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), mul_pow, ← Real.exp_nat_mul]
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), mul_pow, ← Real.exp_natCast_mul]
       congr 2
       push_cast
       ring
@@ -254,7 +255,8 @@ theorem integrable_adjointFlow_pairing {μ : ℝ} (hμ : 1 / 2 < μ) (ψ : 𝓢(
     simp only [A, B]
     rw [lintegral_ofReal_norm_pow_eq_eLpNorm_pow (𝓕 ψ).continuous.aestronglyMeasurable
       two_ne_zero, lintegral_ofReal_norm_pow_eq_eLpNorm_pow (Lp.aestronglyMeasurable g) two_ne_zero]
-    exact ENNReal.add_ne_top.2 ⟨ENNReal.pow_ne_top ((𝓕 ψ).memLp 2 volume).eLpNorm_ne_top,
+    exact ENNReal.add_ne_top.2
+      ⟨ENNReal.pow_ne_top ((𝓕 ψ).memLp 2 two_ne_zero volume).eLpNorm_ne_top,
       ENNReal.pow_ne_top (Lp.eLpNorm_ne_top g)⟩
   have hpoint (s : ℝ) (hs : 0 ≤ s) (η : ℝ^n) :
       ‖(starRingEnd ℂ) ((adjointFlowWeight μ s η : ℂ) * 𝓕 ψ (Real.exp (s / 2) • η)) * g η‖ₑ ≤
@@ -321,7 +323,7 @@ theorem inner_schwartzSelfsimilarAdjoint_selfsimilarResolvent (hn : 2 ≤ n) {μ
     (fun s hs ↦ exp_mul_inner_fourier_selfsimilarHeatSobolev_eq μ (le_of_lt hs) f ψ)]
   rw [integral_integral_swap (integrable_adjointFlow_pairing hμ ψ fh), L2.inner_def]
   apply integral_congr_ae
-  filter_upwards [(𝓕 φ).coeFn_toLp 2 (volume : Measure (ℝ^n))] with η hη
+  filter_upwards [(𝓕 φ).coeFn_toLp (p := 2) two_ne_zero (volume : Measure (ℝ^n))] with η hη
   rw [hη, RCLike.inner_apply', integral_mul_const, integral_conj,
     integral_adjointFlow_eq hμ φ η]
 
@@ -369,7 +371,8 @@ theorem integral_selfsimilarResolvent_mul_adjoint (hn : 2 ≤ n) {μ : ℝ} (hμ
         ((μ + ((n : ℝ) - 1) / 2) * φ x + (1 / 2) * fderiv ℝ φ x x - Δ φ x) : ℝ) : ℂ) := by
     rw [← integral_complex_ofReal]
     apply integral_congr_ae
-    filter_upwards [(schwartzSelfsimilarAdjoint n μ φc).coeFn_toLp 2 (volume : Measure (ℝ^n)),
+    filter_upwards [(schwartzSelfsimilarAdjoint n μ φc).coeFn_toLp (p := 2) two_ne_zero
+        (volume : Measure (ℝ^n)),
       hbase z] with x h1 h2
     rw [h1, h2, RCLike.inner_apply', hψ, Complex.conj_ofReal]
     push_cast
@@ -378,7 +381,8 @@ theorem integral_selfsimilarResolvent_mul_adjoint (hn : 2 ≤ n) {μ : ℝ} (hμ
       ((∫ x, (wkpBaseCoordinateCLM f : ℝ^n → ℝ) x * φ x : ℝ) : ℂ) := by
     rw [← integral_complex_ofReal]
     apply integral_congr_ae
-    filter_upwards [φc.coeFn_toLp 2 (volume : Measure (ℝ^n)), hbase f] with x h1 h2
+    filter_upwards [φc.coeFn_toLp (p := 2) two_ne_zero (volume : Measure (ℝ^n)), hbase f]
+      with x h1 h2
     rw [h1, h2, RCLike.inner_apply', hφc_apply, Complex.conj_ofReal]
     push_cast
     ring

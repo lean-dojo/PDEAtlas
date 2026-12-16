@@ -57,7 +57,7 @@ theorem lipschitzWith_cosineEnergyDatum (F : 𝓢(ℝ^3, ℂ)) :
   apply Lp.norm_le_mul_norm_of_ae_le_mul
   filter_upwards [Lp.coeFn_sub (cosineEnergyDatum F t) (cosineEnergyDatum F s),
     cosineEnergyDatum_ae_eq F t, cosineEnergyDatum_ae_eq F s,
-    F.coeFn_toLp 2 volume, volume.ae_ne (0 : ℝ^3)] with ξ hsub ht hs hF hξ
+    F.coeFn_toLp (p := 2) two_ne_zero volume, volume.ae_ne (0 : ℝ^3)] with ξ hsub ht hs hF hξ
   rw [hsub, Pi.sub_apply, ht, hs, hF]
   exact norm_modulated_inverse_frequency_sub_le Real.lipschitzWith_cos F t s hξ
 
@@ -69,7 +69,7 @@ theorem lipschitzWith_sineEnergyDatum (F : 𝓢(ℝ^3, ℂ)) :
   apply Lp.norm_le_mul_norm_of_ae_le_mul
   filter_upwards [Lp.coeFn_sub (sineEnergyDatum F t) (sineEnergyDatum F s),
     sineEnergyDatum_ae_eq F t, sineEnergyDatum_ae_eq F s,
-    F.coeFn_toLp 2 volume, volume.ae_ne (0 : ℝ^3)] with ξ hsub ht hs hF hξ
+    F.coeFn_toLp (p := 2) two_ne_zero volume, volume.ae_ne (0 : ℝ^3)] with ξ hsub ht hs hF hξ
   rw [hsub, Pi.sub_apply, ht, hs, hF]
   exact norm_modulated_inverse_frequency_sub_le Real.lipschitzWith_sin F t s hξ
 

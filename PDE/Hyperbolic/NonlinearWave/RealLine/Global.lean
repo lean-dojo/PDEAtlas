@@ -66,8 +66,9 @@ theorem nonlinearClassicalSolution_eq_one_of_lt {L : NNReal} {f : ℝ → ℝ} (
   by_cases ht : 0 ≤ p 0
   · exact nonlinearClassicalSolution_eq_on_strip hf g h ⟨ht, hp.le⟩
   · have hT : (⟨max 0 (p 0) + 1, by positivity⟩ : NNReal) = 1 := by
-      apply Subtype.ext
-      simp [max_eq_left (le_of_not_ge ht)]
+      apply NNReal.eq
+      simp only [max_eq_left (le_of_not_ge ht), zero_add]
+      rfl
     exact congrArg (fun T : NNReal ↦ classicalStripExtension hf g h T p) hT
 
 /-- Every spacetime point has a neighborhood represented by one fixed smooth strip extension. -/

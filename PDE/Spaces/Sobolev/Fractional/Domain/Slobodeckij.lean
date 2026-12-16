@@ -49,7 +49,7 @@ theorem norm_sq_eq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (u : GagliardoSpace n s Ω (F := F)) :
     ‖u‖ ^ 2 =
       ‖toLp n s Ω u‖ ^ 2 + ‖differenceQuotient n s Ω u‖ ^ 2 :=
-  WithLp.prod_norm_sq_eq_of_L2 u.1
+  WithLp.prod_norm_sq_eq_of_L2 u.val
 
 /-- The graph inner product is the sum of the base and difference-quotient
 inner products. -/
@@ -59,7 +59,7 @@ theorem inner_eq {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
       inner ℝ (toLp n s Ω u) (toLp n s Ω v) +
         inner ℝ (differenceQuotient n s Ω u)
           (differenceQuotient n s Ω v) :=
-  WithLp.prod_inner_apply u.1 v.1
+  WithLp.prod_inner_apply u.val v.val
 
 end GagliardoSpace
 
@@ -143,11 +143,12 @@ theorem memGagliardo_iff (u : ℝ^n → F) :
   · intro h
     refine ⟨h.1, ?_⟩
     rw [hnorm h.1]
-    exact ENNReal.pow_lt_top h.2
+    exact ENNReal.pow_lt_top h.2.eLpNorm_lt_top
   · rintro ⟨hu, hfinite⟩
     refine ⟨hu, ?_⟩
     rw [hnorm hu] at hfinite
-    exact (ENNReal.pow_lt_top_iff.mp hfinite).resolve_right (by norm_num)
+    exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
+      ((ENNReal.pow_lt_top_iff.mp hfinite).resolve_right (by norm_num))
 
 /-- Full-space specialization of `memGagliardo_iff`. -/
 theorem memGagliardo_univ_iff (u : ℝ^n → F) :

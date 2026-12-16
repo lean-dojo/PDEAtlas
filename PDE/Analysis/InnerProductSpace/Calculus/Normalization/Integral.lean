@@ -61,7 +61,7 @@ theorem hasDerivAt_integral_normalized_energy
     apply (ha.norm.integrable_sq.const_mul ((C : ℝ) ^ 2 / 2)).mono' (hmeas 0)
     filter_upwards [] with x
     have h := (fderiv ℝ G (u x)).le_of_opNorm_le (hbound (u x)) (a x)
-    have hs := sq_le_sq₀ (norm_nonneg _) (mul_nonneg C.property (norm_nonneg _)) |>.mpr h
+    have hs := sq_le_sq₀ (norm_nonneg _) (mul_nonneg C.val_nonneg (norm_nonneg _)) |>.mpr h
     dsimp [F]
     simp only [zero_smul, add_zero]
     rw [abs_of_nonneg (by positivity)]

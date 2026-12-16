@@ -29,12 +29,16 @@ namespace MeasureTheory
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {n : ℕ} {p : ℝ≥0∞}
 
-/-- A matrix-valued `Lᵖ` function has determinant in `L^(p/n)`.
-The conclusion also makes sense in dimension zero, where the determinant is one. -/
-theorem MemLp.matrix_det {f : α → Matrix (Fin n) (Fin n) ℝ} (hf : MemLp f p μ) :
+/-- A matrix-valued `Lᵖ` function has determinant in `L^(p/n)`, unless `p = 0` and `n = 0`.
+The conclusion also makes sense in dimension zero, where the determinant is one, for `p ≠ 0`.
+(At `p = 0`, `n = 0` the target is `L⁰`, whose elements have support of finite measure since
+Mathlib v4.37, while the determinant is the constant one.) -/
+theorem MemLp.matrix_det {f : α → Matrix (Fin n) (Fin n) ℝ} (hf : MemLp f p μ)
+    (hpn : p ≠ 0 ∨ n ≠ 0) :
     MemLp (fun x ↦ (f x).det) (p / n) μ := by
   have hpower : MemLp (fun x ↦ ‖f x‖ ^ n) (p / n) μ := by
-    simpa only [ENNReal.toReal_natCast, Real.rpow_natCast] using hf.norm_rpow_div n
+    simpa only [ENNReal.toReal_natCast, Real.rpow_natCast] using
+      hf.norm_rpow_div (q := n) (hpn.imp_right Nat.cast_ne_zero.2) (ENNReal.natCast_ne_top n)
   exact (hpower.const_mul (detNormBound n)).mono'
     (continuous_id.matrix_det.comp_aestronglyMeasurable hf.aestronglyMeasurable)
     (Eventually.of_forall fun x ↦ norm_det_le n (f x))
@@ -44,14 +48,17 @@ namespace Lp
 /-- The determinant superposition on matrix-valued `Lᵖ`. -/
 def matrixDet (f : Lp (Matrix (Fin n) (Fin n) ℝ) p μ) :
     Lp ℝ (p / ENNReal.ofReal (n : ℝ)) μ :=
-  (show MemLp (fun x ↦ (f x).det) (p / ENNReal.ofReal (n : ℝ)) μ by
-    simpa using (Lp.memLp f).matrix_det).toLp _
+  if h : p ≠ 0 ∨ n ≠ 0 then
+    (show MemLp (fun x ↦ (f x).det) (p / ENNReal.ofReal (n : ℝ)) μ by
+      simpa using (Lp.memLp f).matrix_det h).toLp _
+  else 0
 
 /-- The bundled determinant agrees almost everywhere with the determinant of the
 matrix representative. -/
-theorem coeFn_matrixDet (f : Lp (Matrix (Fin n) (Fin n) ℝ) p μ) :
-    matrixDet f =ᵐ[μ] fun x ↦ (f x).det :=
-  MemLp.coeFn_toLp _
+theorem coeFn_matrixDet (f : Lp (Matrix (Fin n) (Fin n) ℝ) p μ) (hpn : p ≠ 0 ∨ n ≠ 0) :
+    matrixDet f =ᵐ[μ] fun x ↦ (f x).det := by
+  rw [matrixDet, dite_eq_left hpn]
+  exact MemLp.coeFn_toLp _
 
 /-- Strong matrix convergence implies strong determinant convergence at the divided
 exponent. This is not a weak-continuity assertion. -/
@@ -61,13 +68,16 @@ theorem continuous_matrixDet [Fact (1 ≤ p)] [Fact (1 ≤ p / ENNReal.ofReal (n
   have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
   have hmem (u : Lp (Matrix (Fin n) (Fin n) ℝ) p μ) :
       MemLp (fun x ↦ (u x).det) (p / ENNReal.ofReal (n : ℝ)) μ := by
-    simpa using (Lp.memLp u).matrix_det
+    simpa using (Lp.memLp u).matrix_det (Or.inr hn.ne')
   have hc := continuous_superposition_of_rpow_growth hp hnR hmem
     (Eventually.of_forall fun _ ↦ continuous_id.matrix_det)
     (a := fun _ ↦ (0 : ℝ)) (C := detNormBound n) (MemLp.zero) (by
       filter_upwards [] with x P
       simpa only [zero_add, Real.rpow_natCast] using norm_det_le n P)
-  exact hc
+  convert hc using 1
+  funext u
+  rw [matrixDet, dite_eq_left (Or.inr hn.ne')]
+  rfl
 
 /-- The determinant's `L^(p/n)` norm is controlled by the `n`th power of the
 matrix `Lᵖ` norm, with a constant fixed before the matrix function. -/
@@ -79,8 +89,9 @@ theorem norm_matrixDet_le [Fact (1 ≤ p)] [Fact (1 ≤ p / ENNReal.ofReal (n : 
   let B := detNormBound n • normRpow hnR.le N
   have hbound : ‖matrixDet f‖ ≤ ‖B‖ := by
     apply norm_le_norm_of_ae_le
-    filter_upwards [coeFn_matrixDet f, coeFn_smul (detNormBound n) (normRpow hnR.le N),
-      coeFn_normRpow hnR.le N,
+    filter_upwards [coeFn_matrixDet f (Or.inr hn.ne'),
+      coeFn_smul (detNormBound n) (normRpow hnR.le N),
+      coeFn_normRpow hnR N,
       lipschitzWith_one_norm.coeFn_compLp (_root_.norm_zero) f] with x hd hb hp hn'
     rw [hd, hb, Pi.smul_apply, smul_eq_mul, hp]
     change ‖(f x).det‖ ≤ ‖detNormBound n * ‖N x‖ ^ (n : ℝ)‖

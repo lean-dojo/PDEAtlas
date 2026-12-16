@@ -59,7 +59,7 @@ theorem MemLp.pow_four_smul (hu : MemLp u 12 μ) (hv : MemLp v 6 μ) :
     convert ENNReal.holderTriple_div_ofReal (p := 6) (r := 3)
       (by norm_num) (by norm_num) (by norm_num) using 1 <;> norm_num [ENNReal.eq_div_iff]
   have hu4 : MemLp (fun x ↦ u x ^ 4) 3 μ := by
-    rw [memLp_iff, eLpNorm_pow_four hu.aestronglyMeasurable]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_pow_four hu.aestronglyMeasurable]
     exact ENNReal.pow_lt_top hu.eLpNorm_lt_top
   exact hu4.smul hv
 

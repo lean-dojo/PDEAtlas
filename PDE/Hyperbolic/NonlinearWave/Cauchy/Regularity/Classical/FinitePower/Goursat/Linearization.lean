@@ -96,8 +96,8 @@ namespace PDE.Hyperbolic.NonlinearWave.Cauchy.Regularity.Classical.FinitePower.G
 
 private def goursatRectangle (W : C(Parameter, ℝ)) (p : Parameter) : Rectangle →ᵇ ℝ :=
   mkOfCompact ⟨fun q ↦ W (restrictParameter p q), W.continuous.comp
-    ((continuous_const.mul (continuous_subtype_val.comp continuous_fst)).prodMk
-      ((continuous_const.mul (continuous_subtype_val.comp continuous_snd)).prodMk
+    ((continuous_const.mul (continuous_subtypeVal.comp continuous_fst)).prodMk
+      ((continuous_const.mul (continuous_subtypeVal.comp continuous_snd)).prodMk
         continuous_const))⟩
 
 private theorem goursatRectangle_fixedPoint {c W δ p}

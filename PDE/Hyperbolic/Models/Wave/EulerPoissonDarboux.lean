@@ -91,7 +91,7 @@ theorem hasDerivAt_waveSphericalMean_time (u : ℝ^(n + 1) → ℝ) (x : ℝ^n) 
   have hpath_cont (s : ℝ) : Continuous (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦
           timeSpaceCons s (x + r • (ω : ℝ^n))) := by
     have hrconst : Continuous (fun _ω : Metric.sphere (0 : ℝ^n) 1 ↦ r) := continuous_const
-    have hval : Continuous (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ (ω : ℝ^n)) := continuous_subtype_val
+    have hval : Continuous (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ (ω : ℝ^n)) := continuous_subtypeVal
     have hscale : Continuous (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦ r • (ω : ℝ^n)) :=
       hrconst.smul hval
     apply (contDiff_timeSpaceCons_spatial n s (m := 1)).continuous.comp

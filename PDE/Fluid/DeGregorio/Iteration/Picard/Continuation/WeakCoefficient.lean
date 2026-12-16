@@ -96,7 +96,7 @@ theorem norm_compactDriftW1Top_derivative_le (f : ℝ → ℝ) (hf : ContDiff �
     (hbound : ∀ x, ‖deriv f x‖ ≤ L) :
     ‖(compactDriftW1Top f hf hc : WkpAmbientOn 1 1 ∞ univ)
       (singleDerivIndex 1 0)‖ ≤ L := by
-  apply Lp.norm_top_le_of_ae_bound ((norm_nonneg _).trans (hbound 0))
+  apply Lp.norm_le_of_ae_bound_top ((norm_nonneg _).trans (hbound 0))
   filter_upwards [compactDriftW1Top_derivative_ae f hf hc] with x hx
   rw [hx]
   exact hbound _
@@ -117,7 +117,7 @@ theorem continuousOn_lpTop_of_common_support
   filter_upwards [he, self_mem_nhdsWithin] with s hs hst
   rw [dist_eq_norm]
   apply lt_of_le_of_lt _ (half_lt_self hε)
-  apply Lp.norm_top_le_of_ae_bound (half_pos hε).le
+  apply Lp.norm_le_of_ae_bound_top (half_pos hε).le
   filter_upwards [Lp.coeFn_sub (A s) (A t), hrep s hst, hrep t ht] with x hx hsx htx
   simp only [hx, Pi.sub_apply, hsx, htx, Function.comp_apply]
   by_cases hKx : (e) x ∈ K

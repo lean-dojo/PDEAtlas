@@ -65,7 +65,7 @@ theorem abs_segmentInitialDirection_le (q : Cone) (b : I) :
     simpa only [lineSpace_apply, Real.norm_eq_abs] using (PiLp.norm_apply_le (coneSpace q) 0)
   have hq : |lineSpace q| ≤ 1 - coneTime q := hcoord.trans (norm_coneSpace_le q)
   have hb : |2 * (b : ℝ) - 1| ≤ 1 :=
-    abs_le.mpr ⟨by linarith [b.2.1], by linarith [b.2.2]⟩
+    abs_le.mpr ⟨by linarith [b.property.1], by linarith [b.property.2]⟩
   have := mul_le_mul_of_nonneg_left hb (coneTime_mem q).1
   refine (abs_add_le _ _).trans ?_
   rw [abs_mul, abs_of_nonneg (coneTime_mem q).1]

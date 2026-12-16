@@ -37,7 +37,7 @@ theorem IsHkFrozenOutput.continuous_spatial_deriv
     (h : IsHkFrozenOutput hT f G W₀ w₀ c w) :
     Continuous (fun p : ℝ × Icc (0 : ℝ) T ↦ deriv (fun y ↦ w y p.2) p.1) :=
   (continuous_representative_and_deriv_of_hkBaseBall
-    (continuous_subtype_val.comp G.continuous) (fun t ↦ (G t).property.1)
+    (continuous_subtypeVal.comp G.continuous) (fun t ↦ (G t).property.1)
     (fun _ ↦ h.continuous.comp (continuous_id.prodMk continuous_const))
     h.representative).2
 
@@ -52,7 +52,7 @@ theorem IsHkFrozenOutput.tendstoUniformlyOn_spatial_traces
         (deriv (fun x ↦ w x t)) (𝓝 t) K :=
   tendstoUniformlyOn_representative_and_deriv_of_hkBaseBall
     (fun s ↦ (G s).property.1) (G t).property.1
-    ((continuous_subtype_val.comp G.continuous).tendsto t)
+    ((continuous_subtypeVal.comp G.continuous).tendsto t)
     (fun _ ↦ h.continuous.comp (continuous_id.prodMk continuous_const))
     (h.continuous.comp (continuous_id.prodMk continuous_const))
     h.representative (h.representative t) hK
@@ -64,9 +64,9 @@ theorem IsHkFrozenOutput.continuous_transport_rhs
       c p.1 p.2 * w p.1 p.2 -
         hkCurveHilbertVelocity hT f p.1 p.2 * deriv (fun y ↦ w y p.2) p.1) :=
   ((h.coefficient_continuous.comp
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).mul h.continuous).sub
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).mul h.continuous).sub
       (((continuous_hkCurveHilbertVelocity hT f).comp
-        (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).mul
+        (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).mul
           h.continuous_spatial_deriv)
 
 /-- The interior classical time derivative has the transport value as its trace

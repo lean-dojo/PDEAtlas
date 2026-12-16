@@ -44,7 +44,7 @@ variable {n k : ℕ} {Ω : Set (ℝ^n)} {γ : Exponent}
 
 /-- The continuous extension to the closure of a coordinate derivative. -/
 def derivative (f : CKGammaOn n k Ω γ) (a : MultiIndex n k) : closure Ω →ᵇ ℝ :=
-  f.1.1 a
+  f.val.1 a
 
 /-- Taking a derivative field is continuous and linear in the Hölder graph norm. -/
 def derivativeCLM (a : MultiIndex n k) :
@@ -96,7 +96,7 @@ def ofDerivativeFields (hΩ : IsOpen Ω) (v : MultiIndex n k → ℝ^n → ℝ)
     (C : MultiIndex n k → ℝ≥0)
     (hbound : ∀ a x, x ∈ closure Ω → ‖v a x‖ ≤ C a)
     (H : MultiIndex.Top n k → ℝ≥0)
-    (hholder : ∀ a, HolderOnWith (H a) (γ : ℝ≥0) (v a.1) (closure Ω))
+    (hholder : ∀ a, HolderOnWith (H a) (γ : ℝ≥0) (v a.val) (closure Ω))
     (hderiv : ∀ a (ha : a.order < k) x, x ∈ Ω →
       HasFDerivAt (v a)
         (∑ i : Fin n, v (a.succ ha i) x • (EuclideanSpace.proj i : ℝ^n →L[ℝ] ℝ)) x) :
@@ -104,9 +104,9 @@ def ofDerivativeFields (hΩ : IsOpen Ω) (v : MultiIndex n k → ℝ^n → ℝ)
   let V (a : MultiIndex n k) : closure Ω →ᵇ ℝ :=
     BoundedContinuousFunction.ofNormedAddCommGroup (fun x ↦ v a x)
       (continuousOn_iff_continuous_domRestrict.mp (hcont a)) (C a)
-      (fun x ↦ hbound a x x.2)
+      (fun x ↦ hbound a x x.property)
   let W (a : MultiIndex.Top n k) : C0GammaOn (closure Ω) γ :=
-    ⟨V a.1, (HolderWith.restrict_iff.mpr (hholder a)).memHolder⟩
+    ⟨V a.val, (HolderWith.restrict_iff.mpr (hholder a)).memHolder⟩
   refine ⟨(V, W), (fun _ ↦ rfl), ?_⟩
   intro a ha x hx
   have heq : Function.extend Subtype.val (V a) 0 =ᶠ[𝓝 x] v a := by
@@ -124,7 +124,7 @@ variable (hΩ : IsOpen Ω) (v : MultiIndex n k → ℝ^n → ℝ)
   (C : MultiIndex n k → ℝ≥0)
   (hbound : ∀ a x, x ∈ closure Ω → ‖v a x‖ ≤ C a)
   (H : MultiIndex.Top n k → ℝ≥0)
-  (hholder : ∀ a, HolderOnWith (H a) (γ : ℝ≥0) (v a.1) (closure Ω))
+  (hholder : ∀ a, HolderOnWith (H a) (γ : ℝ≥0) (v a.val) (closure Ω))
   (hderiv : ∀ a (ha : a.order < k) x, x ∈ Ω →
     HasFDerivAt (v a)
       (∑ i : Fin n, v (a.succ ha i) x • (EuclideanSpace.proj i : ℝ^n →L[ℝ] ℝ)) x)
@@ -160,7 +160,8 @@ theorem hasFDerivAt_derivative (f : CKGammaOn n k Ω γ) (a : MultiIndex n k)
     HasFDerivAt (f.interiorDerivative a)
       (∑ i : Fin n, f.derivative (a.succ ha i) ⟨x, subset_closure hx⟩ •
         (EuclideanSpace.proj i : ℝ^n →L[ℝ] ℝ)) x := by
-  simpa only [JetData.gradientCLM_apply, derivative, interiorDerivative] using f.2.2 a ha x hx
+  simpa only [JetData.gradientCLM_apply, derivative, interiorDerivative] using
+    f.property.2 a ha x hx
 
 /-- If `Ω` is open and convex, `a.order < k` and `x ∈ closure Ω`, then `f.interiorDerivative a` has
 derivative `∑ i, f.derivative (a.succ ha i) x • proj i` within `closure Ω` at `x`. -/
@@ -171,9 +172,9 @@ theorem hasFDerivWithinAt_derivative_closure (f : CKGammaOn n k Ω γ)
       (∑ i : Fin n, f.derivative (a.succ ha i) ⟨x, hx⟩ •
         (EuclideanSpace.proj i : ℝ^n →L[ℝ] ℝ)) (closure Ω) x := by
   let G : ℝ^n → ℝ^n →L[ℝ] ℝ :=
-    Function.extend Subtype.val (JetData.gradientCLM a ha f.1) 0
+    Function.extend Subtype.val (JetData.gradientCLM a ha f.val) 0
   have hG : ContinuousOn G (closure Ω) :=
-    (JetData.gradientCLM a ha f.1).continuousOn_extend_zero
+    (JetData.gradientCLM a ha f.val).continuousOn_extend_zero
   have heq (y : ℝ^n) (hy : y ∈ Ω) :
       fderiv ℝ (f.interiorDerivative a) y = G y := by
     rw [(f.hasFDerivAt_derivative a ha hy).fderiv]
@@ -258,7 +259,7 @@ theorem derivative_eq_of_eqOn {f g : CKGammaOn n k Ω γ} (a : MultiIndex n k)
     (g.derivative a).continuousOn_extend_zero subset_closure Subset.rfl
   apply BoundedContinuousFunction.ext
   intro x
-  simpa only [interiorDerivative_apply _ _ x.2] using hc x.2
+  simpa only [interiorDerivative_apply _ _ x.property] using hc x.property
 
 /-- If the zero-order fields of `f` and `g` agree on `Ω`, then `f = g`. -/
 theorem ext_of_eqOn {f g : CKGammaOn n k Ω γ}
@@ -284,8 +285,8 @@ theorem ext_of_eqOn {f g : CKGammaOn n k Ω γ}
   · exact funext fun a ↦ hfields a.order a rfl
   · funext a
     apply C0GammaOn.toBoundedContinuousFunction_injective
-    rw [f.2.1 a, g.2.1 a]
-    exact hfields a.1.order a.1 rfl
+    rw [f.property.1 a, g.property.1 a]
+    exact hfields a.val.order a.val rfl
 
 /-- Hölder derivative graphs are functions: their zero-order values determine the graph. -/
 instance : FunLike (CKGammaOn n k Ω γ) (closure Ω) ℝ where

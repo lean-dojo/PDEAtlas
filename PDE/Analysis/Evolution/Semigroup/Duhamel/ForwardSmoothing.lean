@@ -611,10 +611,10 @@ theorem continuousOn_forwardDecode (ω : ℝ) (w : Ioi (0 : ℝ) →ᵇ E) :
   have h : (Ioi (0 : ℝ)).domRestrict (forwardDecode ω w) =
       fun s : Ioi (0 : ℝ) ↦ ((s : ℝ) ^ (-(1 / 2 : ℝ)) * Real.exp (ω * s)) • w s := by
     funext s
-    exact forwardDecode_of_pos ω w s.2
+    exact forwardDecode_of_pos ω w s.property
   rw [h]
   refine Continuous.smul ?_ w.continuous
-  exact (continuous_subtype_val.rpow_const fun s ↦ Or.inl s.2.ne').mul (by fun_prop)
+  exact (continuous_subtypeVal.rpow_const fun s ↦ Or.inl s.property.ne').mul (by fun_prop)
 
 /-- Decoding is additive in the path:
 `forwardDecode ω (w₁ + w₂) = forwardDecode ω w₁ + forwardDecode ω w₂`. -/
@@ -685,8 +685,8 @@ def forwardEncode (ω' : ℝ) {ω C : ℝ} (hω : ω ≤ ω') {v : ℝ → E} (h
   BoundedContinuousFunction.ofNormedAddCommGroup
     (fun s : Ioi (0 : ℝ) ↦ (Real.sqrt s * Real.exp (-(ω' * s))) • v s)
     ((show Continuous fun s : Ioi (0 : ℝ) ↦ Real.sqrt s * Real.exp (-(ω' * s)) by
-      fun_prop).smul (hvc.comp_continuous continuous_subtype_val fun s ↦ s.2))
-    (max C 0) (fun s ↦ norm_sqrt_mul_exp_smul_le hω s.2 (hvb s s.2))
+      fun_prop).smul (hvc.comp_continuous continuous_subtypeVal fun s ↦ s.property))
+    (max C 0) (fun s ↦ norm_sqrt_mul_exp_smul_le hω s.property (hvb s s.property))
 
 /-- At a positive time `s`, the encoded path `forwardEncode ω' hω hvc hvb` has the value
 `(Real.sqrt s * Real.exp (-(ω' * s))) • v s`. -/
@@ -754,7 +754,7 @@ def forwardPerturbationOperator (hω : 0 < ω)
       continuous_toFun := by
         apply Continuous.smul (by fun_prop)
         exact (continuousOn_forwardDuhamel hKc hK (hfc w) (hfb w)).comp_continuous
-          continuous_subtype_val (fun t ↦ t.2) }
+          continuous_subtypeVal (fun t ↦ t.property) }
   have hI (w : Ioi (0 : ℝ) →ᵇ E) (t : Ioi (0 : ℝ)) : ‖I w t‖ ≤ C * ‖w‖ := by
     change ‖(Real.sqrt t * Real.exp (-(ω * t))) •
       forwardDuhamel K (fun s ↦ A s (forwardDecode ω w s)) t‖ ≤ _
@@ -762,11 +762,11 @@ def forwardPerturbationOperator (hω : 0 < ω)
       abs_of_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.exp_pos _).le)]
     calc
       _ ≤ forwardSmoothingConstant * M * (a * ‖w‖) / Real.sqrt ω :=
-        weighted_norm_forwardDuhamel_le hK (hfb w) hω t.2
+        weighted_norm_forwardDuhamel_le hK (hfb w) hω t.property
       _ = C * ‖w‖ := by ring
   have hint (w : Ioi (0 : ℝ) →ᵇ E) (t : Ioi (0 : ℝ)) :
       IntervalIntegrable (fun s ↦ K (t - s) (A s (forwardDecode ω w s))) volume 0 t :=
-    intervalIntegrable_forwardIntegrand hKc hK (hfc w) (hfb w) t.2.le
+    intervalIntegrable_forwardIntegrand hKc hK (hfc w) (hfb w) t.property.le
   let L : (Ioi (0 : ℝ) →ᵇ E) →ₗ[ℝ] (Ioi (0 : ℝ) →ᵇ E) :=
     { toFun w := BoundedContinuousFunction.ofNormedAddCommGroup (I w) (I w).continuous
         (C * ‖w‖) (hI w)
@@ -894,7 +894,7 @@ theorem eq_zero_of_add_forwardDuhamel_eq_zero
     forwardDecode_forwardEncode _ _ _ _ hr
   have hw : w + V w = 0 := by
     refine BoundedContinuousFunction.ext fun τ ↦ ?_
-    have hτ : (0 : ℝ) < τ := τ.2
+    have hτ : (0 : ℝ) < τ := τ.property
     have hint : forwardDuhamel K (forwardDecode ω' w) τ = forwardDuhamel K v τ :=
       intervalIntegral.integral_congr_ae (.of_forall fun r hr ↦ by
         rw [hdec r (uIoc_of_le hτ.le ▸ hr : r ∈ Ioc 0 (τ : ℝ)).1])

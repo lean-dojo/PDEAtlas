@@ -125,7 +125,7 @@ theorem IsFieldPair.abs_carriedVorticity_sub_le
   have hlab := hL.norm_flowOn_sub_flowOn_le_of_inverse hL' (s := t) (t := 0) ht h0 x
   have hflow := hp.norm_flowOn_sub_le_osgood ht hY'
   have heg : Real.exp (K * |0 - t|) ≤ Real.exp (K * T) := by
-    refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ?_ K.2)
+    refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ?_ K.val_nonneg)
     rw [zero_sub, abs_neg]; exact htT.2
   have hYY : ‖Y - Y'‖ ≤ Real.exp (K * T) * (pairFlowConst T K₁ c₀ * I) :=
     hlab.trans (mul_le_mul heg hflow (norm_nonneg _) (Real.exp_pos _).le)

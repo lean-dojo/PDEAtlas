@@ -55,7 +55,7 @@ theorem le_re_of_complex_parts
     (U : ComplexWkSpaceOn n 1 Ω)
     (hUr : U.re ∈ h10SubmoduleOn (n := n) (Ω := Ω))
     (hUi : U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω))
-    (hUne : U.1 (baseIndex n 1) ≠ 0) (lambda : ℂ)
+    (hUne : U.val (baseIndex n 1) ≠ 0) (lambda : ℂ)
     (hre : ∀ v : H¹₀(Ω),
       P.form hopen hbounded ⟨U.re, hUr⟩ v =
         lambda.re * ⟪baseCoordCLM ⟨U.re, hUr⟩, baseCoordCLM v⟫_ℝ -
@@ -108,7 +108,7 @@ theorem le_re_of_complex_parts
     simpa only [map_add, map_smul, A, l2SolutionOperator,
       ContinuousLinearMap.comp_apply] using h
   apply A.toLinearMap.le_norm_of_pos_adjoint_weight hA (baseCoordCLM q) hq
-    (add_pos_of_pos_of_nonneg hr hs) hweight (U.1 (baseIndex n 1)) hUne
+    (add_pos_of_pos_of_nonneg hr hs) hweight (U.val (baseIndex n 1)) hUne
     (lambda + (s : ℂ))
   · simpa only [Complex.add_re, Complex.ofReal_re, Complex.add_im,
       Complex.ofReal_im, add_zero, u, v, baseCoordCLM_apply, ComplexWkSpaceOn.re,

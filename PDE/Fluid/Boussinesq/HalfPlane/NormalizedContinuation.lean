@@ -236,6 +236,40 @@ theorem log_vorticityScale_eq {σ : ℝ} (hσ : σ ∈ normalizedTimes k Q J) (h
     ((h.continuousOn_vorticityRate.mono hsub).intervalIntegrable)
   rw [hint, h.vorticityScale_zero, Real.log_one, sub_zero]
 
+/-- The tangential velocity derivative at the origin is continuous on the rescaled times. -/
+private theorem continuousOn_tangentialVelocityXAtOrigin :
+    ContinuousOn (tangentialVelocityXAtOrigin (normalizedSolution k Q J))
+      (normalizedTimes k Q J) :=
+  (h.continuousOn_vorticityRate.sub (h.continuousOn_spatialRate.div_const 2)).congr
+    fun σ hσ ↦ by
+      simp only [Pi.sub_apply]
+      rw [(h.normalization hσ).vorticity_rate_eq]
+      ring
+
+/-- The strain at the origin is bounded by the supremum of the velocity gradient. -/
+private theorem enorm_tangentialVelocityXAtOrigin_le {σ : ℝ}
+    (hσ : σ ∈ normalizedTimes k Q J) :
+    ‖tangentialVelocityXAtOrigin (normalizedSolution k Q J) σ‖ₑ ≤
+      ⨆ x ∈ upperHalfPlane,
+        ‖fderiv ℝ (fun y ↦ vorticityStreamVelocity (normalizedSolution k Q J) y σ) x‖ₑ := by
+  set S := normalizedSolution k Q J
+  have hu : ContDiff ℝ 1 (fun y ↦ vorticityStreamVelocity S y σ) :=
+    contDiff_planarStreamVelocity _ (h.regularity.streamFunction_spatial_contDiff hσ)
+  refine le_trans ?_ (enorm_le_iSup_upperHalfPlane (hu.continuous_fderiv (by norm_num))
+    (x := 0) (by simp))
+  have hcomp := ((EuclideanSpace.proj (0 : Fin 2) : ℝ^2 →L[ℝ] ℝ).hasFDerivAt).comp 0
+    (hu.differentiable (by norm_num) 0).hasFDerivAt
+  have heq : tangentialVelocityXAtOrigin S σ =
+      (fderiv ℝ (fun y ↦ vorticityStreamVelocity S y σ) 0
+        (EuclideanSpace.single (0 : Fin 2) (1 : ℝ))) 0 := by
+    change fderiv ℝ ((EuclideanSpace.proj (0 : Fin 2) : ℝ^2 →L[ℝ] ℝ) ∘
+      fun y ↦ vorticityStreamVelocity S y σ) 0 (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) = _
+    rw [hcomp.fderiv]
+    rfl
+  rw [heq, eNorm_le_iff_norm_le]
+  exact (PiLp.norm_apply_le _ _).trans
+    ((ContinuousLinearMap.le_opNorm _ _).trans_eq (by simp))
+
 /-- **The continuation criterion.** Suppose that the physical slices are in the symmetry class at
 the nonnegative times of `J`, that the nonnegative times of `J₀` form the physical life span `T_p`
 with the physical continuation criterion, and that the nonnegative times of `J` form the life span
@@ -279,31 +313,11 @@ theorem continuationIntegral_normalizedSolution_eq_top
       D.vorticityRate σ = cl₀ / 2 + tangentialVelocityXAtOrigin S σ := fun σ hσ ↦ by
     rw [(h.normalization ((hlife σ).1 hσ).1).vorticity_rate_eq, hcl σ hσ]
   have hux_cont : ContinuousOn (tangentialVelocityXAtOrigin S) (normalizedTimes k Q J) :=
-    (h.continuousOn_vorticityRate.sub (h.continuousOn_spatialRate.div_const 2)).congr
-      fun σ hσ ↦ by
-        simp only [Pi.sub_apply]
-        rw [(h.normalization hσ).vorticity_rate_eq]
-        ring
+    h.continuousOn_tangentialVelocityXAtOrigin
   -- the strain is bounded by the supremum of the velocity gradient
   have hux : ∀ σ ∈ normalizedTimes k Q J, ‖tangentialVelocityXAtOrigin S σ‖ₑ ≤
-      ⨆ x ∈ upperHalfPlane, ‖fderiv ℝ (fun y ↦ vorticityStreamVelocity S y σ) x‖ₑ := by
-    intro σ hσ
-    have hu : ContDiff ℝ 1 (fun y ↦ vorticityStreamVelocity S y σ) :=
-      contDiff_planarStreamVelocity _ (h.regularity.streamFunction_spatial_contDiff hσ)
-    refine le_trans ?_ (enorm_le_iSup_upperHalfPlane (hu.continuous_fderiv (by norm_num))
-      (x := 0) (by simp))
-    have hcomp := ((EuclideanSpace.proj (0 : Fin 2) : ℝ^2 →L[ℝ] ℝ).hasFDerivAt).comp 0
-      (hu.differentiable (by norm_num) 0).hasFDerivAt
-    have heq : tangentialVelocityXAtOrigin S σ =
-        (fderiv ℝ (fun y ↦ vorticityStreamVelocity S y σ) 0
-          (EuclideanSpace.single (0 : Fin 2) (1 : ℝ))) 0 := by
-      change fderiv ℝ ((EuclideanSpace.proj (0 : Fin 2) : ℝ^2 →L[ℝ] ℝ) ∘
-        fun y ↦ vorticityStreamVelocity S y σ) 0 (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) = _
-      rw [hcomp.fderiv]
-      rfl
-    rw [heq, eNorm_le_iff_norm_le]
-    exact (PiLp.norm_apply_le _ _).trans
-      ((ContinuousLinearMap.le_opNorm _ _).trans_eq (by simp))
+      ⨆ x ∈ upperHalfPlane, ‖fderiv ℝ (fun y ↦ vorticityStreamVelocity S y σ) x‖ₑ :=
+    fun _ hσ ↦ h.enorm_tangentialVelocityXAtOrigin_le hσ
   have hmeasT : MeasurableSet (lifeSpan T) :=
     (measurableSet_le measurable_const measurable_id).inter
       (measurableSet_lt ENNReal.measurable_ofReal measurable_const)

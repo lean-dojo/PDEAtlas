@@ -52,7 +52,7 @@ theorem norm_physicalL2Rescaling (τ : ℝ) (V : WholeSpaceL2 n) :
     ← mul_assoc]
   congr 1
   have hexp (x : ℝ) : |Real.exp x| = Real.exp x := abs_of_pos (Real.exp_pos _)
-  simp only [← Real.exp_nat_mul, ← Real.exp_neg, hexp]
+  simp only [← Real.exp_natCast_mul, ← Real.exp_neg, hexp]
   rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
   norm_num
   rw [← Real.exp_add]

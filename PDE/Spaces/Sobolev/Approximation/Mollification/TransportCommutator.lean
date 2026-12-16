@@ -72,7 +72,7 @@ theorem inner_standardMollifierDerivativeRowCLM_left
     have hcomm : D (baseCoordCLM V) = J (derivCoordCLM j V) := by
       simpa only [D, J, baseCoordCLM_apply, derivCoordCLM_apply,
         wkpCoordinateCLM_apply] using
-        mollifierDerivativeRowCLM_base (standardMollifier n) hε j V.1
+        mollifierDerivativeRowCLM_base (standardMollifier n) hε j V.val
     change ⟪D u, baseCoordCLM V⟫_ℝ = -⟪u, D (baseCoordCLM V)⟫_ℝ
     rw [hcomm, ← inner_standardMollifierRowCLM_left hε]
     linarith only [h]

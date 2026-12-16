@@ -148,10 +148,10 @@ equivalence of the intrinsic fractional spaces. -/
 def pullbackEquiv (hp : p ≠ ∞ := by norm_num) :
     W^{s,p}(E.target; F) ≃L[ℝ]
       W^{s,p}(E.source; F) :=
-  ContinuousLinearEquiv.equivOfInverse (pullbackL hs hE hL hD hp)
+  ContinuousLinearEquiv.ofContinuousLinearMap (pullbackL hs hE hL hD hp)
     (pullbackL hs hSymm hM hJ hp)
-    (pullbackL_symm_pullbackL hs hE hL hD hSymm hM hJ hp)
-    (pullbackL_symm_pullbackL hs hSymm hM hJ hE hL hD hp)
+    (ContinuousLinearMap.ext (pullbackL_symm_pullbackL hs hSymm hM hJ hE hL hD hp))
+    (ContinuousLinearMap.ext (pullbackL_symm_pullbackL hs hE hL hD hSymm hM hJ hp))
 
 end General
 

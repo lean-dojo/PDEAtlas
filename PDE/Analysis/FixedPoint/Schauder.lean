@@ -92,10 +92,10 @@ theorem exists_isFixedPt_of_isClosed_convex_of_isCompact_closure_range
     have hDne : D.Nonempty := ⟨pV c₀, (hp c₀).1⟩
     let q : C(D, K) :=
       ⟨fun x ↦ ⟨(x : V), hhullK x.property⟩,
-        continuous_subtype_val.subtype_val.subtype_mk _⟩
+        continuous_subtypeVal.subtypeVal.subtype_mk _⟩
     let qC : C(D, C) :=
       ⟨fun x ↦ ⟨f (q x), subset_closure (mem_range_self _)⟩,
-        (f.continuous.subtype_val.comp q.continuous).subtype_mk _⟩
+        (f.continuous.subtypeVal.comp q.continuous).subtype_mk _⟩
     let T : C(D, D) :=
       ⟨fun x ↦ ⟨pV (qC x), (hp (qC x)).1⟩,
         (pV.continuous.comp qC.continuous).subtype_mk _⟩

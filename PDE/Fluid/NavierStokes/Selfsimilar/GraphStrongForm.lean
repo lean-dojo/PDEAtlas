@@ -67,10 +67,11 @@ theorem exists_mem_graphDomain_linearization_eq
       ∫ x, ⟪R x, (φ : ℝ^3 → ℝ^3) x⟫ := by
     rw [massPairingAt_apply, coe_point, toH1]
     refine inner_massField_massCLM hR _
-      ((T.contDiff φ φ.2).continuous.memLp_of_hasCompactSupport (T.hasCompactSupport φ φ.2))
-      (representative_testFieldH1_ae (T.contDiff φ φ.2) (T.hasCompactSupport φ φ.2))
+      ((T.contDiff φ φ.property).continuous.memLp_of_hasCompactSupport
+        (T.hasCompactSupport φ φ.property))
+      (representative_testFieldH1_ae (T.contDiff φ φ.property) (T.hasCompactSupport φ φ.property))
   have hint (φ : T.carrier) := (integral_weakEigenDensity U b hb 0 (v : _)
-    (T.contDiff φ φ.2) (T.hasCompactSupport φ φ.2)).2
+    (T.contDiff φ φ.property) (T.hasCompactSupport φ φ.property)).2
   have hmem : v ∈ T.graphDomain := by
     refine ⟨(2 : ℝ) • (restrictForm T.space (boundedPart b) v -
       T.massPairingAt (massField R hR)), fun φ ↦ ?_⟩

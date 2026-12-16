@@ -1423,7 +1423,7 @@ theorem sum_subtype_eq_of_eq_singleton {s : Finset ℤ} {n : ℤ} (hs : s = {n})
     [AddCommMonoid β] (f : ↥s → β) (y : β)
     (hf : ∀ x : ↥s, (x : ℤ) = n → f x = y) : ∑ x, f x = y := by
   subst hs
-  have e : ∀ x : ↥({n} : Finset ℤ), f x = y := fun x ↦ hf x (Finset.mem_singleton.1 x.2)
+  have e : ∀ x : ↥({n} : Finset ℤ), f x = y := fun x ↦ hf x (Finset.mem_singleton.1 x.property)
   rw [Finset.sum_congr rfl fun x _ ↦ e x, Finset.sum_const, Finset.card_univ, Fintype.card_coe,
     Finset.card_singleton, one_smul]
 

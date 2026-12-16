@@ -93,7 +93,7 @@ theorem contact_evolution_ofContDiffOneCharacteristicFamily
     have hzero : (fun _ ↦ (0 : ℝ)) =ᶠ[𝓝 (y, s)] phaseFunction (n := k + 1) F ∘ curve := by
       filter_upwards [hbox.eventually_mem ⟨hy, hs⟩] with r hr
       refine (residual_eq_zero_of_characteristic F (hF.of_le (by norm_num))
-        (fun τ ↦ curve (r.1, τ)) ε ε.2 (fun τ hτ ↦ hode r.1 hr.1 τ hτ) ?_ hr.2).symm
+        (fun τ ↦ curve (r.1, τ)) ε ε.property (fun τ hτ ↦ hode r.1 hr.1 τ hτ) ?_ hr.2).symm
       rw [hinitial r.1 hr.1]
       exact (hcompat r.1 hr.1).1
     simpa using congrArg (· (dy, 0)) ((((hF1 c).hasFDerivAt.comp (y, s)

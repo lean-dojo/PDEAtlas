@@ -172,9 +172,9 @@ theorem transport_support_subset_Icc_of_interior {W b c : ℝ → ℝ → ℝ} {
         hpath (by simpa only [hterminal] using hr) (left_mem_Icc.mpr ht.1)
       exact fun h ↦ (not_lt_of_ge h.2) hright
   let incl : Icc (0 : ℝ) t → Icc (0 : ℝ) T := fun r ↦ ⟨r, hsub r.property⟩
-  have hi : Continuous incl := continuous_subtype_val.subtype_mk _
+  have hi : Continuous incl := continuous_subtypeVal.subtype_mk _
   have hpathmap : Continuous (fun r : Icc (0 : ℝ) t ↦ (path r, incl r)) :=
-    (hcont.comp continuous_subtype_val).prodMk hi
+    (hcont.comp continuous_subtypeVal).prodMk hi
   have hwcont : ContinuousOn (fun s ↦ W (path s) s) (Icc 0 t) :=
     continuousOn_iff_continuous_domRestrict.mpr (hWcont.comp hpathmap)
   have hccont : ContinuousOn (fun s ↦ c (path s) s) (Icc 0 t) :=

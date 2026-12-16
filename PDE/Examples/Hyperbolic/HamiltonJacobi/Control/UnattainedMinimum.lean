@@ -49,8 +49,8 @@ theorem range_endpointJumpCost (x : ℝ) :
 theorem measurable_endpointJumpCost :
     Measurable (fun q : ℝ × Icc (0 : ℝ) 1 ↦ endpointJumpCost q.1 q.2) := by
   exact Measurable.ite
-    (measurableSet_eq_fun (measurable_subtype_coe.comp measurable_snd) measurable_const)
-    measurable_const (measurable_subtype_coe.comp measurable_snd)
+    (measurableSet_eq_fun (measurable_subtypeVal.comp measurable_snd) measurable_const)
+    measurable_const (measurable_subtypeVal.comp measurable_snd)
 
 /-- The cost is uniformly Lipschitz in the state with constant zero. -/
 theorem endpointJumpCost_lipschitz (a : Icc (0 : ℝ) 1) :

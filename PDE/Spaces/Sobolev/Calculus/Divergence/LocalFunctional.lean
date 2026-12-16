@@ -43,8 +43,8 @@ theorem weakDivergence_cutoff_integral_of_testFunctions (hΩ : IsOpen Ω)
     (hq : ∀ i, MemLp ((tsupport κ.toFun).indicator (q i)) 2 (domainMeasure n Ω))
     (hf : MemLp ((tsupport κ.toFun).indicator f) 2 (domainMeasure n Ω))
     (h : ∀ φ : TestFunctionOn n Ω,
-      (∑ i, ∫ x, q i x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) =
-        ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω)
+      (∑ i, ∫ x, q i x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) =
+        ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω)
     (v : H¹₀(Ω)) :
     (∑ i, ∫ x, q i x * derivCoordCLM i (cutoffH10 hΩ κ v) x
       ∂domainMeasure n Ω) =
@@ -68,17 +68,17 @@ theorem weakDivergence_cutoff_integral_of_testFunctions (hΩ : IsOpen Ω)
     simp only [hQ, hF]
     simp only [cutoffH10_testFunction]
     let ψ : TestFunctionOn n Ω :=
-      ⟨TestFunction.mul κ φ.1, tsupport_mul_subset_right.trans φ.2⟩
+      ⟨TestFunction.mul κ φ.val, tsupport_mul_subset_right.trans φ.property⟩
     have hderiv (i : Fin n) :
         (∫ x, q i x * derivCoordCLM i (testFunctionToH10 ψ) x
           ∂domainMeasure n Ω) =
-        ∫ x, q i x * (∂[i] ψ.1.toFun) x ∂domainMeasure n Ω := by
+        ∫ x, q i x * (∂[i] ψ.val.toFun) x ∂domainMeasure n Ω := by
       apply integral_congr_ae
       filter_upwards [derivCoordCLM_testFunction_apply_ae i ψ] with x hx
       rw [hx]
     have hbase :
         (∫ x, f x * baseCoordCLM (testFunctionToH10 ψ) x ∂domainMeasure n Ω) =
-        ∫ x, f x * ψ.1.toFun x ∂domainMeasure n Ω := by
+        ∫ x, f x * ψ.val.toFun x ∂domainMeasure n Ω := by
       apply integral_congr_ae
       filter_upwards [baseCoordCLM_testFunction_apply_ae ψ] with x hx
       rw [hx]
@@ -98,8 +98,8 @@ theorem weakDivergence_integral_of_compact_base_support (hΩ : IsOpen Ω)
     (hq : ∀ i K, IsCompact K → K ⊆ Ω → MemLp (q i) 2 (volume.restrict K))
     (hf : ∀ K, IsCompact K → K ⊆ Ω → MemLp f 2 (volume.restrict K))
     (h : ∀ φ : TestFunctionOn n Ω,
-      (∑ i, ∫ x, q i x * (∂[i] φ.1.toFun) x ∂domainMeasure n Ω) =
-        ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω)
+      (∑ i, ∫ x, q i x * (∂[i] φ.val.toFun) x ∂domainMeasure n Ω) =
+        ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω)
     (v : H¹(Ω)) {K : Set (ℝ^n)} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (hv : ∀ᵐ x ∂domainMeasure n Ω, x ∉ K →
       ((v : WkpAmbientOn n 1 2 Ω) (baseIndex n 1)) x = 0) :

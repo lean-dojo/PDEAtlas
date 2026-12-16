@@ -343,7 +343,7 @@ theorem coerciveInverse_apply (f : StrongDual ℝ E) :
 
 /-- The inverse takes values in the subspace. -/
 theorem coerciveInverse_mem (f : StrongDual ℝ E) : coerciveInverse A hκ hA hsurj f ∈ D :=
-  ((coerciveEquiv A hκ hA hsurj).symm f).2
+  ((coerciveEquiv A hκ hA hsurj).symm f).property
 
 /-- The inverse is a right inverse of `A`. -/
 theorem apply_coerciveInverse (f : StrongDual ℝ E) :
@@ -833,7 +833,7 @@ theorem exists_eigenvalue_of_det_neg (D : Submodule ℝ E)
       ∀ i j, Λ i j = ℓ (Φ (EuclideanSpace.single j 1)) i := ⟨.of fun i j ↦ _, fun _ _ ↦ rfl⟩
   have hD0 : (1 - compressionMatrix ℓ (S 0)).det < 0 := by
     have hpos := det_mul_pos_of_coercive_homotopy Lstar ℓ
-      (LinearMap.toContinuousLinearMap (D.subtype ∘ₗ Φ)) (fun q ↦ (Φ q).2) (S 0) (hSmem 0)
+      (LinearMap.toContinuousLinearMap (D.subtype ∘ₗ Φ)) (fun q ↦ (Φ q).property) (S 0) (hSmem 0)
       (fun f ↦ by simpa [hAdef, shiftedOperator_apply] using hSeq' 0 le_rfl f) ha ha hA0coer
       (fun x ↦ by simpa using hcoerΦ x) hΛ
     rw [Matrix.det_mul] at hpos

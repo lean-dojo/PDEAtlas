@@ -37,7 +37,7 @@ def restrictMildCurve {τ σ : NNReal} (hστ : σ ≤ τ)
     (u : C(Icc (0 : ℝ) (τ : ℝ), E)) : C(Icc (0 : ℝ) (σ : ℝ), E) where
   toFun t := u ⟨t, t.property.1, t.property.2.trans hστ⟩
   continuous_toFun := u.continuous.comp
-    (continuous_subtype_val.subtype_mk
+    (continuous_subtypeVal.subtype_mk
       (fun t ↦ ⟨t.property.1, t.property.2.trans hστ⟩))
 
 omit [CompleteSpace E] in
@@ -69,7 +69,7 @@ def restartMildCurve {τ : NNReal} (u : C(Icc (0 : ℝ) (τ : ℝ), E))
     (a σ : NNReal) : C(Icc (0 : ℝ) (σ : ℝ), E) where
   toFun t := IccExtend τ.coe_nonneg u ((a : ℝ) + t)
   continuous_toFun := u.continuous.Icc_extend'.comp
-    (continuous_const.add continuous_subtype_val)
+    (continuous_const.add continuous_subtypeVal)
 
 /-- A later segment solves the same autonomous mild equation, with initial state
 equal to the earlier solution at the restart time. -/
@@ -133,7 +133,7 @@ def glueMildCurves {τ σ : NNReal}
     exact hmatch
   exact {
     toFun := fun t ↦ (Iic (τ : ℝ)).piecewise f g t
-    continuous_toFun := (Continuous.piecewise hfg hf hg).comp continuous_subtype_val }
+    continuous_toFun := (Continuous.piecewise hfg hf hg).comp continuous_subtypeVal }
 
 omit [NormedSpace ℝ E] [CompleteSpace E] in
 /-- Before the joining time, concatenation agrees with the first curve. -/

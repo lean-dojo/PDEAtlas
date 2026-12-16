@@ -30,11 +30,11 @@ variable {n : ℕ} {Ω : Set (ℝ^n)}
 
 /-- The derivative test represents the derivative cutoff coefficient. -/
 theorem testFunctionLpTop_partial (φ : TestFunctionOn n Ω) (i : Fin n) :
-    testFunctionLpTop (Ω := Ω) (φ.iteratedPartialDeriv [i]).1 =
-      partialTestFunctionLpTop (Ω := Ω) φ.1 i := by
+    testFunctionLpTop (Ω := Ω) (φ.iteratedPartialDeriv [i]).val =
+      partialTestFunctionLpTop (Ω := Ω) φ.val i := by
   apply Lp.ext
-  filter_upwards [testFunctionLpTop_apply_ae (Ω := Ω) (φ.iteratedPartialDeriv [i]).1,
-    partialTestFunctionLpTop_apply_ae (Ω := Ω) φ.1 i] with x hx hy
+  filter_upwards [testFunctionLpTop_apply_ae (Ω := Ω) (φ.iteratedPartialDeriv [i]).val,
+    partialTestFunctionLpTop_apply_ae (Ω := Ω) φ.val i] with x hx hy
   exact hx.trans hy.symm
 
 variable [IsFiniteMeasure (volume.restrict Ω)]
@@ -43,21 +43,21 @@ variable [IsFiniteMeasure (volume.restrict Ω)]
 cutoffs times constant coordinate directions. -/
 theorem gradient_testFunction_eq_sum (φ : TestFunctionOn n Ω) :
     GraphSpace.gradientCLM (testFunctionToH10 φ) =
-      ∑ i : Fin n, partialTestFunctionLpTop (Ω := Ω) φ.1 i •
+      ∑ i : Fin n, partialTestFunctionLpTop (Ω := Ω) φ.val i •
         Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ)) := by
   classical
   apply Lp.ext
   filter_upwards [GraphSpace.gradientCLM_apply_ae (testFunctionToH10 φ),
     ae_all_iff.mpr (fun i ↦ derivCoordCLM_testFunction_apply_ae i φ),
     Lp.coeFn_fun_finsetSum Finset.univ (fun i : Fin n ↦
-      partialTestFunctionLpTop (Ω := Ω) φ.1 i •
+      partialTestFunctionLpTop (Ω := Ω) φ.val i •
         Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ))),
     ae_all_iff.mpr (fun i : Fin n ↦ Lp.coeFn_lpSMul (r := 2)
-      (partialTestFunctionLpTop (Ω := Ω) φ.1 i)
+      (partialTestFunctionLpTop (Ω := Ω) φ.val i)
       (Lp.const 2 (volume.restrict Ω) (EuclideanSpace.single i (1 : ℝ)))),
     ae_all_iff.mpr (fun i : Fin n ↦ Lp.coeFn_const 2 (volume.restrict Ω)
       (EuclideanSpace.single i (1 : ℝ))),
-    ae_all_iff.mpr (fun i ↦ partialTestFunctionLpTop_apply_ae (Ω := Ω) φ.1 i)]
+    ae_all_iff.mpr (fun i ↦ partialTestFunctionLpTop_apply_ae (Ω := Ω) φ.val i)]
     with x hg hd hs hm hc hφ
   change ∀ i : Fin n, (GraphSpace.gradientCLM (testFunctionToH10 φ) x) i = _ at hg
   rw [hs]

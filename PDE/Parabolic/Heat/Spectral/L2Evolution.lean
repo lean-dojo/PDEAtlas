@@ -30,7 +30,7 @@ open scoped ENNReal NNReal Topology
 noncomputable def intervalHeatL2 (g : ℝ → ℝ)
     (hg : MemLp g 2 (volume.restrict (Ioc 0 1))) (t : ℝ≥0) :
     Lp ℂ 2 (haarAddCircle (T := (2 : ℝ))) :=
-  spectralHeatEvolution fourierBasis (fun k : ℤ ↦ ((k : ℝ) * Real.pi) ^ 2)
+  spectralHeatEvolution AddCircle.fourierBasis (fun k : ℤ ↦ ((k : ℝ) * Real.pi) ^ 2)
     (fun _ ↦ sq_nonneg _) (oddIntervalL2 g hg) t
 
 /-- The `L²` evolution is the sine series with the computed interval coefficients.
@@ -40,13 +40,13 @@ theorem hasSum_intervalHeatL2 {g : ℝ → ℝ}
     HasSum (fun n ↦ ((intervalCoefficient g n * intervalHeatTimeMode n t : ℝ) : ℂ) •
       sineL2Mode n) (intervalHeatL2 g hg t) := by
   have h := (hasSum_nat_add_iff' 1).mpr
-    (hasSum_spectralHeatEvolution fourierBasis
+    (hasSum_spectralHeatEvolution AddCircle.fourierBasis
       (fun k : ℤ ↦ ((k : ℝ) * Real.pi) ^ 2)
       (fun _ ↦ sq_nonneg _) (oddIntervalL2 g hg) t).nat_add_neg
-  have hz : fourierCoeff (oddIntervalL2 g hg) 0 = 0 := by
+  have hz : AddCircle.fourierCoeff (oddIntervalL2 g hg) 0 = 0 := by
     rw [fourierCoeff_oddIntervalL2]
     simp
-  simp only [fourierBasis_repr, Finset.sum_range_one, Nat.cast_zero, neg_zero,
+  simp only [AddCircle.fourierBasis_repr, Finset.sum_range_one, Nat.cast_zero, neg_zero,
     hz, mul_zero, zero_smul, add_zero, sub_zero] at h
   unfold intervalHeatL2
   convert h using 1
@@ -105,7 +105,7 @@ theorem intervalHeatCircle_coe {g : ℝ → ℝ}
     (summable_intervalHeatCircle hg ht).hasSum
   have hs := Complex.ofRealCLM.hasSum
     (summable_intervalHeatSeries (norm_intervalCoefficient_le hg) ht x).hasSum
-  simp only [ContinuousMap.evalCLM_apply, ContinuousMap.smul_apply, smul_eq_mul,
+  simp only [ContinuousMap.evalCLM_apply, smul_apply, smul_eq_mul,
     sineCircleMode_coe] at h
   simp only [Complex.ofRealCLM_apply, intervalHeatMode, Complex.ofReal_mul] at hs
   have hs' : HasSum

@@ -15,8 +15,8 @@ regenerates this file before it builds the Blueprint package, and
 coverage map, the card index and the call-site counts quoted in the computation
 chapter.
 
-Production rows: 1661 call sites in
-619 modules (PDE: 1661 sites in 619 modules). Example rows:
+Production rows: 1663 call sites in
+619 modules (PDE: 1663 sites in 619 modules). Example rows:
 615 call sites in 114 modules.
 -/
 
@@ -32,17 +32,17 @@ def json : String := r####"
   ],
   "summary": {
     "production": {
-      "rows": 1661,
+      "rows": 1663,
       "modules": 619,
       "libraries": {
         "PDE": {
-          "rows": 1661,
+          "rows": 1663,
           "modules": 619
         }
       },
       "tactics": {
         "cas": 1188,
-        "cas using": 429,
+        "cas using": 431,
         "cas_nf using": 1,
         "cega": 29,
         "cega [fast]": 4,
@@ -3921,7 +3921,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Calculus.StrongConvex",
       "path": "PDE/Analysis/Calculus/StrongConvex.lean",
-      "line": 49,
+      "line": 50,
       "tactic": "cas",
       "form": "cas",
       "statement": "StrongConvexOn (Set.univ : Set E) θ f",
@@ -3929,7 +3929,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "strongConvexOn_univ_of_hessian_lower_bound",
         "fullName": "PDE.Analysis.strongConvexOn_univ_of_hessian_lower_bound",
-        "line": 33,
+        "line": 34,
         "binders": "{f : E → ℝ} (hf : Differentiable ℝ f) (hdf : Differentiable ℝ (fderiv ℝ f)) {θ : ℝ} (hbound : ∀ x v, θ * ‖v‖ ^ 2 ≤ fderiv ℝ (fderiv ℝ f) x v v)"
       }
     },
@@ -3938,7 +3938,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Calculus.StrongConvex",
       "path": "PDE/Analysis/Calculus/StrongConvex.lean",
-      "line": 53,
+      "line": 54,
       "tactic": "cas",
       "form": "cas",
       "statement": "StrongConvexOn (Set.univ : Set E) θ f",
@@ -3946,7 +3946,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "strongConvexOn_univ_of_hessian_lower_bound",
         "fullName": "PDE.Analysis.strongConvexOn_univ_of_hessian_lower_bound",
-        "line": 33,
+        "line": 34,
         "binders": "{f : E → ℝ} (hf : Differentiable ℝ f) (hdf : Differentiable ℝ (fderiv ℝ f)) {θ : ℝ} (hbound : ∀ x v, θ * ‖v‖ ^ 2 ≤ fderiv ℝ (fderiv ℝ f) x v v)"
       }
     },
@@ -4601,7 +4601,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Evolution.ODE.Linear.Scalar.Variation",
       "path": "PDE/Analysis/Evolution/ODE/Linear/Scalar/Variation.lean",
-      "line": 88,
+      "line": 89,
       "tactic": "cas using",
       "form": "cas using hcancel",
       "statement": "HasDerivAt (fun q ↦ scalarLinearSolution (fun _ ↦ κ) (F q) a (r₀ q) (L q)) (Real.exp (-κ * (L p - a)) * r₀' + (∫ s in a..L p, Real.exp (-κ * (L p - s)) * D p s) + (F p (L p) - κ * scalarLinearSolution (fun _ ↦ κ) (F p) a (r₀ p) (L p)) * ℓ) p",
@@ -4609,7 +4609,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "hasDerivAt_scalarLinearSolution_terminal",
         "fullName": "PDE.Analysis.Evolution.hasDerivAt_scalarLinearSolution_terminal",
-        "line": 39,
+        "line": 40,
         "binders": "{U : Set ℝ} {F D : ℝ → ℝ → ℝ} {r₀ L : ℝ → ℝ} {κ a lo hi p r₀' ℓ : ℝ} (hU : IsOpen U) (hp : p ∈ U) (ha : a ∈ Icc lo hi) (hT : L p ∈ Ioo lo hi) (hF : ContinuousOn F.uncurry (U ×ˢ Icc lo hi)) (hD : ContinuousOn D.uncurry (U ×ˢ Icc lo hi)) (hd : ∀ q ∈ U, ∀ s ∈ Icc lo hi, HasDerivAt (fun v ↦ F v s) (D q s) q) (hr₀ : HasDerivAt r₀ r₀' p) (hL : HasDerivAt L ℓ p)"
       }
     },
@@ -5757,10 +5757,10 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier",
       "path": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
-      "line": 260,
+      "line": 261,
       "tactic": "cas",
       "form": "cas",
-      "statement": "fourierCoeffOn hL (fun z ↦ ((log |sin (π * z / L)| : ℝ) : ℂ)) n = ((if n = 0 then -log 2 else -(1 / (2 * |(n : ℝ)|)) : ℝ) : ℂ)",
+      "statement": "AddCircle.fourierCoeffOn hL (fun z ↦ ((log |sin (π * z / L)| : ℝ) : ℂ)) n = ((if n = 0 then -log 2 else -(1 / (2 * |(n : ℝ)|)) : ℝ) : ℂ)",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_log_abs_sin",
@@ -5774,10 +5774,10 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier",
       "path": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
-      "line": 263,
+      "line": 264,
       "tactic": "cas",
       "form": "cas",
-      "statement": "fourierCoeffOn hL (fun z ↦ ((log |sin (π * z / L)| : ℝ) : ℂ)) n = ((if n = 0 then -log 2 else -(1 / (2 * |(n : ℝ)|)) : ℝ) : ℂ)",
+      "statement": "AddCircle.fourierCoeffOn hL (fun z ↦ ((log |sin (π * z / L)| : ℝ) : ℂ)) n = ((if n = 0 then -log 2 else -(1 / (2 * |(n : ℝ)|)) : ℝ) : ℂ)",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_log_abs_sin",
@@ -5791,15 +5791,15 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier",
       "path": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
-      "line": 298,
+      "line": 299,
       "tactic": "cas",
       "form": "cas",
-      "statement": "fourierCoeffOn hL (fun x ↦ (logSinePotential L f x : ℂ)) n = ((if n = 0 then -(L * log 2 / π) else -(L / (2 * π * |(n : ℝ)|)) : ℝ) : ℂ) * fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n",
+      "statement": "AddCircle.fourierCoeffOn hL (fun x ↦ (logSinePotential L f x : ℂ)) n = ((if n = 0 then -(L * log 2 / π) else -(L / (2 * π * |(n : ℝ)|)) : ℝ) : ℂ) * AddCircle.fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_logSinePotential",
         "fullName": "PDE.Analysis.fourierCoeffOn_logSinePotential",
-        "line": 279,
+        "line": 280,
         "binders": "(hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L) (n : ℤ)"
       }
     },
@@ -5808,15 +5808,15 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier",
       "path": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
-      "line": 333,
+      "line": 335,
       "tactic": "cas using",
       "form": "cas using [hnC, hπC]",
-      "statement": "fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n = -Complex.I * (n.sign : ℂ) * fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n",
+      "statement": "AddCircle.fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n = -Complex.I * (n.sign : ℂ) * AddCircle.fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_logSinePotential_deriv",
         "fullName": "PDE.Analysis.fourierCoeffOn_logSinePotential_deriv",
-        "line": 306,
+        "line": 307,
         "binders": "(hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (n : ℤ)"
       }
     },
@@ -5825,15 +5825,15 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier",
       "path": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
-      "line": 336,
+      "line": 338,
       "tactic": "cas using",
       "form": "cas using [hnC, hπC]",
-      "statement": "fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n = -Complex.I * (n.sign : ℂ) * fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n",
+      "statement": "AddCircle.fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n = -Complex.I * (n.sign : ℂ) * AddCircle.fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_logSinePotential_deriv",
         "fullName": "PDE.Analysis.fourierCoeffOn_logSinePotential_deriv",
-        "line": 306,
+        "line": 307,
         "binders": "(hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (n : ℤ)"
       }
     },
@@ -5842,7 +5842,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier",
       "path": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
-      "line": 349,
+      "line": 351,
       "tactic": "cega",
       "form": "cega",
       "statement": "∫ x in (0 : ℝ)..L, logSinePotential L f x ^ 2 ≤ (L * log 2 / π) ^ 2 * ∫ x in (0 : ℝ)..L, f x ^ 2",
@@ -5850,7 +5850,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "integral_sq_logSinePotential_le",
         "fullName": "PDE.Analysis.integral_sq_logSinePotential_le",
-        "line": 341,
+        "line": 343,
         "binders": "(hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L)"
       }
     },
@@ -5859,7 +5859,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier",
       "path": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
-      "line": 355,
+      "line": 357,
       "tactic": "cas",
       "form": "cas",
       "statement": "∫ x in (0 : ℝ)..L, logSinePotential L f x ^ 2 ≤ (L * log 2 / π) ^ 2 * ∫ x in (0 : ℝ)..L, f x ^ 2",
@@ -5867,7 +5867,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "integral_sq_logSinePotential_le",
         "fullName": "PDE.Analysis.integral_sq_logSinePotential_le",
-        "line": 341,
+        "line": 343,
         "binders": "(hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L)"
       }
     },
@@ -6814,7 +6814,7 @@ def json : String := r####"
       "line": 73,
       "tactic": "cas",
       "form": "cas",
-      "statement": "fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * fourierCoeffOn hab g n * fourierCoeffOn hab k n",
+      "statement": "AddCircle.fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * AddCircle.fourierCoeffOn hab g n * AddCircle.fourierCoeffOn hab k n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_convolution",
@@ -6831,7 +6831,7 @@ def json : String := r####"
       "line": 97,
       "tactic": "cas",
       "form": "cas",
-      "statement": "fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * fourierCoeffOn hab g n * fourierCoeffOn hab k n",
+      "statement": "AddCircle.fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * AddCircle.fourierCoeffOn hab g n * AddCircle.fourierCoeffOn hab k n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_convolution",
@@ -6848,7 +6848,7 @@ def json : String := r####"
       "line": 101,
       "tactic": "cas",
       "form": "cas",
-      "statement": "fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * fourierCoeffOn hab g n * fourierCoeffOn hab k n",
+      "statement": "AddCircle.fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * AddCircle.fourierCoeffOn hab g n * AddCircle.fourierCoeffOn hab k n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_convolution",
@@ -6865,7 +6865,7 @@ def json : String := r####"
       "line": 101,
       "tactic": "cas",
       "form": "cas",
-      "statement": "fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * fourierCoeffOn hab g n * fourierCoeffOn hab k n",
+      "statement": "AddCircle.fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * AddCircle.fourierCoeffOn hab g n * AddCircle.fourierCoeffOn hab k n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_convolution",
@@ -6879,10 +6879,10 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.Fourier.PeriodicConvolution",
       "path": "PDE/Analysis/Fourier/PeriodicConvolution.lean",
-      "line": 122,
+      "line": 123,
       "tactic": "cas using",
       "form": "cas using [hne]",
-      "statement": "fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * fourierCoeffOn hab g n * fourierCoeffOn hab k n",
+      "statement": "AddCircle.fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n = (b - a) * AddCircle.fourierCoeffOn hab g n * AddCircle.fourierCoeffOn hab k n",
       "decl": {
         "kind": "theorem",
         "name": "fourierCoeffOn_convolution",
@@ -8307,7 +8307,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.MeasureTheory.Lp.SignedPower.Mixed",
       "path": "PDE/Analysis/MeasureTheory/Lp/SignedPower/Mixed.lean",
-      "line": 84,
+      "line": 85,
       "tactic": "cas using",
       "form": "cas using hy",
       "statement": "x * Real.signedPower r x = ‖x‖ ^ (r + 1)",
@@ -8315,7 +8315,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "mul_signedPower_eq_norm_rpow",
         "fullName": null,
-        "line": 78,
+        "line": 79,
         "binders": "{r : ℝ} (hr : 0 < r) (x : ℝ)"
       }
     },
@@ -8324,7 +8324,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.MeasureTheory.Lp.SignedPower.Mixed",
       "path": "PDE/Analysis/MeasureTheory/Lp/SignedPower/Mixed.lean",
-      "line": 116,
+      "line": 117,
       "tactic": "cas using",
       "form": "cas using hu'",
       "statement": "(∫ x, u x * normScaledSignedPower hr hq s u x ∂ν) = ‖u‖ ^ (s + 1)",
@@ -8332,7 +8332,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "integral_mul_normScaledSignedPower",
         "fullName": "MeasureTheory.Lp.integral_mul_normScaledSignedPower",
-        "line": 92,
+        "line": 93,
         "binders": "{p q : ℝ≥0∞} {r s : ℝ} (hp₀ : p ≠ 0) (hp : p ≠ ∞) (hr : 0 < r) (hq : p / ENNReal.ofReal r = q) (hpr : p.toReal = r + 1) (hs : 0 < s) (u : Lp ℝ p ν)"
       }
     },
@@ -8341,7 +8341,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.MeasureTheory.Lp.SignedPower.Mixed",
       "path": "PDE/Analysis/MeasureTheory/Lp/SignedPower/Mixed.lean",
-      "line": 188,
+      "line": 189,
       "tactic": "cas using",
       "form": "cas using hu'",
       "statement": "‖u‖ ≤ C",
@@ -8349,7 +8349,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "norm_le_of_forall_integral_integral_mul_le",
         "fullName": "MeasureTheory.Lp.norm_le_of_forall_integral_integral_mul_le",
-        "line": 171,
+        "line": 172,
         "binders": "{p q b c : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ b)] {r s C : ℝ} (hp₀ : p ≠ 0) (hp : p ≠ ∞) (hr : 0 < r) (hq : p / ENNReal.ofReal r = q) (hpr : p.toReal = r + 1) (hb₀ : b ≠ 0) (hb : b ≠ ∞) (hs : 0 < s) (hc : b / ENNReal.ofReal s = c) (hbs : b.toReal = s + 1) (hC : 0 ≤ C) (u : Lp (Lp ℝ p ν) b μ) (hbound : ∀ v : Lp (Lp ℝ q ν) c μ, (∫ t, ∫ x, u t x * v t x ∂ν ∂μ) ≤ C * ‖v‖)"
       }
     },
@@ -8375,7 +8375,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Analysis.MeasureTheory.Lp.WeightedL2.EvenSupport",
       "path": "PDE/Analysis/MeasureTheory/Lp/WeightedL2/EvenSupport.lean",
-      "line": 56,
+      "line": 57,
       "tactic": "cas",
       "form": "cas",
       "statement": "(eLpNorm f 2 volume).toReal ≤ √(2 / a) * E",
@@ -12220,13 +12220,13 @@ def json : String := r####"
       "line": 150,
       "tactic": "cas",
       "form": "cas",
-      "statement": "Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2) axisymmetricMeridianMeasure ∧ (∫ q : MeridianHalfPlane, (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2 ∂axisymmetricMeridianMeasure) = ∫ q : MeridianHalfPlane, q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2 ∂axisymmetricMeridianMeasure",
+      "statement": "Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2) axisymmetricMeridianMeasure ∧ (∫ q : MeridianHalfPlane, (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2 ∂axisymmetricMeridianMeasure) = ∫ q : MeridianHalfPlane, q.1.val ^ 2 * ψr q.1.val q.2 ^ 2 ∂axisymmetricMeridianMeasure",
       "decl": {
         "kind": "theorem",
         "name": "meridian_poloidal_energy",
         "fullName": null,
         "line": 122,
-        "binders": "{ψ ψr : ℝ → ℝ → ℝ} (hψ : ∀ z, ContDiff ℝ 1 (fun r ↦ ψ r z)) (hc : Continuous (Function.uncurry ψ)) (hcr : Continuous (Function.uncurry ψr)) (hd : ∀ r z, deriv (fun s ↦ ψ s z) r = ψr r z) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψ q.1.1 q.2 ^ 2) axisymmetricMeridianMeasure) (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2) axisymmetricMeridianMeasure)"
+        "binders": "{ψ ψr : ℝ → ℝ → ℝ} (hψ : ∀ z, ContDiff ℝ 1 (fun r ↦ ψ r z)) (hc : Continuous (Function.uncurry ψ)) (hcr : Continuous (Function.uncurry ψr)) (hd : ∀ r z, deriv (fun s ↦ ψ s z) r = ψr r z) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψ q.1.val q.2 ^ 2) axisymmetricMeridianMeasure) (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψr q.1.val q.2 ^ 2) axisymmetricMeridianMeasure)"
       }
     },
     {
@@ -12237,13 +12237,13 @@ def json : String := r####"
       "line": 155,
       "tactic": "cas",
       "form": "cas",
-      "statement": "Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2) axisymmetricMeridianMeasure ∧ (∫ q : MeridianHalfPlane, (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2 ∂axisymmetricMeridianMeasure) = ∫ q : MeridianHalfPlane, q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2 ∂axisymmetricMeridianMeasure",
+      "statement": "Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2) axisymmetricMeridianMeasure ∧ (∫ q : MeridianHalfPlane, (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2 ∂axisymmetricMeridianMeasure) = ∫ q : MeridianHalfPlane, q.1.val ^ 2 * ψr q.1.val q.2 ^ 2 ∂axisymmetricMeridianMeasure",
       "decl": {
         "kind": "theorem",
         "name": "meridian_poloidal_energy",
         "fullName": null,
         "line": 122,
-        "binders": "{ψ ψr : ℝ → ℝ → ℝ} (hψ : ∀ z, ContDiff ℝ 1 (fun r ↦ ψ r z)) (hc : Continuous (Function.uncurry ψ)) (hcr : Continuous (Function.uncurry ψr)) (hd : ∀ r z, deriv (fun s ↦ ψ s z) r = ψr r z) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψ q.1.1 q.2 ^ 2) axisymmetricMeridianMeasure) (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2) axisymmetricMeridianMeasure)"
+        "binders": "{ψ ψr : ℝ → ℝ → ℝ} (hψ : ∀ z, ContDiff ℝ 1 (fun r ↦ ψ r z)) (hc : Continuous (Function.uncurry ψ)) (hcr : Continuous (Function.uncurry ψr)) (hd : ∀ r z, deriv (fun s ↦ ψ s z) r = ψr r z) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψ q.1.val q.2 ^ 2) axisymmetricMeridianMeasure) (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψr q.1.val q.2 ^ 2) axisymmetricMeridianMeasure)"
       }
     },
     {
@@ -12254,13 +12254,13 @@ def json : String := r####"
       "line": 165,
       "tactic": "cas",
       "form": "cas",
-      "statement": "Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2) axisymmetricMeridianMeasure ∧ (∫ q : MeridianHalfPlane, (2 * ψ q.1.1 q.2 + q.1.1 * ψr q.1.1 q.2) ^ 2 ∂axisymmetricMeridianMeasure) = ∫ q : MeridianHalfPlane, q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2 ∂axisymmetricMeridianMeasure",
+      "statement": "Integrable (fun q : MeridianHalfPlane ↦ (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2) axisymmetricMeridianMeasure ∧ (∫ q : MeridianHalfPlane, (2 * ψ q.1.val q.2 + q.1.val * ψr q.1.val q.2) ^ 2 ∂axisymmetricMeridianMeasure) = ∫ q : MeridianHalfPlane, q.1.val ^ 2 * ψr q.1.val q.2 ^ 2 ∂axisymmetricMeridianMeasure",
       "decl": {
         "kind": "theorem",
         "name": "meridian_poloidal_energy",
         "fullName": null,
         "line": 122,
-        "binders": "{ψ ψr : ℝ → ℝ → ℝ} (hψ : ∀ z, ContDiff ℝ 1 (fun r ↦ ψ r z)) (hc : Continuous (Function.uncurry ψ)) (hcr : Continuous (Function.uncurry ψr)) (hd : ∀ r z, deriv (fun s ↦ ψ s z) r = ψr r z) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψ q.1.1 q.2 ^ 2) axisymmetricMeridianMeasure) (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψr q.1.1 q.2 ^ 2) axisymmetricMeridianMeasure)"
+        "binders": "{ψ ψr : ℝ → ℝ → ℝ} (hψ : ∀ z, ContDiff ℝ 1 (fun r ↦ ψ r z)) (hc : Continuous (Function.uncurry ψ)) (hcr : Continuous (Function.uncurry ψr)) (hd : ∀ r z, deriv (fun s ↦ ψ s z) r = ψr r z) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψ q.1.val q.2 ^ 2) axisymmetricMeridianMeasure) (h1 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψr q.1.val q.2 ^ 2) axisymmetricMeridianMeasure)"
       }
     },
     {
@@ -12288,13 +12288,13 @@ def json : String := r####"
       "line": 278,
       "tactic": "cas",
       "form": "cas",
-      "statement": "MemLp (axisymmetricVelocity U Ψ) 2 volume ∧ (∫ x : ℝ^3, ‖axisymmetricVelocity U Ψ x‖ ^ 2) = 2 * Real.pi * ∫ q : MeridianHalfPlane, q.1.1 ^ 2 * U (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2 + q.1.1 ^ 2 * (2 * q.1.1 * (∂[(0 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2])) ^ 2 + q.1.1 ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2 ∂axisymmetricMeridianMeasure",
+      "statement": "MemLp (axisymmetricVelocity U Ψ) 2 volume ∧ (∫ x : ℝ^3, ‖axisymmetricVelocity U Ψ x‖ ^ 2) = 2 * Real.pi * ∫ q : MeridianHalfPlane, q.1.val ^ 2 * U (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2 + q.1.val ^ 2 * (2 * q.1.val * (∂[(0 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2])) ^ 2 + q.1.val ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2 ∂axisymmetricMeridianMeasure",
       "decl": {
         "kind": "theorem",
         "name": "finite_energy_axisymmetricVelocity_of_weighted_moments",
         "fullName": "AxisymmetricFlow.finite_energy_axisymmetricVelocity_of_weighted_moments",
         "line": 228,
-        "binders": "{U Ψ : ℝ^2 → ℝ} (hU : Continuous U) (hΨ : ContDiff ℝ 1 Ψ) (hU0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * U (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2) axisymmetricMeridianMeasure) (hΨ0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * Ψ (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2) axisymmetricMeridianMeasure) (hΨr : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * (2 * q.1.1 * (∂[(0 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2])) ^ 2) axisymmetricMeridianMeasure) (hΨz : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.1 ^ 2, q.2]) ^ 2) axisymmetricMeridianMeasure)"
+        "binders": "{U Ψ : ℝ^2 → ℝ} (hU : Continuous U) (hΨ : ContDiff ℝ 1 Ψ) (hU0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * U (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2) axisymmetricMeridianMeasure) (hΨ0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * Ψ (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2) axisymmetricMeridianMeasure) (hΨr : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * (2 * q.1.val * (∂[(0 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2])) ^ 2) axisymmetricMeridianMeasure) (hΨz : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * (∂[(1 : Fin 2)] Ψ) (WithLp.toLp 2 ![q.1.val ^ 2, q.2]) ^ 2) axisymmetricMeridianMeasure)"
       }
     },
     {
@@ -12305,13 +12305,13 @@ def json : String := r####"
       "line": 374,
       "tactic": "cas",
       "form": "cas",
-      "statement": "MemLp (meridionalVelocityOfScalar (meridianLift ψ)) 2 volume ∧ (∫ x : ℝ^3, ‖meridionalVelocityOfScalar (meridianLift ψ) x‖ ^ 2) = 2 * Real.pi * ∫ q : MeridianHalfPlane, q.1.1 ^ 2 * ((∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2 + (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2) ∂axisymmetricMeridianMeasure",
+      "statement": "MemLp (meridionalVelocityOfScalar (meridianLift ψ)) 2 volume ∧ (∫ x : ℝ^3, ‖meridionalVelocityOfScalar (meridianLift ψ) x‖ ^ 2) = 2 * Real.pi * ∫ q : MeridianHalfPlane, q.1.val ^ 2 * ((∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2 + (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2) ∂axisymmetricMeridianMeasure",
       "decl": {
         "kind": "theorem",
         "name": "finite_energy_meridionalVelocityOfScalar_of_weighted_moments",
         "fullName": "AxisymmetricFlow.finite_energy_meridionalVelocityOfScalar_of_weighted_moments",
         "line": 308,
-        "binders": "{ψ : ℝ^2 → ℝ} (hψ : ContDiff ℝ 1 ψ) (hlift : ContDiff ℝ 1 (meridianLift ψ)) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * ψ (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2) axisymmetricMeridianMeasure) (hr : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * (∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2) axisymmetricMeridianMeasure) (hz : Integrable (fun q : MeridianHalfPlane ↦ q.1.1 ^ 2 * (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.1, q.2]) ^ 2) axisymmetricMeridianMeasure)"
+        "binders": "{ψ : ℝ^2 → ℝ} (hψ : ContDiff ℝ 1 ψ) (hlift : ContDiff ℝ 1 (meridianLift ψ)) (h0 : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * ψ (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2) axisymmetricMeridianMeasure) (hr : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * (∂[(0 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2) axisymmetricMeridianMeasure) (hz : Integrable (fun q : MeridianHalfPlane ↦ q.1.val ^ 2 * (∂[(1 : Fin 2)] ψ) (WithLp.toLp 2 ![q.1.val, q.2]) ^ 2) axisymmetricMeridianMeasure)"
       }
     },
     {
@@ -17776,7 +17776,58 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 270,
+      "line": 199,
+      "tactic": "cas using",
+      "form": "cas using [hT0]",
+      "statement": "(parameterizedClockPassageData L Bhit (0, 0)).tPlus = (clockGatePassageData upBaseTime τ205 κ).tPlus ∧ (parameterizedClockPassageData L Bhit (0, 0)).tMinus = (clockGatePassageData upBaseTime τ205 κ).tMinus ∧ (clockGatePassageData upBaseTime τ205 κ).tPlus 205 = upBaseTime ∧ (∀ y ∈ Icc (205 : ℝ) (2051 / 10), (parameterizedClockPassageData L Bhit (0, 0)).tPlus y ∈ Ioo 1 Tclock ∧ X ((parameterizedClockPassageData L Bhit (0, 0)).tPlus y) = y) ∧ Bhit (0, 0) ∈ Icc (0 : ℝ) (τ0 + 1)",
+      "decl": {
+        "kind": "theorem",
+        "name": "parameterizedClockPassageData_zero_gate",
+        "fullName": null,
+        "line": 181,
+        "binders": "{X Y : ℝ → ℝ} {L Bhit : ℝ × ℝ → ℝ} {Tclock τ205 τ0 upBaseTime κ : ℝ} (hTclock : 1 ≤ Tclock) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (hgate : ∀ y ∈ Icc (205 : ℝ) (2051 / 10), (clockGatePassageData upBaseTime τ205 κ).tPlus y ∈ Ioo 1 Tclock ∧ Y ((clockGatePassageData upBaseTime τ205 κ).tPlus y) = y)"
+      }
+    },
+    {
+      "scope": "production",
+      "library": "PDE",
+      "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
+      "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
+      "line": 200,
+      "tactic": "cas using",
+      "form": "cas using [hτ205]",
+      "statement": "(parameterizedClockPassageData L Bhit (0, 0)).tPlus = (clockGatePassageData upBaseTime τ205 κ).tPlus ∧ (parameterizedClockPassageData L Bhit (0, 0)).tMinus = (clockGatePassageData upBaseTime τ205 κ).tMinus ∧ (clockGatePassageData upBaseTime τ205 κ).tPlus 205 = upBaseTime ∧ (∀ y ∈ Icc (205 : ℝ) (2051 / 10), (parameterizedClockPassageData L Bhit (0, 0)).tPlus y ∈ Ioo 1 Tclock ∧ X ((parameterizedClockPassageData L Bhit (0, 0)).tPlus y) = y) ∧ Bhit (0, 0) ∈ Icc (0 : ℝ) (τ0 + 1)",
+      "decl": {
+        "kind": "theorem",
+        "name": "parameterizedClockPassageData_zero_gate",
+        "fullName": null,
+        "line": 181,
+        "binders": "{X Y : ℝ → ℝ} {L Bhit : ℝ × ℝ → ℝ} {Tclock τ205 τ0 upBaseTime κ : ℝ} (hTclock : 1 ≤ Tclock) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (hgate : ∀ y ∈ Icc (205 : ℝ) (2051 / 10), (clockGatePassageData upBaseTime τ205 κ).tPlus y ∈ Ioo 1 Tclock ∧ Y ((clockGatePassageData upBaseTime τ205 κ).tPlus y) = y)"
+      }
+    },
+    {
+      "scope": "production",
+      "library": "PDE",
+      "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
+      "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
+      "line": 211,
+      "tactic": "cas",
+      "form": "cas",
+      "statement": "(parameterizedClockPassageData L Bhit (0, 0)).tPlus = (clockGatePassageData upBaseTime τ205 κ).tPlus ∧ (parameterizedClockPassageData L Bhit (0, 0)).tMinus = (clockGatePassageData upBaseTime τ205 κ).tMinus ∧ (clockGatePassageData upBaseTime τ205 κ).tPlus 205 = upBaseTime ∧ (∀ y ∈ Icc (205 : ℝ) (2051 / 10), (parameterizedClockPassageData L Bhit (0, 0)).tPlus y ∈ Ioo 1 Tclock ∧ X ((parameterizedClockPassageData L Bhit (0, 0)).tPlus y) = y) ∧ Bhit (0, 0) ∈ Icc (0 : ℝ) (τ0 + 1)",
+      "decl": {
+        "kind": "theorem",
+        "name": "parameterizedClockPassageData_zero_gate",
+        "fullName": null,
+        "line": 181,
+        "binders": "{X Y : ℝ → ℝ} {L Bhit : ℝ × ℝ → ℝ} {Tclock τ205 τ0 upBaseTime κ : ℝ} (hTclock : 1 ≤ Tclock) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (hgate : ∀ y ∈ Icc (205 : ℝ) (2051 / 10), (clockGatePassageData upBaseTime τ205 κ).tPlus y ∈ Ioo 1 Tclock ∧ Y ((clockGatePassageData upBaseTime τ205 κ).tPlus y) = y)"
+      }
+    },
+    {
+      "scope": "production",
+      "library": "PDE",
+      "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
+      "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
+      "line": 336,
       "tactic": "cas",
       "form": "cas",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17784,7 +17835,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17793,7 +17844,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 274,
+      "line": 340,
       "tactic": "cas using",
       "form": "cas using [hT0]",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17801,7 +17852,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17810,7 +17861,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 275,
+      "line": 341,
       "tactic": "cas using",
       "form": "cas using [hτ205]",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17818,7 +17869,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17827,7 +17878,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 295,
+      "line": 350,
       "tactic": "cas",
       "form": "cas",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17835,7 +17886,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17844,7 +17895,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 298,
+      "line": 357,
       "tactic": "cas",
       "form": "cas",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17852,7 +17903,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17861,7 +17912,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 307,
+      "line": 357,
       "tactic": "cas",
       "form": "cas",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17869,7 +17920,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17878,7 +17929,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 307,
+      "line": 366,
       "tactic": "cas",
       "form": "cas",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17886,7 +17937,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17895,7 +17946,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 316,
+      "line": 366,
       "tactic": "cas",
       "form": "cas",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17903,7 +17954,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -17912,7 +17963,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
       "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 316,
+      "line": 398,
       "tactic": "cas",
       "form": "cas",
       "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
@@ -17920,24 +17971,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "exists_prescribed_clock_selected_positive_rank_transverse",
         "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
-        "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
-      }
-    },
-    {
-      "scope": "production",
-      "library": "PDE",
-      "module": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.Matching.Selection.Transversality",
-      "path": "PDE/Hyperbolic/ConservationLaw/System/ViscousProfile/ReverseProfile/Matching/Selection/Transversality.lean",
-      "line": 346,
-      "tactic": "cas",
-      "form": "cas",
-      "statement": "let D := clockGatePassageData upBaseTime τ205 κ\n    let rUp := D.tPlus (41001 / 200)\n    let rDown := D.tMinus (41001 / 200)\n    (∀ y ∈ Icc (205 : ℝ) (2051 / 10),\n      D.tPlus y ∈ Ioo 1 Tclock ∧ D.tMinus y ∈ Ioc (Tclock + 1 / 2) τ205 ∧\n      Y (D.tPlus y) = y ∧ Y (D.tMinus y) = y ∧\n      8 / 5 ≤ D.tMinus y - D.tPlus y) →\n    (∀ p ∈ N, ∀ t ∈ Icc (0 : ℝ) rUp,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ (F (t, p)).2 ^ 2 < A ^ 2) →\n    (∀ p ∈ N, ∀ t ∈ Icc rUp rDown, (205 : ℝ) < (F (t, p)).1) →\n    (∀ p ∈ N, ∀ t ∈ Icc rDown Hmax,\n      (F (t, p)).1 ∈ Ioo (-1 : ℝ) (20501 / 100) ∧ B ^ 2 < (F (t, p)).2 ^ 2) →\n    (∀ b : ℝ → ℝ,\n      Continuous b → tsupport b ⊆ Ioo (205 : ℝ) (2051 / 10) → ∀ p ∈ N,\n        (∫ t in (0 : ℝ)..L p, b ((F (t, p)).1) * Real.exp (-4 * (L p - t))) =\n          prescribedClockWeightMoment b L Bhit p) →\n    let D0 := parameterizedClockPassageData L Bhit (0, 0)\n    ∃ β : Fin 3 → ℝ → ℝ,\n      let b : (Fin 3 → ℝ) × ℝ → ℝ := fun w ↦\n        (Ioo (205 : ℝ) (2051 / 10)).indicator\n          (fun y ↦ (∑ j, w.1 j * β j y) / D0.wMinus y) w.2\n      let q : (ℝ × ℝ) → (Fin 3 → ℝ) → ℝ → ℝ^3 := fun p c t ↦\n        !₂[(F (t, p)).2 * scalarLinearSolution (fun _ : ℝ ↦ 4)\n            (fun s ↦ b (c, (F (s, p)).1)) 0 0 t,\n          (F (t, p)).1, (F (t, p)).2]\n      ∃ (cStar : Fin 3 → ℝ) (H : ℝ)\n        (Ψ : ℝ × ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ^3)\n        (T : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ)\n        (Nout : Set ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)))\n        (Uout : Set (ℝ × ℝ)) (Vout : Set (Fin 3 → ℝ))\n        (S : Set (ℝ × (Fin 3 → ℝ)))\n        (δPos : ℝ) (cPos : Fin 3 → ℝ) (t : ℝ) (i j : Fin 3) (Ω : Set ℝ),\n        let x : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 0\n        let z : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ Ψ (T θ, θ) 2\n        let ρ : ((ℝ × (Fin 3 → ℝ)) × (ℝ × ℝ)) → ℝ := fun θ ↦ x θ / z θ\n        let f := concreteGatedFlux δPos (clockFeedback A B) (fun y ↦ b (cPos, y))\n        let γ : ℝ → ℝ^3 := fun s ↦ Ψ (s, ((δPos, cPos), (0, 0)))\n        let v : ℝ → ℝ^3 := deriv γ\n        let W : ℝ → ℝ^3 := prescribedClockFullVariation Ψ (δPos, cPos) (1, 0)\n        let r : Fin 3 → ℝ^3 := GatedFlux.rightEigenvector (fastLogCosh δPos)\n          g cutoff (clockFeedback A B) (fun y ↦ b (cPos, y)) (γ t)\n        (∀ k, ContDiff ℝ ∞ (β k) ∧ HasCompactSupport (β k) ∧\n          tsupport (β k) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100) ∧\n          (∀ y, 0 ≤ β k y) ∧ (∫ y, β k y) = 1) ∧\n        Pairwise (fun k l ↦ Disjoint (tsupport (β k)) (tsupport (β l))) ∧\n        ContDiff ℝ ∞ b ∧\n        (∀ c, HasCompactSupport (fun y ↦ b (c, y)) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ ⋃ k, tsupport (β k) ∧\n          tsupport (fun y ↦ b (c, y)) ⊆ Ioo (20501 / 100 : ℝ) (20509 / 100)) ∧\n        H ∈ Ioo τ0 Hmax ∧ ContDiff ℝ ∞ Ψ ∧\n        (∀ θ, Ψ (0, θ) = (!₂[0, θ.2.2, 1] : ℝ^3)) ∧\n        IsOpen Nout ∧ ((0, cStar), (0, 0)) ∈ Nout ∧\n        IsOpen S ∧ (0, cStar) ∈ S ∧ (δPos, cPos) ∈ S ∧ Nout ⊆ Prod.fst ⁻¹' S ∧\n        (∀ θ ∈ Nout, ∀ s ∈ Icc (0 : ℝ) H,\n          HasDerivAt (fun u ↦ Ψ (u, θ))\n            (concreteGatedFlux θ.1.1 (clockFeedback A B)\n              (fun y ↦ b (θ.1.2, y)) (Ψ (s, θ)) - θ.2.1 • Ψ (s, θ)) s) ∧\n        ContDiffOn ℝ ∞ T Nout ∧ T ((0, cStar), (0, 0)) = τ0 ∧\n        (∀ θ ∈ Nout, T θ ∈ Ioo (0 : ℝ) H ∧ Ψ (T θ, θ) 1 = 0) ∧\n        IsOpen Uout ∧ (0, 0) ∈ Uout ∧ Uout ⊆ N ∧\n        IsOpen Vout ∧ cStar ∈ Vout ∧ cPos ∈ Vout ∧\n        (∀ p ∈ Uout, ∀ c ∈ Vout,\n          ((0, c), p) ∈ Nout ∧ T ((0, c), p) = L p ∧\n          EqOn (fun s ↦ Ψ (s, ((0, c), p))) (q p c) (Icc (0 : ℝ) H) ∧\n          Ψ (T ((0, c), p), ((0, c), p)) = q p c (L p)) ∧\n        0 < δPos ∧ δPos < min ε (1 / 4) ∧ ((δPos, cPos), (0, 0)) ∈ Nout ∧\n        t ∈ Ioo (D0.tPlus (41001 / 200)) (D0.tPlus (2051 / 10)) ∧\n        t ∈ Ioo (0 : ℝ) (T ((δPos, cPos), (0, 0))) ∧\n        γ t 1 ∈ Ioo (205 : ℝ) (2051 / 10) ∧ 2 < γ t 2 ∧ (γ t 2) ^ 2 < A ^ 2 ∧\n        i ≠ j ∧ Matrix.det ![⇑(v t), ⇑(r i), ⇑(W t)] ≠ 0 ∧\n        Matrix.det ![⇑(v t), ⇑(r j), ⇑(W t)] ≠ 0 ∧\n        (∃ a : Fin 3 → ℝ, (∀ k, a k ≠ 0) ∧ v t = ∑ k, a k • r k) ∧\n        0 < z ((δPos, cPos), (0, 0)) ∧ ρ ((δPos, cPos), (0, 0)) = 1 ∧\n        deriv (fun a : ℝ ↦ ρ ((δPos, cPos), (0, a))) 0 = 0 ∧\n        z ((δPos, cPos), (0, 0)) *\n            deriv (fun μ : ℝ ↦ ρ ((δPos, cPos), (μ, 0))) 0 +\n          2 * deriv (fun μ : ℝ ↦ z ((δPos, cPos), (μ, 0))) 0 +\n          2000000 * deriv (fun a : ℝ ↦ z ((δPos, cPos), (0, a))) 0 = 0 ∧\n        ContDiff ℝ ∞ f ∧ IsStrictlyHyperbolicOn f univ ∧\n        (∀ k : Fin 3, IsGenuinelyNonlinearFamily f k) ∧\n        IsOpen Ω ∧ (0 : ℝ) ∈ Ω ∧\n        (∀ μ ∈ Ω,\n          ((δPos, cPos), (μ, 0)) ∈ Nout ∧\n          ((δPos, cPos), (-μ, -2000000 * μ)) ∈ Nout ∧\n          0 < z ((δPos, cPos), (μ, 0)) ∧\n          0 < z ((δPos, cPos), (-μ, -2000000 * μ))) ∧\n        (∀ θ ∈ Nout, eventMiddleVelocity Ψ T θ < -4) ∧\n        (f (γ (T ((δPos, cPos), (0, 0))))) 1 < -4",
-      "decl": {
-        "kind": "theorem",
-        "name": "exists_prescribed_clock_selected_positive_rank_transverse",
-        "fullName": "PDE.Hyperbolic.ConservationLaw.System.ViscousProfile.ReverseProfile.PrescribedClockLowerDescent.exists_prescribed_clock_selected_positive_rank_transverse",
-        "line": 159,
+        "line": 225,
         "binders": "{Y Z X : ℝ → ℝ} {F : ℝ × (ℝ × ℝ) → ℝ × ℝ} {L Bhit : ℝ × ℝ → ℝ} {N : Set (ℝ × ℝ)} {Tclock τ205 τ0 upBaseTime κ A B Hmax ε : ℝ} (hZfast : ∀ t, HasDerivAt Z (fastLogCosh 0 (Z t)) t) (hZlower : ∀ t, 0 ≤ t → 1 + t ≤ Z t) (hTclock : 1 ≤ Tclock) (hY : ∀ t, HasDerivAt Y (g (Y t) + clockFeedback (Z Tclock) (Z (Tclock + 1 / 2)) (Z t)) t) (hYzero : Y 0 = 0) (hYT : Y Tclock = 415 / 2) (hτ205 : Tclock + 1 / 2 < τ205) (hhit205 : Y τ205 = 205) (hbefore205 : ∀ t ∈ Ico Tclock τ205, 205 < Y t) (heqXY : EqOn X Y (Icc 0 τ205)) (hτ0 : τ205 ≤ τ0) (hpost : ∀ t ≥ Tclock + 1 / 2, HasDerivAt X (lowerClockField (X t)) t) (hzero : X τ0 = 0) (hantiX : StrictAntiOn X (Icc τ205 τ0)) (hA : A = Z Tclock) (hB : B = Z (Tclock + 1 / 2)) (hF : ContDiff ℝ ∞ F) (hN : IsOpen N) (hbase : (0, 0) ∈ N) (hL : ContDiffOn ℝ ∞ L N) (hBhit : ContDiffOn ℝ ∞ Bhit N) (hLbase : L (0, 0) = τ0) (hBhitbase : Bhit (0, 0) = upBaseTime) (href : EqOn (fun t ↦ F (t, (0, 0))) (fun t ↦ (X t, Z t)) (Icc (-1 : ℝ) (τ0 + 1))) (hHmax : τ0 < Hmax) (hHslab : Hmax < τ0 + 1) (hode : ∀ p ∈ N, ∀ t ∈ Icc (-1 : ℝ) (τ0 + 1), HasDerivAt (fun s ↦ F (s, p)) (prescribedSpeedField A B (p.1, F (t, p))) t) (hinitial : ∀ p ∈ N, F (0, p) = (p.2, 1)) (hLlevel : ∀ p ∈ N, (F (L p, p)).1 = 0) (hBlevel : ∀ p ∈ N, (F (Bhit p, p)).1 = 205) (hLtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (-8) (L (0, 0))) (hBtime : HasDerivAt (fun t ↦ (F (t, (0, 0))).1) (g 205 + 1) (Bhit (0, 0))) (hε : 0 < ε)"
       }
     },
@@ -18762,7 +18796,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.HamiltonJacobi.OneDimensional.HopfLax.Quadratic",
       "path": "PDE/Hyperbolic/HamiltonJacobi/OneDimensional/HopfLax/Quadratic.lean",
-      "line": 81,
+      "line": 82,
       "tactic": "cas",
       "form": "cas",
       "statement": "HasDerivAt quadraticHamiltonian p p",
@@ -18770,7 +18804,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "hasDerivAt_quadraticHamiltonian",
         "fullName": "HopfLax1D.hasDerivAt_quadraticHamiltonian",
-        "line": 79,
+        "line": 80,
         "binders": "(p : ℝ)"
       }
     },
@@ -18779,7 +18813,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.HamiltonJacobi.OneDimensional.HopfLax.Quadratic",
       "path": "PDE/Hyperbolic/HamiltonJacobi/OneDimensional/HopfLax/Quadratic.lean",
-      "line": 91,
+      "line": 92,
       "tactic": "cas",
       "form": "cas",
       "statement": "StrongConvexOn (Set.univ : Set ℝ) 1 quadraticHamiltonian",
@@ -18787,7 +18821,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "strongConvexOn_quadraticHamiltonian",
         "fullName": "HopfLax1D.strongConvexOn_quadraticHamiltonian",
-        "line": 84,
+        "line": 85,
         "binders": ""
       }
     },
@@ -18796,7 +18830,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.HamiltonJacobi.OneDimensional.HopfLax.Quadratic",
       "path": "PDE/Hyperbolic/HamiltonJacobi/OneDimensional/HopfLax/Quadratic.lean",
-      "line": 108,
+      "line": 109,
       "tactic": "cas",
       "form": "cas",
       "statement": "hopfLaxIntegrand quadraticHamiltonian φ t x y = φ y + (x - y) ^ 2 / (2 * t)",
@@ -18804,7 +18838,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "hopfLaxIntegrand_quadraticHamiltonian",
         "fullName": "HopfLax1D.hopfLaxIntegrand_quadraticHamiltonian",
-        "line": 103,
+        "line": 104,
         "binders": "{φ : ℝ → ℝ} {t x y : ℝ} (ht : t ≠ 0)"
       }
     },
@@ -20105,7 +20139,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Hyperbolic.NonlinearWave.Cauchy.Defocusing.Power.Subcritical.RetardedPotential",
       "path": "PDE/Hyperbolic/NonlinearWave/Cauchy/Defocusing/Power/Subcritical/RetardedPotential.lean",
-      "line": 97,
+      "line": 98,
       "tactic": "cas",
       "form": "cas",
       "statement": "IntegrableOn (fun x ↦ |f x| ^ p / ‖x‖) (ball (0 : ℝ^3) r) ∧ (∫ x in ball (0 : ℝ^3) r, |f x| ^ p / ‖x‖) ≤ A ^ max (p - 4) 0 * √(∫ x in ball (0 : ℝ^3) r, f x ^ 2 / ‖x‖ ^ 2) * (√(volume.real (ball (0 : ℝ^3) r)) + √(∫ x in ball (0 : ℝ^3) r, |f x| ^ 6))",
@@ -22029,7 +22063,7 @@ def json : String := r####"
       "line": 150,
       "tactic": "cas",
       "form": "cas",
-      "statement": "dist (((nonlinearStripMap hf H)^[n]) u p) (((nonlinearStripMap hf H)^[n]) v p) ≤ (((T : ℝ) * L * p.1.1) ^ n / n.factorial) * dist u v",
+      "statement": "dist (((nonlinearStripMap hf H)^[n]) u p) (((nonlinearStripMap hf H)^[n]) v p) ≤ (((T : ℝ) * L * p.1.val) ^ n / n.factorial) * dist u v",
       "decl": {
         "kind": "theorem",
         "name": "dist_iterate_nonlinearStripMap_apply_le",
@@ -28129,7 +28163,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Spaces.Sobolev.Inequalities.Sobolev.FirstOrder.Global",
       "path": "PDE/Spaces/Sobolev/Inequalities/Sobolev/FirstOrder/Global.lean",
-      "line": 119,
+      "line": 120,
       "tactic": "cas",
       "form": "cas",
       "statement": "(((pStar n p : NNReal) : ℝ)⁻¹) = (p : ℝ)⁻¹ - (n : ℝ)⁻¹",
@@ -28137,7 +28171,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "inv_pStar_eq",
         "fullName": "SobolevSpace.Inequalities.inv_pStar_eq",
-        "line": 116,
+        "line": 117,
         "binders": "(hn : 0 < n) {p : NNReal} (hp0 : (0 : ℝ) < p) (hp : (p : ℝ) < (n : ℝ))"
       }
     },
@@ -28146,7 +28180,7 @@ def json : String := r####"
       "library": "PDE",
       "module": "PDE.Spaces.Sobolev.Inequalities.Sobolev.FirstOrder.Global",
       "path": "PDE/Spaces/Sobolev/Inequalities/Sobolev/FirstOrder/Global.lean",
-      "line": 206,
+      "line": 207,
       "tactic": "cas",
       "form": "cas",
       "statement": "((pStarPreimage n q : NNReal) : ℝ)⁻¹ - (n : ℝ)⁻¹ = (q : ℝ)⁻¹",
@@ -28154,7 +28188,7 @@ def json : String := r####"
         "kind": "theorem",
         "name": "inv_pStarPreimage_sub_inv_dimension",
         "fullName": "SobolevSpace.Inequalities.inv_pStarPreimage_sub_inv_dimension",
-        "line": 200,
+        "line": 201,
         "binders": "{n : ℕ} {q : NNReal} (hn : 0 < n) (hq : 0 < (q : ℝ))"
       }
     },

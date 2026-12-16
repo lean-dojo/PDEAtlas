@@ -38,9 +38,9 @@ def toComplexWkSpace (u : H^{(k : ℝ)}(ℝ^n)) :
 theorem norm_toComplexWkSpace_le (u : H^{(k : ℝ)}(ℝ^n)) :
     ‖toComplexWkSpace u‖ ≤ 2 * toWkpSpaceNormBound n k * ‖u‖ := by
   apply (norm_complexOfRealGraphs_le _ _).trans
-  have hr := norm_toWkpSpace_le (reHs u).1
+  have hr := norm_toWkpSpace_le (reHs u).val
     (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) (reHs u))
-  have hi := norm_toWkpSpace_le (imHs u).1
+  have hi := norm_toWkpSpace_le (imHs u).val
     (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) (imHs u))
   calc
     _ ≤ toWkpSpaceNormBound n k * ‖reHs u‖ +
@@ -53,14 +53,14 @@ theorem norm_toComplexWkSpace_le (u : H^{(k : ℝ)}(ℝ^n)) :
 
 /-- The base coordinate is the physical representative of the input, almost everywhere. -/
 theorem coeFn_toComplexWkSpace_base (u : H^{(k : ℝ)}(ℝ^n)) :
-    (toComplexWkSpace u).1 (baseIndex n k) =ᵐ[volume]
+    (toComplexWkSpace u).val (baseIndex n k) =ᵐ[volume]
       (toL2Fun (Nat.cast_nonneg k) u : ℝ^n → ℂ) := by
   have hc := coeFn_complexLp
-    ((toWkpSpaceCLE n k (reHs u)).1 (baseIndex n k))
-    ((toWkpSpaceCLE n k (imHs u)).1 (baseIndex n k))
+    ((toWkpSpaceCLE n k (reHs u)).val (baseIndex n k))
+    ((toWkpSpaceCLE n k (imHs u)).val (baseIndex n k))
   simp only [domainMeasure, Measure.restrict_univ] at hc
-  have hr := coeFn_toDerivLp (toL2Fun (Nat.cast_nonneg k) (reHs u).1)
-  have hi := coeFn_toDerivLp (toL2Fun (Nat.cast_nonneg k) (imHs u).1)
+  have hr := coeFn_toDerivLp (toL2Fun (Nat.cast_nonneg k) (reHs u).val)
+  have hi := coeFn_toDerivLp (toL2Fun (Nat.cast_nonneg k) (imHs u).val)
   simp only [domainMeasure, Measure.restrict_univ] at hr hi
   have hp := toL2Fun_reHs_imHs (Nat.cast_nonneg k) u
   filter_upwards [hc, hr, hi, hp.1, hp.2] with x hx hrx hix hpr hpi
@@ -68,18 +68,18 @@ theorem coeFn_toComplexWkSpace_base (u : H^{(k : ℝ)}(ℝ^n)) :
   change complexLp _ _ x = _
   rw [hx]
   have hb (v : HsSpaceReal n (k : ℝ)) :
-      (toWkpSpaceCLE n k v).1 (baseIndex n k) =
-        toDerivLp (toL2Fun (Nat.cast_nonneg k) v.1) :=
-    graphTuple_baseIndex (Nat.cast_nonneg k) v.1
+      (toWkpSpaceCLE n k v).val (baseIndex n k) =
+        toDerivLp (toL2Fun (Nat.cast_nonneg k) v.val) :=
+    graphTuple_baseIndex (Nat.cast_nonneg k) v.val
       (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) v)
   rw [hb, hb]
   change
-    (toDerivLp (toL2Fun (Nat.cast_nonneg k) (reHs u).1) x : ℂ) +
-      Complex.I * (toDerivLp (toL2Fun (Nat.cast_nonneg k) (imHs u).1) x : ℂ) = _
+    (toDerivLp (toL2Fun (Nat.cast_nonneg k) (reHs u).val) x : ℂ) +
+      Complex.I * (toDerivLp (toL2Fun (Nat.cast_nonneg k) (imHs u).val) x : ℂ) = _
   rw [hrx, hix]
   change
-    ((toL2Fun (Nat.cast_nonneg k) (reHs u).1 x).re : ℂ) +
-      Complex.I * ((toL2Fun (Nat.cast_nonneg k) (imHs u).1 x).re : ℂ) = _
+    ((toL2Fun (Nat.cast_nonneg k) (reHs u).val x).re : ℂ) +
+      Complex.I * ((toL2Fun (Nat.cast_nonneg k) (imHs u).val x).re : ℂ) = _
   rw [hpr, hpi, mul_comm]
   exact Complex.re_add_im _
 
@@ -115,12 +115,12 @@ theorem norm_ofComplexWkSpace_le (U : ComplexWkSpaceOn n k Set.univ) :
 /-- Recombination recovers the base function of the complex graph. -/
 theorem coeFn_toL2Fun_ofComplexWkSpace (U : ComplexWkSpaceOn n k Set.univ) :
     (toL2Fun (Nat.cast_nonneg k) (ofComplexWkSpace U) : ℝ^n → ℂ) =ᵐ[volume]
-      U.1 (baseIndex n k) := by
+      U.val (baseIndex n k) := by
   rw [ofComplexWkSpace, toL2Fun_add, toL2Fun_smul]
   have hr := reOfL2_toL2Fun_ofWkpSpace U.re
   have hi := reOfL2_toL2Fun_ofWkpSpace U.im
-  have hpr := Complex.reCLM.coeFn_compLpL (U.1 (baseIndex n k))
-  have hpi := Complex.imCLM.coeFn_compLpL (U.1 (baseIndex n k))
+  have hpr := Complex.reCLM.coeFn_compLpL (U.val (baseIndex n k))
+  have hpi := Complex.imCLM.coeFn_compLpL (U.val (baseIndex n k))
   simp only [domainMeasure, Measure.restrict_univ] at hpr hpi
   filter_upwards
     [Lp.coeFn_add (toL2Fun (Nat.cast_nonneg k) (ofWkpSpace U.re))
@@ -155,17 +155,17 @@ theorem toComplexWkSpace_add (u v : H^{(k : ℝ)}(ℝ^n)) :
     toComplexWkSpace (u + v) = toComplexWkSpace u + toComplexWkSpace v := by
   apply ComplexWkSpaceOn.ext_base_ae isOpen_univ
   simp only [domainMeasure, Measure.restrict_univ]
-  have hsum := Lp.coeFn_add ((toComplexWkSpace u).1 (baseIndex n k))
-    ((toComplexWkSpace v).1 (baseIndex n k))
+  have hsum := Lp.coeFn_add ((toComplexWkSpace u).val (baseIndex n k))
+    ((toComplexWkSpace v).val (baseIndex n k))
   simp only [domainMeasure, Measure.restrict_univ] at hsum
   have huv := coeFn_toComplexWkSpace_base (u + v)
   rw [toL2Fun_add] at huv
   filter_upwards [huv, coeFn_toComplexWkSpace_base u, coeFn_toComplexWkSpace_base v,
     hsum, Lp.coeFn_add (toL2Fun (Nat.cast_nonneg k) u) (toL2Fun (Nat.cast_nonneg k) v)]
     with x huvx hux hvx hs hl
-  change (toComplexWkSpace (u + v)).1 (baseIndex n k) x =
-    (((toComplexWkSpace u).1 (baseIndex n k) +
-      (toComplexWkSpace v).1 (baseIndex n k)) : Lp ℂ 2 _) x
+  change (toComplexWkSpace (u + v)).val (baseIndex n k) x =
+    (((toComplexWkSpace u).val (baseIndex n k) +
+      (toComplexWkSpace v).val (baseIndex n k)) : Lp ℂ 2 _) x
   simp only [huvx, hs, hl, Pi.add_apply, hux, hvx]
 
 /-- The complex graph construction respects real scalars. -/
@@ -173,7 +173,7 @@ theorem toComplexWkSpace_smul (c : ℝ) (u : H^{(k : ℝ)}(ℝ^n)) :
     toComplexWkSpace (c • u) = c • toComplexWkSpace u := by
   apply ComplexWkSpaceOn.ext_base_ae isOpen_univ
   simp only [domainMeasure, Measure.restrict_univ]
-  have hsmul := Lp.coeFn_smul c ((toComplexWkSpace u).1 (baseIndex n k))
+  have hsmul := Lp.coeFn_smul c ((toComplexWkSpace u).val (baseIndex n k))
   simp only [domainMeasure, Measure.restrict_univ] at hsmul
   have hcu := coeFn_toComplexWkSpace_base (c • u)
   have hmap : toL2Fun (Nat.cast_nonneg k) (c • u) =
@@ -182,8 +182,8 @@ theorem toComplexWkSpace_smul (c : ℝ) (u : H^{(k : ℝ)}(ℝ^n)) :
   rw [hmap] at hcu
   filter_upwards [hcu, coeFn_toComplexWkSpace_base u, hsmul,
     Lp.coeFn_smul c (toL2Fun (Nat.cast_nonneg k) u)] with x hc hu hs hl
-  change (toComplexWkSpace (c • u)).1 (baseIndex n k) x =
-    ((c • (toComplexWkSpace u).1 (baseIndex n k)) : Lp ℂ 2 _) x
+  change (toComplexWkSpace (c • u)).val (baseIndex n k) x =
+    ((c • (toComplexWkSpace u).val (baseIndex n k)) : Lp ℂ 2 _) x
   simp only [hc, hs, hl, Pi.smul_apply, hu]
 
 /-- The complex Bessel and weak-derivative spaces are real-linearly equivalent. -/
@@ -209,7 +209,7 @@ def toComplexWkSpaceCLE (n k : ℕ) :
 
 /-- Weak complex Sobolev membership and Mathlib's Bessel distribution membership coincide. -/
 theorem exists_complexWkSpace_iff_memSobolev (u : Lp ℂ 2 (volume : Measure (ℝ^n))) :
-    (∃ U : ComplexWkSpaceOn n k Set.univ, U.1 (baseIndex n k) =ᵐ[volume] u) ↔
+    (∃ U : ComplexWkSpaceOn n k Set.univ, U.val (baseIndex n k) =ᵐ[volume] u) ↔
       MemSobolev (k : ℝ) 2 (u : 𝓢'(ℝ^n, ℂ)) := by
   constructor
   · rintro ⟨U, hU⟩

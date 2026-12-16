@@ -198,7 +198,7 @@ noncomputable def toUpperH1Linear :
 /-- Include a smooth compactly supported test function in the C¹ source. -/
 noncomputable def ofGlobalTestFunction
     (φ : Trace.HalfSpace.GlobalTestFunction n) : c1CompactSubmodule n :=
-  ⟨φ.1.toFun, φ.1.contDiff.of_le (by simp), φ.1.hasCompactSupport⟩
+  ⟨φ.val.toFun, φ.val.contDiff.of_le (by simp), φ.val.hasCompactSupport⟩
 
 /-- On smooth global test functions the `C¹` embedding agrees with the smooth embedding
 `globalTestFunctionToUpperH1Linear` from which the flat trace was completed. -/
@@ -213,8 +213,8 @@ theorem toUpperH1_ofGlobalTestFunction
   rw [Trace.HalfSpace.globalTestFunctionToUpperH1Linear_eq_mk]
   have hsmooth := GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
     (n := n + 1) (k := 1) (p := (2 : ℝ≥0∞))
-    (Ω := HalfSpace.upper (n + 1)) (f := φ.1.toFun)
-    φ.1.contDiff φ.1.hasCompactSupport a
+    (Ω := HalfSpace.upper (n + 1)) (f := φ.val.toFun)
+    φ.val.contDiff φ.val.hasCompactSupport a
   exact hc1.trans hsmooth.symm
 
 /-- Compactly supported C¹ functions still have dense image in upper

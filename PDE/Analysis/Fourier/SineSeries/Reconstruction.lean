@@ -30,7 +30,7 @@ instance fact_zero_lt_two : Fact (0 < (2 : ℝ)) := ⟨by norm_num⟩
 The Fourier coefficients use normalized Haar measure, so positive and negative
 frequencies contribute with opposite signs. -/
 noncomputable def coefficient (f : C(AddCircle (2 : ℝ), ℂ)) (n : ℕ) : ℝ :=
-  (fourierCoeff f (-(n.succ : ℤ))).im - (fourierCoeff f (n.succ : ℤ)).im
+  (AddCircle.fourierCoeff f (-(n.succ : ℤ))).im - (AddCircle.fourierCoeff f (n.succ : ℤ)).im
 
 /-- Taking the odd real part of a complex periodic function produces real Dirichlet data. -/
 noncomputable def oddRealPart (f : C(AddCircle (2 : ℝ), ℂ)) (x : ℝ) : ℝ :=
@@ -38,26 +38,26 @@ noncomputable def oddRealPart (f : C(AddCircle (2 : ℝ), ℂ)) (x : ℝ) : ℝ 
 
 /-- Absolute summability passes from complex Fourier coefficients to real sine coefficients. -/
 theorem summable_norm_coefficient {f : C(AddCircle (2 : ℝ), ℂ)}
-    (hf : Summable (fourierCoeff f)) :
+    (hf : Summable (AddCircle.fourierCoeff f)) :
     Summable (fun n ↦ ‖coefficient f n‖) := by
-  have hp : Summable (fun n : ℕ ↦ fourierCoeff f (n.succ : ℤ)) :=
+  have hp : Summable (fun n : ℕ ↦ AddCircle.fourierCoeff f (n.succ : ℤ)) :=
     hf.comp_injective (by intro n m h; simpa using h)
-  have hn : Summable (fun n : ℕ ↦ fourierCoeff f (-(n.succ : ℤ))) :=
+  have hn : Summable (fun n : ℕ ↦ AddCircle.fourierCoeff f (-(n.succ : ℤ))) :=
     hf.comp_injective (by intro n m h; simpa using h)
   exact ((Complex.hasSum_im hn.hasSum).summable.sub
     (Complex.hasSum_im hp.hasSum).summable).norm
 
 private theorem fourier_two_eq (n : ℤ) (x : ℝ) :
-    fourier n (x : AddCircle (2 : ℝ)) =
+    AddCircle.fourier n (x : AddCircle (2 : ℝ)) =
       Complex.exp (((n : ℝ) * Real.pi * x : ℝ) * Complex.I) := by
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   congr 1
   push_cast
   ring
 
 private theorem odd_fourier_term (c : ℂ) (n : ℤ) (x : ℝ) :
-    ((c * fourier n (x : AddCircle (2 : ℝ))).re -
-        (c * fourier n ((-x : ℝ) : AddCircle (2 : ℝ))).re) / 2 =
+    ((c * AddCircle.fourier n (x : AddCircle (2 : ℝ))).re -
+        (c * AddCircle.fourier n ((-x : ℝ) : AddCircle (2 : ℝ))).re) / 2 =
       -c.im * Real.sin ((n : ℝ) * Real.pi * x) := by
   rw [fourier_two_eq, fourier_two_eq]
   simp only [Complex.mul_re, Complex.exp_re, Complex.exp_im, Complex.mul_im,
@@ -69,13 +69,13 @@ private theorem odd_fourier_term (c : ℂ) (n : ℤ) (x : ℝ) :
 /-- The sine series reconstructs the odd real part pointwise. Its convergence follows
 from Fourier completeness and coefficient summability. -/
 theorem hasSum_coefficient_sineMode {f : C(AddCircle (2 : ℝ), ℂ)}
-    (hf : Summable (fourierCoeff f)) (x : ℝ) :
+    (hf : Summable (AddCircle.fourierCoeff f)) (x : ℝ) :
     HasSum (fun n ↦ coefficient f n * intervalDirichletSineMode n x) (oddRealPart f x) := by
   have hx := (Complex.hasSum_re
-    ((has_pointwise_sum_fourier_series_of_summable hf (x : AddCircle (2 : ℝ))).sub
-      (has_pointwise_sum_fourier_series_of_summable hf
+    ((AddCircle.hasSum_fourier_series_apply_of_summable hf (x : AddCircle (2 : ℝ))).sub
+      (AddCircle.hasSum_fourier_series_apply_of_summable hf
         ((-x : ℝ) : AddCircle (2 : ℝ))))).div_const 2
-  have hodd : HasSum (fun n : ℤ ↦ -(fourierCoeff f n).im *
+  have hodd : HasSum (fun n : ℤ ↦ -(AddCircle.fourierCoeff f n).im *
       Real.sin ((n : ℝ) * Real.pi * x)) (oddRealPart f x) := by
     simpa only [smul_eq_mul, Complex.sub_re, odd_fourier_term, oddRealPart] using hx
   have hpair := (hasSum_nat_add_iff' 1).mpr hodd.nat_add_neg

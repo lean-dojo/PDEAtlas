@@ -77,19 +77,19 @@ theorem toMvPowerSeries_rightHandSide
     (ha α).analyticAt.comp_of_eq harg harg0
   choose pac hpac using hac
   have hd (α : T) : AnalyticAt ℝ
-      (fun x ↦ coordinateDeriv α.1 u (WithLp.toLp 2 x)) 0 :=
-    (analyticAt_coordinateDeriv hua α.1).comp_of_eq he (WithLp.toLp_zero 2)
+      (fun x ↦ coordinateDeriv α.val u (WithLp.toLp 2 x)) 0 :=
+    (analyticAt_coordinateDeriv hua α.val).comp_of_eq he (WithLp.toLp_zero 2)
   choose pd hpd using hd
   have ht (α : T) : AnalyticAt ℝ
       (fun x ↦ a α (arguments k u (WithLp.toLp 2 x)) *
-        coordinateDeriv α.1 u (WithLp.toLp 2 x)) 0 :=
+        coordinateDeriv α.val u (WithLp.toLp 2 x)) 0 :=
     (hpac α).analyticAt.mul (hpd α).analyticAt
   choose pt hpt using ht
   obtain ⟨ps, hps⟩ := Finset.univ.analyticAt_fun_sum fun α _ ↦ (hpt α).analyticAt
   obtain ⟨pf, hpf⟩ := hb.analyticAt.comp_of_eq harg harg0
   have hadd := hps.toMvPowerSeries_add hpf (show HasFPowerSeriesAt
       ((fun x ↦ ∑ α, a α (arguments k u (WithLp.toLp 2 x)) *
-        coordinateDeriv α.1 u (WithLp.toLp 2 x)) +
+        coordinateDeriv α.val u (WithLp.toLp 2 x)) +
           fun x ↦ b (arguments k u (WithLp.toLp 2 x))) r 0 from hr)
   rw [hadd, hcomp hb hpf, HasFPowerSeriesAt.toMvPowerSeries_sum Finset.univ hpt hps]
   unfold formalRightHandSide
@@ -97,6 +97,6 @@ theorem toMvPowerSeries_rightHandSide
   apply Finset.sum_congr rfl
   intro α hα
   rw [(hpac α).toMvPowerSeries_mul (hpd α) (hpt α), hcomp (ha α) (hpac α),
-    hu.toMvPowerSeries_coordinateDeriv α.1 (hpd α)]
+    hu.toMvPowerSeries_coordinateDeriv α.val (hpd α)]
 
 end PDE.Cauchy.Quasilinear.Analytic

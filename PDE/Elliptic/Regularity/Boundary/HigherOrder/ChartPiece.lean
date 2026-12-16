@@ -152,7 +152,7 @@ theorem exists_boundaryChart_higherOrder_localized_piece
     refine (integral_principalPairing_test_eq_sum coeff0 uFlat phi).symm.trans
       ((integral_congr_ae ?_).trans (show (∫ y, principalPairing (fun r s ↦ aUpper r s y)
         (fun r ↦ (derivCoordCLM (n := n) (Ω := upper) r uFlat : ℝ^n → ℝ) y)
-        (fun r ↦ (∂[r] phi.1.toFun) y) ∂domainMeasure n upper) = _ by
+        (fun r ↦ (∂[r] phi.val.toFun) y) ∂domainMeasure n upper) = _ by
           simp_rw [hdu]
           simpa [aUpper, gUpper, upper, hC1, U0] using hFlattenedWeakEquation phi))
     filter_upwards [hCoeffRepAll] with y hy

@@ -164,8 +164,8 @@ theorem exists_multiplier_testFunction_of_isMinOn_integralConstraint
     (hu : integralConstraint G u = a)
     (hmin : IsMinOn (dirichletEnergy 0) {v : H¹₀(Ω) | integralConstraint G v = a} u) :
     ∃ lam : ℝ, ∀ φ : TestFunctionOn n Ω,
-      (∑ i : Fin n, ∫ x, derivCoordCLM i u x * (∂[i] φ.1.toFun) x ∂dΩ) =
-        lam * ∫ x, g (baseCoordCLM u x) * φ.1.toFun x ∂dΩ := by
+      (∑ i : Fin n, ∫ x, derivCoordCLM i u x * (∂[i] φ.val.toFun) x ∂dΩ) =
+        lam * ∫ x, g (baseCoordCLM u x) * φ.val.toFun x ∂dΩ := by
   -- In dimension zero both sides vanish for the multiplier `0`.
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact ⟨0, fun φ ↦ by simp⟩

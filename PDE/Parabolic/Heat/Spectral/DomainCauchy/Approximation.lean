@@ -36,7 +36,7 @@ theorem exists_testFunction_uniform_approximation
     (hopen : IsOpen Ω) (hbounded : Bornology.IsBounded Ω)
     {g : ℝ^n → ℝ} (hg : ContinuousOn g (closure Ω))
     (hzero : ∀ x ∈ frontier Ω, g x = 0) {ε : ℝ} (hε : 0 < ε) :
-    ∃ φ : TestFunctionOn n Ω, ∀ x ∈ closure Ω, |φ.1.toFun x - g x| < ε := by
+    ∃ φ : TestFunctionOn n Ω, ∀ x ∈ closure Ω, |φ.val.toFun x - g x| < ε := by
   classical
   let u := Ω.piecewise g 0
   have hu : Continuous u := continuous_piecewise hzero hg continuousOn_const

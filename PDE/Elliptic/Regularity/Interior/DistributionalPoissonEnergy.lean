@@ -63,18 +63,18 @@ theorem exists_wkpSpaceOn_two_poisson_weakForm
   let F : DerivLp n 2 V := hfV.toLp f
   have hF : (F : ℝ^n → ℝ) =ᵐ[domainMeasure n V] f := hfV.coeFn_toLp
   have htest : ∀ φ : TestFunctionOn n V,
-      (∫ x, baseRepresentative U x * laplacian φ.1.toFun x ∂domainMeasure n V) =
-        ∫ x, (F : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n V := by
+      (∫ x, baseRepresentative U x * laplacian φ.val.toFun x ∂domainMeasure n V) =
+        ∫ x, (F : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n V := by
     intro φ
     let ψ : 𝓓(Ω, ℝ) := {
-      toFun := φ.1.toFun
-      contDiff' := φ.1.contDiff
-      hasCompactSupport' := φ.1.hasCompactSupport
-      tsupport_subset' := φ.2.trans (subset_closure.trans hVΩ)
+      toFun := φ.val.toFun
+      contDiff' := φ.val.contDiff
+      hasCompactSupport' := φ.val.hasCompactSupport
+      tsupport_subset' := φ.property.trans (subset_closure.trans hVΩ)
     }
-    have hΔ : tsupport (laplacian φ.1.toFun) ⊆ V := by
-      apply Subset.trans ?_ φ.2
-      apply closure_minimal _ (isClosed_tsupport φ.1.toFun)
+    have hΔ : tsupport (laplacian φ.val.toFun) ⊆ V := by
+      apply Subset.trans ?_ φ.property
+      apply closure_minimal _ (isClosed_tsupport φ.val.toFun)
       intro x hx
       by_contra hxφ
       apply hx
@@ -84,20 +84,20 @@ theorem exists_wkpSpaceOn_two_poisson_weakForm
       apply image_eq_zero_of_notMem_tsupport
       intro hxderiv
       apply hxφ
-      exact (show tsupport (∂[i] (∂[i] φ.1.toFun)) ⊆
-          tsupport φ.1.toFun by
+      exact (show tsupport (∂[i] (∂[i] φ.val.toFun)) ⊆
+          tsupport φ.val.toFun by
         simpa only [iteratedPartialDeriv] using
-          tsupport_iteratedPartialDeriv_subset_tsupport [i, i] φ.1.toFun) hxderiv
+          tsupport_iteratedPartialDeriv_subset_tsupport [i, i] φ.val.toFun) hxderiv
     calc
-      _ = ∫ x, u x * laplacian φ.1.toFun x ∂domainMeasure n V := by
+      _ = ∫ x, u x * laplacian φ.val.toFun x ∂domainMeasure n V := by
         apply integral_congr_ae
         filter_upwards [hU] with x hx
         rw [hx]
-      _ = ∫ x, u x * laplacian φ.1.toFun x :=
+      _ = ∫ x, u x * laplacian φ.val.toFun x :=
         integral_mul_eq_global_of_tsupport_subset _ _ hΔ
-      _ = ∫ x, f x * φ.1.toFun x := hweak ψ
-      _ = ∫ x, f x * φ.1.toFun x ∂domainMeasure n V :=
-        (integral_mul_eq_global_of_tsupport_subset _ _ φ.2).symm
+      _ = ∫ x, f x * φ.val.toFun x := hweak ψ
+      _ = ∫ x, f x * φ.val.toFun x ∂domainMeasure n V :=
+        (integral_mul_eq_global_of_tsupport_subset _ _ φ.property).symm
       _ = _ := by
         apply integral_congr_ae
         filter_upwards [hF] with x hx

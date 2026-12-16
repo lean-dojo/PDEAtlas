@@ -83,7 +83,8 @@ theorem tendsto_weak_rescaleLp_real (u : Lp ℝ 2 (cellMeasure n)) :
     apply ext_inner_left ℝ
     intro v
     exact DFunLike.congr_fun h (innerSL ℝ v)
-  apply (WeakBilin.tendsto_iff_forall_eval_tendsto _ hinj).mpr
+  have hinj' : Function.Injective (WeakSpace.pairing ℝ (Lp ℝ 2 (volume.restrict Ω))) := hinj
+  apply (LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto hinj').mpr
   intro φ
   let v := (InnerProductSpace.toDual ℝ (Lp ℝ 2 (volume.restrict Ω))).symm φ
   change Tendsto (fun j ↦ φ (rescaleLp hΩ (ε j) (hε j) (hε1 j) u)) l
@@ -136,7 +137,8 @@ theorem tendsto_weak_rescaleLp_euclidean {m : ℕ} (u : Lp (ℝ^m) 2 (cellMeasur
     apply ext_inner_left ℝ
     intro v
     exact DFunLike.congr_fun h (innerSL ℝ v)
-  apply (WeakBilin.tendsto_iff_forall_eval_tendsto _ hinj).mpr
+  have hinj' : Function.Injective (WeakSpace.pairing ℝ (Lp (ℝ^m) 2 (volume.restrict Ω))) := hinj
+  apply (LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto hinj').mpr
   intro φ
   let v := (InnerProductSpace.toDual ℝ (Lp (ℝ^m) 2 (volume.restrict Ω))).symm φ
   change Tendsto (fun j ↦ φ (rescaleLp hΩ (ε j) (hε j) (hε1 j) u)) l

@@ -58,11 +58,11 @@ def retardedAverage : (Cone →ᵇ ℝ) →L[ℝ] ((Cone × I) →ᵇ ℝ) :=
 /-- The radius factor inside the normalized time integral. -/
 def radiusWeight : (Cone × I) →ᵇ ℝ :=
   mkOfCompact ⟨fun p ↦ 1 - (p.2 : ℝ),
-    continuous_const.sub (continuous_subtype_val.comp continuous_snd)⟩
+    continuous_const.sub (continuous_subtypeVal.comp continuous_snd)⟩
 
 /-- The square of the terminal time of each normalized subcone. -/
 def timeSquare : Cone →ᵇ ℝ :=
-  mkOfCompact ⟨fun q ↦ coneTime q ^ 2, continuous_subtype_val.fst.pow 2⟩
+  mkOfCompact ⟨fun q ↦ coneTime q ^ 2, continuous_subtypeVal.fst.pow 2⟩
 
 /-- The normalized Duhamel operator, with Kirchhoff's angular measure
 and the retarded radius weight. -/

@@ -38,7 +38,7 @@ theorem exists_lpNorm_bound_of_tendsto
     have h := eLpNorm_add_le' (μ := μ) (f := v N) (g := -(v N - g)) p
     rw [eLpNorm_neg, show v N + -(v N - g) = g by abel] at h
     exact h.trans_lt (ENNReal.mul_lt_top (ENNReal.LpAddConst_lt_top p)
-      (ENNReal.add_lt_top.mpr ⟨memLp_iff.mp (hv N), (hN N le_rfl).trans ENNReal.one_lt_top⟩))
+      (ENNReal.add_lt_top.mpr ⟨(hv N).eLpNorm_lt_top, (hN N le_rfl).trans ENNReal.one_lt_top⟩))
   set B : ℝ≥0∞ := ENNReal.LpAddConst p * (1 + eLpNorm g p μ)
   have hB : B < ∞ := ENNReal.mul_lt_top (ENNReal.LpAddConst_lt_top p)
     (ENNReal.add_lt_top.mpr ⟨ENNReal.one_lt_top, hg⟩)
@@ -111,7 +111,8 @@ theorem exists_memLp_weakDerivative_of_bounded (k : ℕ)
       intro j
       rw [eLpNorm_exponent_top (hv j).continuous.aestronglyMeasurable]
       exact eLpNormEssSup_le_of_ae_bound (Eventually.of_forall (hvB j))
-    refine lt_of_le_of_lt (b := ENNReal.ofReal B) ?_ ENNReal.ofReal_lt_top
+    refine (memLp_iff_eLpNorm_of_ne_zero (by simp)).mpr
+      (lt_of_le_of_lt (b := ENNReal.ofReal B) ?_ ENNReal.ofReal_lt_top)
     exact eLpNorm_le_of_tendstoInMeasure (Eventually.of_forall hbound)
       (tendstoInMeasure_of_tendsto_eLpNorm (by norm_num : (2 : ℝ≥0∞) ≠ 0) hvg)
       (fun j ↦ (hv j).continuous.aestronglyMeasurable)
@@ -139,8 +140,8 @@ theorem exists_memLp_weakDerivative_of_bounded (k : ℕ)
       apply ENNReal.ofReal_le_ofReal
       exact (hest (v j) ((hv j).of_le (by simp)) (hvc j) α hα).trans
         (mul_le_mul_of_nonneg_left (add_le_add (hbase j) (htop j)) (by linarith))
-    refine lt_of_le_of_lt (b := ENNReal.ofReal (A * (max B 0 + C))) ?_
-      ENNReal.ofReal_lt_top
+    refine (memLp_iff_eLpNorm_of_ne_zero (by simp [derivativeExponent])).mpr
+      (lt_of_le_of_lt (b := ENNReal.ofReal (A * (max B 0 + C))) ?_ ENNReal.ofReal_lt_top)
     exact eLpNorm_le_of_tendstoInMeasure (Eventually.of_forall hbound)
       (tendstoInMeasure_of_tendsto_eLpNorm (by norm_num : (2 : ℝ≥0∞) ≠ 0) hvg)
       (fun j ↦ (hder j).aestronglyMeasurable)

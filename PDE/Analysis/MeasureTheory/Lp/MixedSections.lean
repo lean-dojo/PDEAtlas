@@ -47,7 +47,7 @@ namespace MeasureTheory
 theorem MemLp.ae_lt_top {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hptop : p ≠ ∞)
     {f : α → ℝ≥0∞} (hfin : MemLp f p μ) : ∀ᵐ x ∂μ, f x < ∞ := by
-  have hpow := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp₀ hptop hfin
+  have hpow := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp₀ hptop hfin.eLpNorm_lt_top
   simp only [eNorm_eq_self] at hpow
   have hm := hfin.aestronglyMeasurable.aemeasurable.pow_const p.toReal
   filter_upwards [ae_lt_top' hm hpow.ne] with x hx
@@ -77,7 +77,7 @@ theorem exists_mixedLp_sections {α β E : Type*}
     if ht : MemLp (fun x ↦ U (t, x)) p ν then ht.toLp (fun x ↦ U (t, x)) else 0
   have hvsec : ∀ᵐ t ∂μ, (fun x ↦ U (t, x)) =ᵐ[ν] (v t : β → E) := by
     filter_upwards [hslices] with t ht
-    change MemLp (fun x ↦ U (t, x)) p ν at ht
+    replace ht : MemLp (fun x ↦ U (t, x)) p ν := (memLp_iff_eLpNorm_of_ne_zero hp₀).2 ht
     dsimp only [v]
     rw [dite_eq_left ht]
     exact ht.coeFn_toLp.symm

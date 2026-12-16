@@ -61,7 +61,7 @@ private theorem hasDerivAt_integral_hkCurve_coefficient
     fun y s ↦ Real.exp (∫ r in 0..(projIcc 0 T hT s : ℝ), k y r)
   have hJ : Continuous (Function.uncurry J) :=
     (intervalIntegral.continuous_parametric_primitive_of_continuous hk).rexp.comp
-      (continuous_fst.prodMk (continuous_subtype_val.comp
+      (continuous_fst.prodMk (continuous_subtypeVal.comp
         ((continuous_projIcc (h := hT)).comp continuous_snd)))
   have hint (y s : ℝ) (hs : s ∈ Icc (0 : ℝ) T) :
       (∫ r in 0..s, k y r) = ∫ r in 0..s, c (X y r) r := by

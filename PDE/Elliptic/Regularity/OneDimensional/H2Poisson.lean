@@ -60,27 +60,27 @@ theorem exists_oneDimensional_h2_of_weak_poisson_solution
     ∃ W : W^{2,2}(Ω),
       baseRepresentative W =ᵐ[domainMeasure 1 Ω]
         (fun x ↦
-          ⇑((u.1 : WkpAmbientOn 1 1 2 Ω)
+          ⇑((u.val : WkpAmbientOn 1 1 2 Ω)
             (baseIndex 1 1) : DerivLp 1 2 Ω) x) ∧
       (⇑((W : WkpAmbientOn 1 2 2 Ω)
           (firstDerivIndex 1 2 (by norm_num) (0 : Fin 1)) :
             DerivLp 1 2 Ω)
         =ᵐ[domainMeasure 1 Ω]
-          ⇑((u.1 : WkpAmbientOn 1 1 2 Ω)
+          ⇑((u.val : WkpAmbientOn 1 1 2 Ω)
             (singleDerivIndex (n := 1) (0 : Fin 1)) : DerivLp 1 2 Ω)) ∧
       (⇑((W : WkpAmbientOn 1 2 2 Ω)
           (pairDerivIndex 1 (0 : Fin 1) (0 : Fin 1)) :
             DerivLp 1 2 Ω)
         =ᵐ[domainMeasure 1 Ω] fun x ↦ -(f x)) := by
   let f1 : ℝ^1 → ℝ :=
-    (((u.1 : WkpAmbientOn 1 1 2 Ω)
+    (((u.val : WkpAmbientOn 1 1 2 Ω)
       (singleDerivIndex (n := 1) (0 : Fin 1)) : DerivLp 1 2 Ω) : ℝ^1 → ℝ)
   have hnegMem : MeasureTheory.MemLp (fun x : ℝ^1 ↦ -(f x)) 2 (domainMeasure 1 Ω) := by
     exact (MeasureTheory.Lp.memLp f).neg
   have hsecond : HasWeakDerivativeOn (n := 1) Ω [(0 : Fin 1)] f1
       (fun x ↦ -(f x)) := by
     refine ⟨memLp_locallyIntegrableOn_domain (MeasureTheory.Lp.memLp
-      ((u.1 : WkpAmbientOn 1 1 2 Ω)
+      ((u.val : WkpAmbientOn 1 1 2 Ω)
         (singleDerivIndex (n := 1) (0 : Fin 1)))) (by norm_num),
       memLp_locallyIntegrableOn_domain hnegMem (by norm_num), ?_⟩
     intro φ hφ
@@ -90,7 +90,7 @@ theorem exists_oneDimensional_h2_of_weak_poisson_solution
       MeasureTheory.integral_neg] using hweak
   obtain ⟨W, hbase, hfirst, hsecondCoord, _hnorm⟩ :=
     exists_H2_of_firstDerivatives_haveWeakDerivatives
-      (U := u.1) (g := fun _ _ x ↦ -(f x)) (fun _ _ ↦ hnegMem) (fun i j ↦ by
+      (U := u.val) (g := fun _ _ x ↦ -(f x)) (fun _ _ ↦ hnegMem) (fun i j ↦ by
         simpa [Subsingleton.elim i (0 : Fin 1), Subsingleton.elim j (0 : Fin 1)]
           using hsecond)
   refine ⟨W, hbase, hfirst 0, ?_⟩

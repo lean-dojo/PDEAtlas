@@ -60,7 +60,7 @@ theorem integral_initialValueSolution_eq_of_future_source_zero
       (u := fun s y ↦ R (y, s))
       (hR.comp continuous_swap.continuousOn (fun p hp ↦ ⟨hp.2, hp.1⟩)) hsupport
     exact hfamily.comp (continuous_id.prodMk (continuous_const.prodMk
-      (continuous_const.sub continuous_subtype_val)))
+      (continuous_const.sub continuous_subtypeVal)))
   rw [← intervalIntegral.integral_add_adjacent_intervals
     ((hcont.mono (Icc_subset_Icc le_rfl htb)).intervalIntegrable_of_Icc hat)
     ((hcont.mono (Icc_subset_Icc hat le_rfl)).intervalIntegrable_of_Icc htb)]

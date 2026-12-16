@@ -14,7 +14,7 @@ kernel just as it checks a theorem, and a `sorry` in it is a build error.
 
 ## Always
 
-- The kernel of Lean 4.36.0 and the three standard axioms.
+- The kernel of Lean 4.37.0 and the three standard axioms.
 - Mathlib, SymLean, FloatLib and the eight packages that come with them (Batteries, Aesop, Qq,
   ProofWidgets, ImportGraph, LeanSearchClient, Plausible, Cli), at the revisions pinned in
   `lake-manifest.json`. Our statements use their definitions (`fderiv`, the Bochner and the
@@ -88,8 +88,8 @@ statement as kernel terms, and that none restates a theorem of a module of Lean,
 or FloatLib that the library imports. It checks every theorem that has a name of its own: those
 written in the sources, private ones included, and those that Lean derives under a name, for
 example from the fields of structures and from instances that are propositions. The auxiliary
-theorems that Lean generates under an internal name (`_proof_1`, `congr_simp` and the like) are
-left out. This check doesn't see two statements that agree only after a definition is unfolded or
+theorems that Lean generates under an internal name (`_proof_1`, `congr_simp` and the like) and
+the equation lemmas `eq_def` are left out. This check doesn't see two statements that agree only after a definition is unfolded or
 after hypotheses are reordered.
 
 Every library module starts with a doc about its contents. For results taken from a source, the

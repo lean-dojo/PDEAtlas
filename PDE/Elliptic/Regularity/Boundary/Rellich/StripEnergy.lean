@@ -64,8 +64,8 @@ Poisson gradient energy is bounded by the whole-space translation estimate. -/
 theorem integral_gradient_sq_le_of_translate_outside
     (hΩ : MeasurableSet Ω) (z : H¹₀(Ω)) (f : DerivLp n 2 Ω)
     (hweak : ∀ φ : TestFunctionOn n Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.1.toFun x
-        ∂domainMeasure n Ω) = ∫ x, f x * φ.1.toFun x ∂domainMeasure n Ω)
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.val.toFun x
+        ∂domainMeasure n Ω) = ∫ x, f x * φ.val.toFun x ∂domainMeasure n Ω)
     (a : ℝ^n)
     (hadmissible : restrictCLM hΩ (subset_univ Ω)
       (translateH1 a (zeroExtendH10 hΩ z)) ∈ h10Submodule (Ω := Ω))
@@ -140,8 +140,8 @@ theorem exists_integral_gradient_sq_graph_strip_le
     (hpatch : tsupport (Ω.indicator u) ⊆ cover.boundaryPatch i)
     (f : DerivLp (m + 1) 2 Ω)
     (hweak : ∀ φ : TestFunctionOn (m + 1) Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.1.toFun x
-        ∂domainMeasure (m + 1) Ω) = ∫ x, f x * φ.1.toFun x ∂domainMeasure (m + 1) Ω)
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * PDE.laplacian φ.val.toFun x
+        ∂domainMeasure (m + 1) Ω) = ∫ x, f x * φ.val.toFun x ∂domainMeasure (m + 1) Ω)
     (hK : IsCompact K) (hKP : K ⊆ cover.boundaryPatch i) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Ioo 0 δ,
       (∫ x in {x ∈ K | 0 < (cover.coordinates i x).2 -

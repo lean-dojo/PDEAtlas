@@ -198,7 +198,7 @@ private theorem measurePreserving_shearFun (s : ℝ) :
     ((Real.volume_preserving_transvectionStruct (ι := Fin 2) ⟨1, 0, by decide, s⟩).comp he) using 1
   funext x
   ext i; fin_cases i <;> simp [shearFun_apply, e, Function.update,
-    Matrix.TransvectionStruct.toMatrix, Matrix.transvection, Matrix.toLin'_apply,
+    Matrix.TransvectionStruct.toMatrix, Matrix.transvection,
     Matrix.single_mulVec, add_comm]
 
 /-- The shear as a homeomorphism; its inverse is the shear of the opposite speed. -/

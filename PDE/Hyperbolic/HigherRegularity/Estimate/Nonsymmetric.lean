@@ -130,7 +130,7 @@ theorem solutionSobolevNormSum_le_of_nonsymmetricSpatialRecurrence
     ∀ᵐ t ∂volume.restrict (Set.Ioc t0 t1),
       solutionSobolevNormSum u t ≤
         (∑ r : Fin (m + 2), nonsymmetricLevelMajorant velocityConstant displacementConstant
-          shiftConstant ellipticConstant forcingConstant restrictionConstant r.1) *
+          shiftConstant ellipticConstant forcingConstant restrictionConstant r.val) *
           evansHigherRegularityDataBudget D := by
   let budget := evansHigherRegularityDataBudget D
   let majorant : ℕ → ℝ := nonsymmetricLevelMajorant velocityConstant displacementConstant
@@ -155,7 +155,7 @@ theorem solutionSobolevNormSum_le_of_nonsymmetricSpatialRecurrence
           simp only [majorant, nonsymmetricLevelMajorant]
           ring
   filter_upwards [solutionSobolevNormSum_le_sum_of_levelBounds u
-    (fun r : Fin (m + 2) ↦ majorant r.1 * budget) fun r ↦ hlevelNat r.1 r.2] with t ht
+    (fun r : Fin (m + 2) ↦ majorant r.val * budget) fun r ↦ hlevelNat r.val r.isLt] with t ht
   rwa [← Finset.sum_mul] at ht
 
 /-- Essential-supremum form of `solutionSobolevNormSum_le_of_nonsymmetricSpatialRecurrence`:
@@ -185,7 +185,7 @@ theorem eLpNormEssSup_solutionSobolevNormSum_le_of_nonsymmetricSpatialRecurrence
     eLpNormEssSup (solutionSobolevNormSum u) (volume.restrict (Set.Ioc t0 t1)) ≤
       ENNReal.ofReal ((∑ r : Fin (m + 2), nonsymmetricLevelMajorant velocityConstant
         displacementConstant shiftConstant ellipticConstant forcingConstant restrictionConstant
-          r.1) * evansHigherRegularityDataBudget D) := by
+          r.val) * evansHigherRegularityDataBudget D) := by
   refine eLpNormEssSup_le_of_ae_bound ?_
   filter_upwards [solutionSobolevNormSum_le_of_nonsymmetricSpatialRecurrence D u
     velocityConstant displacementConstant shiftConstant ellipticConstant forcingConstant

@@ -139,7 +139,7 @@ theorem IsHigherBochnerWeakSolutionOn.exists_continuous_mild {hk : (n : ℝ) < 2
     apply (C).injective
     simpa only [← higherCoordinatesCLM_eq_coordinates] using he
   let U : C(Icc (0 : ℝ) (τ : ℝ), W^{k + 1,2}(ℝ^n) × W^{k,2}(ℝ^n)) :=
-    ⟨fun t ↦ z t, hz.comp continuous_subtype_val⟩
+    ⟨fun t ↦ z t, hz.comp continuous_subtypeVal⟩
   have hU (t : ℝ) (ht : t ∈ Icc 0 (τ : ℝ)) : IccExtend τ.coe_nonneg U t = z t :=
     IccExtend_of_mem τ.coe_nonneg U ht
   refine ⟨U, ?_, ?_⟩

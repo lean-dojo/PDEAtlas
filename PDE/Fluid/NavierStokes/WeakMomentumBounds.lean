@@ -125,7 +125,7 @@ theorem exists_abs_weakMomentumSlice_le {nse : Problem n} (hforce : nse.forcing 
   obtain ⟨M₃, hM₃, hd⟩ := exists_eLpNorm_slice_le hdc hds
   obtain ⟨S, hS⟩ := hGc.bounded_above_of_compact_support hGs
   have hS0 : 0 ≤ S := (norm_nonneg _).trans (hS 0)
-  have hν : (0 : ℝ) ≤ nse.kinematicViscosity := nse.kinematicViscosity.2.le
+  have hν : (0 : ℝ) ≤ nse.kinematicViscosity := nse.kinematicViscosity.property.le
   refine ⟨M₁ + S + M₃ + nse.kinematicViscosity * M₄, by positivity,
     fun u p Du t hu hp hD ↦ ?_⟩
   obtain ⟨hBi, hB⟩ := integrable_convectionPairing_and_abs_integral_le hu hGc hS

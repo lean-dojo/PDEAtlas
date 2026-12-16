@@ -102,7 +102,7 @@ private theorem exists_smooth_tendsto_ae (u : W^{2,2}((Set.univ : Set (ℝ^2))))
       (GraphSpace.baseIndex 2 2)
   obtain ⟨ns, hns, hnsAe⟩ := (MeasureTheory.tendstoInMeasure_of_tendsto_Lp
     ((P.continuous.tendsto _).comp
-      ((continuous_subtype_val.tendsto u).comp hUconv))).exists_seq_tendsto_ae
+      ((continuous_subtypeVal.tendsto u).comp hUconv))).exists_seq_tendsto_ae
   refine ⟨f_m, hf_m, hcs_m, hUconv, ns, hns, ?_⟩
   have hmAe : ∀ᵐ x ∂SobolevSpace.domainMeasure 2 Set.univ, ∀ i : ℕ,
       ((P (U (ns i) : GraphSpace.WkpAmbientOn 2 2 2 Set.univ) :

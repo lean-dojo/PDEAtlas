@@ -9,6 +9,7 @@ module
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import PDE.Common.Euclidean
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Mean of a periodic gradient

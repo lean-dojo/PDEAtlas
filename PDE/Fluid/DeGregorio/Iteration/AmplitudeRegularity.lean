@@ -104,7 +104,7 @@ private theorem contDiff_one_hkCurve_clamped_primitive
     fun x t ↦ Real.exp (∫ s in 0..(projIcc 0 T hT t : ℝ), k x s)
   have hJ : Continuous (Function.uncurry J) :=
     (intervalIntegral.continuous_parametric_primitive_of_continuous hk).rexp.comp
-      (continuous_fst.prodMk (continuous_subtype_val.comp
+      (continuous_fst.prodMk (continuous_subtypeVal.comp
         ((continuous_projIcc (h := hT)).comp continuous_snd)))
   have hint (x t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :
       (∫ s in 0..t, k x s) = ∫ s in 0..t, c (X x s) s := by

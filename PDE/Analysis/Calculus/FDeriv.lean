@@ -391,7 +391,7 @@ theorem norm_fderiv_apply_le_of_lipschitzWith {φ : ℝ × ℝ → ℂ} {K : NNR
     ‖fderiv ℝ φ p u‖ ≤ K :=
   ((fderiv ℝ φ p).le_opNorm u).trans (by
     calc ‖fderiv ℝ φ p‖ * ‖u‖ ≤ K * 1 := mul_le_mul (norm_fderiv_le_of_lipschitz ℝ hφ) hu
-             (norm_nonneg _) K.2
+             (norm_nonneg _) K.val_nonneg
       _ = K := mul_one _)
 
 /-- If `f : ℝ × E → F` is `C^1`, where `E` and `F` are real normed spaces, then the derivative in

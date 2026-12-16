@@ -235,19 +235,20 @@ theorem exists_solution_of_scalar_feedback_on_submodule
       ∀ v ∈ S, B u v - ℓ u * C u v = ell v := by
   have : CompleteSpace S := hS.completeSpace_coe
   obtain ⟨u, hu, hu', heq⟩ := exists_solution_of_scalar_feedback
-    (mass.comp S.subtypeL) (gradient.comp S.subtypeL) (fun u ↦ hnorm u u.2)
+    (mass.comp S.subtypeL) (gradient.comp S.subtypeL) (fun u ↦ hnorm u u.property)
     (PDE.Analysis.Evolution.restrictForm S B) (PDE.Analysis.Evolution.restrictForm S C)
     (PDE.Analysis.Evolution.restrictFunctional S ℓ)
     (PDE.Analysis.Evolution.restrictFunctional S ell) (e.comp S.subtypeL)
-    (fun u v huv ↦ Subtype.ext (he u.2 v.2 huv)) (hcompact.comp_clm S.subtypeL)
+    (fun u v huv ↦ Subtype.ext (he u.property v.property huv)) (hcompact.comp_clm S.subtypeL)
     hη hr hc hγ
     (fun u ↦ by
       rw [PDE.Analysis.Evolution.restrictForm_apply]
-      exact hcoercive u u.2)
+      exact hcoercive u u.property)
     (fun u ↦ by
       rw [PDE.Analysis.Evolution.restrictForm_apply]
-      exact hC u u.2)
-    (fun w hw ↦ hℓ w w.2 hw) (fun w ↦ hℓweak w w.2) (fun v ↦ hell v v.2) hb hcap
-  exact ⟨u, u.2, hu, hu', fun v hv ↦ heq ⟨v, hv⟩⟩
+      exact hC u u.property)
+    (fun w hw ↦ hℓ w w.property hw) (fun w ↦ hℓweak w w.property) (fun v ↦ hell v v.property)
+    hb hcap
+  exact ⟨u, u.property, hu, hu', fun v hv ↦ heq ⟨v, hv⟩⟩
 
 end PDE.Analysis.Variational

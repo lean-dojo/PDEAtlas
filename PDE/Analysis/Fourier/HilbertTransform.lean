@@ -7,6 +7,7 @@ Authors: PDEAtlas Team
 module
 
 public import Mathlib.Analysis.Fourier.LpSpace
+public import Mathlib.LinearAlgebra.LinearPMap
 public import PDE.Analysis.Fourier.SchwartzDifferentialOperators
 
 /-!

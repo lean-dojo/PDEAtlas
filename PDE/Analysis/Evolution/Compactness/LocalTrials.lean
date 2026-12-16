@@ -63,7 +63,7 @@ theorem StableTrialSystem.exists_weak_trajectory_with_uniform_local_convergence
   let : ∀ k, FiniteDimensional ℝ (trials.space k) := trials.finiteDimensional
   let : ∀ k, TopologicalSpace.SeparableSpace (trials.space k) := fun _ ↦ inferInstance
   let : TopologicalSpace.SeparableSpace H := hdense.separableSpace
-    (continuous_sigma fun _ ↦ T.inclusion.continuous.comp continuous_subtype_val)
+    (continuous_sigma fun _ ↦ T.inclusion.continuous.comp continuous_subtypeVal)
   obtain ⟨uLimit, φ, hφ, hlimitBound, hweakCont, hweak⟩ :=
     exists_subsequence_tendstoUniformly_pairings test hdense u M hbound
       (trials.equicontinuous_pairing_of_integral u hpair)

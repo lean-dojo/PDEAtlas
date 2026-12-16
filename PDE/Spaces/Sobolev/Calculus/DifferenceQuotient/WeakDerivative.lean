@@ -559,7 +559,7 @@ theorem inner_limit_of_weak_differenceQuotients
         (toWeakSpace ℝ (DerivLp n 2 Set.univ)).symm
             (toWeakSpace ℝ (DerivLp n 2 Set.univ) z) = z :=
       (toWeakSpace ℝ (DerivLp n 2 Set.univ)).symm_apply_apply z
-    simpa [hround, real_inner_comm, inner_smul_right] using
+    simpa [hround, real_inner_comm, inner_smul_right, -WeakSpace.pairing_apply_apply] using
       WeakCompactness.tendsto_evaluation hforward (innerSL ℝ v)
   have hright : Filter.Tendsto
       (fun m ↦ -inner ℝ u (differenceQuotientLp 2 i (-(h m)) v))

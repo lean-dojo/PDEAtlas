@@ -71,8 +71,8 @@ theorem hasDerivAt_deriv_integral_oddDuhamelSolution_mul_of_uniform_support {F :
   let : CompactSpace S := isCompact_iff_compactSpace.mp hS
   let μ : Measure S := (volume : Measure (ℝ^3)).comap Subtype.val
   let : IsFiniteMeasureOnCompacts μ :=
-    MeasureTheory.IsFiniteMeasureOnCompacts.comap' volume continuous_subtype_val
-      (MeasurableEmbedding.subtype_coe hS.measurableSet)
+    MeasureTheory.IsFiniteMeasureOnCompacts.comap' volume continuous_subtypeVal
+      (MeasurableEmbedding.subtypeVal hS.measurableSet)
   have hsub (s : ℝ) (q : ℝ^3 → ℝ) :
       (∫ y : S, F (s, y) * q y ∂μ) = ∫ x : ℝ^3, F (s, x) * q x := by
     change (∫ y : S, F (s, y) * q y ∂Measure.comap Subtype.val volume) = _
@@ -102,8 +102,8 @@ theorem hasDerivAt_deriv_integral_oddDuhamelSolution_mul_of_uniform_support {F :
     exact hpair hφ.continuous hφs hb.le
   have he := hasDerivAt_deriv_retarded_spherical_pairing (μ := μ)
     (c := fun p : ℝ × S ↦ F (p.1, p.2))
-    (hF.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
-    continuous_subtype_val hφ ht
+    (hF.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
+    continuous_subtypeVal hφ ht
   change HasDerivAt (deriv (J φ)) _ t at he
   rw [hsub] at he
   rw [hpair hφ.continuous_coordinate_laplacian hφs.coordinate_laplacian ht.le]

@@ -45,7 +45,8 @@ theorem norm_initialEnergyDatum_real_sq (g h : 𝓢(ℝ^3, ℝ)) :
   have hi (i : Fin 3) (_ : i ∈ Finset.univ) :
       Integrable (fun x ↦ ‖∂_{EuclideanSpace.basisFun (Fin 3) ℝ i}
         (g.postcompCLM Complex.ofRealCLM) x‖ ^ 2) := ((∂_{EuclideanSpace.basisFun (Fin 3) ℝ i}
-      (g.postcompCLM Complex.ofRealCLM)).memLp 2 volume).integrable_norm_pow (by norm_num)
+      (g.postcompCLM Complex.ofRealCLM)).memLp 2 two_ne_zero volume).integrable_norm_pow
+      (by norm_num)
   -- In Euclidean coordinates, the squared scalar differential norm is the
   -- sum of the squared coordinate derivatives.
   rw [← integral_finsetSum Finset.univ hi]
@@ -55,9 +56,10 @@ theorem norm_initialEnergyDatum_real_sq (g h : 𝓢(ℝ^3, ℝ)) :
     simp only [norm_lineDeriv_real_complex]
     exact (norm_fderiv_sq_eq_sum_partialDeriv_sq g.differentiableAt).symm
   rw [he]
-  have hd : MemLp (fderiv ℝ g) 2 volume := (SchwartzMap.fderivCLM ℝ (ℝ^3) ℝ g).memLp 2 volume
+  have hd : MemLp (fderiv ℝ g) 2 volume :=
+    (SchwartzMap.fderivCLM ℝ (ℝ^3) ℝ g).memLp 2 two_ne_zero volume
   have hg := hd.norm.integral_sq_eq_lpNorm_sq
-  have hh := (h.memLp 2 volume).integral_sq_eq_lpNorm_sq
+  have hh := (h.memLp 2 two_ne_zero volume).integral_sq_eq_lpNorm_sq
   simpa [lpNorm_norm hd.aestronglyMeasurable, SchwartzMap.postcompCLM_apply]
     using congrArg₂ (· + ·) hg hh
 

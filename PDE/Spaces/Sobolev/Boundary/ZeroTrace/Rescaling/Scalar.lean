@@ -41,14 +41,14 @@ def dilationTestFunction (a : ℝ) (ha : a ≠ 0)
     (hΩV : (fun x : ℝ^n ↦ a • x) ⁻¹' Ω ⊆ V)
     (φ : TestFunctionOn n Ω) : TestFunctionOn n V :=
   let e : ℝ^n ≃L[ℝ] ℝ^n := ContinuousLinearEquiv.smulLeft (Units.mk0 a ha)
-  ⟨TestFunction.precompProper e e.contDiff e.toHomeomorph.isProperMap φ.1,
-    fun _ hx ↦ hΩV (φ.2 (tsupport_comp_subset_preimage φ.1 e.continuous hx))⟩
+  ⟨TestFunction.precompProper e e.contDiff e.toHomeomorph.isProperMap φ.val,
+    fun _ hx ↦ hΩV (φ.property (tsupport_comp_subset_preimage φ.val e.continuous hx))⟩
 
 /-- The rescaled test function is ordinary composition. -/
 @[simp] theorem dilationTestFunction_apply (a : ℝ) (ha : a ≠ 0)
     (hΩV : (fun x : ℝ^n ↦ a • x) ⁻¹' Ω ⊆ V)
     (φ : TestFunctionOn n Ω) (x : ℝ^n) :
-    (dilationTestFunction a ha hΩV φ).1 x = φ.1 (a • x) :=
+    (dilationTestFunction a ha hΩV φ).val x = φ.val (a • x) :=
   rfl
 
 /-- Extend by zero, dilate globally, and restrict to the target domain. -/
@@ -85,7 +85,7 @@ theorem dilationW1p0ToW1p_testFunction (hp : p ≠ ∞) (hΩ : MeasurableSet Ω)
   apply WkpSpaceOn.ext_of_base_ae hV
   have hzero : zeroExtendWkp0 hΩ (testFunctionToWkp0 (k := 1) (p := p) φ) =
       testFunctionToWkp (k := 1) (p := p)
-        (⟨φ.1, subset_univ _⟩ : TestFunctionOn n univ) :=
+        (⟨φ.val, subset_univ _⟩ : TestFunctionOn n univ) :=
     zeroExtendWkp0_testFunction hΩ φ
   have hres := restrictCLM_apply_ae hV.measurableSet (subset_univ V)
     (dilationW1pCLM hp a ha (zeroExtendWkp0 hΩ (testFunctionToWkp0 φ)))
@@ -93,7 +93,7 @@ theorem dilationW1p0ToW1p_testFunction (hp : p ≠ ∞) (hΩ : MeasurableSet Ω)
   have hglobal := dilationW1pCLM_base_ae hp a ha
     (zeroExtendWkp0 hΩ (testFunctionToWkp0 φ))
   have hφ := testFunctionToWkp_coordinate_ae (k := 1) (p := p)
-    (⟨φ.1, subset_univ _⟩ : TestFunctionOn n univ) (baseIndex n 1)
+    (⟨φ.val, subset_univ _⟩ : TestFunctionOn n univ) (baseIndex n 1)
   rw [← hzero] at hφ
   simp only [domainMeasure, Measure.restrict_univ] at hφ hglobal
   have hφa := (Measure.quasiMeasurePreserving_smul volume ha).ae hφ
@@ -104,7 +104,7 @@ theorem dilationW1p0ToW1p_testFunction (hp : p ≠ ∞) (hΩ : MeasurableSet Ω)
   filter_upwards [hres, hglobal.filter_mono (ae_mono hμ),
     hφa.filter_mono (ae_mono hμ), hθ] with x hr hg hφx hθx
   simp only [baseIndex_toList, iteratedPartialDeriv] at hφx hθx
-  change _ = φ.1 (a • x) at hφx hθx
+  change _ = φ.val (a • x) at hφx hθx
   exact hr.trans (hg.trans (hφx.trans hθx.symm))
 
 /-- Rescaling preserves the supported-core closure when the rescaled domain lies

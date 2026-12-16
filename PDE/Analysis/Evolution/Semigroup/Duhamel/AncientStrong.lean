@@ -103,11 +103,11 @@ def ancientDuhamelOperatorOfJoint
     { toFun t := Real.exp (-(η * (t : ℝ))) • ancientDuhamel K (ancientLift β u) t
       continuous_toFun := by
         apply (Real.continuous_exp.comp
-          (continuous_const.mul continuous_subtype_val).neg).smul
+          (continuous_const.mul continuous_subtypeVal).neg).smul
         exact (continuousOn_ancientDuhamel_of_joint hα hgap hβ hM (norm_nonneg u) hKcont hK
           (ancientLift β u).continuous.continuousOn
           (fun s _ ↦ norm_ancientLift_le β u s)).comp_continuous
-            continuous_subtype_val (fun t ↦ t.property) }
+            continuous_subtypeVal (fun t ↦ t.property) }
   have hI (u : Iic a →ᵇ F) (t : Iic a) : ‖I u t‖ ≤ C * ‖u‖ :=
     norm_weighted_ancientDuhamel_le hα hgap hweight hM (norm_nonneg u) t.property hK
       (fun s _ ↦ norm_ancientLift_le β u s)

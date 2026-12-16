@@ -6,6 +6,7 @@ Authors: PDEAtlas Team
 
 module
 
+public import Mathlib.LinearAlgebra.LinearPMap
 public import PDE.Analysis.Evolution.Gelfand.Triple
 
 /-!

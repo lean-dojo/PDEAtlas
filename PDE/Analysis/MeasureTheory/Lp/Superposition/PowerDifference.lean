@@ -65,7 +65,7 @@ theorem norm_superposition_sub_le_of_twoPointGrowth
   have hW : W =ᵐ[μ] fun x ↦ (‖u x‖ + ‖v x‖) ^ (r - 1) * ‖u x - v x‖ := by
     filter_upwards [(ContinuousLinearMap.mul ℝ ℝ).coeFn_holder (r := q)
         (normRpow hs.le A) D,
-      coeFn_normRpow hs.le A, hA,
+      coeFn_normRpow hs A, hA,
       lipschitzWith_one_norm.coeFn_compLp (_root_.norm_zero) (u - v),
       Lp.coeFn_sub u v] with x hw ha hax hd hsub
     simp only [W, hw, ContinuousLinearMap.mul_apply', ha, hax,
@@ -138,7 +138,7 @@ theorem norm_superposition_sub_le_of_twoPointGrowth_add_const
   have ha : a =ᵐ[μ] fun x ↦ K + C * (‖u x‖ + ‖v x‖) ^ (r - 1) := by
     filter_upwards [Lp.coeFn_add b (C • normRpow hs.le A),
       (memLp_const (μ := μ) (p := p / ENNReal.ofReal (r - 1)) K).coeFn_toLp,
-      Lp.coeFn_smul C (normRpow hs.le A), coeFn_normRpow hs.le A, hA]
+      Lp.coeFn_smul C (normRpow hs.le A), coeFn_normRpow hs A, hA]
       with x hx hb hc hrpow hax
     simp only [a, hx, Pi.add_apply, b, hb, hc, Pi.smul_apply, smul_eq_mul, hrpow, hax,
       Real.norm_of_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _))]
@@ -211,7 +211,7 @@ theorem memLp_comp_of_twoPointGrowth
       rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat,
         ENNReal.mul_div_cancel_right (by positivity) ENNReal.ofReal_ne_top]
     simpa only [ENNReal.toReal_ofReal hr0.le, he] using
-      (Lp.memLp u).norm_rpow_div (ENNReal.ofReal r)
+      (Lp.memLp u).norm_rpow_div (Or.inr (ENNReal.ofReal_pos.mpr hr0).ne') ENNReal.ofReal_ne_top
   refine (hpow.const_mul C).mono'
     (hcont.comp_aestronglyMeasurable (Lp.memLp u).aestronglyMeasurable) ?_
   filter_upwards with x

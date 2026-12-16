@@ -38,9 +38,9 @@ local notation "T" => {α : Sym (Fin (d + 1)) (k + 1) // α ≠ Sym.replicate (k
 
 /-- A principal multiindex other than pure time contains a spatial direction. -/
 theorem exists_spatial_mem (α : T) :
-    ∃ j : Fin d, j.succ ∈ α.1 := by
+    ∃ j : Fin d, j.succ ∈ α.val := by
   by_contra! h
-  apply α.2
+  apply α.property
   apply Sym.eq_replicate.mpr
   intro i hi
   revert hi
@@ -52,12 +52,12 @@ def spatialDirection (α : T) : Fin d :=
 
 /-- The chosen spatial direction occurs in the highest multiindex. -/
 theorem spatialDirection_mem (α : T) :
-    (spatialDirection α).succ ∈ α.1 :=
+    (spatialDirection α).succ ∈ α.val :=
   (exists_spatial_mem α).choose_spec
 
 /-- Remove the chosen spatial direction to obtain a highest lower-jet component. -/
 def spatialJetIndex (α : T) : J :=
-  ⟨Fin.last k, α.1.erase (spatialDirection α).succ (spatialDirection_mem α)⟩
+  ⟨Fin.last k, α.val.erase (spatialDirection α).succ (spatialDirection_mem α)⟩
 
 /-- For a lower-order state, adjoining time stays within the lower jet. -/
 def timeJetSuccessor (α : J) (h : (α.1 : ℕ) < k) : J :=
@@ -70,7 +70,7 @@ def timeTopIndex (α : J) (h : ¬ (α.1 : ℕ) < k) : Sym (Fin (d + 1)) (k + 1) 
 /-- The highest derivative is precisely a spatial derivative of its selected jet. -/
 theorem iteratedPDeriv_eq_spatial_jet {R : Type*} [CommRing R]
     (α : T) (u : MvPowerSeries (Fin (d + 1)) R) :
-    iteratedPDeriv (α.1 : Multiset (Fin (d + 1))) u =
+    iteratedPDeriv (α.val : Multiset (Fin (d + 1))) u =
       pderiv (spatialDirection α).succ (formalDerivativeTuple (k + 1) u (spatialJetIndex α)) := by
   have h := congrArg (fun β : Sym (Fin (d + 1)) (k + 1) ↦
     iteratedPDeriv (β : Multiset (Fin (d + 1))) u)

@@ -49,7 +49,7 @@ theorem continuous_dilationWkpAmbientCLM_Ici {δ : ℝ} (hδ : 0 < δ) :
       Lp.compSMul (domainMeasure n univ) 2 ua.2.val (hδ.trans_le ua.2.property).ne'
         (wkpCoordinateCLM α ua.1)) :=
     by simpa only [Function.comp_def, C] using hLp.comp hpair
-  exact ((continuous_subtype_val.comp continuous_snd).pow α.toList.length).smul hrow
+  exact ((continuous_subtypeVal.comp continuous_snd).pow α.toList.length).smul hrow
 
 /-- Scalar dilation is jointly continuous on the actual Sobolev graph and positive factors
 bounded away from zero. This is strong continuity, rather than operator-norm continuity. -/

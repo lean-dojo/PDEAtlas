@@ -164,13 +164,14 @@ def dependents (env : Environment) (roots : Array Name) (target : Name) : Std.Ha
   return out
 
 /-- A name that Lean generates: an auxiliary recursor, a matcher or its splitter, a `congr_simp`
-lemma, or an internal name such as `_proof_1` and `eq_1`. -/
+lemma, an equation lemma `eq_def` (since Lean v4.37 also as a private copy in each module that
+unfolds the definition), or an internal name such as `_proof_1` and `eq_1`. -/
 def isGenerated (env : Environment) (n : Name) : Bool :=
   let user := privateToUserName n
   user.isInternalDetail || isAuxRecursor env n || isNoConfusion env n ||
     user.components.any fun c =>
       match c with
-      | .str _ s => s.startsWith "match_" || s == "congr_simp"
+      | .str _ s => s.startsWith "match_" || s == "congr_simp" || s == "eq_def"
       | _ => true
 
 /-- A term with its universe parameters renamed by position. -/

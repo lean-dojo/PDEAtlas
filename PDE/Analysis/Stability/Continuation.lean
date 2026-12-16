@@ -46,18 +46,18 @@ variable {estimate : ModulatedEnergyEstimate H}
 
 /-- Radius of the perturbation ball. -/
 abbrev radius (certificate : TrappingBallCertificate estimate) : ℝ :=
-  certificate.1
+  certificate.val
 
 /-- The trapping radius is positive. -/
 theorem radius_pos (certificate : TrappingBallCertificate estimate) :
     0 < certificate.radius :=
-  certificate.2.1
+  certificate.property.1
 
 /-- Residual forcing is smaller than the available decay at the boundary. -/
 theorem residual_margin (certificate : TrappingBallCertificate estimate) :
     estimate.residualBound <
       estimate.effectiveDecay certificate.radius * certificate.radius :=
-  certificate.2.2
+  certificate.property.2
 
 /-- The certificate proves strict inward pointing on every boundary state. -/
 theorem inward_on_boundary

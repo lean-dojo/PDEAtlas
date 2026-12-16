@@ -9,6 +9,7 @@ module
 public import PDE.Analysis.Integration.ParametricIntervalSmooth.Local
 public import PDE.Analysis.Evolution.ODE.Linear.Scalar.Constant
 import CAS.ExactTactic
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Parameter variation for constant-rate scalar solutions

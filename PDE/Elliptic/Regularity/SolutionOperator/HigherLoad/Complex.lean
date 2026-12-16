@@ -47,11 +47,11 @@ theorem complexForm_eq_integrals
     (hbounded : Bornology.IsBounded Ω)
     (U : ComplexWkSpaceOn n 1 Ω) (v : H¹₀(Ω)) :
     P.complexForm hopen hbounded U v =
-      (∑ i, ∑ j, ∫ x, (P.principal x i j : ℂ) * U.1 (singleDerivIndex n j) x *
+      (∑ i, ∑ j, ∫ x, (P.principal x i j : ℂ) * U.val (singleDerivIndex n j) x *
         (derivCoordCLM i v x : ℂ) ∂domainMeasure n Ω) +
-      (∑ i, ∫ x, (P.drift i x : ℂ) * U.1 (singleDerivIndex n i) x *
+      (∑ i, ∫ x, (P.drift i x : ℂ) * U.val (singleDerivIndex n i) x *
         (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) +
-      ∫ x, (P.potential x : ℂ) * U.1 (baseIndex n 1) x *
+      ∫ x, (P.potential x : ℂ) * U.val (baseIndex n 1) x *
         (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω := by
   unfold complexForm complexFullDivergenceForm
   refine congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_
@@ -80,7 +80,7 @@ theorem parts_of_complexForm_eq
     (hUi : U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω))
     (lambda : ℂ) (v : H¹₀(Ω))
     (heq : P.complexForm hopen hbounded U v =
-      lambda * ∫ x, U.1 (baseIndex n 1) x *
+      lambda * ∫ x, U.val (baseIndex n 1) x *
         (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) :
     P.form hopen hbounded ⟨U.re, hUr⟩ v =
       lambda.re * ⟪baseCoordCLM ⟨U.re, hUr⟩, baseCoordCLM v⟫_ℝ -

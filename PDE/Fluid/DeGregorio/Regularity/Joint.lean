@@ -183,7 +183,7 @@ theorem contDiffOn_fields (h : IsClassicalSolutionFrom w₀ T fields)
     have hs : IsSpatiallySmooth T' fields.vorticity :=
       { contDiff := fun t ht ↦ hsmooth t ⟨ht.1, ht.2.trans_lt hT'T⟩
         continuous := fun k ↦ ((hcont k).mono hsub).comp_continuous
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
           (fun z ↦ ⟨mem_univ _, z.2.property⟩) }
     obtain ⟨L, hL⟩ := h.support T' hT'T
     have hslab := contDiffOn_of_isSpatiallySmooth hT'0 hs ⟨L, hL⟩

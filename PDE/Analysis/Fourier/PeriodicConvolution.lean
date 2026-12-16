@@ -57,16 +57,16 @@ of `x ↦ ∫ₐᵇ g (x - z) k (z) dz` is `b - a` times the product of the `n`-
 `k`. -/
 theorem fourierCoeffOn_convolution {a b : ℝ} (hab : a < b) {g k : ℝ → ℂ} (hg : Continuous g)
     (hper : g.Periodic (b - a)) (hk : IntervalIntegrable k volume a b) (n : ℤ) :
-    fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n =
-      (b - a) * fourierCoeffOn hab g n * fourierCoeffOn hab k n := by
-  obtain ⟨e, he⟩ : ∃ e : ℝ → ℂ, ∀ x, e x = fourier (-n) (x : AddCircle (b - a)) :=
+    AddCircle.fourierCoeffOn hab (fun x ↦ ∫ z in a..b, g (x - z) * k z) n =
+      (b - a) * AddCircle.fourierCoeffOn hab g n * AddCircle.fourierCoeffOn hab k n := by
+  obtain ⟨e, he⟩ : ∃ e : ℝ → ℂ, ∀ x, e x = AddCircle.fourier (-n) (x : AddCircle (b - a)) :=
     ⟨_, fun _ ↦ rfl⟩
   have hec : Continuous e := by
     rw [funext he]
-    exact (map_continuous (fourier (-n))).comp (AddCircle.continuous_mk' _)
+    exact (map_continuous (AddCircle.fourier (-n))).comp (AddCircle.continuous_mk' _)
   have hmul : ∀ x z : ℝ, e x = e (x - z) * e z := by
     intro x z
-    simp only [he, fourier_coe_apply]
+    simp only [he, AddCircle.fourier_coe_apply]
     rw [← Complex.exp_add]
     congr 1
     push_cast
@@ -115,7 +115,8 @@ theorem fourierCoeffOn_convolution {a b : ℝ} (hab : a < b) {g k : ℝ → ℂ}
   have hne : (b : ℂ) - a ≠ 0 := by
     rw [← Complex.ofReal_sub]
     exact Complex.ofReal_ne_zero.mpr (sub_pos.mpr hab).ne'
-  rw [fourierCoeffOn_eq_integral, fourierCoeffOn_eq_integral, fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral, AddCircle.fourierCoeffOn_eq_integral,
+    AddCircle.fourierCoeffOn_eq_integral]
   simp only [← he, smul_eq_mul]
   rw [hkey]
   simp only [Complex.real_smul, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_sub]
@@ -126,14 +127,16 @@ theorem fourierCoeffOn_convolution {a b : ℝ} (hab : a < b) {g k : ℝ → ℂ}
 `(a, b]`, then `∫ₐᵇ ‖u‖² ≤ C² ∫ₐᵇ ‖v‖²`, by Parseval's identity `hasSum_sq_fourierCoeffOn`. -/
 theorem integral_norm_sq_le_of_norm_fourierCoeffOn_le {a b : ℝ} (hab : a < b) {u v : ℝ → ℂ}
     (hu : MemLp u 2 (volume.restrict (Ioc a b))) (hv : MemLp v 2 (volume.restrict (Ioc a b)))
-    {C : ℝ} (h : ∀ n, ‖fourierCoeffOn hab u n‖ ≤ C * ‖fourierCoeffOn hab v n‖) :
+    {C : ℝ}
+    (h : ∀ n, ‖AddCircle.fourierCoeffOn hab u n‖ ≤ C * ‖AddCircle.fourierCoeffOn hab v n‖) :
     ∫ x in a..b, ‖u x‖ ^ 2 ≤ C ^ 2 * ∫ x in a..b, ‖v x‖ ^ 2 := by
-  have hle : ∀ n, ‖fourierCoeffOn hab u n‖ ^ 2 ≤ C ^ 2 * ‖fourierCoeffOn hab v n‖ ^ 2 :=
+  have hle : ∀ n, ‖AddCircle.fourierCoeffOn hab u n‖ ^ 2 ≤
+      C ^ 2 * ‖AddCircle.fourierCoeffOn hab v n‖ ^ 2 :=
     fun n ↦ by
       rw [← mul_pow]
       exact pow_le_pow_left₀ (norm_nonneg _) (h n) 2
-  have hsum := hasSum_le hle (hasSum_sq_fourierCoeffOn hab hu)
-    ((hasSum_sq_fourierCoeffOn hab hv).mul_left (C ^ 2))
+  have hsum := hasSum_le hle (AddCircle.hasSum_sq_fourierCoeffOn hab hu)
+    ((AddCircle.hasSum_sq_fourierCoeffOn hab hv).mul_left (C ^ 2))
   simp only [smul_eq_mul] at hsum
   rw [mul_left_comm (C ^ 2)] at hsum
   exact le_of_mul_le_mul_left hsum (inv_pos.mpr (sub_pos.mpr hab))
@@ -143,8 +146,8 @@ times those of a real continuous function `v`, then `∫ₐᵇ u² ≤ C² ∫�
 continuous functions of `integral_norm_sq_le_of_norm_fourierCoeffOn_le`. -/
 theorem integral_sq_le_of_norm_fourierCoeffOn_le {a b : ℝ} (hab : a < b) {u v : ℝ → ℝ}
     (hu : Continuous u) (hv : Continuous v) {C : ℝ}
-    (h : ∀ n, ‖fourierCoeffOn hab (fun x ↦ (u x : ℂ)) n‖ ≤
-      C * ‖fourierCoeffOn hab (fun x ↦ (v x : ℂ)) n‖) :
+    (h : ∀ n, ‖AddCircle.fourierCoeffOn hab (fun x ↦ (u x : ℂ)) n‖ ≤
+      C * ‖AddCircle.fourierCoeffOn hab (fun x ↦ (v x : ℂ)) n‖) :
     ∫ x in a..b, u x ^ 2 ≤ C ^ 2 * ∫ x in a..b, v x ^ 2 := by
   have hmem : ∀ {w : ℝ → ℝ}, Continuous w →
       MemLp (fun x ↦ (w x : ℂ)) 2 (volume.restrict (Ioc a b)) := by

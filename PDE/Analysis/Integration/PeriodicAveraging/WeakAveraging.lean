@@ -30,7 +30,7 @@ theorem mFourierLp_zero_eq_const {n : ℕ} :
   apply Lp.ext
   filter_upwards [coeFn_mFourierLp 2 (0 : Fin n → ℤ),
     Lp.coeFn_const 2 (cellMeasure n) (1 : ℂ)] with x hx hy
-  simp only [mFourier_zero, ContinuousMap.one_apply] at hx
+  simp only [mFourier_zero, one_apply] at hx
   exact hx.trans hy.symm
 
 /-- Pairing with the zero Fourier mode computes the normalized cell integral. -/
@@ -40,7 +40,7 @@ theorem inner_mFourierLp_zero {n : ℕ} (u : Lp ℂ 2 (cellMeasure n)) :
   apply integral_congr_ae
   filter_upwards [coeFn_mFourierLp 2 (0 : Fin n → ℤ)] with x hx
   have hz : mFourierLp 2 (0 : Fin n → ℤ) x = 1 := by
-    simpa only [mFourier_zero, ContinuousMap.one_apply] using hx
+    simpa only [mFourier_zero, one_apply] using hx
   change u x * conj (mFourierLp 2 (0 : Fin n → ℤ) x) = u x
   calc
     _ = u x * conj (1 : ℂ) := congrArg (fun z : ℂ ↦ u x * conj z) hz
@@ -108,7 +108,7 @@ theorem tendsto_inner_rescaleLp_complex [IsFiniteMeasure (volume.restrict Ω)]
   let K : ℝ≥0 := ⟨‖g‖ * C, mul_nonneg (norm_nonneg _) hC⟩
   have hLip (j : ι) : LipschitzWith K (F j) := by
     apply ContinuousLinearMap.lipschitzWith_of_opNorm_le
-    apply (F j).opNorm_le_bound K.property
+    apply (F j).opNorm_le_bound K.val_nonneg
     intro v
     calc
       ‖F j v‖ ≤ ‖g‖ * ‖rescaleLp hΩ (ε j) (hε j) (hε1 j) v‖ :=

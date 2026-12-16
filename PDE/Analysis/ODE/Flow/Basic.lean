@@ -149,11 +149,11 @@ theorem exists_solution (hv : IsLipschitzFieldOn v a b K) {t : ℝ} (ht : t ∈ 
   let w : ℝ → E → E := fun r y ↦ v (projIcc a b hab r) y
   have hw : Continuous (Function.uncurry w) :=
     hv.continuousOn.comp_continuous
-      (((continuous_subtype_val.comp (continuous_projIcc (h := hab))).comp continuous_fst).prodMk
+      (((continuous_subtypeVal.comp (continuous_projIcc (h := hab))).comp continuous_fst).prodMk
         continuous_snd)
-      (fun p ↦ ⟨(projIcc a b hab p.1).2, mem_univ p.2⟩)
+      (fun p ↦ ⟨(projIcc a b hab p.1).property, mem_univ p.2⟩)
   obtain ⟨γ, -, hγt, hγ⟩ := PDE.Analysis.Evolution.exists_eq_hasDerivAt_on_Icc_of_lipschitz hw
-    (fun r _ ↦ hv.lipschitzWith _ (projIcc a b hab r).2) ⟨t, ht⟩ x
+    (fun r _ ↦ hv.lipschitzWith _ (projIcc a b hab r).property) ⟨t, ht⟩ x
   refine ⟨γ, hγt, fun r hr ↦ ?_⟩
   simpa only [w, projIcc_of_mem hab hr] using hγ r hr
 

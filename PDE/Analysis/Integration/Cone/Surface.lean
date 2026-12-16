@@ -10,6 +10,7 @@ public import PDE.Common.Euclidean.SpaceTime
 public import PDE.Analysis.MeasureTheory.AreaFormula.C1
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import Mathlib.Analysis.Normed.Module.Normalize
 
 /-!

@@ -60,14 +60,14 @@ theorem traceLp_comp_scalarEquiv_symm (hp : 1 ≤ p) :
           (SobolevSpace.Trace.C1.globalTestFunctionToDomainW1pLinear
             (Ω := (Ω : Set ℝ^(m + 1))) (ENNReal.ofReal p) φ)).val
           (baseIndex (m + 1) 1) : ℝ^(m + 1) → ℝ)
-          =ᵐ[domainMeasure (m + 1) Ω] φ.1.toFun := by
+          =ᵐ[domainMeasure (m + 1) Ω] φ.val.toFun := by
       rw [scalarEquiv_symm_coordinate,
         SobolevSpace.Trace.C1.globalTestFunctionToDomainW1pLinear_eq_mk]
       simpa only [baseIndex_toList, iteratedPartialDeriv] using
         mkWkpSpaceOnOfContDiff_apply_ae (k := 1) (p := ENNReal.ofReal p)
-          (Ω := (Ω : Set ℝ^(m + 1))) φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+          (Ω := (Ω : Set ℝ^(m + 1))) φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
           (baseIndex (m + 1) 1)
-    exact (traceLp_coeFn_ae hp _ (φ.1.contDiff.of_le (by simp)) hbase).trans
+    exact (traceLp_coeFn_ae hp _ (φ.val.contDiff.of_le (by simp)) hbase).trans
       (SobolevSpace.Trace.C1.globalTestFunctionBoundaryLpLinear_apply_ae
         (Ω := (Ω : Set ℝ^(m + 1))) (ENNReal.ofReal p) φ).symm
   have hfun :=

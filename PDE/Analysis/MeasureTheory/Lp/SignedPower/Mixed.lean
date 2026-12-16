@@ -71,7 +71,8 @@ theorem memLp_normScaledSignedPower {p q b c : ℝ≥0∞}
     MemLp (fun t ↦ normScaledSignedPower hr hq s (u t)) c μ := by
   have hpow : MemLp (fun t ↦ ‖u t‖ ^ s) c μ := by
     simpa only [ENNReal.toReal_ofReal hs.le, hc] using
-      (Lp.memLp u).norm_rpow_div (ENNReal.ofReal s)
+      (Lp.memLp u).norm_rpow_div (q := ENNReal.ofReal s)
+        (Or.inr (ENNReal.ofReal_pos.mpr hs).ne') ENNReal.ofReal_ne_top
   apply hpow.mono' (aestronglyMeasurable_normScaledSignedPower hp hr hq (Lp.aestronglyMeasurable u))
   exact Filter.Eventually.of_forall fun t ↦ (norm_normScaledSignedPower hr hq hs (u t)).le
 

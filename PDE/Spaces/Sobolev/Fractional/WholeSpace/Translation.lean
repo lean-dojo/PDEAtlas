@@ -184,9 +184,9 @@ private theorem compMeasurePreserving_add_right_toLp (h : X) (φ : 𝓢(X, F)) :
     Lp.coeFn_compMeasurePreserving (φ.toLp 2 (volume : Measure X))
       (measurePreserving_add_right volume h),
     (measurePreserving_add_right (volume : Measure X) h)
-      |>.quasiMeasurePreserving.ae_eq_comp (φ.coeFn_toLp 2 (volume : Measure X)),
+      |>.quasiMeasurePreserving.ae_eq_comp (φ.coeFn_toLp two_ne_zero (volume : Measure X)),
     (SchwartzMap.compSubConstCLM ℂ (-h) φ).coeFn_toLp
-      2 (volume : Measure X)
+      two_ne_zero (volume : Measure X)
   ] with x htranslate hφ htranslated
   rw [htranslate, htranslated, hφ, Function.comp_apply, SchwartzMap.compSubConstCLM_apply,
     sub_neg_eq_add]
@@ -203,9 +203,9 @@ private theorem fourier_compMeasurePreserving_add_right_toLp
   refine Lp.ext_iff.2 ?_
   filter_upwards [
     (𝓕 (SchwartzMap.compSubConstCLM ℂ (-h) φ)).coeFn_toLp
-      2 (volume : Measure X),
+      two_ne_zero (volume : Measure X),
     coeFn_charMulL2 h ((𝓕 φ).toLp 2 (volume : Measure X)),
-    (𝓕 φ).coeFn_toLp 2 (volume : Measure X)
+    (𝓕 φ).coeFn_toLp two_ne_zero (volume : Measure X)
   ] with ξ htranslated hmul hφ
   rw [htranslated, hmul, hφ, fourier_compSubConstCLM]
 

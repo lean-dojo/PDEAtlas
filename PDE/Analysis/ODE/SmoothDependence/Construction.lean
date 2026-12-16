@@ -251,7 +251,7 @@ theorem exists_local_contDiff_one_family_of_contDiff_one
   let A : X × ℝ → E →L[ℝ] E := fun xt ↦ fderiv ℝ v (flow (xt.1, xt.2))
   have hA : ContinuousOn A (univ ×ˢ Icc (-b) b) :=
     hDvcont.comp_continuousOn
-      (hf.comp (continuous_subtype_val.prodMap continuous_id).continuousOn
+      (hf.comp (continuous_subtypeVal.prodMap continuous_id).continuousOn
         (fun xt hxt ↦ ⟨xt.1.property, hxt.2⟩))
   obtain ⟨ε, hε, hεb, J, hJcont, hJ⟩ :=
     exists_local_continuous_linear_family A hb hA
@@ -272,7 +272,7 @@ theorem exists_local_contDiff_one_family_of_contDiff_one
     let lift : (ball q0 (r : ℝ) ×ˢ Ioo (-T) T) → X × ℝ := fun z ↦
       (⟨z.val.1, mem_closedBall.mpr (mem_ball.mp z.property.1).le⟩, z.val.2)
     have hlift : Continuous lift :=
-      (continuous_subtype_val.fst.subtype_mk _).prodMk continuous_subtype_val.snd
+      (continuous_subtypeVal.fst.subtype_mk _).prodMk continuous_subtypeVal.snd
     have hc := hJcont.comp_continuous hlift (fun z ↦
       ⟨mem_univ _, Ioo_subset_Icc_self (htε (Ioo_subset_Icc_self z.property.2))⟩)
     convert hc using 1

@@ -58,6 +58,6 @@ theorem HsSpaceReal.contDiff_c1Representative_of_order
     ContDiff ℝ r (f.c1Representative hs) :=
   Complex.reCLM.contDiff.comp
     (BesselPotentialSpace.contDiff_c1Representative_of_order
-      (by simpa using hs) (by simpa using hr) f.1)
+      (by simpa using hs) (by simpa using hr) f.val)
 
 end SobolevSpace.Fractional

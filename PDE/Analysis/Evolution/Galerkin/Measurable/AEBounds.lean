@@ -73,7 +73,7 @@ theorem exists_bounded_garding_representative
     dsimp only [B']
     split_ifs with ht
     · exact ht.1.trans (le_add_of_nonneg_right (norm_nonneg B₀))
-    · exact le_add_of_nonneg_left MB.2
+    · exact le_add_of_nonneg_left MB.val_nonneg
   · intro t v
     dsimp only [B']
     split_ifs with ht

@@ -38,7 +38,8 @@ theorem eLpNorm_le_of_even_sq_weighted_energy
     (eLpNorm f 2 volume).toReal ≤ √(2 / a) * E := by
   by_cases hf : MemLp f 2 volume
   swap
-  · rw [show eLpNorm f 2 volume = ⊤ from not_lt_top_iff.mp hf, ENNReal.toReal_top]
+  · rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero] at hf
+    rw [show eLpNorm f 2 volume = ⊤ from not_lt_top_iff.mp hf, ENNReal.toReal_top]
     exact mul_nonneg (Real.sqrt_nonneg _) hE
   have hhalf := norm_toLp_sq_le_integral_sq_mul_div ha (hf.restrict (Ioo 0 L))
     ((ae_restrict_mem measurableSet_Ioo).mono fun x hx ↦ hw x hx) hint

@@ -36,7 +36,7 @@ def l2TestGradient {n : ℕ} (φ : TestFunctionOn n Set.univ) : WholeSpaceL2 n :
 /-- Test gradients retain all classical partial derivatives almost everywhere. -/
 theorem l2TestGradient_apply_ae {n : ℕ} (φ : TestFunctionOn n Set.univ) :
     ∀ᵐ x ∂domainMeasure n Set.univ, ∀ i : Fin n,
-      l2TestGradient φ x i = PDE.partialDeriv i φ.1.toFun x := by
+      l2TestGradient φ x i = PDE.partialDeriv i φ.val.toFun x := by
   filter_upwards [gradientCLM_apply_ae (testFunctionToH10 φ),
     ae_all_iff.mpr (fun i ↦ derivCoordCLM_testFunction_apply_ae i φ)] with x hg hd
   exact fun i ↦ (hg i).trans (hd i)
@@ -45,7 +45,7 @@ theorem l2TestGradient_apply_ae {n : ℕ} (φ : TestFunctionOn n Set.univ) :
 theorem inner_l2TestGradient_ae {n : ℕ} (v : WholeSpaceL2 n)
     (φ : TestFunctionOn n Set.univ) :
     (fun x ↦ inner ℝ (v x) (l2TestGradient φ x)) =ᵐ[volume]
-      weakDivergencePairingDensity (fun x ↦ v x) φ.1.toFun := by
+      weakDivergencePairingDensity (fun x ↦ v x) φ.val.toFun := by
   have hgrad := l2TestGradient_apply_ae φ
   simp only [domainMeasure, Measure.restrict_univ] at hgrad
   filter_upwards [hgrad] with x hx
@@ -55,7 +55,7 @@ theorem inner_l2TestGradient_ae {n : ℕ} (v : WholeSpaceL2 n)
 /-- Every weak divergence test density of an `L²` field is integrable. -/
 theorem integrable_weakDivergencePairingDensity_l2 {n : ℕ} (v : WholeSpaceL2 n)
     (φ : TestFunctionOn n Set.univ) :
-    Integrable (weakDivergencePairingDensity (fun x ↦ v x) φ.1.toFun) volume := by
+    Integrable (weakDivergencePairingDensity (fun x ↦ v x) φ.val.toFun) volume := by
   have hi := L2.integrable_inner (𝕜 := ℝ) v (l2TestGradient φ)
   simp only [domainMeasure, Measure.restrict_univ] at hi
   exact hi.congr (inner_l2TestGradient_ae v φ)
@@ -63,7 +63,7 @@ theorem integrable_weakDivergencePairingDensity_l2 {n : ℕ} (v : WholeSpaceL2 n
 /-- The Hilbert pairing with a test gradient is the physical weak divergence pairing. -/
 theorem inner_l2TestGradient_eq_weakDivergencePairing {n : ℕ} (v : WholeSpaceL2 n)
     (φ : TestFunctionOn n Set.univ) :
-    inner ℝ v (l2TestGradient φ) = weakDivergencePairing (fun x ↦ v x) φ.1.toFun := by
+    inner ℝ v (l2TestGradient φ) = weakDivergencePairing (fun x ↦ v x) φ.val.toFun := by
   rw [L2.inner_def, weakDivergencePairing]
   simp only [domainMeasure, Measure.restrict_univ]
   exact integral_congr_ae (inner_l2TestGradient_ae v φ)
@@ -99,12 +99,12 @@ theorem mem_l2Solenoidal_iff_distributionallyDivergenceFree {n : ℕ} (v : Whole
     let φ : TestFunctionOn n Set.univ :=
       ⟨TestFunction.mk ψ hψ hc (Set.subset_univ _), Set.subset_univ _⟩
     refine ⟨integrable_weakDivergencePairingDensity_l2 v φ, ?_⟩
-    change weakDivergencePairing (fun x ↦ v x) φ.1.toFun = 0
+    change weakDivergencePairing (fun x ↦ v x) φ.val.toFun = 0
     rw [← inner_l2TestGradient_eq_weakDivergencePairing]
     exact hv φ
   · intro hv φ
     rw [inner_l2TestGradient_eq_weakDivergencePairing]
-    exact (hv φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport).2
+    exact (hv φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport).2
 
 /-- The `L²` class of a square-integrable field that is incompressible in distributions lies
 in the closed solenoidal subspace. -/

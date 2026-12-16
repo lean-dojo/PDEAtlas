@@ -37,13 +37,13 @@ theorem continuous_stripProjection (T : NNReal) : Continuous (stripProjection T)
 
 /-- The spacetime field associated with a point of a finite strip. -/
 def stripInclusion {T : NNReal} (p : ForwardStrip T) : ℝ^2 :=
-  timeSpaceCons p.1.1 (EuclideanSpace.single (0 : Fin 1) p.2)
+  timeSpaceCons p.1.val (EuclideanSpace.single (0 : Fin 1) p.2)
 
 /-- The strip inclusion carries the product topology into the spacetime topology. -/
 theorem continuous_stripInclusion (T : NNReal) :
     Continuous (stripInclusion (T := T)) :=
   (contDiff_timeSpaceCons_uncurry 1 (m := 0)).continuous.comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
       ((PiLp.continuous_toLp 2 (fun _ : Fin 1 ↦ ℝ)).comp
         (continuous_pi fun i ↦ by fin_cases i; simpa using continuous_snd)))
 
@@ -105,7 +105,7 @@ theorem dist_nonlinearStripRetarded_le {T L : NNReal} {f : ℝ → ℝ}
   apply he.trans
   simp only [stripInclusion, timeSpaceCons_zero]
   calc
-    (p.1.1 ^ 2 / 2) * (L * dist u v) ≤ ((T : ℝ) ^ 2 / 2) * (L * dist u v) := by
+    (p.1.val ^ 2 / 2) * (L * dist u v) ≤ ((T : ℝ) ^ 2 / 2) * (L * dist u v) := by
       gcongr
       · exact p.1.property.1
       · exact p.1.property.2

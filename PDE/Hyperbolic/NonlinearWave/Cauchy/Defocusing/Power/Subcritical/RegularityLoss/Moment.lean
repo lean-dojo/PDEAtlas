@@ -43,14 +43,14 @@ def nodalRay : NodalParameter →ᵇ ℝ^4 :=
   mkOfCompact ⟨fun z ↦ (timeSpaceContinuousLinearEquiv 3).symm
     ((z.1 : ℝ), (1 - (z.1 : ℝ)) • (z.2 : ℝ^3)),
     (timeSpaceContinuousLinearEquiv 3).symm.continuous.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-          (continuous_subtype_val.comp continuous_snd)))⟩
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+          (continuous_subtypeVal.comp continuous_snd)))⟩
 
 /-- The radius factor divided by the area of the unit sphere. -/
 def nodalWeight : NodalParameter →ᵇ ℝ :=
   mkOfCompact ⟨fun z ↦ (1 - (z.1 : ℝ)) / unitSphereArea 3,
-    (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).div_const _⟩
+    (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).div_const _⟩
 
 /-- The ray uses the same coordinates as the physical retarded potential. -/
 theorem nodalRay_affine (c : ℝ^3) (t : ℝ) (z : NodalParameter) :

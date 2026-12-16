@@ -510,7 +510,7 @@ theorem IsGelfandIntegratedWeakSolution.exists_of_nonauto_galerkin_with_energy_b
   exact ⟨uLimit, huLimit, huLimit.exists_continuousPivotEvolutionOn_with_energy_bound
     (aestronglyMeasurable_apply_of_continuousOn hBcont) MB
     ((ae_restrict_mem measurableSet_Ioc).mono fun t ht ↦ hBnorm t (Set.Ioc_subset_Icc_self ht))
-    hellcont hC Mell.2 hcoercive hellnorm hab⟩
+    hellcont hC Mell.val_nonneg hcoercive hellnorm hab⟩
 
 /--
 The solution of `exists_of_nonauto_galerkin_with_energy_bound` is the unique integrated weak

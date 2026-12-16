@@ -54,15 +54,15 @@ theorem isInteriorWeakDivergenceSolution_of_scaledBall_forcing
     isOpen_ball A f u).mp hu ψ
   have hterm (i j : Fin n) :
       (∫ y, B i j y * wkpCoordinateCLM (singleDerivIndex n j) v y *
-        (∂[i] φ.1.toFun) y ∂domainMeasure n (ball 0 r)) =
+        (∂[i] φ.val.toFun) y ∂domainMeasure n (ball 0 r)) =
       (a ^ 2 * (a ^ n)⁻¹) *
         ∫ x, A i j x * wkpCoordinateCLM (singleDerivIndex n j) u x *
-          (∂[i] ψ.1.toFun) x ∂domainMeasure n (ball z (a * r)) := by
+          (∂[i] ψ.val.toFun) x ∂domainMeasure n (ball z (a * r)) := by
     calc
       _ = a ^ 2 * ∫ y in ball (0 : ℝ^n) r,
           A i j (ballHomeomorph z ha y) *
             wkpCoordinateCLM (singleDerivIndex n j) u (ballHomeomorph z ha y) *
-            (∂[i] ψ.1.toFun) (ballHomeomorph z ha y) := by
+            (∂[i] ψ.val.toFun) (ballHomeomorph z ha y) := by
         rw [← integral_const_mul]
         apply integral_congr_ae
         filter_upwards [hB i j, hv j] with y hb hd
@@ -71,24 +71,24 @@ theorem isInteriorWeakDivergenceSolution_of_scaledBall_forcing
       _ = _ := by
         rw [integral_comp_ballHomeomorph_mul z ha r (fun x ↦
           A i j x * wkpCoordinateCLM (singleDerivIndex n j) u x *
-            (∂[i] ψ.1.toFun) x)]
+            (∂[i] ψ.val.toFun) x)]
         exact (mul_assoc _ _ _).symm
   have hload :
-      (∫ y, g y * φ.1.toFun y ∂domainMeasure n (ball 0 r)) =
+      (∫ y, g y * φ.val.toFun y ∂domainMeasure n (ball 0 r)) =
         (a ^ 2 * (a ^ n)⁻¹) *
-          ∫ x, f x * ψ.1.toFun x ∂domainMeasure n (ball z (a * r)) := by
+          ∫ x, f x * ψ.val.toFun x ∂domainMeasure n (ball z (a * r)) := by
     calc
       _ = a ^ 2 * ∫ y in ball (0 : ℝ^n) r,
-          f (ballHomeomorph z ha y) * ψ.1.toFun (ballHomeomorph z ha y) := by
+          f (ballHomeomorph z ha y) * ψ.val.toFun (ballHomeomorph z ha y) := by
         rw [← integral_const_mul]
         apply integral_congr_ae
         filter_upwards [hg] with y hy
-        have hψ : ψ.1.toFun (ballHomeomorph z ha y) = φ.1.toFun y :=
+        have hψ : ψ.val.toFun (ballHomeomorph z ha y) = φ.val.toFun y :=
           scaledBallTestFunction_apply z ha r φ y
         rw [hy, hψ]
         exact mul_assoc _ _ _
       _ = _ := by
-        rw [integral_comp_ballHomeomorph_mul z ha r (fun x ↦ f x * ψ.1.toFun x)]
+        rw [integral_comp_ballHomeomorph_mul z ha r (fun x ↦ f x * ψ.val.toFun x)]
         exact (mul_assoc _ _ _).symm
   simp only [hterm, ← Finset.mul_sum, horig, hload]
 

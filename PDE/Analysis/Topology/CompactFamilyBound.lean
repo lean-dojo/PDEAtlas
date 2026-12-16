@@ -35,7 +35,7 @@ theorem ContinuousOn.exists_bound_nhds_of_isCompact
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let g : X × K → F := fun p ↦ f (p.1, p.2)
   have hg : ContinuousOn g (U ×ˢ univ) :=
-    hf.comp (continuous_fst.prodMk continuous_snd.subtype_val).continuousOn
+    hf.comp (continuous_fst.prodMk continuous_snd.subtypeVal).continuousOn
       (fun p hp ↦ ⟨hp.1, p.2.property⟩)
   have hslice : Continuous (fun t : K ↦ g (x, t)) :=
     hg.comp_continuous (continuous_const.prodMk continuous_id)

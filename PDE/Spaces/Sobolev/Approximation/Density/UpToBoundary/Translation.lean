@@ -55,7 +55,8 @@ theorem iteratedPartialDeriv_comp_add
 theorem memLp_mollify (μ : Mollifier n) {ε : ℝ} (hε : 0 < ε) (hp : p ≠ ∞)
     {f : ℝ^n → ℝ} (hf : MemLp f p volume) :
     MemLp (mollify μ ε f) p volume :=
-  (MollifyLp.eLpNorm_mollify_le μ hε hp hf).trans_lt hf.eLpNorm_lt_top
+  (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne').mpr
+    ((MollifyLp.eLpNorm_mollify_le μ hε hp hf).trans_lt hf.eLpNorm_lt_top)
 
 /-- If the scale and the translation tend to zero, translated mollification converges
 in `Lᵖ`. The original function need not have any weak derivatives. -/

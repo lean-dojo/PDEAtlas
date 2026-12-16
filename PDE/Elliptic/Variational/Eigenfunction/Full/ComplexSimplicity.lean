@@ -50,9 +50,9 @@ theorem eq_complexOfRealGraphs_of_nonneg_eigenfunction
     (hUr : U.re ∈ h10SubmoduleOn (n := n) (Ω := Ω))
     (hUi : U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω))
     (hUeq : ∀ v : H¹₀(Ω), P.complexForm hopen hbounded U v =
-      (r : ℂ) * ∫ x, U.1 (baseIndex n 1) x *
+      (r : ℂ) * ∫ x, U.val (baseIndex n 1) x *
         (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) :
-    ∃ c : ℂ, U = complexOfRealGraphs ((c.re • u).1) ((c.im • u).1) := by
+    ∃ c : ℂ, U = complexOfRealGraphs ((c.re • u).val) ((c.im • u).val) := by
   have hre (v : H¹₀(Ω)) :
       P.form hopen hbounded ⟨U.re, hUr⟩ v =
         r * ⟪baseCoordCLM ⟨U.re, hUr⟩, baseCoordCLM v⟫_ℝ := by
@@ -71,18 +71,18 @@ theorem eq_complexOfRealGraphs_of_nonneg_eigenfunction
   apply Subtype.ext
   apply PiLp.ext
   intro i
-  have hra : Complex.reCLM.compLpL 2 (domainMeasure n Ω) (U.1 i) = (a • u).1.1 i :=
-    congrArg (fun v : H¹₀(Ω) ↦ v.1.1 i) ha
-  have hib : Complex.imCLM.compLpL 2 (domainMeasure n Ω) (U.1 i) = (b • u).1.1 i :=
-    congrArg (fun v : H¹₀(Ω) ↦ v.1.1 i) hb
+  have hra : Complex.reCLM.compLpL 2 (domainMeasure n Ω) (U.val i) = (a • u).val.val i :=
+    congrArg (fun v : H¹₀(Ω) ↦ v.val.val i) ha
+  have hib : Complex.imCLM.compLpL 2 (domainMeasure n Ω) (U.val i) = (b • u).val.val i :=
+    congrArg (fun v : H¹₀(Ω) ↦ v.val.val i) hb
   apply Lp.ext
-  have hreal := Complex.reCLM.coeFn_compLpL (U.1 i)
-  have himag := Complex.imCLM.coeFn_compLpL (U.1 i)
+  have hreal := Complex.reCLM.coeFn_compLpL (U.val i)
+  have himag := Complex.imCLM.coeFn_compLpL (U.val i)
   rw [hra] at hreal
   rw [hib] at himag
-  filter_upwards [hreal, himag, coeFn_complexLp ((a • u).1.1 i) ((b • u).1.1 i)]
+  filter_upwards [hreal, himag, coeFn_complexLp ((a • u).val.val i) ((b • u).val.val i)]
     with x hx hy hz
-  change U.1 i x = complexLp ((a • u).1.1 i) ((b • u).1.1 i) x
+  change U.val i x = complexLp ((a • u).val.val i) ((b • u).val.val i) x
   rw [hz]
   apply Complex.ext
   · simpa using hx.symm

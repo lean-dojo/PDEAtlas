@@ -274,22 +274,22 @@ theorem forall_le_of_le_integral_osgoodModulus (D : ℕ → ℕ → ℝ → ℝ)
   -- tail suprema
   let ι (n : ℕ) := {p : ℕ × ℕ // n ≤ p.1 ∧ n ≤ p.2}
   have hne (n : ℕ) : Nonempty (ι n) := ⟨⟨(n, n), le_rfl, le_rfl⟩⟩
-  let w (n : ℕ) (t : ℝ) : ℝ := ⨆ p : ι n, D p.1.1 p.1.2 t
+  let w (n : ℕ) (t : ℝ) : ℝ := ⨆ p : ι n, D p.val.1 p.val.2 t
   have hbdd (n : ℕ) {t : ℝ} (ht : t ∈ Icc 0 T) :
-      BddAbove (range fun p : ι n ↦ D p.1.1 p.1.2 t) :=
+      BddAbove (range fun p : ι n ↦ D p.val.1 p.val.2 t) :=
     ⟨A, by rintro _ ⟨p, rfl⟩; exact hle _ _ t ht⟩
   have hle_w {n m m' : ℕ} (hm : n ≤ m) (hm' : n ≤ m') {t : ℝ} (ht : t ∈ Icc 0 T) :
       D m m' t ≤ w n t :=
-    le_ciSup (f := fun p : ι n ↦ D p.1.1 p.1.2 t) (hbdd n ht) ⟨(m, m'), hm, hm'⟩
+    le_ciSup (f := fun p : ι n ↦ D p.val.1 p.val.2 t) (hbdd n ht) ⟨(m, m'), hm, hm'⟩
   have hw_le (n : ℕ) {t : ℝ} (ht : t ∈ Icc 0 T) : w n t ≤ A :=
     have := hne n; ciSup_le fun p ↦ hle _ _ t ht
   have hw_nonneg (n : ℕ) {t : ℝ} (ht : t ∈ Icc 0 T) : 0 ≤ w n t :=
     (h0 n n t ht).trans (hle_w le_rfl le_rfl ht)
   have hw_mono (n : ℕ) : MonotoneOn (w n) (Icc 0 T) := fun s hs t ht hst ↦
-    have := hne n; ciSup_le fun p ↦ (hmono _ _ hs ht hst).trans (hle_w p.2.1 p.2.2 ht)
+    have := hne n; ciSup_le fun p ↦ (hmono _ _ hs ht hst).trans (hle_w p.property.1 p.property.2 ht)
   have hw_anti {t : ℝ} (ht : t ∈ Icc 0 T) : Antitone fun n ↦ w n t :=
     antitone_nat_of_succ_le fun n ↦ have := hne (n + 1)
-      ciSup_le fun p ↦ hle_w (n.le_succ.trans p.2.1) (n.le_succ.trans p.2.2) ht
+      ciSup_le fun p ↦ hle_w (n.le_succ.trans p.property.1) (n.le_succ.trans p.property.2) ht
   have hφmono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ A) :
       osgoodModulus A a ≤ osgoodModulus A b :=
     monotoneOn_osgoodModulus hA ⟨ha, hab.trans hb⟩ ⟨ha.trans hab, hb⟩ hab

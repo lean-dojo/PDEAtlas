@@ -351,7 +351,7 @@ theorem eval₂_modePoly (M : ℕ) (i : Fin 2) {k : ℕ} (hk : k ≤ M) (x : ℝ
       Complex.exp (x * Complex.I) ^ M * modeValue i (k * x) := by
   set z := Complex.exp (x * Complex.I)
   have hzk : z ^ k = Complex.exp ((k * x : ℝ) * Complex.I) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     push_cast
     ring_nf
   have hinv : z ^ (M - k) = z ^ M * Complex.exp (-((k * x : ℝ) * Complex.I)) := by

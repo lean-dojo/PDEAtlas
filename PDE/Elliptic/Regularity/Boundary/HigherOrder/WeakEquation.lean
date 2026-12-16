@@ -98,12 +98,12 @@ theorem exists_flattenedLocalized_equation_on_upper
               (fun j ↦ flattenedChartGradient hOmega.toC1ExtensionAtlas i
                 (lowerOrderCLM
                   (n := n) (p := 2) (Ω := Omega) (by omega) U) j y)
-              (fun j ↦ (∂[j] phi.1.toFun) y)
+              (fun j ↦ (∂[j] phi.val.toFun) y)
           ∂domainMeasure n (HalfSpace.upper n)) =
           ∫ y,
             (((upperForcing : WkpAmbientOn n k 2 (HalfSpace.upper n))
               (baseIndex n k) : DerivLp n 2 (HalfSpace.upper n)) :
-              ℝ^n → ℝ) y * phi.1.toFun y
+              ℝ^n → ℝ) y * phi.val.toFun y
             ∂domainMeasure n (HalfSpace.upper n) := by
   classical
   let hC1 := hOmega.toC1ExtensionAtlas
@@ -122,8 +122,9 @@ theorem exists_flattenedLocalized_equation_on_upper
     haRep _ w g hwEq hGSupport hGw).weakEquation_on_upper beta phi
   calc _ = ∫ y, (Boundary.C1ExtensionAtlas.Charts.chartOnΩ (n := n) (Ω := Omega) i).target.indicator
           (flattenedForcing (n := n) (Boundary.C1ExtensionAtlas.Charts.chartOnΩ (n := n)
-            (Ω := Omega) i) (g : ℝ^n → ℝ)) y * phi.1.toFun y
+            (Ω := Omega) i) (g : ℝ^n → ℝ)) y * phi.val.toFun y
           ∂domainMeasure n (HalfSpace.upper n) := by simpa [hC1] using hupper
-    _ = _ := integral_congr_ae (hUpperForcing.mono fun y hy ↦ congrArg (· * phi.1.toFun y) hy.symm)
+    _ = _ := integral_congr_ae
+      (hUpperForcing.mono fun y hy ↦ congrArg (· * phi.val.toFun y) hy.symm)
 
 end SobolevSpace.GraphSpace.BoundaryRegularity

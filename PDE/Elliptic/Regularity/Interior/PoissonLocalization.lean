@@ -39,9 +39,9 @@ continuous cutoff map on H¹₀; the equation holds against every compact smooth
 theorem exists_laplacian_cutoffH10
     (hΩ : IsOpen Ω) (z : H¹₀(Ω)) (f : DerivLp n 2 Ω)
     (hweak : ∀ φ : TestFunctionOn n Ω,
-      (∫ x, baseRepresentative (z : H¹(Ω)) x * laplacian φ.1.toFun x
+      (∫ x, baseRepresentative (z : H¹(Ω)) x * laplacian φ.val.toFun x
         ∂domainMeasure n Ω) =
-          ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω)
+          ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω)
     (η : 𝓓((⊤ : Opens (ℝ^n)), ℝ)) :
     ∃ g : DerivLp n 2 Ω,
       (g : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] (fun x ↦
@@ -50,8 +50,8 @@ theorem exists_laplacian_cutoffH10
           baseCoordCLM z x * laplacian η.toFun x) ∧
       ∀ φ : TestFunctionOn n Ω,
         (∫ x, baseRepresentative (cutoffH10 hΩ η z : H¹(Ω)) x *
-          laplacian φ.1.toFun x ∂domainMeasure n Ω) =
-            ∫ x, (g : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω := by
+          laplacian φ.val.toFun x ∂domainMeasure n Ω) =
+            ∫ x, (g : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω := by
   classical
   have hmem (c : ℝ) (a : DerivIndex n 1) :
       MemLp (iteratedPartialDeriv a.toList (fun _ : ℝ^n ↦ c))

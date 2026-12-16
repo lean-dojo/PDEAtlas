@@ -141,7 +141,7 @@ theorem directionalSeminorm_le_iff {C : ℝ≥0∞} :
       · simp [hα]
       · exact (ENNReal.rpow_pos (edist_pos.2 hxz) (edist_ne_top _ _)).ne'
     have ht : edist (x i) (z i) ^ (α : ℝ) ≠ ∞ :=
-      ENNReal.rpow_ne_top_of_nonneg α.2 (edist_ne_top _ _)
+      ENNReal.rpow_ne_top_of_nonneg α.val_nonneg (edist_ne_top _ _)
     exact ENNReal.div_le_iff h0 ht
 
 /-- The directional Hölder bound with the seminorm as constant. -/
@@ -183,7 +183,7 @@ theorem dist_le_directionalSeminorm_mul {F : Type*} [PseudoMetricSpace F] {f : �
     dist (f x) (f z) ≤ (directionalSeminorm i α D f).toReal * |x i - z i| ^ (α : ℝ) := by
   have hle := edist_le_directionalSeminorm_mul (α := α) hx hz h (f := f)
   have hrt : edist (x i) (z i) ^ (α : ℝ) ≠ ∞ :=
-    ENNReal.rpow_ne_top_of_nonneg α.2 (edist_ne_top _ _)
+    ENNReal.rpow_ne_top_of_nonneg α.val_nonneg (edist_ne_top _ _)
   have := ENNReal.toReal_mono (ENNReal.mul_ne_top hf hrt) hle
   rwa [← dist_edist, ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ← dist_edist,
     Real.dist_eq] at this

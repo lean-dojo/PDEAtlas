@@ -148,7 +148,7 @@ theorem tendsto_mollifierTransportCommutatorCLM
     (s := Set.range (baseCoordCLM (n := n) (Ω := univ)))
     tendsto_const_nhds
   · rintro _ ⟨U, rfl⟩
-    exact tendsto_mollifierTransportCommutatorCLM_base μ ε hε hε0 A j U.1
+    exact tendsto_mollifierTransportCommutatorCLM_base μ ε hε hε0 A j U.val
   · exact baseCoordCLM_denseRange isOpen_univ u
 
 end SobolevSpace.Approximation

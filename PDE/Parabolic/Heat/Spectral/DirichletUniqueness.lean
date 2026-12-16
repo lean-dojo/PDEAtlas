@@ -51,7 +51,7 @@ theorem hasGeneratorAt_of_isWeakPoissonSolution {f : DerivLp n 2 Ω} {u : H¹₀
       (baseCoordCLM u) (-f) := by
   apply spectralHeatSemigroup_hasGeneratorAt_of_repr
   intro i
-  simp only [map_neg, lp.coeFn_neg, Pi.neg_apply, S.repr_of_isWeakPoissonSolution hu,
+  simp only [map_neg, FunLike.coe_neg, Pi.neg_apply, S.repr_of_isWeakPoissonSolution hu,
     neg_mul]
 
 /-- Any continuous `L²` trajectory whose positive-time slices lie in `H¹₀` and whose

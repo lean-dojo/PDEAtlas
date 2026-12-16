@@ -63,7 +63,7 @@ theorem memLp_homogeneousWeightedFourier_iff
     (s : ℝ) (u : Lp ℂ 2 (volume : Measure (ℝ^n))) :
     MemLp (homogeneousWeightedFourier s u) 2 volume ↔
       fourierSq n s (𝓕 u : Lp ℂ 2 volume) < ⊤ := by
-  rw [fourierSq_eq_eLpNorm_sq]
+  rw [fourierSq_eq_eLpNorm_sq, memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
   exact ⟨fun h ↦ ENNReal.pow_lt_top h,
     fun h ↦ (ENNReal.pow_lt_top_iff.mp h).resolve_right (by norm_num)⟩
 
@@ -149,7 +149,7 @@ theorem fourierSq_eq_norm_homogeneousFourierLp_sq (hs : 0 ≤ s) (u : H^{s}(ℝ^
   rw [fourierSq_eq_eLpNorm_sq, ENNReal.ofReal_pow (norm_nonneg _)]
   congr 1
   rw [homogeneousFourierLp, Lp.norm_toLp,
-    ENNReal.ofReal_toReal (memLp_homogeneousWeightedFourier_toL2Fun hs u).ne]
+    ENNReal.ofReal_toReal (memLp_homogeneousWeightedFourier_toL2Fun hs u).eLpNorm_ne_top]
 
 /-- The homogeneous norm is at most the inhomogeneous Bessel norm. -/
 theorem norm_homogeneousFourierLp_le (hs : 0 ≤ s) (u : H^{s}(ℝ^n)) :

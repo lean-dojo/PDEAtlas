@@ -583,7 +583,7 @@ private theorem continuousAt_radialCoefficientDerivative_off_axis
     {x : E × F} (hx : x.1 ≠ 0) :
     ContinuousAt (radialCoefficientDerivative f L) x := by
   have hq := (contDiffAt_radialCoefficientValue_off_axis hf heven hx).continuousAt
-  have hfirst := (ContinuousLinearMap.smulRightL ℝ (E × F) G
+  have hfirst := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (E × F) G
     (L.comp (ContinuousLinearMap.fst ℝ E F))).continuous.continuousAt.comp hq
   have hscalar := (L.continuous.continuousAt.comp continuousAt_fst).div continuousAt_fst.norm
     (norm_ne_zero_iff.mpr hx)
@@ -656,7 +656,7 @@ private theorem continuousAt_radialCoefficientDerivative_axis
     ContinuousAt (radialCoefficientDerivative f L) (0, z) := by
   have hq : ContinuousAt (radialCoefficientValue (E := E) f) (0, z) :=
     (continuous_radialCoefficientValue hf).continuousAt
-  have hfirst := (ContinuousLinearMap.smulRightL ℝ (E × F) G
+  have hfirst := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (E × F) G
     (L.comp (ContinuousLinearMap.fst ℝ E F))).continuous.continuousAt.comp hq
   change ContinuousAt (fun x : E × F ↦
     (L.comp (ContinuousLinearMap.fst ℝ E F)).smulRight (radialCoefficientValue f x))

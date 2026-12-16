@@ -36,7 +36,7 @@ theorem exists_solution_Icc_of_bounded
       ∃ K : NNReal, ∀ t ∈ Icc a b, LipschitzOnWith K (F t) (closedBall x₀ R)) :
     ∃ α : ℝ → E, α t₀ = x₀ ∧ ContinuousOn α (Icc a b) ∧
       ∀ t ∈ Icc a b, HasDerivWithinAt α (F t (α t)) (Icc a b) t := by
-  let S : NNReal := ⟨max (b - t₀) (t₀ - a), le_max_of_le_left (by linarith [t₀.2.2])⟩
+  let S : NNReal := ⟨max (b - t₀) (t₀ - a), le_max_of_le_left (by linarith [t₀.property.2])⟩
   have hS : (S : ℝ) = max (b - t₀) (t₀ - a) := rfl
   let A : NNReal := M * S + 1
   obtain ⟨K, hK⟩ := hlip A (by dsimp [A]; positivity)

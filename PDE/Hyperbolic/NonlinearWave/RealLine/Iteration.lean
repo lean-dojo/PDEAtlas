@@ -41,30 +41,30 @@ namespace WaveEquation
 /-- Bounded continuous scalar Cauchy data give a bounded free wave on every finite strip. -/
 def freeStripWave (T : NNReal) (g h : ℝ →ᵇ ℝ) : ForwardStrip T →ᵇ ℝ :=
   BoundedContinuousFunction.ofNormedAddCommGroup
-    (fun p ↦ dAlembertFormula g h p.2 p.1.1)
+    (fun p ↦ dAlembertFormula g h p.2 p.1.val)
     (by
       have hz : Continuous (fun p : ForwardStrip T ↦
-          dAlembertFormula (fun _ ↦ 0) h p.2 p.1.1) := by
+          dAlembertFormula (fun _ ↦ 0) h p.2 p.1.val) := by
         have hc := continuous_dAlembert_zero_displacement_family
           (T := Unit) (h := fun _ ↦ h) (h.continuous.comp continuous_snd)
         simpa [Function.comp_def, stripInclusion, timeSpaceCons] using hc.comp
           ((continuous_const (y := ())).prodMk (continuous_stripInclusion T))
       have hg : Continuous (fun p : ForwardStrip T ↦
-          (1 / 2 : ℝ) * (g (p.2 + p.1.1) + g (p.2 - p.1.1))) := by
+          (1 / 2 : ℝ) * (g (p.2 + p.1.val) + g (p.2 - p.1.val))) := by
         fun_prop
       convert hg.add hz using 1
       funext p
       simp [dAlembertFormula])
     (‖g‖ + T * ‖h‖) (fun p ↦ by
-      have he : dAlembertFormula g h p.2 p.1.1 =
-          (1 / 2 : ℝ) * (g (p.2 + p.1.1) + g (p.2 - p.1.1)) +
-            dAlembertFormula (fun _ ↦ 0) h p.2 p.1.1 := by
+      have he : dAlembertFormula g h p.2 p.1.val =
+          (1 / 2 : ℝ) * (g (p.2 + p.1.val) + g (p.2 - p.1.val)) +
+            dAlembertFormula (fun _ ↦ 0) h p.2 p.1.val := by
         simp [dAlembertFormula]
       rw [he]
       apply (norm_add_le _ _).trans
       apply add_le_add
       · rw [norm_mul]
-        have hb := (norm_add_le (g (p.2 + p.1.1)) (g (p.2 - p.1.1))).trans
+        have hb := (norm_add_le (g (p.2 + p.1.val)) (g (p.2 - p.1.val))).trans
           (add_le_add (g.norm_coe_le_norm _) (g.norm_coe_le_norm _))
         norm_num
         simp only [Real.norm_eq_abs] at hb
@@ -75,7 +75,7 @@ def freeStripWave (T : NNReal) (g h : ℝ →ᵇ ℝ) : ForwardStrip T →ᵇ �
 /-- The short-strip fixed point has the d'Alembert free field of the given data. -/
 theorem existsUnique_nonlinearStrip_of_boundedContinuousData {T L : NNReal} {f : ℝ → ℝ}
     (hf : LipschitzWith L f) (g h : ℝ →ᵇ ℝ) (hsmall : T ^ 2 / 2 * L < 1) :
-    ∃! u : ForwardStrip T →ᵇ ℝ, ∀ p, u p = dAlembertFormula g h p.2 p.1.1 -
+    ∃! u : ForwardStrip T →ᵇ ℝ, ∀ p, u p = dAlembertFormula g h p.2 p.1.val -
       dAlembertDuhamelSolution (fun q ↦ f (u (stripProjection T q))) (stripInclusion p) := by
   exact existsUnique_nonlinearStrip_fixedPoint hf (freeStripWave T g h) hsmall
 
@@ -83,9 +83,9 @@ theorem existsUnique_nonlinearStrip_of_boundedContinuousData {T L : NNReal} {f :
 The inner integration contributes at most the fixed strip length. -/
 theorem dist_nonlinearStripMap_apply_le_integral {T L : NNReal} {f : ℝ → ℝ} (hf : LipschitzWith L f)
     (H u v : ForwardStrip T →ᵇ ℝ) (p : ForwardStrip T) {D : ℝ → ℝ} (hD : Continuous D)
-    (hbound : ∀ q : ForwardStrip T, q.1.1 ≤ p.1.1 → dist (u q) (v q) ≤ D q.1.1) :
+    (hbound : ∀ q : ForwardStrip T, q.1.val ≤ p.1.val → dist (u q) (v q) ≤ D q.1.val) :
     dist (nonlinearStripMap hf H u p) (nonlinearStripMap hf H v p) ≤
-      (T : ℝ) * ∫ s in (0 : ℝ)..p.1.1, L * D s := by
+      (T : ℝ) * ∫ s in (0 : ℝ)..p.1.val, L * D s := by
   change dist (H p - dAlembertDuhamelSolution (fun q ↦ f (u (stripProjection T q)))
       (stripInclusion p)) (H p - dAlembertDuhamelSolution (fun q ↦ f (v (stripProjection T q)))
       (stripInclusion p)) ≤ _
@@ -109,11 +109,11 @@ theorem dist_nonlinearStripMap_apply_le_integral {T L : NNReal} {f : ℝ → ℝ
     (b := fun s ↦ (L : ℝ) * D s)
     (continuous_const.mul hD) (p := stripInclusion p) p.1.property.1 hsource
   apply hnorm.trans
-  change (∫ s in (0 : ℝ)..p.1.1, (p.1.1 - s) * ((L : ℝ) * D s)) ≤ _
+  change (∫ s in (0 : ℝ)..p.1.val, (p.1.val - s) * ((L : ℝ) * D s)) ≤ _
   calc
-    (∫ s in (0 : ℝ)..p.1.1, (p.1.1 - s) * ((L : ℝ) * D s)) ≤
-        ∫ s in (0 : ℝ)..p.1.1, (T : ℝ) * (L * D s) := by
-      have hleft : Continuous (fun s : ℝ ↦ (p.1.1 - s) * ((L : ℝ) * D s)) := by
+    (∫ s in (0 : ℝ)..p.1.val, (p.1.val - s) * ((L : ℝ) * D s)) ≤
+        ∫ s in (0 : ℝ)..p.1.val, (T : ℝ) * (L * D s) := by
+      have hleft : Continuous (fun s : ℝ ↦ (p.1.val - s) * ((L : ℝ) * D s)) := by
         fun_prop
       have hright : Continuous (fun s : ℝ ↦ (T : ℝ) * (L * D s)) := by fun_prop
       apply intervalIntegral.integral_mono_on p.1.property.1
@@ -129,7 +129,7 @@ theorem dist_nonlinearStripMap_apply_le_integral {T L : NNReal} {f : ℝ → ℝ
 theorem dist_iterate_nonlinearStripMap_apply_le {T L : NNReal} {f : ℝ → ℝ} (hf : LipschitzWith L f)
     (H u v : ForwardStrip T →ᵇ ℝ) (n : ℕ) (p : ForwardStrip T) :
     dist (((nonlinearStripMap hf H)^[n]) u p) (((nonlinearStripMap hf H)^[n]) v p) ≤
-      (((T : ℝ) * L * p.1.1) ^ n / n.factorial) * dist u v := by
+      (((T : ℝ) * L * p.1.val) ^ n / n.factorial) * dist u v := by
   induction n generalizing p with
   | zero =>
       simpa using BoundedContinuousFunction.dist_coe_le_dist (f := u) (g := v) p
@@ -157,7 +157,7 @@ theorem dist_iterate_nonlinearStripMap_le {T L : NNReal} {f : ℝ → ℝ} (hf :
   apply (BoundedContinuousFunction.dist_le (by positivity)).mpr
   intro p
   apply (dist_iterate_nonlinearStripMap_apply_le hf H u v n p).trans
-  have ht : 0 ≤ p.1.1 := p.1.property.1
+  have ht : 0 ≤ p.1.val := p.1.property.1
   gcongr
   exact p.1.property.2
 
@@ -194,7 +194,7 @@ theorem existsUnique_nonlinearStrip_fixedPoint_anyTime {T L : NNReal} {f : ℝ �
 /-- The arbitrary-horizon solution uses the free wave of the bounded continuous data. -/
 theorem existsUnique_nonlinearStrip_of_boundedContinuousData_anyTime {T L : NNReal} {f : ℝ → ℝ}
     (hf : LipschitzWith L f) (g h : ℝ →ᵇ ℝ) :
-    ∃! u : ForwardStrip T →ᵇ ℝ, ∀ p, u p = dAlembertFormula g h p.2 p.1.1 -
+    ∃! u : ForwardStrip T →ᵇ ℝ, ∀ p, u p = dAlembertFormula g h p.2 p.1.val -
       dAlembertDuhamelSolution (fun q ↦ f (u (stripProjection T q))) (stripInclusion p) :=
   existsUnique_nonlinearStrip_fixedPoint_anyTime hf (freeStripWave T g h)
 

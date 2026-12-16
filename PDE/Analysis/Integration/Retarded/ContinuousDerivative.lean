@@ -31,7 +31,7 @@ theorem contDiff_one_retardedIntegral
   apply contDiff_one_iff_hasFDerivAt.mpr
   refine ⟨fun p ↦ (ContinuousLinearMap.snd ℝ E ℝ).smulRight (F p.2 (p.1, 0)) +
     retardedIntegral (fun s ↦ fderiv ℝ (F s)) p, ?_, hasFDerivAt_retardedIntegral hF hc hD⟩
-  exact (((ContinuousLinearMap.smulRightL ℝ (E × ℝ) V)
+  exact (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (E × ℝ) V)
     (ContinuousLinearMap.snd ℝ E ℝ)).continuous.comp
       (hc.comp (continuous_snd.prodMk (continuous_fst.prodMk continuous_const)))).add
     (continuous_retardedIntegral hD)

@@ -99,7 +99,7 @@ theorem exists_uniform_support_on_Icc_of_compact_slices [Fact (0 < n)] {f : ℝ 
     ∃ R : ℝ, 0 ≤ R ∧ ∀ t ∈ Icc 0 T, ∀ x : ℝ^n, R < ‖x‖ → u (timeSpaceCons t x) = 0 := by
   have hc (x : ℝ^n) : Continuous (fun t : Ioo (0 : ℝ) (T + 1) ↦ u (timeSpaceCons t x)) :=
     hu.continuous.comp ((contDiff_timeSpaceCons_uncurry n (m := 1)).continuous.comp
-      (continuous_subtype_val.prodMk continuous_const))
+      (continuous_subtypeVal.prodMk continuous_const))
   obtain ⟨a, ha, R, hR, hgerm⟩ := exists_eventuallyEq_zero_of_compact_slices isOpen_Ioo
     ⟨(T + 1) / 2, by constructor <;> linarith⟩ hc (fun t ↦ hs t t.property.1.le)
   have hpos (x : ℝ^n) (hx : R < ‖x‖) : u (timeSpaceCons a x) = 0 := (hgerm x hx).eq_of_nhds

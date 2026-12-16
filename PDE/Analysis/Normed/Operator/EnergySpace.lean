@@ -183,10 +183,10 @@ energy `E'`. -/
 theorem comp_equiv (hJ : IsEnergySpace E J) (e : X ≃ₗ[𝕜] X₁) {E' : X₁ → ℝ≥0∞}
     (hE : ∀ x, E' (e x) = E x) : IsEnergySpace E' (e.toLinearMap ∘ₗ J) where
   energy_apply u := by
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hE, hJ.energy_apply]
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hE, hJ.energy_apply]
   exists_apply_eq y hy := by
     obtain ⟨u, hu⟩ := hJ.exists_apply_eq (e.symm y) (by rwa [← hE, e.apply_symm_apply])
-    exact ⟨u, by rw [LinearMap.comp_apply, hu, LinearEquiv.coe_coe, e.apply_symm_apply]⟩
+    exact ⟨u, by rw [LinearMap.comp_apply, hu, LinearEquiv.coe_toLinearMap, e.apply_symm_apply]⟩
 
 /-- **The energy of a sum**: `E (x + y) ≤ 2 (E x + E y)`. On its domain the energy is the square
 of a norm, and outside the right side is infinite. -/

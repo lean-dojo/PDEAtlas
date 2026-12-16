@@ -272,8 +272,10 @@ theorem timeMollify_memLp
     (n := 1) (p := p) (μ := μ) hε hp hpull
   have hmollified : MemLp
       (SobolevSpace.Approximation.mollifyVector μ ε (f ∘ e.symm)) p
-      (volume : Measure (ℝ^1)) :=
-    lt_of_le_of_lt hbound hpull
+      (volume : Measure (ℝ^1)) := by
+    have hp1 : 1 ≤ p := Fact.out
+    rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hp1]
+    exact lt_of_le_of_lt hbound hpull.eLpNorm_lt_top
   have htransport := hmollified.comp_measurePreserving
     ((PiLp.volume_preserving_toLp (Fin 1)).comp
       ((MeasureTheory.volume_preserving_funUnique (Fin 1) ℝ).symm _))

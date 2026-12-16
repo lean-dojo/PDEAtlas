@@ -92,12 +92,12 @@ theorem eq_traceLp_of_continuousOn [H : C1ExtensionAtlas (m + 1) Ω]
   apply Lp.ext
   have hbase : baseRepresentative
       (mkWkpSpaceOnOfContDiff (n := m + 1) (k := 1) (p := ENNReal.ofReal p)
-        (Ω := Ω) φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport)
-        =ᵐ[domainMeasure (m + 1) Ω] φ.1.toFun := by
+        (Ω := Ω) φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport)
+        =ᵐ[domainMeasure (m + 1) Ω] φ.val.toFun := by
     simpa only [baseRepresentative, baseIndex_toList, iteratedPartialDeriv] using
-      mkWkpSpaceOnOfContDiff_apply_ae (Ω := Ω) φ.1.toFun φ.1.contDiff
-        φ.1.hasCompactSupport (baseIndex (m + 1) 1)
-  exact (hT _ φ.1.toFun φ.1.contDiff.continuous.continuousOn hbase).trans
+      mkWkpSpaceOnOfContDiff_apply_ae (Ω := Ω) φ.val.toFun φ.val.contDiff
+        φ.val.hasCompactSupport (baseIndex (m + 1) 1)
+  exact (hT _ φ.val.toFun φ.val.contDiff.continuous.continuousOn hbase).trans
     (globalTestFunctionBoundaryLpLinear_apply_ae (ENNReal.ofReal p) φ).symm
 
 /-- The Hilbert trace agrees with continuous representatives on the closure. -/

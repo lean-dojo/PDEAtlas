@@ -162,7 +162,8 @@ theorem eq_evansOddDimensionalFormula_of_satisfiesResidualAssignedCauchyData (k 
     (hsol : SatisfiesPDEProblem (waveResidualAssignedCauchyDataProblem (n := 2 * k + 3) g h) u)
     (x : ℝ^(2 * k + 3)) (t : Set.Ioi (0 : ℝ)) :
     u (timeSpaceCons t x) = evansOddDimensionalFormula k g h x t := by
-  rw [eq_oddWaveSolution_of_satisfiesResidualAssignedCauchyData k hg hh hu hsol (le_of_lt t.2) x,
+  rw [eq_oddWaveSolution_of_satisfiesResidualAssignedCauchyData k hg hh hu hsol
+      (le_of_lt t.property) x,
     oddWaveSolution_eq_evansOddDimensionalFormula k (hg.of_le (by norm_cast; omega)) x t]
 
 end WaveEquation

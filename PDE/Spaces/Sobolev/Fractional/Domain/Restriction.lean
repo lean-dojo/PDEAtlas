@@ -155,7 +155,7 @@ of the physical `L²` representative. -/
 theorem hsRestrictionCLM_apply_ae (hs : 0 ≤ s) (u : HsSpaceReal n s) :
     (hsRestrictionCLM n s hs Ω u : ℝ^n → ℝ)
       =ᵐ[(volume : Measure (ℝ^n)).restrict Ω]
-        reOfL2 (toL2Fun hs u.1) := by
+        reOfL2 (toL2Fun hs u.val) := by
   have hphysical :=
     ae_restrict_of_ae
       (s := Ω) (HsSpaceReal.toL2FunCLM_apply_ae hs u)
@@ -175,7 +175,7 @@ theorem restrictDomainL2_hsRestrictionCLM
   have hbig :
       (hsRestrictionCLM n s hs Ω₂ u : ℝ^n → ℝ)
         =ᵐ[(volume : Measure (ℝ^n)).restrict Ω₁]
-          reOfL2 (toL2Fun hs u.1) :=
+          reOfL2 (toL2Fun hs u.val) :=
     ae_mono (Measure.restrict_mono hΩ le_rfl)
       (hsRestrictionCLM_apply_ae hs u)
   exact
@@ -420,7 +420,7 @@ end HsRestrictionSpace
 def MemHsRestriction (n : ℕ) (s : ℝ) (hs : 0 ≤ s) (Ω : Set (ℝ^n))
     (f : ℝ^n → ℝ) : Prop :=
   ∃ U : HsSpaceReal n s,
-    reOfL2 (toL2Fun hs U.1) =ᵐ[(volume : Measure (ℝ^n)).restrict Ω] f
+    reOfL2 (toL2Fun hs U.val) =ᵐ[(volume : Measure (ℝ^n)).restrict Ω] f
 
 /-- The zero function is the restriction of the zero whole-space function. -/
 theorem memHsRestriction_zero (hs : 0 ≤ s) :
@@ -437,9 +437,9 @@ theorem MemHsRestriction.add (hs : 0 ≤ s) {f g : ℝ^n → ℝ}
   obtain ⟨U, hUf⟩ := hf
   obtain ⟨V, hVg⟩ := hg
   refine ⟨U + V, ?_⟩
-  have hsum : reOfL2 (toL2Fun hs (U.1 + V.1))
+  have hsum : reOfL2 (toL2Fun hs (U.val + V.val))
       =ᵐ[(volume : Measure (ℝ^n))]
-        reOfL2 (toL2Fun hs U.1) + reOfL2 (toL2Fun hs V.1) := by
+        reOfL2 (toL2Fun hs U.val) + reOfL2 (toL2Fun hs V.val) := by
     rw [toL2Fun_add]
     exact reOfL2_add_ae _ _
   have hsum' := ae_restrict_of_ae (μ := (volume : Measure (ℝ^n))) (s := Ω) hsum
@@ -453,10 +453,10 @@ theorem MemHsRestriction.smul (hs : 0 ≤ s) (c : ℝ) {f : ℝ^n → ℝ}
     MemHsRestriction n s hs Ω (c • f) := by
   obtain ⟨U, hUf⟩ := hf
   refine ⟨c • U, ?_⟩
-  change reOfL2 (toL2Fun hs ((c : ℂ) • U.1))
+  change reOfL2 (toL2Fun hs ((c : ℂ) • U.val))
       =ᵐ[volume.restrict Ω] c • f
-  have hsm : reOfL2 (toL2Fun hs ((c : ℂ) • U.1))
-      =ᵐ[(volume : Measure (ℝ^n))] c • reOfL2 (toL2Fun hs U.1) := by
+  have hsm : reOfL2 (toL2Fun hs ((c : ℂ) • U.val))
+      =ᵐ[(volume : Measure (ℝ^n))] c • reOfL2 (toL2Fun hs U.val) := by
     rw [toL2Fun_smul]
     exact reOfL2_smul_ae c _
   have hsm' := ae_restrict_of_ae (μ := (volume : Measure (ℝ^n))) (s := Ω) hsm
@@ -520,7 +520,7 @@ theorem memHsRestriction_reOfSchwartz (hs : 0 ≤ s) (Ω : Set (ℝ^n))
   have hae : reOfL2 (toL2Fun hs ((SchwartzMap.memSobolev (s := s) φ).toBesselPotentialSpace))
       =ᵐ[(volume : Measure (ℝ^n))] fun x ↦ (φ x).re := by
     rw [toL2Fun_ofSchwartz]
-    filter_upwards [φ.coeFn_toLp 2 (volume : Measure (ℝ^n))] with x hx
+    filter_upwards [φ.coeFn_toLp two_ne_zero (volume : Measure (ℝ^n))] with x hx
     simp [reOfL2, hx]
   exact ae_restrict_of_ae hae
 

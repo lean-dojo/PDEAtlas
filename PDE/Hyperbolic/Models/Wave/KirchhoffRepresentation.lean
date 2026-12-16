@@ -44,7 +44,7 @@ theorem kirchhoffFormula_eq_evansOddDimensionalFormula {g h : ℝ^3 → ℝ} (hg
   have hgint : Integrable (fun ω ↦ g (p ω)) μ := hi (hg.continuous.comp hp)
   have hhint : Integrable (fun ω ↦ h (p ω)) μ := hi (hh.comp hp)
   have hdcont : Continuous (fun ω : Metric.sphere (0 : ℝ^3) 1 ↦ fderiv ℝ g (p ω) (ω : ℝ^3)) :=
-    (hg.continuous_fderiv_apply (by norm_num)).comp (hp.prodMk continuous_subtype_val)
+    (hg.continuous_fderiv_apply (by norm_num)).comp (hp.prodMk continuous_subtypeVal)
   have hdint := hi hdcont
   have hradial (ω : Metric.sphere (0 : ℝ^3) 1) : ∑ i, ∇ g (p ω) i * (p ω i - x i) =
         (t : ℝ) * fderiv ℝ g (p ω) (ω : ℝ^3) := by

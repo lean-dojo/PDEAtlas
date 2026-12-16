@@ -203,16 +203,16 @@ theorem finite_eigenvalues_of_pow_approx (T : V →L[𝕜] V) {S : Set 𝕜} {ε
   let e : ℕ ↪ S := Infinite.natEmbedding S
   have hball (n : ℕ) : (e n : 𝕜) ∈ Metric.closedBall (0 : 𝕜) ‖T‖ := by
     simpa only [Metric.mem_closedBall, dist_zero_right] using
-      norm_eigenvalue_le_norm T (hS _ (e n).2).1
+      norm_eigenvalue_le_norm T (hS _ (e n).property).1
   obtain ⟨η, -, ψ, hψ, hlim⟩ := (isCompact_closedBall (0 : 𝕜) ‖T‖).tendsto_subseq hball
   have hη : η = 0 := by
     refine distinct_eigenvalues_tendsto_zero_of_pow_approx T (fun n ↦ e (ψ n))
       ((Subtype.val_injective.comp e.injective).comp hψ.injective)
-      (fun n ↦ norm_pos_iff.mp (hε₀.trans_le (hS _ (e (ψ n)).2).2))
-      (fun n ↦ (hS _ (e (ψ n)).2).1) (fun ε hε ↦ ?_) hlim
+      (fun n ↦ norm_pos_iff.mp (hε₀.trans_le (hS _ (e (ψ n)).property).2))
+      (fun n ↦ (hS _ (e (ψ n)).property).1) (fun ε hε ↦ ?_) hlim
     obtain ⟨m, A, K, hTm, hK, hA⟩ := happrox ε hε
-    exact ⟨m, A, K, hTm, hK, fun n ↦ hA _ (e (ψ n)).2⟩
-  have hbound : ε₀ ≤ ‖η‖ := ge_of_tendsto' hlim.norm fun n ↦ (hS _ (e (ψ n)).2).2
+    exact ⟨m, A, K, hTm, hK, fun n ↦ hA _ (e (ψ n)).property⟩
+  have hbound : ε₀ ≤ ‖η‖ := ge_of_tendsto' hlim.norm fun n ↦ (hS _ (e (ψ n)).property).2
   rw [hη, norm_zero] at hbound
   exact (not_le_of_gt hε₀) hbound
 

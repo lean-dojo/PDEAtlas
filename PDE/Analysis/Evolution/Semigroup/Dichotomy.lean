@@ -71,7 +71,7 @@ theorem norm_mul_le_of_norm_pow_mul_le (T : StronglyContinuousSemigroup E) {A : 
     ‖T t * A‖ ≤ B * M * Real.exp (ω * t) := by
   have h := PDE.Analysis.Evolution.norm_map_mul_le_of_norm_pow_mul_le (U := fun t ↦ T t)
     T.map_zero T.map_add zero_lt_one hB (a := A) (C := M) (Real.exp_pos ω)
-    (fun n ↦ by rw [← Real.exp_nat_mul, mul_comm (n : ℝ) ω]; exact hM n) t
+    (fun n ↦ by rw [← Real.exp_natCast_mul, mul_comm (n : ℝ) ω]; exact hM n) t
   rw [max_eq_left (inv_le_one_of_one_le₀ (Real.one_le_exp hω)), Real.log_exp] at h
   simpa using h
 
@@ -560,11 +560,11 @@ weight `η` it represents the ancient path `τ ↦ e^{μ τ} v`. -/
 def exponentialPath (h : η ≤ μ) (v : F) : Iic (0 : ℝ) →ᵇ F :=
   BoundedContinuousFunction.ofNormedAddCommGroup
     (fun τ : Iic (0 : ℝ) ↦ Real.exp ((μ - η) * τ) • v)
-    ((Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val)).smul
+    ((Real.continuous_exp.comp (continuous_const.mul continuous_subtypeVal)).smul
       continuous_const) ‖v‖ fun τ ↦ by
       rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
       refine mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.mpr ?_)
-      exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr h) τ.2
+      exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr h) τ.property
 
 /-- With the weight `η`, the exponential path decodes to `τ ↦ e^{μτ} v`. -/
 theorem ancientLift_exponentialPath (h : η ≤ μ) (v : F) {τ : ℝ} (hτ : τ ≤ 0) :

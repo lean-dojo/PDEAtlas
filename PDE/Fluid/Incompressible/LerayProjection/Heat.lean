@@ -177,7 +177,7 @@ theorem leraySobolev_vectorSelfsimilarHeatGain (τ : ℝ≥0) (hτ : 0 < τ) (u 
 theorem leraySobolev_vectorSelfsimilarHeat (τ : ℝ≥0) (u : VectorH n k) :
     leraySobolev n k (vectorSelfsimilarHeat n k τ u) =
       vectorSelfsimilarHeat n k τ (leraySobolev n k u) := by
-  rcases eq_or_lt_of_le τ.property with hτ | hτ
+  rcases eq_or_lt_of_le τ.val_nonneg with hτ | hτ
   · have hzero : τ = 0 := NNReal.coe_injective hτ.symm
     subst τ
     simp only [vectorSelfsimilarHeat_zero]

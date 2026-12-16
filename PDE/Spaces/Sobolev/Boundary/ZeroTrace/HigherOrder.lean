@@ -70,7 +70,7 @@ theorem testFunctionToWk_coordinate_ae
     (φ : TestFunctionOn n Ω) (a : DerivIndex n k) :
     (((testFunctionToWk (n := n) (k := k) (Ω := Ω) φ :
         WkpAmbientOn n k 2 Ω) a : ℝ^n → ℝ)) =ᵐ[domainMeasure n Ω]
-      fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.1.toFun x := by
+      fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.val.toFun x := by
   simpa [testFunctionToWk] using
     (testFunctionToWkp_coordinate_ae
       (n := n) (k := k) (p := 2) (Ω := Ω) φ a)
@@ -82,7 +82,7 @@ theorem norm_testFunctionToWk_coordinate_eq_eLpNorm_toReal
     ‖((testFunctionToWk (n := n) (k := k) (Ω := Ω) φ :
         WkpAmbientOn n k 2 Ω) a)‖ =
       ENNReal.toReal (MeasureTheory.eLpNorm
-        (fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.1.toFun x)
+        (fun x ↦ iteratedPartialDeriv (n := n) a.toList φ.val.toFun x)
         2 (domainMeasure n Ω)) := by
   simpa [testFunctionToWk] using
     (norm_testFunctionToWkp_coordinate_eq_eLpNorm_toReal
@@ -189,9 +189,9 @@ theorem derivativeSlice_testFunctionToWk
     [testFunctionToWk_coordinate_ae (n := n) (k := k) (Ω := Ω) φ
       (derivativeSliceIndex (n := n) α hα a),
       mkWkpSpaceOnOfContDiff_apply_ae (n := n) (k := 1) (p := 2) (Ω := Ω)
-        (φ.iteratedPartialDeriv α).1.toFun
-        (φ.iteratedPartialDeriv α).1.contDiff
-        (φ.iteratedPartialDeriv α).1.hasCompactSupport a]
+        (φ.iteratedPartialDeriv α).val.toFun
+        (φ.iteratedPartialDeriv α).val.contDiff
+        (φ.iteratedPartialDeriv α).val.hasCompactSupport a]
       with x hhigh hone
   change
     (((testFunctionToWk (n := n) (k := k) (Ω := Ω) φ :
@@ -205,11 +205,11 @@ theorem derivativeSlice_testFunctionToWk
           (φ.iteratedPartialDeriv α) :
             WkpAmbientOn n 1 2 Ω) a : ℝ^n → ℝ) x) =
         iteratedPartialDeriv (n := n) a.toList
-          (φ.iteratedPartialDeriv α).1.toFun x := by
+          (φ.iteratedPartialDeriv α).val.toFun x := by
     simpa [testFunctionToH1] using hone
   rw [hhigh, hone']
   simpa using iteratedPartialDeriv_derivativeSliceIndex
-    (n := n) (k := k) φ.1.contDiff α hα a x
+    (n := n) (k := k) φ.val.contDiff α hα a x
 
 /-- Every derivative of order strictly below `m` of an element of
 `W^{m,2}_0(Ω)` belongs to `H¹₀(Ω)`, expressed using the canonical
@@ -256,7 +256,7 @@ theorem testFunctionToWk_top_coordinate_one_ae {Ω : Set (ℝ^1)}
     (((testFunctionToWk (n := 1) (k := k) (Ω := Ω) φ :
         WkpAmbientOn 1 k 2 Ω) (topDerivIndexOne k) : ℝ^1 → ℝ))
       =ᵐ[domainMeasure 1 Ω]
-        fun x ↦ iteratedPartialDeriv (n := 1) (List.replicate k 0) φ.1.toFun x := by
+        fun x ↦ iteratedPartialDeriv (n := 1) (List.replicate k 0) φ.val.toFun x := by
   simpa using
     (testFunctionToWk_coordinate_ae (n := 1) (k := k) (Ω := Ω) φ
       (topDerivIndexOne k))
@@ -267,7 +267,7 @@ theorem norm_testFunctionToWk_top_coordinate_one_eq_eLpNorm_toReal
     ‖((testFunctionToWk (n := 1) (k := k) (Ω := Ω) φ :
         WkpAmbientOn 1 k 2 Ω) (topDerivIndexOne k))‖ =
       ENNReal.toReal (MeasureTheory.eLpNorm
-        (fun x ↦ iteratedPartialDeriv (n := 1) (List.replicate k 0) φ.1.toFun x)
+        (fun x ↦ iteratedPartialDeriv (n := 1) (List.replicate k 0) φ.val.toFun x)
         2 (domainMeasure 1 Ω)) := by
   simpa using
     (norm_testFunctionToWk_coordinate_eq_eLpNorm_toReal

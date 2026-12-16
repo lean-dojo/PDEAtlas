@@ -46,7 +46,7 @@ theorem exists_lipschitzWith_cutoff :
       rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs,
         abs_of_pos (inv_pos.mpr hR0), ← dist_eq_norm]
       exact mul_le_mul_of_nonneg_left
-        (mul_le_of_le_one_left (dist_nonneg : 0 ≤ dist x y) hinv) L.2
+        (mul_le_of_le_one_left (dist_nonneg : 0 ≤ dist x y) hinv) L.val_nonneg
 
 /-- A fixed point eventually lies in the plateau of an expanding cutoff. -/
 theorem eventually_cutoff_eq_one {ι : Type*} {l : Filter ι} {R : ι → ℝ}

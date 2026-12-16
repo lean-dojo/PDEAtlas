@@ -58,10 +58,10 @@ theorem globalTestFunctionToDomainW1pLinear_eq_mk
         (m := m) (Ω := Ω) p φ =
       GraphSpace.mkWkpSpaceOnOfContDiff
         (n := m + 1) (k := 1) (p := p) (Ω := Ω)
-        (f := φ.1.toFun) φ.1.contDiff φ.1.hasCompactSupport := by
+        (f := φ.val.toFun) φ.val.contDiff φ.val.hasCompactSupport := by
   exact GraphSpace.restrictCLM_mkWkpSpaceOnOfContDiff
     hΩ.isOpen.measurableSet (Set.subset_univ _)
-    φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+    φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
 
 /-- Restrictions of ambient smooth test functions are dense in
 `W^{1,p}(Ω)` whenever `p < ∞`. -/
@@ -88,7 +88,7 @@ theorem denseRange_globalTestFunctionToDomainW1pLinear
   · intro k
     exact ⟨φ k, rfl⟩
   · rw [tendsto_iff_norm_sub_tendsto_zero]
-    have hφ_toFun (k : ℕ) : (φ k).1.toFun = f k := by
+    have hφ_toFun (k : ℕ) : (φ k).val.toFun = f k := by
       funext x
       rfl
     simp_rw [globalTestFunctionToDomainW1pLinear_eq_mk, hφ_toFun]
@@ -100,10 +100,10 @@ theorem globalTestFunctionBoundary_memLp
     {m : ℕ} {Ω : Set (ℝ^(m + 1))}
     [hΩ : Boundary.C1ExtensionAtlas (m + 1) Ω]
     (p : ℝ≥0∞) (φ : Trace.HalfSpace.GlobalTestFunction m) :
-    MemLp φ.1.toFun p
+    MemLp φ.val.toFun p
       (Boundary.Geometry.SurfaceMeasure.surfaceMeasure Ω) := by
-  exact φ.1.contDiff.continuous.memLp_of_hasCompactSupport
-    φ.1.hasCompactSupport
+  exact φ.val.contDiff.continuous.memLp_of_hasCompactSupport
+    φ.val.hasCompactSupport
 
 /-- Literal restriction of an ambient smooth test function to the physical
 boundary, represented in intrinsic surface-measure `Lᵖ`. -/
@@ -115,7 +115,7 @@ noncomputable def globalTestFunctionBoundaryLpLinear
       MeasureTheory.Lp ℝ p
         (Boundary.Geometry.SurfaceMeasure.surfaceMeasure Ω) where
   toFun φ := (globalTestFunctionBoundary_memLp
-    (m := m) (Ω := Ω) p φ).toLp φ.1.toFun
+    (m := m) (Ω := Ω) p φ).toLp φ.val.toFun
   map_add' φ ψ := by
     rw [← MemLp.toLp_add]
     apply MemLp.toLp_congr
@@ -133,7 +133,7 @@ theorem globalTestFunctionBoundaryLpLinear_apply_ae
     (globalTestFunctionBoundaryLpLinear
       (m := m) (Ω := Ω) p φ : ℝ^(m + 1) → ℝ) =ᵐ[
         Boundary.Geometry.SurfaceMeasure.surfaceMeasure Ω]
-      φ.1.toFun :=
+      φ.val.toFun :=
   (globalTestFunctionBoundary_memLp
     (m := m) (Ω := Ω) p φ).coeFn_toLp
 

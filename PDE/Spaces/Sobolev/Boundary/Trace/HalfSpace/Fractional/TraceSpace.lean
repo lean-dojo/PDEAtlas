@@ -78,9 +78,10 @@ theorem fractionalToTraceSpace_traceSpaceToFractional (n : ℕ) (q : HilbertTrac
 /-- The quotient Hilbert trace space is continuously linearly equivalent to
 the real Fourier-defined `H^{1/2}` boundary space. -/
 def traceSpaceEquiv (n : ℕ) : HilbertTraceSpace n ≃L[ℝ] HsSpaceReal n (1 / 2) :=
-  ContinuousLinearEquiv.equivOfInverse (traceSpaceToFractional n) (fractionalToTraceSpace n)
-    (fractionalToTraceSpace_traceSpaceToFractional n)
-    (traceSpaceToFractional_fractionalToTraceSpace n)
+  ContinuousLinearEquiv.ofContinuousLinearMap (traceSpaceToFractional n)
+    (fractionalToTraceSpace n)
+    (ContinuousLinearMap.ext (traceSpaceToFractional_fractionalToTraceSpace n))
+    (ContinuousLinearMap.ext (fractionalToTraceSpace_traceSpaceToFractional n))
 
 /-- The trace-space equivalence preserves the original physical boundary realization. -/
 theorem physical_traceSpaceEquiv (n : ℕ) (q : HilbertTraceSpace n) :

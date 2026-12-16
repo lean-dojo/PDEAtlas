@@ -167,7 +167,7 @@ theorem eLpNorm_dilate (hf : AEStronglyMeasurable f μ) (τ : ℝ) :
     abs_of_pos (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity)
       ENNReal.toReal_nonneg, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
   congr 2
-  rw [← Real.exp_nat_mul, ← Real.exp_neg, ← Real.exp_mul, ← Real.exp_add, one_div]
+  rw [← Real.exp_natCast_mul, ← Real.exp_neg, ← Real.exp_mul, ← Real.exp_add, one_div]
   congr 1
   ring
 

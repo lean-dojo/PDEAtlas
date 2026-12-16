@@ -104,8 +104,7 @@ private theorem gramAnalysis_comp_synthesis [DecidableEq ι] (v : ι → E) (σ 
   apply LinearMap.ext
   intro x
   funext i
-  simp [gramSynthesis, gramAnalysis, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
-    mul_comm]
+  simp [gramSynthesis, gramAnalysis, Matrix.mulVec, dotProduct, mul_comm]
 
 section FiniteDimensional
 
@@ -124,7 +123,7 @@ theorem trace_pairedRankOne_pow_succ (v : ι → E) (σ : ι → ι) (n : ℕ) :
   rw [← gramSynthesis_comp_analysis, Module.End.iterate_succ,
     ← LinearMap.comp_assoc, hp, LinearMap.comp_assoc, LinearMap.trace_comp_comm',
     LinearMap.comp_assoc, ← Module.End.iterate_succ, gramAnalysis_comp_synthesis,
-    ← Matrix.toLin'_pow, Matrix.trace_toLin'_eq]
+    Matrix.toLin'_apply', ← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq]
 
 /-- Fourth powers have the same trace without any independence assumption. -/
 theorem trace_pairedRankOne_pow_four (v : ι → E) (σ : ι → ι) :

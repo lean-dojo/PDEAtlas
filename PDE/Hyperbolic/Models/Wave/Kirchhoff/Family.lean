@@ -79,7 +79,7 @@ theorem contDiff_cauchyFreeField_family {k : ℕ} {g h : E × ℝ^3 → ℝ}
         (((hg.fderiv_right (by norm_num)).comp hA).clm_apply
           (contDiff_const.prodMk contDiff_snd))) |>.add (contDiff_fst.snd.fst.mul (hh.comp hA))
   have havg := (contDiff_integral_compact_parametrization
-    (μ := (volume : Measure (ℝ^3)).toSphere) hF continuous_subtype_val).div_const (unitSphereArea 3)
+    (μ := (volume : Measure (ℝ^3)).toSphere) hF continuous_subtypeVal).div_const (unitSphereArea 3)
   suffices heq : (fun z : E × (ℝ × ℝ^3) ↦
       cauchyFreeField (fun x ↦ g (z.1, x)) (fun x ↦ h (z.1, x)) z.2) =
       (fun z ↦ (∫ ω : Metric.sphere (0 : ℝ^3) 1, F (z, (ω : ℝ^3))
@@ -109,7 +109,7 @@ theorem contDiff_cauchyFreeField_family {k : ℕ} {g h : E × ℝ^3 → ℝ}
   have hgi := hi (hg.continuous.comp hc)
   have hhi := hi (hh.continuous.comp hc)
   have hdi := hi (((hg.continuous_fderiv (by norm_num)).comp hc).clm_apply
-    ((continuous_const (y := (0 : E))).prodMk continuous_subtype_val))
+    ((continuous_const (y := (0 : E))).prodMk continuous_subtypeVal))
   change kirchhoffFormula (fun x ↦ g (z.1, x)) (fun x ↦ h (z.1, x)) z.2.2 z.2.1 = _
   rw [kirchhoffFormula_eq_sphericalMean hgs hhs, hd]
   simp only [unitSphereAverage, F, A]

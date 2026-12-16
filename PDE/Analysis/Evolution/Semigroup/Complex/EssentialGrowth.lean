@@ -161,7 +161,7 @@ theorem essGrowthBound_le_of_isCompactOperator_sub {S : NNReal → X →L[ℂ] X
         hess.trans (hS _)
     _ < Real.exp (ω₁ - ω) ^ (n + 1) * Real.exp (ω * ((n + 1 : ℕ) : NNReal)) := by gcongr
     _ = Real.exp (ω₁ * ((n + 1 : ℕ) : NNReal)) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add, NNReal.coe_natCast]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add, NNReal.coe_natCast]
         congr 1
         ring
 
@@ -226,6 +226,36 @@ theorem range_le_domain_generator_of_finiteDimensional {Q : X →L[ℂ] X} (hQ :
   have h2 : Q (Q y) = Q y := DFunLike.congr_fun hQ.eq y
   rw [h2] at h1
   exact (hWc.closure_subset_iff.mpr himg h1).1
+
+omit hT in
+/-- Finitely many points to the right of `ω'` have a common radius whose closed discs are
+disjoint and stay to the right of `ω'`. -/
+private theorem exists_radius_discs (Λ : Finset ℂ) {ω' : ℝ} (hΛ : ∀ μ ∈ Λ, ω' < μ.re) :
+    ∃ r : ℝ, 0 < r ∧ (∀ μ ∈ Λ, ω' < μ.re - r) ∧
+      (∀ μ ∈ Λ, ∀ ν ∈ Λ, μ ≠ ν → 2 * r < dist μ ν) := by
+  obtain ⟨r₁, hr₁, hr₁lt⟩ := Finset.exists_pos_forall_lt Λ (fun μ ↦ μ.re - ω')
+    fun μ hμ ↦ sub_pos.mpr (hΛ μ hμ)
+  obtain ⟨r₂, hr₂, hr₂lt⟩ := Finset.exists_pos_forall_lt ((Λ ×ˢ Λ).filter fun p ↦ p.1 ≠ p.2)
+    (fun p ↦ dist p.1 p.2 / 2) fun p hp ↦ half_pos (dist_pos.mpr (Finset.mem_filter.mp hp).2)
+  refine ⟨min r₁ r₂, lt_min hr₁ hr₂, fun μ hμ ↦ ?_, fun μ hμ ν hν hne ↦ ?_⟩
+  · have h1 := hr₁lt μ hμ
+    have h2 := min_le_left r₁ r₂
+    linarith
+  · have h1 := hr₂lt (μ, ν) (Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hμ, hν⟩, hne⟩)
+    have h2 := min_le_right r₁ r₂
+    linarith
+
+omit hT in
+/-- A closed disc whose leftmost point is to the right of `ω'` lies in the half-plane
+`Re z > ω'`. -/
+private theorem closedBall_subset_setOf_lt_re {μ : ℂ} {r ω' : ℝ} (h : ω' < μ.re - r) :
+    closedBall μ r ⊆ {z : ℂ | ω' < z.re} := fun z hz ↦ by
+  have h1 : |z.re - μ.re| ≤ r := by
+    rw [← Complex.sub_re]
+    exact (Complex.abs_re_le_norm (z - μ)).trans (by rwa [← dist_eq_norm])
+  have h3 := neg_abs_le (z.re - μ.re)
+  change ω' < z.re
+  linarith
 
 /-! ### The spectrum above the essential growth bound -/
 
@@ -378,32 +408,9 @@ theorem exists_spectral_gap {ω : ℝ} (hω : hT.essGrowthBound < ω) :
       obtain ⟨x, -, hx0, hx⟩ := (hΛ z).mp hzΛ
       exact LinearPMap.mem_spectrum_of_mem_graph_smul hx hx0⟩
   -- a radius for which the closed discs around `Λ` are disjoint and inside the half-plane
-  obtain ⟨r₁, hr₁, hr₁lt⟩ := Finset.exists_pos_forall_lt Λ (fun μ ↦ μ.re - ω')
-    fun μ hμ ↦ sub_pos.mpr (hω'r.trans (hΛre μ hμ))
-  obtain ⟨r₂, hr₂, hr₂lt⟩ := Finset.exists_pos_forall_lt ((Λ ×ˢ Λ).filter fun p ↦ p.1 ≠ p.2)
-    (fun p ↦ dist p.1 p.2 / 2) fun p hp ↦ half_pos (dist_pos.mpr (Finset.mem_filter.mp hp).2)
-  obtain ⟨r, hrdef⟩ : ∃ r, r = min r₁ r₂ := ⟨_, rfl⟩
-  have hr : 0 < r := by
-    rw [hrdef]
-    exact lt_min hr₁ hr₂
-  have hrre : ∀ μ ∈ Λ, ω' < μ.re - r := fun μ hμ ↦ by
-    have h1 := hr₁lt μ hμ
-    have h2 := min_le_left r₁ r₂
-    rw [hrdef]
-    linarith
-  have hrdist : ∀ μ ∈ Λ, ∀ ν ∈ Λ, μ ≠ ν → 2 * r < dist μ ν := fun μ hμ ν hν hne ↦ by
-    have h1 := hr₂lt (μ, ν) (Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hμ, hν⟩, hne⟩)
-    have h2 := min_le_right r₁ r₂
-    rw [hrdef]
-    linarith
-  have hball : ∀ μ ∈ Λ, closedBall μ r ⊆ {z : ℂ | ω' < z.re} := fun μ hμ z hz ↦ by
-    have h1 : |z.re - μ.re| ≤ r := by
-      rw [← Complex.sub_re]
-      exact (Complex.abs_re_le_norm (z - μ)).trans (by rwa [← dist_eq_norm])
-    have h2 := hrre μ hμ
-    have h3 := neg_abs_le (z.re - μ.re)
-    change ω' < z.re
-    linarith
+  obtain ⟨r, hr, hrre, hrdist⟩ := exists_radius_discs Λ fun μ hμ ↦ hω'r.trans (hΛre μ hμ)
+  have hball : ∀ μ ∈ Λ, closedBall μ r ⊆ {z : ℂ | ω' < z.re} := fun μ hμ ↦
+    closedBall_subset_setOf_lt_re (hrre μ hμ)
   have hnotΛ : ∀ μ ∈ Λ, ∀ z ∈ closedBall μ r, z ≠ μ → z ∉ Λ := fun μ hμ z hz hzμ hzΛ ↦ by
     have h1 := hrdist z hzΛ μ hμ hzμ
     have h2 : dist z μ ≤ r := hz

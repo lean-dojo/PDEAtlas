@@ -122,11 +122,11 @@ def nonlinearPicardMap {a b : ℝ} (hab : a ≤ b)
     (K : NNReal) (hK : ∀ t ∈ Set.Icc a b, LipschitzWith K (F t))
     (hzero : IntegrableOn (fun t ↦ F t 0) (Set.Icc a b) volume)
     (x₀ : E) : C(Set.Icc a b, E) → C(Set.Icc a b, E) := fun u ↦
-  ⟨fun t ↦ x₀ + ∫ s in a..t.1, nonlinearIntegrandOn hab F u s,
+  ⟨fun t ↦ x₀ + ∫ s in a..t.val, nonlinearIntegrandOn hab F u s,
     continuous_const.add
       (Continuous.comp
         ((integrable_nonlinearIntegrandOn hab F hF K hK hzero u).continuous_primitive a)
-        continuous_subtype_val)⟩
+        continuous_subtypeVal)⟩
 
 /-- The shared factorial estimate constructs the unique nonlinear fixed point
 on any finite interval, with no smallness condition on its length. -/
@@ -143,9 +143,9 @@ theorem existsUnique_isFixedPt_nonlinearPicardMap {a b : ℝ} (hab : a ≤ b)
     (fun u ↦ (integrable_nonlinearIntegrandOn hab F hF K hK hzero u).integrableOn)
     (fun _ _ ↦ rfl)
   intro u v t
-  simpa only [nonlinearIntegrandOn, Set.indicator_of_mem t.2,
-    Set.IccExtend_of_mem hab u t.2, Set.IccExtend_of_mem hab v t.2,
-    dist_eq_norm] using (hK t t.2).dist_le_mul (u t) (v t)
+  simpa only [nonlinearIntegrandOn, Set.indicator_of_mem t.property,
+    Set.IccExtend_of_mem hab u t.property, Set.IccExtend_of_mem hab v t.property,
+    dist_eq_norm] using (hK t t.property).dist_le_mul (u t) (v t)
 
 /-- The integral curve is unique among continuous curves. The integrand
 in the equation is the original field, without its zero extension. -/
@@ -156,28 +156,28 @@ theorem existsUnique_nonlinear_integralCurve {a b : ℝ} (hab : a ≤ b)
     (hzero : IntegrableOn (fun t ↦ F t 0) (Set.Icc a b) volume)
     (x₀ : E) :
     ∃! u : C(Set.Icc a b, E), ∀ t : Set.Icc a b,
-      u t = x₀ + ∫ s in a..t.1, F s (Set.IccExtend hab u s) := by
+      u t = x₀ + ∫ s in a..t.val, F s (Set.IccExtend hab u s) := by
   have heq (u : C(Set.Icc a b, E)) (t : Set.Icc a b) :
-      (∫ s in a..t.1, nonlinearIntegrandOn hab F u s) =
-        ∫ s in a..t.1, F s (Set.IccExtend hab u s) := by
+      (∫ s in a..t.val, nonlinearIntegrandOn hab F u s) =
+        ∫ s in a..t.val, F s (Set.IccExtend hab u s) := by
     apply intervalIntegral.integral_congr
     intro s hs
-    have hsI := (Set.uIcc_subset_Icc ⟨le_rfl, hab⟩ t.2) hs
+    have hsI := (Set.uIcc_subset_Icc ⟨le_rfl, hab⟩ t.property) hs
     exact Set.indicator_of_mem hsI _
   have hiff (u : C(Set.Icc a b, E)) :
       IsFixedPt (nonlinearPicardMap hab F hF K hK hzero x₀) u ↔
         ∀ t : Set.Icc a b,
-          u t = x₀ + ∫ s in a..t.1, F s (Set.IccExtend hab u s) := by
+          u t = x₀ + ∫ s in a..t.val, F s (Set.IccExtend hab u s) := by
     constructor
     · intro hu t
       have ht := congrArg (fun w : C(Set.Icc a b, E) ↦ w t) hu
-      change x₀ + (∫ s in a..t.1, nonlinearIntegrandOn hab F u s) = u t at ht
+      change x₀ + (∫ s in a..t.val, nonlinearIntegrandOn hab F u s) = u t at ht
       rw [heq] at ht
       exact ht.symm
     · intro hu
       apply ContinuousMap.ext
       intro t
-      change x₀ + (∫ s in a..t.1, nonlinearIntegrandOn hab F u s) = u t
+      change x₀ + (∫ s in a..t.val, nonlinearIntegrandOn hab F u s) = u t
       rw [heq]
       exact (hu t).symm
   obtain ⟨u, hu, huniq⟩ := existsUnique_isFixedPt_nonlinearPicardMap hab F hF K hK hzero x₀
@@ -238,13 +238,13 @@ theorem eqOn_of_nonlinear_ae_equation {a b : ℝ} (hab : a ≤ b)
       (hw : ∀ t : Set.Icc a b, W t = w t)
       (heq : ∀ t ∈ Set.Icc a b, w t = x₀ + ∫ s in a..t, F s (w s)) :
       ∀ t : Set.Icc a b,
-        W t = x₀ + ∫ s in a..t.1, F s (Set.IccExtend hab W s) := by
+        W t = x₀ + ∫ s in a..t.val, F s (Set.IccExtend hab W s) := by
     intro t
-    rw [hw, heq t t.2]
+    rw [hw, heq t t.property]
     congr 1
     apply intervalIntegral.integral_congr
     intro s hs
-    have hsI := (Set.uIcc_subset_Icc ⟨le_rfl, hab⟩ t.2) hs
+    have hsI := (Set.uIcc_subset_Icc ⟨le_rfl, hab⟩ t.property) hs
     change F s (w s) = F s (Set.IccExtend hab W s)
     rw [Set.IccExtend_of_mem hab W hsI, hw]
   obtain ⟨w, _, huniq⟩ := existsUnique_nonlinear_integralCurve hab F hF K hK hzero x₀

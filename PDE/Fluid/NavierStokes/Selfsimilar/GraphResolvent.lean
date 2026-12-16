@@ -202,9 +202,9 @@ theorem le_linearization_point_of_divergenceFree
     ‖gradientCLM (T.toH1 φ)‖ ^ 2 + (μ + n / 4 - 1 / 2 - M) * ‖massCLM (T.toH1 φ)‖ ^ 2 ≤
       (T.linearization b (T.graphPoint φ) + (0 : T.space →L[ℝ] StrongDual ℝ T.space)
         (T.point φ) + μ • T.l2Form (T.point φ)) (T.point φ) := by
-  have hφ := T.contDiff φ φ.2
-  have hc := T.hasCompactSupport φ φ.2
-  have hconv := convectionForm_testFieldH1_self hU hdivU hb hφ hc (hT φ φ.2)
+  have hφ := T.contDiff φ φ.property
+  have hc := T.hasCompactSupport φ φ.property
+  have hconv := convectionForm_testFieldH1_self hU hdivU hb hφ hc (hT φ φ.property)
   have hlow := neg_mul_le_integral_stretching hU hM hφ hc
   have hmass : massPairing (T.toH1 φ) (T.toH1 φ) = ∑ i, ∫ x, (φ : ℝ^n → ℝ^n) x i *
       (φ : ℝ^n → ℝ^n) x i := by

@@ -81,7 +81,7 @@ theorem norm_duhamel_sub_le (T : StronglyContinuousSemigroup E)
     rw [← map_sub]
     exact ((T (t - s).toNNReal).le_of_opNorm_le
       (hbound _ ⟨zero_le, hlag⟩) _).trans
-        (mul_le_mul_of_nonneg_left (hfg s ⟨hs.1.le, hs.2⟩) M.property)
+        (mul_le_mul_of_nonneg_left (hfg s ⟨hs.1.le, hs.2⟩) M.val_nonneg)
   simpa only [sub_zero, abs_of_nonneg ht.1] using
     intervalIntegral.norm_integral_le_of_norm_le_const hnorm
 

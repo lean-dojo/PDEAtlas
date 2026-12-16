@@ -275,7 +275,7 @@ theorem hopfLaxSpacetime_continuousOn_of_lipschitz {H φ : ℝ → ℝ} (hFin : 
     simpa only [Real.dist_eq] using PiLp.dist_apply_le p q (0 : Fin 2)
   rw [Real.dist_eq, add_mul]
   exact (HopfLax1D.abs_sub_hopfLax_le_lipschitz_spacetime hFin hφ hp hq).trans (add_le_add
-    (mul_le_mul_of_nonneg_left hspace K.2)
+    (mul_le_mul_of_nonneg_left hspace K.val_nonneg)
     (mul_le_mul_of_nonneg_left htime (HopfLax1D.timeLipschitzConstant_nonneg H K)))
 
 /-- The Hopf–Lax formula is a continuous viscosity solution on `t > 0` under the

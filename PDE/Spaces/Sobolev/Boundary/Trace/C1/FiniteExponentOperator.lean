@@ -96,20 +96,20 @@ theorem flattenCLM_eq_classicalPieceLp
           (ENNReal.ofReal p) Ω) (GraphSpace.baseIndex (m + 1) 1) :
           GraphSpace.DerivLp (m + 1) (ENNReal.ofReal p) Ω) :
           ℝ^(m + 1) → ℝ)) =ᵐ[domainMeasure (m + 1) Ω]
-        φ.1.toFun := by
+        φ.val.toFun := by
     rw [show U = GraphSpace.mkWkpSpaceOnOfContDiff
       (n := m + 1) (k := 1) (p := ENNReal.ofReal p) (Ω := Ω)
-      (f := φ.1.toFun) φ.1.contDiff
-      φ.1.hasCompactSupport by
+      (f := φ.val.toFun) φ.val.contDiff
+      φ.val.hasCompactSupport by
         exact globalTestFunctionToDomainW1pLinear_eq_mk
           (m := m) (Ω := Ω) (ENNReal.ofReal p) φ]
     simpa [GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       (GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (n := m + 1) (k := 1) (p := ENNReal.ofReal p) (Ω := Ω)
-        (f := φ.1.toFun) φ.1.contDiff
-        φ.1.hasCompactSupport (GraphSpace.baseIndex (m + 1) 1))
+        (f := φ.val.toFun) φ.val.contDiff
+        φ.val.hasCompactSupport (GraphSpace.baseIndex (m + 1) 1))
   have hF := Extension.C1.BoundaryPiece.flattenCLM_base_eq_classical_ae
-    (n := m + 1) (p := ENNReal.ofReal p) (Ω := Ω) i U φ.1.toFun hU
+    (n := m + 1) (p := ENNReal.ofReal p) (Ω := Ω) i U φ.val.toFun hU
   have hq := Trace.HalfSpace.CompactSupport.toUpperW1p_coordinate_ae p q
     (GraphSpace.baseIndex (m + 1) 1)
   have hF' :
@@ -246,7 +246,7 @@ theorem localPhysicalTraceLp_classical_apply_ae
       ℝ^(m + 1) → ℝ) =ᵐ[
         Boundary.Geometry.SurfaceMeasure.surfaceMeasure Ω]
       (chartBoundaryPatch (m := m) (Ω := Ω) i).indicator
-        (fun x ↦ (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x) := by
+        (fun x ↦ (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x) := by
   have h := chartPhysicalization_apply_ae_of_ae (ENNReal.ofReal p) i
     (localFlatTraceLp_classical_apply_ae (m := m) (Ω := Ω) p i φ)
   rwa [Set.indicator_congr (s := chartBoundaryPatch (m := m) (Ω := Ω) i) fun x hx ↦
@@ -387,7 +387,7 @@ theorem traceLp_classical
                   (hΩ.chart i z)) x =
             (chartBoundaryPatch (m := m) (Ω := Ω) i).indicator
               (fun z ↦
-                (hΩ.boundaryCutoff i).toFun z * φ.1.toFun z) x := by
+                (hΩ.boundaryCutoff i).toFun z * φ.val.toFun z) x := by
     apply MeasureTheory.ae_all_iff.2
     intro i
     exact
@@ -410,8 +410,8 @@ theorem traceLp_classical
   simp_rw [hxlocal]
   have hpatch : ∀ i : Fin hΩ.N,
       (chartBoundaryPatch (m := m) (Ω := Ω) i).indicator
-          (fun z ↦ (hΩ.boundaryCutoff i).toFun z * φ.1.toFun z) x =
-        (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x := by
+          (fun z ↦ (hΩ.boundaryCutoff i).toFun z * φ.val.toFun z) x =
+        (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x := by
     intro i
     by_cases hxSource : x ∈ (hΩ.chart i).source
     · have hxPatch :
@@ -442,7 +442,7 @@ theorem traceLp_testFunctionOn_eq_zero
           (n := m + 1) (k := 1) (p := ENNReal.ofReal p)
           (Ω := Ω) φ) = 0 := by
   let Φ : Trace.HalfSpace.GlobalTestFunction m :=
-    ⟨φ.1, Set.subset_univ _⟩
+    ⟨φ.val, Set.subset_univ _⟩
   have hinput :
       globalTestFunctionToDomainW1pLinear
           (m := m) (Ω := Ω) (ENNReal.ofReal p) Φ =
@@ -471,7 +471,7 @@ theorem traceLp_testFunctionOn_eq_zero
     rw [hΩ.isOpen.frontier_eq] at hxfrontier
     exact hxfrontier.2
   by_contra hne
-  exact hxNot (φ.2 (subset_tsupport _ hne))
+  exact hxNot (φ.property (subset_tsupport _ hne))
 
 /-- The finite-exponent trace restricted to the supported-core completion
 `W^{1,p}_0(Ω)`. -/
@@ -635,10 +635,10 @@ theorem domainW1pTwoEquivH1_globalTestFunction
     (ENNReal.ofReal_ofNat 2) _ _ _
     (GraphSpace.mkWkpSpaceOnOfContDiff
       (n := m + 1) (k := 1) (p := ENNReal.ofReal (2 : ℝ))
-      (Ω := Ω) φ.1.toFun φ.1.contDiff
-      φ.1.hasCompactSupport)).trans
+      (Ω := Ω) φ.val.toFun φ.val.contDiff
+      φ.val.hasCompactSupport)).trans
     (GraphSpace.mkWkpSpaceOnOfContDiff_congrExponent
-      (ENNReal.ofReal_ofNat 2) φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport)
+      (ENNReal.ofReal_ofNat 2) φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport)
 
 /-- The canonical boundary exponent identification commutes with literal
 restriction of ambient smooth functions. -/
@@ -656,15 +656,15 @@ theorem boundaryLpTwoEquivL2_globalTestFunction
     (globalTestFunctionBoundaryLpLinear
       (m := m) (Ω := Ω) (ENNReal.ofReal (2 : ℝ)) φ)).trans (by
       unfold globalTestFunctionBoundaryLpLinear
-      let hp : MemLp φ.1.toFun (ENNReal.ofReal (2 : ℝ))
+      let hp : MemLp φ.val.toFun (ENNReal.ofReal (2 : ℝ))
           (Boundary.Geometry.SurfaceMeasure.surfaceMeasure Ω) :=
-        φ.1.contDiff.continuous.memLp_of_hasCompactSupport
-          φ.1.hasCompactSupport
-      let hq : MemLp φ.1.toFun 2
+        φ.val.contDiff.continuous.memLp_of_hasCompactSupport
+          φ.val.hasCompactSupport
+      let hq : MemLp φ.val.toFun 2
           (Boundary.Geometry.SurfaceMeasure.surfaceMeasure Ω) :=
-        φ.1.contDiff.continuous.memLp_of_hasCompactSupport
-          φ.1.hasCompactSupport
-      change HEq (hp.toLp φ.1.toFun) (hq.toLp φ.1.toFun)
+        φ.val.contDiff.continuous.memLp_of_hasCompactSupport
+          φ.val.hasCompactSupport
+      change HEq (hp.toLp φ.val.toFun) (hq.toLp φ.val.toFun)
       exact MeasureTheory.MemLp.toLp_heq_of_exponent_eq
         (ENNReal.ofReal_ofNat 2) hp hq)
 

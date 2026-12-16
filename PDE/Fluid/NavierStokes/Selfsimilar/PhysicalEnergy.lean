@@ -43,20 +43,20 @@ theorem continuous_weightedPhysicalL2_Iic (T : E →L[ℝ] WholeSpaceL2 n) (η :
         apply Real.exp_le_exp.mpr
         have hτ : τ.val ≤ a := τ.property
         linarith⟩ : Ici (Real.exp (-a / 2)))) :=
-    (Real.continuous_exp.comp (continuous_subtype_val.neg.div_const 2)).subtype_mk _
+    (Real.continuous_exp.comp (continuous_subtypeVal.neg.div_const 2)).subtype_mk _
   have hinput : Continuous (fun τ : Iic a ↦ T (ancientLift η u τ)) :=
-    T.continuous.comp ((ancientLift η u).continuous.comp continuous_subtype_val)
+    T.continuous.comp ((ancientLift η u).continuous.comp continuous_subtypeVal)
   have hd := (continuous_l2Dilation_Ici (n := n) (Real.exp_pos (-a / 2))).comp
     (hinput.prodMk hfactor)
   simpa only [Function.comp_def, Pi.smul_def', Pi.neg_apply,
     weightedPhysicalL2, physicalL2Rescaling, smul_apply] using
-    (Real.continuous_exp.comp (continuous_subtype_val.neg.div_const 2)).smul hd
+    (Real.continuous_exp.comp (continuous_subtypeVal.neg.div_const 2)).smul hd
 
 /-- First physical derivative fields are strongly continuous in ancient time. -/
 theorem continuous_physicalDerivativeL2_Iic (T : E →L[ℝ] WholeSpaceL2 n) (η : ℝ)
     {a : ℝ} (u : Iic a →ᵇ E) :
     Continuous (fun τ : Iic a ↦ physicalDerivativeL2 T η u τ) :=
-  (Real.continuous_exp.comp (continuous_subtype_val.neg.div_const 2)).smul
+  (Real.continuous_exp.comp (continuous_subtypeVal.neg.div_const 2)).smul
     (continuous_weightedPhysicalL2_Iic T η u)
 
 /-- The physical field is strongly continuous on the positive physical time interval. -/
@@ -67,7 +67,7 @@ theorem continuousOn_weightedPhysicalL2_log (T : E →L[ℝ] WholeSpaceL2 n) (η
   rw [Set.domRestrict_def]
   have hlog : Continuous (fun t : Ioc 0 (Real.exp a) ↦
       (⟨Real.log t.val, (Real.log_le_iff_le_exp t.property.1).mpr t.property.2⟩ : Iic a)) :=
-    (continuous_subtype_val.log (fun t ↦ t.property.1.ne')).subtype_mk _
+    (continuous_subtypeVal.log (fun t ↦ t.property.1.ne')).subtype_mk _
   have h := (continuous_weightedPhysicalL2_Iic T η u).comp hlog
   simpa only [Function.comp_def] using h
 
@@ -80,7 +80,7 @@ theorem continuousOn_physicalDerivativeL2_log (T : E →L[ℝ] WholeSpaceL2 n) (
   rw [Set.domRestrict_def]
   have hlog : Continuous (fun t : Ioc 0 (Real.exp a) ↦
       (⟨Real.log t.val, (Real.log_le_iff_le_exp t.property.1).mpr t.property.2⟩ : Iic a)) :=
-    (continuous_subtype_val.log (fun t ↦ t.property.1.ne')).subtype_mk _
+    (continuous_subtypeVal.log (fun t ↦ t.property.1.ne')).subtype_mk _
   have h := (continuous_physicalDerivativeL2_Iic T η u).comp hlog
   simpa only [Function.comp_def] using h
 
@@ -131,7 +131,7 @@ theorem norm_physicalDerivativeL2_log_sq_le (T : E →L[ℝ] WholeSpaceL2 n)
       (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr
         (norm_physicalDerivativeL2_le T η u (Real.log t))
     _ = _ := by
-      rw [mul_pow, ← Real.exp_nat_mul, Real.rpow_def_of_pos ht]
+      rw [mul_pow, ← Real.exp_natCast_mul, Real.rpow_def_of_pos ht]
       congr 1
       congr 1
       ring

@@ -39,7 +39,7 @@ theorem continuousOn_lpNorm_of_common_spatial_support
     (f := fun t : Icc s τ ↦ fun x ↦ v (timeSpaceCons t x))
   · apply hv.comp_continuous
       ((timeSpaceContinuousLinearEquiv n).symm.continuous.comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd))
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd))
     intro q
     simpa using And.intro (hs.trans_le q.1.property.1) (q.1.property.2.trans_lt hτ)
   · intro t x hx

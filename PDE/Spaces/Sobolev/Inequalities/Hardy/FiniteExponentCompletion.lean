@@ -73,7 +73,7 @@ noncomputable def hardyLpTestQuotient
     (p : ℝ) (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
     Lp ℝ (ENNReal.ofReal p) (volume : Measure ℝ) :=
   let u : ℝ → ℝ :=
-    φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+    φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
   (memLp_div_id_of_hasCompactSupport_at
     (p := ENNReal.ofReal p)
     (testFunctionOn_positiveHalfLine_comp_contDiff φ).continuous
@@ -90,7 +90,7 @@ theorem hardyLpTestQuotient_apply_ae
     ((hardyLpTestQuotient p φ :
       Lp ℝ (ENNReal.ofReal p) (volume : Measure ℝ)) : ℝ → ℝ) =ᵐ[volume]
         fun r ↦
-          φ.1.toFun
+          φ.val.toFun
               ((PiLp.equivOfUnique 2 ℝ
                 (fun _ : Fin 1 ↦ ℝ)).symm r) / r := by
   exact (memLp_div_id_of_hasCompactSupport_at
@@ -130,7 +130,7 @@ the norm of the first weak-derivative coordinate in the Sobolev bundle.
 theorem norm_deriv_pullback_eq_testFunctionToWkp_coordinate
     (φ : GraphSpace.TestFunctionOn 1 (HalfSpace.upper 1)) :
     let u : ℝ → ℝ :=
-      φ.1.toFun ∘
+      φ.val.toFun ∘
         (PiLp.equivOfUnique 2 ℝ
           (fun _ : Fin 1 ↦ ℝ)).symm
     let hd : MemLp (deriv u) (ENNReal.ofReal p)
@@ -149,17 +149,17 @@ theorem norm_deriv_pullback_eq_testFunctionToWkp_coordinate
   dsimp only
   rw [Lp.norm_toLp, GraphSpace.norm_testFunctionToWkp_coordinate_eq_eLpNorm_toReal]
   congr 1
-  let d : ℝ^1 → ℝ := fun x ↦ (∂[0] φ.1.toFun) x
+  let d : ℝ^1 → ℝ := fun x ↦ (∂[0] φ.val.toFun) x
   have hdmeas : AEStronglyMeasurable d (volume : Measure (ℝ^1)) :=
-    (PDE.contDiff_top_partialDeriv φ.1.contDiff).continuous.aestronglyMeasurable
+    (PDE.contDiff_top_partialDeriv φ.val.contDiff).continuous.aestronglyMeasurable
   have hdsupp : Function.support d ⊆ HalfSpace.upper 1 := (subset_tsupport d).trans
-    ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))).trans φ.2)
-  calc eLpNorm (deriv (φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm))
+    ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))).trans φ.property)
+  calc eLpNorm (deriv (φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm))
         (ENNReal.ofReal p) volume
       = eLpNorm (d ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm) (ENNReal.ofReal p)
           volume :=
         eLpNorm_congr_ae (ae_of_all _ fun t ↦ PDE.deriv_comp_equivOfUnique_symm _ t
-          (φ.1.contDiff.differentiable (by simp)).differentiableAt)
+          (φ.val.contDiff.differentiable (by simp)).differentiableAt)
     _ = eLpNorm d (ENNReal.ofReal p) volume :=
         eLpNorm_comp_measurePreserving hdmeas ((PiLp.volume_preserving_toLp (Fin 1)).comp
           ((volume_preserving_funUnique (Fin 1) ℝ).symm _))
@@ -183,7 +183,7 @@ theorem hardyLpTestQuotientLinear_bound_deriv
               GraphSpace.WkpAmbientOn 1 1
                 (ENNReal.ofReal p) (HalfSpace.upper 1))
           (GraphSpace.singleDerivIndex (n := 1) 0))‖ := by
-  let u : ℝ → ℝ := φ.1.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
+  let u : ℝ → ℝ := φ.val.toFun ∘ (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm
   have hu1 : ContDiff ℝ 1 u := (testFunctionOn_positiveHalfLine_comp_contDiff φ).of_le
     (show (1 : WithTop ℕ∞) ≤ (⊤ : ℕ∞) by simp)
   let hq := memLp_div_id_of_hasCompactSupport_at (p := ENNReal.ofReal p)

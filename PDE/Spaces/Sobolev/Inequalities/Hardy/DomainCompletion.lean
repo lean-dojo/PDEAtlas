@@ -41,6 +41,7 @@ theorem memLp_domainDistanceQuotient (hp : 1 < p) (φ : TestFunctionOn n Ω) :
     MemLp (domainDistanceQuotient φ) (ENNReal.ofReal p) (domainMeasure n Ω) := by
   obtain ⟨C, hC, hbound⟩ :=
     exists_eLpNorm_domainDistanceQuotient_le_graphNorm (n := n) (Ω := Ω) hp
+  rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))]
   exact (hbound φ).trans_lt (ENNReal.mul_lt_top hC.lt_top eNorm_lt_top)
 
 /-- Literal division by boundary distance on the smooth core, as an `Lᵖ(Ω)` class. -/
@@ -146,7 +147,7 @@ theorem hardyDomainW1p0Quotient_apply_ae (hp : 1 < p)
     simpa only [← hφ, testFunctionToWkp0Linear, LinearMap.coe_mk, AddHom.coe_mk] using hvlim
   have hbase := ((wkpBaseCoordinateCLM (n := n) (m := 1)
     (p := ENNReal.ofReal p) (Ω := Ω)).continuous.tendsto u.val).comp
-      (continuous_subtype_val.tendsto u |>.comp hlim)
+      (continuous_subtypeVal.tendsto u |>.comp hlim)
   obtain ⟨s, hs, hbaseAE⟩ :=
     (tendstoInMeasure_of_tendsto_Lp hbase).exists_seq_tendsto_ae
   have hquot := ((hardyDomainW1p0Quotient (n := n) (Ω := Ω) hp).continuous.tendsto u).comp

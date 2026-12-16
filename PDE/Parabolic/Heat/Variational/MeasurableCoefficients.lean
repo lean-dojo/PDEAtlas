@@ -84,58 +84,58 @@ variable {n : ℕ} {Ω : Set (ℝ^n)} {μ : Measure ℝ}
 def principalSection (C : BoundedMeasurableCoefficients n Ω μ)
     (t : ℝ) (i j : Fin n) : DerivLp n ∞ Ω :=
   (exists_bounded_Linfty_sections (C.principal_measurable i j)
-    C.bound.2 (C.principal_bound i j)).choose t
+    C.bound.val_nonneg (C.principal_bound i j)).choose t
 
 /-- Spatial L∞ sections of the drift coefficients. -/
 def driftSection (C : BoundedMeasurableCoefficients n Ω μ)
     (t : ℝ) (i : Fin n) : DerivLp n ∞ Ω :=
   (exists_bounded_Linfty_sections (C.drift_measurable i)
-    C.bound.2 (C.drift_bound i)).choose t
+    C.bound.val_nonneg (C.drift_bound i)).choose t
 
 /-- Spatial L∞ sections of the potential. -/
 def potentialSection (C : BoundedMeasurableCoefficients n Ω μ)
     (t : ℝ) : DerivLp n ∞ Ω :=
   (exists_bounded_Linfty_sections C.potential_measurable
-    C.bound.2 C.potential_bound).choose t
+    C.bound.val_nonneg C.potential_bound).choose t
 
 /-- Every chosen principal section obeys the original essential coefficient bound. -/
 theorem norm_principalSection_le (C : BoundedMeasurableCoefficients n Ω μ)
     (t : ℝ) (i j : Fin n) : ‖C.principalSection t i j‖ ≤ C.bound :=
   (exists_bounded_Linfty_sections (C.principal_measurable i j)
-    C.bound.2 (C.principal_bound i j)).choose_spec.1 t
+    C.bound.val_nonneg (C.principal_bound i j)).choose_spec.1 t
 
 /-- Every chosen drift section obeys the original essential coefficient bound. -/
 theorem norm_driftSection_le (C : BoundedMeasurableCoefficients n Ω μ)
     (t : ℝ) (i : Fin n) : ‖C.driftSection t i‖ ≤ C.bound :=
   (exists_bounded_Linfty_sections (C.drift_measurable i)
-    C.bound.2 (C.drift_bound i)).choose_spec.1 t
+    C.bound.val_nonneg (C.drift_bound i)).choose_spec.1 t
 
 /-- Every chosen potential section obeys the original essential coefficient bound. -/
 theorem norm_potentialSection_le (C : BoundedMeasurableCoefficients n Ω μ)
     (t : ℝ) : ‖C.potentialSection t‖ ≤ C.bound :=
   (exists_bounded_Linfty_sections C.potential_measurable
-    C.bound.2 C.potential_bound).choose_spec.1 t
+    C.bound.val_nonneg C.potential_bound).choose_spec.1 t
 
 /-- The principal sections represent the raw coefficients at almost every time. -/
 theorem principalSection_ae (C : BoundedMeasurableCoefficients n Ω μ) (i j : Fin n) :
     ∀ᵐ t ∂μ, (fun x ↦ C.principal i j (t, x)) =ᵐ[domainMeasure n Ω]
       (C.principalSection t i j : (ℝ^n) → ℝ) :=
   (exists_bounded_Linfty_sections (C.principal_measurable i j)
-    C.bound.2 (C.principal_bound i j)).choose_spec.2
+    C.bound.val_nonneg (C.principal_bound i j)).choose_spec.2
 
 /-- The drift sections represent the raw coefficients at almost every time. -/
 theorem driftSection_ae (C : BoundedMeasurableCoefficients n Ω μ) (i : Fin n) :
     ∀ᵐ t ∂μ, (fun x ↦ C.drift i (t, x)) =ᵐ[domainMeasure n Ω]
       (C.driftSection t i : (ℝ^n) → ℝ) :=
   (exists_bounded_Linfty_sections (C.drift_measurable i)
-    C.bound.2 (C.drift_bound i)).choose_spec.2
+    C.bound.val_nonneg (C.drift_bound i)).choose_spec.2
 
 /-- The potential sections represent the raw coefficient at almost every time. -/
 theorem potentialSection_ae (C : BoundedMeasurableCoefficients n Ω μ) :
     ∀ᵐ t ∂μ, (fun x ↦ C.potential (t, x)) =ᵐ[domainMeasure n Ω]
       (C.potentialSection t : (ℝ^n) → ℝ) :=
   (exists_bounded_Linfty_sections C.potential_measurable
-    C.bound.2 C.potential_bound).choose_spec.2
+    C.bound.val_nonneg C.potential_bound).choose_spec.2
 
 /-- The full divergence form associated with the raw coefficient sections. -/
 def form (C : BoundedMeasurableCoefficients n Ω μ)
@@ -221,7 +221,7 @@ theorem ae_integratedElliptic (C : BoundedMeasurableCoefficients n Ω μ)
 theorem lowerOrderBounds (C : BoundedMeasurableCoefficients n Ω μ) (t : ℝ) :
     LowerOrderBounds (fun i ↦ mulLpLeft (C.driftSection t i))
       (mulLpLeft (C.potentialSection t)) C.bound C.bound :=
-  ⟨C.bound.2, C.bound.2,
+  ⟨C.bound.val_nonneg, C.bound.val_nonneg,
     fun i ↦ (norm_mulLpLeft_le (p := 2) _).trans (C.norm_driftSection_le t i),
     (norm_mulLpLeft_le (p := 2) _).trans (C.norm_potentialSection_le t)⟩
 

@@ -53,20 +53,20 @@ private theorem trace_posPart_of_continuous_representatives
   apply Lp.ext
   have hbase : baseRepresentative
       (globalTestFunctionToDomainW1pLinear (Ω := Ω) p φ)
-        =ᵐ[domainMeasure (m + 1) Ω] φ.1.toFun := by
+        =ᵐ[domainMeasure (m + 1) Ω] φ.val.toFun := by
     rw [globalTestFunctionToDomainW1pLinear_eq_mk]
     simpa only [baseRepresentative, baseIndex_toList, iteratedPartialDeriv] using
-      mkWkpSpaceOnOfContDiff_apply_ae (Ω := Ω) φ.1.toFun φ.1.contDiff
-        φ.1.hasCompactSupport (baseIndex (m + 1) 1)
+      mkWkpSpaceOnOfContDiff_apply_ae (Ω := Ω) φ.val.toFun φ.val.contDiff
+        φ.val.hasCompactSupport (baseIndex (m + 1) 1)
   have hpos := lipschitzCompositionOn_base_ae H.isOpen Lp.lipschitzWith_pos_part
     (globalTestFunctionToDomainW1pLinear (Ω := Ω) p φ)
   have hleft := hT
     (lipschitzCompositionOn H.isOpen Lp.lipschitzWith_pos_part
       (globalTestFunctionToDomainW1pLinear (Ω := Ω) p φ))
-    (φ.1.contDiff.continuous.max continuous_const).continuousOn
+    (φ.val.contDiff.continuous.max continuous_const).continuousOn
     (hpos.trans (hbase.fun_comp (fun s : ℝ ↦ max s 0)))
   have hright := hT (globalTestFunctionToDomainW1pLinear (Ω := Ω) p φ)
-    φ.1.contDiff.continuous.continuousOn hbase
+    φ.val.contDiff.continuous.continuousOn hbase
   exact hleft.trans ((Lp.coeFn_posPart _).trans
     (hright.fun_comp (fun s : ℝ ↦ max s 0))).symm
 

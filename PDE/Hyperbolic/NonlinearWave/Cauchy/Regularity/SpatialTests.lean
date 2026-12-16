@@ -45,7 +45,7 @@ theorem memLp_iteratedPartialDeriv (φ : 𝓢(ℝ^n, ℝ)) (a : List (Fin n)) :
       rfl
   obtain ⟨ψ, hψ⟩ := hex
   rw [← hψ]
-  exact ψ.memLp 2 volume
+  exact ψ.memLp 2 (by norm_num) volume
 
 /-- A real Schwartz function as a whole-space weak-derivative Sobolev bundle. -/
 def toWkpSpace (φ : 𝓢(ℝ^n, ℝ)) (k : ℕ) : W^{k,2}(ℝ^n) :=

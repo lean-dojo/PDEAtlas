@@ -70,7 +70,7 @@ theorem exists_frozen_comparison
     filter_upwards [ae_all_iff.mpr fun i ↦ ae_all_iff.mpr (hb i)] with x hx
     simpa only [hx] using hell
   have hdiff (i j : Fin n) : ‖b i j - a i j‖ ≤ K * R ^ (γ : ℝ) := by
-    apply Lp.norm_top_le_of_ae_bound (by positivity)
+    apply Lp.norm_le_of_ae_bound_top (by positivity)
     filter_upwards [Lp.coeFn_sub (b i j) (a i j), hb i j, hrep i j,
       ae_restrict_mem isOpen_ball.measurableSet] with x hsub hbx hax hx
     rw [hsub, Pi.sub_apply, hbx, hax, norm_sub_rev]

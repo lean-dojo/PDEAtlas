@@ -59,7 +59,7 @@ def boundedInverse (hclosed : B.IsClosed) (hB : Function.Bijective B.toFun) : F 
 theorem boundedInverse_apply (hclosed : B.IsClosed) (hB : Function.Bijective B.toFun)
     (x : B.domain) :
     B.boundedInverse hclosed hB (B x) = x :=
-  inverse_apply_eq (ker_eq_bot.mpr hB.1) rfl
+  inverse_apply_eq (ker_eq_bot.mpr hB.1) _ x.property rfl
 
 /-- Every value of the bounded inverse lies in the original operator domain. -/
 theorem boundedInverse_mem_domain (hclosed : B.IsClosed) (hB : Function.Bijective B.toFun)

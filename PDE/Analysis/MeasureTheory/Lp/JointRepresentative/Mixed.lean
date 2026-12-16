@@ -80,8 +80,8 @@ theorem eLpNorm_jointRepresentative (u : Lp (Lp E p ν) q μ) :
 /-- The mixed norm of the joint representative is finite. -/
 theorem memLp_eLpNorm_jointRepresentative (u : Lp (Lp E p ν) q μ) :
     MemLp (fun t ↦ eLpNorm (fun x ↦ (Lp.jointRepresentative u) (t, x)) p ν) q μ := by
-  change eLpNorm _ _ _ < ∞
-  rw [eLpNorm_jointRepresentative]
+  rw [memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ q)),
+    eLpNorm_jointRepresentative]
   exact eNorm_lt_top
 
 end Norm

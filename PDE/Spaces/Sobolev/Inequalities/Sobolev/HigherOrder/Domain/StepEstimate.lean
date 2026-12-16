@@ -77,7 +77,7 @@ theorem norm_subcriticalEmbeddingCLM_firstOrder_le
     have hfinite (i : Fin n) :
         eLpNorm (∂[i] f) (p : ℝ≥0∞) volume ≠ ∞ :=
       ((PDE.contDiff_top_iteratedPartialDeriv hf [i]).continuous.memLp_of_hasCompactSupport
-        (hasCompactSupport_iteratedPartialDeriv hcs [i])).ne_top
+        (hasCompactSupport_iteratedPartialDeriv hcs [i])).eLpNorm_lt_top.ne
     have hgns := eLpNorm_le_sum_eLpNorm_partialDeriv_of_eq
       (hf.of_le (by simp)) hcs hp hn
       (by
@@ -132,7 +132,7 @@ theorem eLpNorm_firstOrder_le_of_extension
         ENNReal.ofReal ‖I V‖ := by
     have hmem := memLp_higherOrderExponent hp hn (by simpa using hsub) V
     have hcoe : (I V : ℝ^n → ℝ) =ᵐ[volume] globalBaseFunction V := hmem.coeFn_toLp
-    rw [Lp.norm_def, eLpNorm_congr_ae hcoe, ENNReal.ofReal_toReal hmem.ne_top]
+    rw [Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top _), eLpNorm_congr_ae hcoe]
   calc
     eLpNorm (baseRepresentative U) _ (domainMeasure n Ω) =
         eLpNorm (globalBaseFunction V) _ (domainMeasure n Ω) :=

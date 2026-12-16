@@ -56,12 +56,12 @@ theorem norm_ancientLift_le (β : ℝ) {a : ℝ} (u : Iic a →ᵇ F) (s : ℝ) 
 def ofAncientBound (β : ℝ) {a : ℝ} (f : C(ℝ, F)) (C : ℝ)
     (hbound : ∀ t ≤ a, ‖f t‖ ≤ Real.exp (β * t) * C) : Iic a →ᵇ F :=
   ofNormedAddCommGroup (fun t ↦ Real.exp (-(β * t)) • f t)
-    ((Real.continuous_exp.comp (continuous_const.mul continuous_subtype_val).neg).smul
-      (f.continuous.comp continuous_subtype_val)) C fun t ↦ by
+    ((Real.continuous_exp.comp (continuous_const.mul continuous_subtypeVal).neg).smul
+      (f.continuous.comp continuous_subtypeVal)) C fun t ↦ by
     rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
     calc
       Real.exp (-(β * t)) * ‖f t‖ ≤ Real.exp (-(β * t)) * (Real.exp (β * t) * C) :=
-        mul_le_mul_of_nonneg_left (hbound t t.2) (Real.exp_nonneg _)
+        mul_le_mul_of_nonneg_left (hbound t t.property) (Real.exp_nonneg _)
       _ = C := by
         rw [Real.exp_neg, ← mul_assoc, inv_mul_cancel₀ (Real.exp_ne_zero _), one_mul]
 

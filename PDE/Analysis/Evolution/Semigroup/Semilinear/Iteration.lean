@@ -50,17 +50,17 @@ theorem dist_iterate_picardMap_apply_le (T : StronglyContinuousSemigroup E)
         (L : ℝ) * (((M * L * s) ^ n / n.factorial) * dist u v)
       have hD : Continuous D := by fun_prop
       have hfg : ∀ s ∈ Icc (0 : ℝ) (t : ℝ),
-          ‖F (IccExtend τ.property ((P^[n]) u) s) -
-            F (IccExtend τ.property ((P^[n]) v) s)‖ ≤ D s := by
+          ‖F (IccExtend τ.val_nonneg ((P^[n]) u) s) -
+            F (IccExtend τ.val_nonneg ((P^[n]) v) s)‖ ≤ D s := by
         intro s hs
         have hsτ : s ∈ Icc (0 : ℝ) (τ : ℝ) := ⟨hs.1, hs.2.trans t.property.2⟩
         have hdist := (hF.dist_le_mul (((P^[n]) u) ⟨s, hsτ⟩)
           (((P^[n]) v) ⟨s, hsτ⟩)).trans
-            (mul_le_mul_of_nonneg_left (hn ⟨s, hsτ⟩) L.property)
-        have hu : IccExtend τ.property ((P^[n]) u) s = ((P^[n]) u) ⟨s, hsτ⟩ :=
-          IccExtend_of_mem τ.property ((P^[n]) u) hsτ
-        have hv : IccExtend τ.property ((P^[n]) v) s = ((P^[n]) v) ⟨s, hsτ⟩ :=
-          IccExtend_of_mem τ.property ((P^[n]) v) hsτ
+            (mul_le_mul_of_nonneg_left (hn ⟨s, hsτ⟩) L.val_nonneg)
+        have hu : IccExtend τ.val_nonneg ((P^[n]) u) s = ((P^[n]) u) ⟨s, hsτ⟩ :=
+          IccExtend_of_mem τ.val_nonneg ((P^[n]) u) hsτ
+        have hv : IccExtend τ.val_nonneg ((P^[n]) v) s = ((P^[n]) v) ⟨s, hsτ⟩ :=
+          IccExtend_of_mem τ.val_nonneg ((P^[n]) v) hsτ
         simpa only [hu, hv, D, dist_eq_norm] using hdist
       have hnorm := T.norm_duhamel_sub_le_integral
         (F.continuous.comp ((P^[n]) u).continuous.Icc_extend')
@@ -69,9 +69,9 @@ theorem dist_iterate_picardMap_apply_le (T : StronglyContinuousSemigroup E)
       rw [iterate_succ_apply', iterate_succ_apply']
       change dist
         (T (t : ℝ).toNNReal x₀ +
-          T.duhamel (fun s ↦ F (IccExtend τ.property ((P^[n]) u) s)) t)
+          T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg ((P^[n]) u) s)) t)
         (T (t : ℝ).toNNReal x₀ +
-          T.duhamel (fun s ↦ F (IccExtend τ.property ((P^[n]) v) s)) t) ≤ _
+          T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg ((P^[n]) v) s)) t) ≤ _
       rw [dist_add_left, dist_eq_norm]
       refine hnorm.trans_eq ?_
       dsimp only [D]

@@ -101,7 +101,7 @@ theorem lipschitzWith_lipschitzRepresentative (U : W^{1,∞}(ℝ^n; F)) :
 theorem norm_lipschitzRepresentative_eq (U : W^{1,∞}(ℝ^n; F)) :
     ‖lipschitzRepresentative U‖ = ‖U.val (baseIndex n 1)‖ := by
   apply le_antisymm (exists_boundedContinuous_lipschitz_representative U).choose_spec.2.2
-  apply Lp.norm_top_le_of_ae_bound (norm_nonneg _)
+  apply Lp.norm_le_of_ae_bound_top (norm_nonneg _)
   have heq : (lipschitzRepresentative U : ℝ^n → F) =ᵐ[domainMeasure n (⊤ : Opens ℝ^n)]
       (U.val (baseIndex n 1) : ℝ^n → F) := by
     simpa only [domainMeasure, Opens.coe_top, Measure.restrict_univ] using

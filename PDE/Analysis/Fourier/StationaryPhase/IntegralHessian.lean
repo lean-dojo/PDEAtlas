@@ -64,7 +64,7 @@ theorem contDiff_integralHessian {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ�
         (contDiff_const.add (contDiff_snd.smul (contDiff_fst.sub contDiff_const))))
   exact contDiff_integral_compact_parametrization
     (μ := volume.comap (Subtype.val : Icc (0 : ℝ) 1 → ℝ))
-    hfamily continuous_subtype_val
+    hfamily continuous_subtypeVal
 
 /-- The compact-index definition agrees with the usual interval integral. -/
 theorem integralHessian_eq_intervalIntegral (f : E → ℝ) (p x : E) :

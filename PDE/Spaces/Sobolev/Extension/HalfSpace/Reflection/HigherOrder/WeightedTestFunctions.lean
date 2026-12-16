@@ -110,7 +110,7 @@ theorem weightedTest_succ_zero_on_boundary (r : ℕ) (hr : r ≤ k)
   have hcoef (j : Fin (k + 1)) :
       reflectionCoeff k j * reflectionNode k j ^ (r + 1) *
         |(reflectionNode k j)⁻¹| = -(reflectionCoeff k j * reflectionNode k j ^ r) := by
-    rw [pow_succ, abs_of_neg (inv_neg''.mpr (reflectionNode_neg k j))]
+    rw [pow_succ, abs_of_neg (inv_neg_iff.mpr (reflectionNode_neg k j))]
     have ha := (reflectionNode_neg k j).ne
     field_simp
   simp_rw [normalDilation_eq_self _ _ x hx, hcoef, neg_mul, Finset.sum_neg_distrib]

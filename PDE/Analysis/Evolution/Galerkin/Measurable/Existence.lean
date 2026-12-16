@@ -133,7 +133,7 @@ theorem IsGelfandIntegratedWeakSolution.exists_of_measurable_galerkin
     MemLp.of_bound hellMeasIoc (Mell : ℝ) hellBoundAE
   apply IsGelfandIntegratedWeakSolution.exists_of_ae_approximations
     (M := (Mell : ℝ)) (MB := (MB : ℝ))
-    T S P hdenseEnergy B ell hab hC MB.2
+    T S P hdenseEnergy B ell hab hC MB.val_nonneg
     hBmeasIoc hBboundAE hellMem uInit
   simpa only [u₀] using G
 

@@ -47,7 +47,7 @@ theorem traceLp_eq_of_base_ae_mollifiedExtension
     exact hU.trans (memLp_mollifiedExtension μ ENNReal.ofReal_ne_top hg).coeFn_toLp.symm
   apply tendsto_nhds_unique (tendsto_heightAverageLp n p hp U)
   simpa only [hbase] using tendsto_heightAverageLp_mollifiedExtension μ p hp.le hg
-    (fun ε : Ioi (0 : ℝ) ↦ (ε : ℝ)) (fun ε ↦ ε.2) tendsto_comap
+    (fun ε : Ioi (0 : ℝ) ↦ (ε : ℝ)) (fun ε ↦ ε.property) tendsto_comap
 
 /-- The physical boundary values of a Sobolev representative of the mollified
 extension agree almost everywhere with the original datum. -/

@@ -31,15 +31,15 @@ variable {n : ℕ} {Ω : Set (ℝ^n)}
 cannot vanish after passage to the `L²` coordinate. -/
 theorem baseCoordCLM_testFunction_ne_zero
     (hΩ : IsOpen Ω) (φ : TestFunctionOn n Ω) {x : ℝ^n}
-    (hx : x ∈ Ω) (hφ : φ.1.toFun x ≠ 0) :
+    (hx : x ∈ Ω) (hφ : φ.val.toFun x ≠ 0) :
     baseCoordCLM (testFunctionToH10 φ) ≠ 0 := by
   intro hz
   have hae := baseCoordCLM_testFunction_apply_ae φ
   rw [hz] at hae
-  have hzero : φ.1.toFun =ᵐ[volume.restrict Ω] 0 :=
+  have hzero : φ.val.toFun =ᵐ[volume.restrict Ω] 0 :=
     hae.symm.trans (Lp.coeFn_zero ℝ 2 (domainMeasure n Ω))
   exact hφ (Measure.eqOn_open_of_ae_eq hzero hΩ
-    φ.1.contDiff.continuous.continuousOn continuous_const.continuousOn hx)
+    φ.val.contDiff.continuous.continuousOn continuous_const.continuousOn hx)
 
 /-- A nonempty open domain contains a supported smooth bump whose
 `L²` base coordinate is nonzero. No boundary regularity is needed. -/

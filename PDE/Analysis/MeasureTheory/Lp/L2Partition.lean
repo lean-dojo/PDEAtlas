@@ -101,6 +101,7 @@ theorem exists_restrictionL2_isometry (μ : Measure α)
         simp only [ENNReal.toReal_ofNat, Real.rpow_two] at hnorm
         have hsum := (hasSum_norm_restrictionL2_sq μ s hpartition f).tsum_eq
         change (∑' j : ι, ‖R j f‖ ^ 2) = ‖f‖ ^ 2 at hsum
+        change _ = ∑' j : ι, ‖R j f‖ ^ 2 at hnorm
         rw [hsum] at hnorm
         nlinarith [norm_nonneg f,
           norm_nonneg (⟨fun j ↦ R j f, hmem f⟩ :

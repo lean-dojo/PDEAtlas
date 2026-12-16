@@ -153,6 +153,7 @@ theorem memLp_height_smul_mollifyVector (μ : Mollifier n)
       a (splitTangentialNormal z).2 •
         mollifyVector μ (splitTangentialNormal z).2 g (splitTangentialNormal z).1)
       p (volume.restrict ℝ^(n + 1)₊) := by
+  rw [memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le Fact.out)]
   apply lt_of_le_of_lt (eLpNorm_height_smul_mollifyVector_le μ hp hg ha hC hT)
   exact ENNReal.mul_lt_top (ENNReal.mul_lt_top
     (ENNReal.rpow_lt_top_of_nonneg (one_div_nonneg.mpr ENNReal.toReal_nonneg)
@@ -191,6 +192,7 @@ to `Lᵖ` on the upper half-space. -/
 theorem memLp_mollifiedExtension (μ : Mollifier n)
     (hp : p ≠ ∞) {g : ℝ^n → F} (hg : MemLp g p volume) :
     MemLp (mollifiedExtension μ g) p (volume.restrict ℝ^(n + 1)₊) := by
+  rw [memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le Fact.out)]
   exact (eLpNorm_mollifiedExtension_le μ hp hg).trans_lt
     (ENNReal.mul_lt_top (ENNReal.rpow_lt_top_of_nonneg
       (one_div_nonneg.mpr ENNReal.toReal_nonneg) (by norm_num)) hg.eLpNorm_lt_top)

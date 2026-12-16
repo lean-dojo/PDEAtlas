@@ -75,7 +75,7 @@ theorem norm_increaseExponentialWeight_linearized_remainder_le
       · exact norm_exponentialLift_le η (v - u) t
       · exact norm_exponentialLift_le α w t
     _ = Real.exp ((α + 2 * η) * |t|) * (K * ‖v - u‖ ^ 2 * ‖w‖) := by
-      rw [mul_pow, ← Real.exp_nat_mul, Nat.cast_ofNat,
+      rw [mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat,
         show 2 * (η * |t|) = 2 * η * |t| by ring, add_mul, Real.exp_add]
       ring
 

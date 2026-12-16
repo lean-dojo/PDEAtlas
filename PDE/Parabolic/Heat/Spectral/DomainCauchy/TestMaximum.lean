@@ -36,21 +36,21 @@ theorem continuousOn_testHeat_field (φ : TestFunctionOn n Ω) (T : ℝ) :
       (closedCylinder Ω T) := by
   rw [continuousOn_iff_continuous_domRestrict]
   have ht : Continuous (fun p : closedCylinder Ω T ↦
-      S.testHeat hopen hbounded hgraph hγ 2 φ p.1.2) :=
+      S.testHeat hopen hbounded hgraph hγ 2 φ p.val.2) :=
     (S.continuous_testHeat hopen hbounded hgraph hγ 2 φ).comp
-      (continuous_snd.comp continuous_subtype_val)
-  have hx : Continuous (fun p : closedCylinder Ω T ↦ (⟨p.1.1, p.2.1⟩ : closure Ω)) :=
-    (continuous_fst.comp continuous_subtype_val).subtype_mk _
+      (continuous_snd.comp continuous_subtypeVal)
+  have hx : Continuous (fun p : closedCylinder Ω T ↦ (⟨p.val.1, p.property.1⟩ : closure Ω)) :=
+    (continuous_fst.comp continuous_subtypeVal).subtype_mk _
   have he := ((CKGammaOn.derivativeCLM (0 : MultiIndex n 2)).continuous.comp ht).eval hx
   convert he using 1
   funext p
-  exact CKGammaOn.interiorDerivative_apply _ _ p.2.1
+  exact CKGammaOn.interiorDerivative_apply _ _ p.property.1
 
 /-- The compact smooth orbit converges uniformly to its datum on the whole closure. -/
 theorem eventually_testHeat_near_initial (φ : TestFunctionOn n Ω) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 0, ∀ x ∈ closure Ω,
       dist ((S.testHeat hopen hbounded hgraph hγ 2 φ t).interiorDerivative 0 x)
-        (φ.1.toFun x) < ε := by
+        (φ.val.toFun x) < ε := by
   have hc := (CKGammaOn.derivativeCLM (0 : MultiIndex n 2)).continuous.comp
     (S.continuous_testHeat hopen hbounded hgraph hγ 2 φ)
   have he := (Metric.tendsto_nhds.mp (hc.continuousAt (x := 0)).tendsto) ε hε
@@ -62,7 +62,7 @@ theorem eventually_testHeat_near_initial (φ : TestFunctionOn n Ω) {ε : ℝ} (
 /-- The maximum principle bounds the spectral solution of a compact smooth datum
 by its initial supremum, with no constant depending on time. -/
 theorem norm_classicalPower_test_le (φ : TestFunctionOn n Ω) {M t : ℝ}
-    (hM : 0 ≤ M) (hbound : ∀ x ∈ closure Ω, ‖φ.1.toFun x‖ ≤ M)
+    (hM : 0 ≤ M) (hbound : ∀ x ∈ closure Ω, ‖φ.val.toFun x‖ ≤ M)
     (ht : 0 < t) {x : ℝ^n} (hx : x ∈ closure Ω) :
     ‖S.classicalPower hopen hbounded hgraph hγ 0 (baseCoordCLM (testFunctionToH10 φ)) t x‖
       ≤ M := by

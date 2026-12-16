@@ -43,9 +43,9 @@ theorem notMem_spectrum_restrict {V : Submodule ℂ X} {T b : X →L[ℂ] X}
   rw [spectrum.notMem_iff]
   refine ⟨⟨algebraMap ℂ _ μ - T.restrict hT, b.restrict hb, ?_, ?_⟩, rfl⟩
   · refine ContinuousLinearMap.ext fun x ↦ Subtype.ext ?_
-    simp [Algebra.algebraMap_eq_smul_one, h₁ x x.2]
+    simp [Algebra.algebraMap_eq_smul_one, h₁ x x.property]
   · refine ContinuousLinearMap.ext fun x ↦ Subtype.ext ?_
-    have h := h₂ x x.2
+    have h := h₂ x x.property
     rw [map_sub, map_smul] at h
     simpa [Algebra.algebraMap_eq_smul_one] using h
 
@@ -272,10 +272,10 @@ theorem rieszOuterPart_mul_rieszOuterPartInverse (hr : 0 < r)
   constructor
   · refine ContinuousLinearMap.ext fun x ↦ Subtype.ext ?_
     change (T * rieszOuterInverse T r) x = x
-    rw [mul_rieszOuterInverse hr hres, hfix x x.2]
+    rw [mul_rieszOuterInverse hr hres, hfix x x.property]
   · refine ContinuousLinearMap.ext fun x ↦ Subtype.ext ?_
     change (rieszOuterInverse T r * T) x = x
-    rw [rieszOuterInverse_mul hr hres, hfix x x.2]
+    rw [rieszOuterInverse_mul hr hres, hfix x x.property]
 
 /-- The powers of the inverse of the outer part act as the powers of the outer inverse. -/
 theorem rieszOuterPartInverse_pow_apply (n : ℕ)
@@ -297,7 +297,7 @@ theorem exists_norm_rieszOuterPartInverse_pow_le (hr : 0 < r)
   refine ⟨ρ, C, hρ, hC, fun n ↦ ContinuousLinearMap.opNorm_le_bound _ (by positivity)
     fun x ↦ ?_⟩
   have hfix : (1 - rieszInner T r : X →L[ℂ] X) x = x := by
-    have hx := x.2
+    have hx := x.property
     rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe] at hx
     simp [hx]
   rw [← Submodule.norm_coe, rieszOuterPartInverse_pow_apply]

@@ -85,7 +85,8 @@ theorem tendsto_selfAdjoint_apply
     apply ext_inner_left ℝ
     intro v
     exact DFunLike.congr_fun h (innerSL ℝ v)
-  apply (WeakBilin.tendsto_iff_forall_eval_tendsto _ hinj).mpr
+  have hinj' : Function.Injective (WeakSpace.pairing ℝ H) := hinj
+  apply (LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto hinj').mpr
   intro φ
   let v := (InnerProductSpace.toDual ℝ H).symm φ
   have hp := tendsto_dual_apply_of_tendsto_strong_weak

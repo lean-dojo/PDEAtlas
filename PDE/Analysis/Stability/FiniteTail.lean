@@ -243,7 +243,7 @@ theorem coupling_pairing_le_young
     two_mul_le_add_mul_sq hepsilon
   have hscaled :=
     mul_le_mul_of_nonneg_left hyoung
-      (div_nonneg estimate.couplingBound.property (by norm_num : (0 : ℝ) ≤ 2))
+      (div_nonneg estimate.couplingBound.val_nonneg (by norm_num : (0 : ℝ) ≤ 2))
   calc
     ⟪estimate.tailToHead tail, head⟫ +
           ⟪estimate.headToTail head, tail⟫ ≤

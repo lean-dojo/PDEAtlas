@@ -69,9 +69,9 @@ theorem continuous_halfOpen_of_closed_restrictions
   have hc : Continuous (fun q : ℝ × Ico a T ↦
       w q.1 (projIcc a s has.le q.2)) := (hw s ⟨has, hsT⟩).comp
     (continuous_fst.prodMk ((continuous_projIcc (h := has.le)).comp
-      (continuous_subtype_val.comp continuous_snd)))
+      (continuous_subtypeVal.comp continuous_snd)))
   apply hc.continuousAt.congr_of_eventuallyEq
-  have htend := (continuous_subtype_val.comp continuous_snd).tendsto p
+  have htend := (continuous_subtypeVal.comp continuous_snd).tendsto p
   filter_upwards [htend (Iio_mem_nhds hts)] with q hq
   simp only [projIcc_of_mem has.le (show (q.2 : ℝ) ∈ Icc a s from ⟨q.2.property.1, hq.le⟩)]
 

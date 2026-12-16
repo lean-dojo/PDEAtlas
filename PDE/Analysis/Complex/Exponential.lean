@@ -117,7 +117,7 @@ Complex.I) * Complex.exp ((θ : ℂ) * Complex.I) ^ a`. -/
 theorem exp_add_int_mul_add_mul_I (U V θ : ℝ) (a : ℤ) :
     Complex.exp (((U + (a : ℝ) * θ + V : ℝ) : ℂ) * Complex.I) =
       Complex.exp (((U + V : ℝ) : ℂ) * Complex.I) * Complex.exp ((θ : ℂ) * Complex.I) ^ a := by
-  rw [← Complex.exp_int_mul, ← Complex.exp_add]
+  rw [← Complex.exp_intCast_mul, ← Complex.exp_add]
   congr 1
   push_cast
   ring
@@ -156,7 +156,7 @@ theorem exp_mul_arg_eq_div_norm_zpow (M : ℤ) (w : ℂ) (hw : w ≠ 0) :
   have h1 : (((M : ℝ) * Complex.arg w : ℝ) : ℂ) * Complex.I = (M : ℂ) *
       ((Complex.arg w : ℂ) * Complex.I) := by
     push_cast; ring
-  rw [h1, Complex.exp_int_mul]
+  rw [h1, Complex.exp_intCast_mul]
   have hn : (‖w‖ : ℂ) ≠ 0 := by exact_mod_cast (norm_ne_zero_iff.mpr hw)
   have h2 : Complex.exp ((Complex.arg w : ℂ) * Complex.I) = w / (‖w‖ : ℂ) := by
     rw [eq_div_iff hn, mul_comm]
@@ -170,7 +170,7 @@ theorem exp_mul_arg_eq_inv_mul_zpow (M : ℤ) {w : ℂ} (hw : w ≠ 0) :
   have hn : (‖w‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 hw
   have h1 : Complex.exp ((Complex.arg w : ℂ) * Complex.I) = (‖w‖ : ℂ)⁻¹ * w := by
     rw [eq_inv_mul_iff_mul_eq₀ hn, Complex.norm_mul_exp_arg_mul_I]
-  rw [← h1, ← Complex.exp_int_mul]
+  rw [← h1, ← Complex.exp_intCast_mul]
   congr 1
   push_cast
   ring
@@ -570,11 +570,11 @@ theorem sum_range_exp_two_pi_eq_ite (k : ℤ) (N : ℕ) (hN : 0 < N) (hkN : |k| 
     have e : ∀ a : ℕ, Complex.exp (2 * Real.pi * Complex.I * k * a / N)
         = Complex.exp (2 * Real.pi * Complex.I * k / N) ^ a := by
       intro a
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       congr 1
       ring
     simp only [e]
-    rw [geom_sum_eq hζ, ← Complex.exp_nat_mul]
+    rw [geom_sum_eq hζ, ← Complex.exp_natCast_mul]
     have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
     have : (N : ℂ) * (2 * Real.pi * Complex.I * k / N) = (k : ℂ) * (2 * Real.pi * Complex.I) := by
       field_simp
@@ -604,7 +604,7 @@ theorem exp_I_mul_int_mul_arg (w : ℂ) (hw : w ≠ 0) (k : ℤ) :
   have h1 : w / (‖w‖ : ℂ) = Complex.exp (Complex.arg w * Complex.I) := by
     rw [div_eq_iff hn, mul_comm]
     exact (Complex.norm_mul_exp_arg_mul_I w).symm
-  rw [h1, ← Complex.exp_int_mul]
+  rw [h1, ← Complex.exp_intCast_mul]
   congr 1
   push_cast
   ring

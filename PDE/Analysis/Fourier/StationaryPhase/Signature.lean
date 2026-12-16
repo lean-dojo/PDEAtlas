@@ -61,7 +61,7 @@ theorem sum_sign_eigenvalues_eq_hessianSignature {f : ℝ^n → ℝ} {p : ℝ^n}
     apply Finset.sum_congr rfl
     intro i _
     change hA.eigenvalues i * (_ * _) = _
-    simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_coe, e,
+    simp only [LinearMap.toFun_eq_coe, LinearEquiv.coe_toLinearMap, e,
       LinearEquiv.trans_apply, WithLp.coe_linearEquiv,
       LinearIsometryEquiv.coe_toLinearEquiv]
     ring

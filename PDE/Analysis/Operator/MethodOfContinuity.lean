@@ -145,8 +145,8 @@ theorem bijective_of_uniform_bound_on_segment
   let A : Set.Icc (0 : ℝ) 1 → X →L[ℝ] Y :=
     fun t ↦ (1 - (t : ℝ)) • f + (t : ℝ) • g
   have hA : Continuous A :=
-    ((continuous_const.sub continuous_subtype_val).smul continuous_const).add
-      (continuous_subtype_val.smul continuous_const)
+    ((continuous_const.sub continuous_subtypeVal).smul continuous_const).add
+      (continuous_subtypeVal.smul continuous_const)
   have : PreconnectedSpace (Set.Icc (0 : ℝ) 1) :=
     Subtype.preconnectedSpace isPreconnected_Icc
   have hzero : Function.Surjective (A ⟨0, by simp⟩) := by

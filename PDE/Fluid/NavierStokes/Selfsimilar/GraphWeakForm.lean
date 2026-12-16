@@ -88,7 +88,7 @@ theorem mem_space_solenoidalTestSpace_iff (hn : 0 < n) (v : H) :
     have hle : (solenoidalTestSpace n).space ≤ (divergenceCLM (n := n)).ker := by
       refine Submodule.topologicalClosure_minimal _ ?_ (divergenceCLM (n := n)).isClosed_ker
       rintro _ ⟨φ, rfl⟩
-      exact divergenceCLM_testFieldH1 φ.2.1 φ.2.2.1 φ.2.2.2
+      exact divergenceCLM_testFieldH1 φ.property.1 φ.property.2.1 φ.property.2.2
     exact hle hv
   · intro hv
     have h := mem_topologicalClosure_span_solenoidalTestFields hn v hv
@@ -219,7 +219,7 @@ theorem integral_weakEigenDensity_point (hb : ∀ i, (b i : ℝ^3 → ℝ) =ᵐ[
       ∫ x, Nonuniqueness.weakEigenDensity U μ ((h : T.space) : _) φ x =
         (T.linearization b h + μ • T.l2Form h) (T.point φ) := by
   obtain ⟨hint, hval⟩ := integral_weakEigenDensity U b hb μ ((h : T.space) : _)
-    (T.contDiff φ φ.2) (T.hasCompactSupport φ φ.2)
+    (T.contDiff φ φ.property) (T.hasCompactSupport φ φ.property)
   refine ⟨hint, hval.trans ?_⟩
   rw [add_apply, T.linearization_point, smul_apply, smul_eq_mul, l2Form_apply]
   rfl
@@ -248,8 +248,8 @@ theorem mem_graphDomain_of_weakEigen_eq
       ∫ x, Nonuniqueness.weakEigenDensity U μ (v : _) φ x = ℓ (T.point φ)) :
     v ∈ T.graphDomain := by
   refine ⟨(2 : ℝ) • (restrictForm T.space (boundedPart b) v + μ • T.l2Form v - ℓ), fun φ ↦ ?_⟩
-  have h := (integral_weakEigenDensity U b hb μ (v : _) (T.contDiff φ φ.2)
-    (T.hasCompactSupport φ φ.2)).2
+  have h := (integral_weakEigenDensity U b hb μ (v : _) (T.contDiff φ φ.property)
+    (T.hasCompactSupport φ φ.property)).2
   rw [hv φ] at h
   rw [smul_apply, sub_apply, add_apply, smul_apply, smul_eq_mul, smul_eq_mul,
     restrictForm_apply, l2Form_apply]
@@ -299,7 +299,7 @@ theorem linearization_eq_zero_of_weakEigenEquation
   have hv' : ∀ φ : (solenoidalTestSpace 3).carrier,
       ∫ x, Nonuniqueness.weakEigenDensity U μ v φ x =
         (0 : StrongDual ℝ (solenoidalTestSpace 3).space) ((solenoidalTestSpace 3).point φ) :=
-    fun φ ↦ (hv φ φ.2).2
+    fun φ ↦ (hv φ φ.property).2
   exact ⟨⟨⟨v, hmem⟩, (solenoidalTestSpace 3).mem_graphDomain_of_weakEigen_eq U b hb
     (v := ⟨v, hmem⟩) hv'⟩, rfl,
     (solenoidalTestSpace 3).linearization_eq_of_weakEigen_eq U b hb (v := ⟨v, hmem⟩) hv'⟩

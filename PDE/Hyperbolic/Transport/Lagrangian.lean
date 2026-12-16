@@ -208,8 +208,8 @@ private theorem continuous_comp_projIcc {X : Type*} [TopologicalSpace X] {f : X 
     (hf : ContinuousOn (Function.uncurry f) (univ ×ˢ Icc a b)) (hab : a ≤ b) :
     Continuous fun p : X × ℝ ↦ f p.1 (projIcc a b hab p.2) :=
   hf.comp_continuous (continuous_fst.prodMk
-    (continuous_subtype_val.comp ((continuous_projIcc (h := hab)).comp continuous_snd)))
-    fun p ↦ ⟨mem_univ _, (projIcc a b hab p.2).2⟩
+    (continuous_subtypeVal.comp ((continuous_projIcc (h := hab)).comp continuous_snd)))
+    fun p ↦ ⟨mem_univ _, (projIcc a b hab p.2).property⟩
 
 omit [FiniteDimensional ℝ E] in
 /-- For `0, t ∈ [a, b]`, composing the integrand with the projection onto `[a, b]` does not change

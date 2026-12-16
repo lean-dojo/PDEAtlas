@@ -123,7 +123,7 @@ theorem quadraticLoad_sub_norm_le (e : V →L[ℝ] W)
     ‖quadraticLoad e P u - quadraticLoad e P v‖ ≤
       k * (‖e u‖ + ‖e v‖) * ‖e (u - v)‖ := by
   simpa only [quadraticLoad, map_sub] using
-    hP.norm_quadratic_dual_sub_le k.property (e u) (e v)
+    hP.norm_quadratic_dual_sub_le k.val_nonneg (e u) (e v)
 
 /-- A verified linear reconstruction and nonlinear ball budget give an exact weak solution.
 Compactness is required only for the embedding into `W`; the energy ball in `V` need not
@@ -149,7 +149,7 @@ theorem exists_solution_of_compact_embedding
     calc
       ‖R u‖ ≤ ‖R‖ * ‖u‖ := R.le_opNorm u
       _ ≤ g * ‖u‖ := mul_le_mul_of_nonneg_right hR (norm_nonneg u)
-      _ ≤ g * r := mul_le_mul_of_nonneg_left hu g.property
+      _ ≤ g * r := mul_le_mul_of_nonneg_left hu g.val_nonneg
   have hmap (u : V) (hu : ‖u‖ ≤ r) : ‖T u‖ ≤ r := by
     have hload : ‖ell - N (R u)‖ ≤ ‖ell‖ + ε :=
       (norm_sub_le ell (N (R u))).trans (add_le_add (le_refl ‖ell‖) (hN _ (hRball u hu)))
@@ -172,7 +172,7 @@ theorem exists_solution_of_compact_embedding
       calc
         ‖N (R u) - N (R v)‖ ≤ C * ‖e (R u - R v)‖ :=
           hNcontinuous _ (hRball u hu) _ (hRball v hv)
-        _ ≤ C * (γ * ‖e (u - v)‖) := mul_le_mul_of_nonneg_left hweak C.property
+        _ ≤ C * (γ * ‖e (u - v)‖) := mul_le_mul_of_nonneg_left hweak C.val_nonneg
         _ = C * γ * ‖e (u - v)‖ := by ring
     calc
       ‖e (T u - T v)‖ ≤ ‖e‖ * ‖T u - T v‖ := e.le_opNorm _
@@ -508,23 +508,23 @@ theorem exists_solution_of_split_energy_transport_on_submodule
       ∀ v ∈ S, B u v + transport (R u) u v + N u v = ell v := by
   have : CompleteSpace S := hS.completeSpace_coe
   obtain ⟨u, hu₀, hu₁, heq⟩ := exists_solution_of_split_energy_transport
-    (mass.comp S.subtypeL) (gradient.comp S.subtypeL) (fun u ↦ hnorm u u.2)
+    (mass.comp S.subtypeL) (gradient.comp S.subtypeL) (fun u ↦ hnorm u u.property)
     (PDE.Analysis.Evolution.restrictForm S B)
     (ContinuousTrilinearForm.restrict transport (R.comp S.subtypeL) S.subtypeL S.subtypeL)
-    (ContinuousLinearMap.id ℝ S) (fun u v ↦ hcancel u u.2 v v.2) (e.comp S.subtypeL)
-    (fun u v huv ↦ Subtype.ext (he u.2 v.2 huv)) (hcompact.comp_clm S.subtypeL)
+    (ContinuousLinearMap.id ℝ S) (fun u v ↦ hcancel u u.property v v.property) (e.comp S.subtypeL)
+    (fun u v huv ↦ Subtype.ext (he u.property v.property huv)) (hcompact.comp_clm S.subtypeL)
     (fun u ↦ PDE.Analysis.Evolution.restrictFunctional S (N u))
     (PDE.Analysis.Evolution.restrictFunctional S ell) ha hb hr₀ hr₁ hM
     (fun u ↦ by
       rw [PDE.Analysis.Evolution.restrictForm_apply]
-      exact hcoercive u u.2)
-    (fun v ↦ hell v v.2) (fun u hu₀ hu₁ v ↦ hN u u.2 hu₀ hu₁ v v.2)
+      exact hcoercive u u.property)
+    (fun v ↦ hell v v.property) (fun u hu₀ hu₁ v ↦ hN u u.property hu₀ hu₁ v v.property)
     (fun u v ↦ (PDE.Analysis.Evolution.norm_restrictFunctional_le S _).trans
-      (htransport u u.2 v v.2))
+      (htransport u u.property v v.property))
     (fun u hu₀ hu₁ v hv₀ hv₁ ↦
       (PDE.Analysis.Evolution.norm_restrictFunctional_le S (N u - N v)).trans
-        (hNcontinuous u u.2 hu₀ hu₁ v v.2 hv₀ hv₁))
+        (hNcontinuous u u.property hu₀ hu₁ v v.property hv₀ hv₁))
     hbudget hgradient
-  exact ⟨u, u.2, hu₀, hu₁, fun v hv ↦ heq ⟨v, hv⟩⟩
+  exact ⟨u, u.property, hu₀, hu₁, fun v hv ↦ heq ⟨v, hv⟩⟩
 
 end PDE.Analysis.Variational

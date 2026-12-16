@@ -7,6 +7,7 @@ Authors: PDEAtlas Team
 module
 
 public import Mathlib.Analysis.LocallyConvex.Barrelled
+public import Mathlib.Topology.Baire.CompleteMetrizable
 public import PDE.FDeriv.PartialDeriv
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.MeanValue

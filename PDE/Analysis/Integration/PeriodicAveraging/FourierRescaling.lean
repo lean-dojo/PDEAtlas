@@ -29,7 +29,7 @@ namespace PDE.Analysis.PeriodicAveraging
 theorem mFourier_toTorus {n : ℕ} (k : Fin n → ℤ) (x : ℝ^n) :
     mFourier k (toTorus n x) =
       (𝐞 ⟪x, WithLp.toLp 2 (fun i ↦ (k i : ℝ))⟫_ℝ : ℂ) := by
-  simp only [mFourier, toTorus, ContinuousMap.coe_mk, fourier_coe_apply,
+  simp only [mFourier, toTorus, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply,
     Complex.ofReal_one, div_one]
   rw [← Complex.exp_sum, Real.fourierChar_apply]
   congr 1

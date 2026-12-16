@@ -83,12 +83,12 @@ theorem exists_minimal_subgradient_yosida_sup_bound {w : H}
     (hw : w ∈ subdifferentialDomain I) :
     ∃ v ∈ subdifferential I w, (∀ z ∈ subdifferential I w, ‖v‖ ≤ ‖z‖) ∧
       (⨆ p : {r : ℝ // 0 < r},
-        ‖yosidaApproximation I hproper hconvex hlsc p.1 p.2 w‖) ≤ ‖v‖ := by
+        ‖yosidaApproximation I hproper hconvex hlsc p.val p.property w‖) ≤ ‖v‖ := by
   obtain ⟨v, hv, hmin⟩ := exists_minimal_norm_subgradient hproper hw
   let f := fun p : {r : ℝ // 0 < r} ↦
-    ‖yosidaApproximation I hproper hconvex hlsc p.1 p.2 w‖
+    ‖yosidaApproximation I hproper hconvex hlsc p.val p.property w‖
   have hbound (p : {r : ℝ // 0 < r}) : f p ≤ ‖v‖ :=
-    norm_yosidaApproximation_le_of_mem_subdifferential hproper hconvex hlsc p.2 hv
+    norm_yosidaApproximation_le_of_mem_subdifferential hproper hconvex hlsc p.property hv
   have hbdd : BddAbove (range f) := ⟨‖v‖, by rintro _ ⟨p, rfl⟩; exact hbound p⟩
   have hne : (range f).Nonempty := ⟨f ⟨1, zero_lt_one⟩, ⟨⟨1, zero_lt_one⟩, rfl⟩⟩
   refine ⟨v, hv, hmin, ?_⟩

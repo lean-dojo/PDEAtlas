@@ -70,10 +70,10 @@ private theorem integral_laplacian_divergence_eq_of_real_tests
         (l.hasFDerivAt.comp x φ.differentiableAt.hasFDerivAt).fderiv
     simpa only [hlap, hderiv] using hweak ψ
   have hL : Integrable (fun x ↦ (Δ φ) x * (u x : ℂ)) volume :=
-    ((Δ φ).memLp 2 volume).integrable_mul (Lp.memLp u).ofReal
+    ((Δ φ).memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp u).ofReal
   have hR (i : ι) :
       Integrable (fun x ↦ (∂_{v i} φ : 𝓢(ℝ^n, ℂ)) x * (f i x : ℂ)) volume :=
-    ((∂_{v i} φ).memLp 2 volume).integrable_mul (Lp.memLp (f i)).ofReal
+    ((∂_{v i} φ).memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp (f i)).ofReal
   apply Complex.ext
   · change Complex.reCLM (∫ x, (Δ φ) x * (u x : ℂ)) =
       Complex.reCLM (-∑ i, ∫ x, (∂_{v i} φ : 𝓢(ℝ^n, ℂ)) x * (f i x : ℂ))

@@ -47,7 +47,7 @@ def arguments (k : ℕ) (u : ℝ^(d + 1) → ℝ) (x : ℝ^(d + 1)) :
 /-- The normalized scalar equation, solved for its highest pure time derivative. -/
 def rightHandSide (a : T → (A → ℝ) → ℝ) (b : (A → ℝ) → ℝ)
     (u : ℝ^(d + 1) → ℝ) (x : ℝ^(d + 1)) : ℝ :=
-  (∑ α, a α (arguments k u x) * coordinateDeriv α.1 u x) + b (arguments k u x)
+  (∑ α, a α (arguments k u x) * coordinateDeriv α.val u x) + b (arguments k u x)
 
 /-- Analyticity of a scalar function makes its entire finite jet argument analytic. -/
 theorem analyticAt_arguments {u : ℝ^(d + 1) → ℝ} {x : ℝ^(d + 1)}
@@ -70,7 +70,7 @@ theorem analyticAt_rightHandSide
   have harg := analyticAt_arguments (k := k) hu
   apply AnalyticAt.add
   · exact Finset.univ.analyticAt_fun_sum fun α _ ↦
-      ((ha α).comp_of_eq harg hu0).mul (analyticAt_coordinateDeriv hu α.1)
+      ((ha α).comp_of_eq harg hu0).mul (analyticAt_coordinateDeriv hu α.val)
   · exact hb.comp_of_eq harg hu0
 
 end PDE.Cauchy.Quasilinear.Analytic

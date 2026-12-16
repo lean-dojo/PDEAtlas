@@ -39,11 +39,11 @@ theorem measure_image_comparison_of_locally
   rcases s.eq_empty_or_nonempty with rfl | hsne
   · simp
   let : Nonempty s := hsne.to_subtype
-  have hloc' : ∀ x : s, ∃ u : Set E, x.1 ∈ u ∧ IsOpen u ∧
+  have hloc' : ∀ x : s, ∃ u : Set E, x.val ∈ u ∧ IsOpen u ∧
       ∀ t ⊆ s ∩ u, MeasurableSet t →
         ν (f '' t) ≤ c * μ t ∧ μ t ≤ c * ν (f '' t) := by
     intro x
-    obtain ⟨u, hu, hcomp⟩ := hloc x x.2
+    obtain ⟨u, hu, hcomp⟩ := hloc x x.property
     obtain ⟨v, hvu, hvopen, hxv⟩ := mem_nhds_iff.mp hu
     exact ⟨v, hxv, hvopen, fun t ht ↦
       hcomp t (ht.trans (inter_subset_inter_right s hvu))⟩

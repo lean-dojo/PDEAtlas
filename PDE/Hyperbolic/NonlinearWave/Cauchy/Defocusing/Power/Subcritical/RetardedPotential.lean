@@ -82,7 +82,8 @@ theorem integrable_power_potential_and_bound {r p A : ℝ} (hp : 1 ≤ p) (hA : 
       show (6 : ℝ≥0∞) / 3 = 2 by
         change ((6 : NNReal) : ℝ≥0∞) / ((3 : NNReal) : ℝ≥0∞) = ((2 : NNReal) : ℝ≥0∞)
         rw [← ENNReal.coe_div (by norm_num)]
-        norm_num] using h6.norm_rpow_div 3
+        norm_num] using
+        h6.norm_rpow_div (q := 3) (Or.inl (by norm_num)) ENNReal.ofNat_ne_top
   have h1 : MemLp (fun _ : ℝ^3 ↦ (1 : ℝ)) 2 μ := memLp_const 1
   have hHi : Integrable H μ := hH'.integrable (by norm_num)
   have hHG : Integrable (fun x ↦ H x * G x) μ := hH'.integrable_mul hG

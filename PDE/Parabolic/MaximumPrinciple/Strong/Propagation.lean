@@ -69,23 +69,23 @@ theorem positive_of_positive_before
       (fun x hx q hq ↦ hwsuper x (hB hx) q (hO hq))
       (fun x hx q hq ↦ hwnonneg x (hball hx) q (htimes hq)) hpos
   have hstay (p : U) {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ T)
-      (hpos : 0 < w p.1 s) : 0 < w p.1 t := by
+      (hpos : 0 < w p.val s) : 0 < w p.val t := by
     obtain ⟨r, hr, _, hball⟩ := exists_ballChain_radius hU
       (by cas : (0 : ℝ) ≤ 1) (by cas : (0 : ℝ) < 1) p
-    have hball' : closedBall p.1 (2 * r) ⊆ U := by
+    have hball' : closedBall p.val (2 * r) ⊆ U := by
       simpa only [show (1 : ℝ) + 1 = 2 by cas] using hball
     simpa using hlocal hr hball' hs hst ht 0 (by simpa using hr.le) hpos
   have hedge (p q : U) (hpq : BallChainLinked U 2 1 p q)
-      {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ T) (hpos : 0 < w p.1 s) :
-      0 < w q.1 t := by
+      {s t : ℝ} (hs : 0 < s) (hst : s < t) (ht : t ≤ T) (hpos : 0 < w p.val s) :
+      0 < w q.val t := by
     obtain ⟨r, hr, _, hdist, hball, _⟩ := hpq
-    let v := (t - s)⁻¹ • (q.1 - p.1)
+    let v := (t - s)⁻¹ • (q.val - p.val)
     have htime : 0 < t - s := sub_pos.mpr hst
     have htravel : (t - s) * ‖v‖ ≤ r := by
       dsimp only [v]
       rwa [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr htime),
         ← mul_assoc, mul_inv_cancel₀ htime.ne', one_mul, ← dist_eq_norm, dist_comm]
-    have hend : p.1 + (t - s) • v = q.1 := by
+    have hend : p.val + (t - s) • v = q.val := by
       dsimp only [v]
       rw [smul_smul, mul_inv_cancel₀ htime.ne', one_smul, add_sub_cancel]
     simpa only [hend] using hlocal hr hball hs hst ht v htravel hpos
@@ -93,7 +93,7 @@ theorem positive_of_positive_before
   obtain ⟨path⟩ := ballChainGraph_reachable hU hconn (by cas : (0 : ℝ) ≤ 2)
     (by cas : (0 : ℝ) < 1) (⟨y, hy⟩ : U) (⟨z, hz⟩ : U)
   have hwalk {p q : U} (path : G.Walk p q) :
-      ∀ {s t : ℝ}, 0 < s → s < t → t ≤ T → 0 < w p.1 s → 0 < w q.1 t := by
+      ∀ {s t : ℝ}, 0 < s → s < t → t ≤ T → 0 < w p.val s → 0 < w q.val t := by
     induction path with
     | nil => exact fun hs hst ht hpos ↦ hstay _ hs hst ht hpos
     | @cons p q z hadj tail ih =>

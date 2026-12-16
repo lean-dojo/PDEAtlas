@@ -58,11 +58,11 @@ theorem dual_eq_of_testFunction_eq {a b : StrongDual ℝ H¹(ℝ^3)}
 compact spatial test. -/
 theorem inner_testFunction_eq_integral_of_ae {v : DerivLp 3 2 univ} {f : ℝ^3 → ℝ}
     (hv : (v : ℝ^3 → ℝ) =ᵐ[domainMeasure 3 univ] f) (φ : TestFunctionOn 3 univ) :
-    ⟪v, (energyTriple 3).inclusion (testFunctionToH1 φ)⟫_ℝ = ∫ x : ℝ^3, f x * φ.1.toFun x := by
+    ⟪v, (energyTriple 3).inclusion (testFunctionToH1 φ)⟫_ℝ = ∫ x : ℝ^3, f x * φ.val.toFun x := by
   change ⟪v, baseCoordCLM (testFunctionToH10 φ)⟫_ℝ = _
   rw [inner_base_testFunction_eq_integral]
-  have he : (∫ x : ℝ^3, (v : ℝ^3 → ℝ) x * φ.1.toFun x ∂domainMeasure 3 univ) =
-      ∫ x : ℝ^3, f x * φ.1.toFun x ∂domainMeasure 3 univ :=
+  have he : (∫ x : ℝ^3, (v : ℝ^3 → ℝ) x * φ.val.toFun x ∂domainMeasure 3 univ) =
+      ∫ x : ℝ^3, f x * φ.val.toFun x ∂domainMeasure 3 univ :=
     integral_congr_ae (hv.fun_mul (Eventually.of_forall fun _ ↦ rfl))
   simpa only [domainMeasure, Measure.restrict_univ] using he
 
@@ -71,13 +71,13 @@ is the negative integral against its ordinary Laplacian. -/
 theorem gradientForm_testFunction_eq_integral_of_ae {q : H¹(ℝ^3)} {f : ℝ^3 → ℝ}
     (hq : ((energyTriple 3).inclusion q : ℝ^3 → ℝ) =ᵐ[domainMeasure 3 univ] f)
     (φ : TestFunctionOn 3 univ) :
-    gradientForm 3 q (testFunctionToH1 φ) = -(∫ x : ℝ^3, f x * laplacian φ.1.toFun x) := by
+    gradientForm 3 q (testFunctionToH1 φ) = -(∫ x : ℝ^3, f x * laplacian φ.val.toFun x) := by
   rw [gradientForm_apply]
   change (∑ i : Fin 3, ⟪q.val (singleDerivIndex 3 i), derivCoordCLM i (testFunctionToH10 φ)⟫_ℝ) = _
   rw [sum_inner_deriv_test_eq_neg_integral_laplacian]
   congr 1
-  have he : (∫ x, baseRepresentative q x * laplacian φ.1.toFun x ∂domainMeasure 3 univ) =
-      ∫ x, f x * laplacian φ.1.toFun x ∂domainMeasure 3 univ :=
+  have he : (∫ x, baseRepresentative q x * laplacian φ.val.toFun x ∂domainMeasure 3 univ) =
+      ∫ x, f x * laplacian φ.val.toFun x ∂domainMeasure 3 univ :=
     integral_congr_ae (hq.fun_mul (Eventually.of_forall fun _ ↦ rfl))
   simpa only [domainMeasure, Measure.restrict_univ] using he
 
@@ -114,8 +114,8 @@ theorem energy_integral_primitives_of_signedPower_tested_equation {r b L S : ℝ
       ((hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) x))
   have hscalar (φ : TestFunctionOn 3 univ) :=
     integral_primitives_of_signedPower_tested_equation hr hb hS hSL hu
-      (fun _ ↦ rfl) hvel (φ.1.contDiff.of_le (by norm_num)) φ.1.hasCompactSupport
-      (hwave φ.1.toFun (φ.1.contDiff.of_le (by norm_num)) φ.1.hasCompactSupport)
+      (fun _ ↦ rfl) hvel (φ.val.contDiff.of_le (by norm_num)) φ.val.hasCompactSupport
+      (hwave φ.val.toFun (φ.val.contDiff.of_le (by norm_num)) φ.val.hasCompactSupport)
   simp only [← TestFunction.toFun_eq_coe] at hscalar
   have hpairq (s : ℝ) (hs : s ∈ Icc 0 S) (φ : TestFunctionOn 3 univ) :=
     inner_testFunction_eq_integral_of_ae (hqae s hs) φ

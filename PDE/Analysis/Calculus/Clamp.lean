@@ -93,7 +93,7 @@ theorem exists_lipschitzWith_comp_clampUnit (u : ℝ → ℝ) (hu : ContDiff ℝ
     (by norm_num) (convex_Icc _ _) isCompact_Icc
   refine ⟨K, LipschitzWith.of_dist_le_mul fun x y ↦ ?_⟩
   exact (hK.dist_le_mul _ (clampUnit_mem_Icc x) _ (clampUnit_mem_Icc y)).trans
-    (mul_le_mul_of_nonneg_left (dist_clampUnit_le x y) K.2)
+    (mul_le_mul_of_nonneg_left (dist_clampUnit_le x y) K.val_nonneg)
 
 /-- For a real polynomial `P`, the function `x ↦ P.eval (clampUnit x)` is Lipschitz on `ℝ`. -/
 theorem exists_lipschitzWith_eval_clampUnit (P : ℝ[X]) : ∃ K, LipschitzWith K

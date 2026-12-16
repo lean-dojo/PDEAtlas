@@ -50,18 +50,18 @@ theorem lipschitzOnWith_picardMap_closedBall (T : StronglyContinuousSemigroup E)
   apply (ContinuousMap.dist_le (by positivity)).2
   intro t
   change dist
-    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.property u s)) t)
-    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.property v s)) t) ≤ _
+    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg u s)) t)
+    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg v s)) t) ≤ _
   rw [dist_add_left, dist_eq_norm]
   have hfg : ∀ s ∈ Icc (0 : ℝ) (t : ℝ),
-      ‖F (IccExtend τ.property u s) - F (IccExtend τ.property v s)‖ ≤
+      ‖F (IccExtend τ.val_nonneg u s) - F (IccExtend τ.val_nonneg v s)‖ ≤
         (L : ℝ) * dist u v := by
     intro s _
     rw [← dist_eq_norm]
-    exact (hF.dist_le_mul _ (hu' (projIcc 0 (τ : ℝ) τ.property s))
-      _ (hv' (projIcc 0 (τ : ℝ) τ.property s))).trans
+    exact (hF.dist_le_mul _ (hu' (projIcc 0 (τ : ℝ) τ.val_nonneg s))
+      _ (hv' (projIcc 0 (τ : ℝ) τ.val_nonneg s))).trans
         (mul_le_mul_of_nonneg_left
-          (ContinuousMap.dist_apply_le_dist (projIcc 0 (τ : ℝ) τ.property s)) L.property)
+          (ContinuousMap.dist_apply_le_dist (projIcc 0 (τ : ℝ) τ.val_nonneg s)) L.val_nonneg)
   have h := T.norm_duhamel_sub_le
     (F.continuous.comp u.continuous.Icc_extend')
     (F.continuous.comp v.continuous.Icc_extend') hbound t.property hfg
@@ -89,9 +89,9 @@ theorem picardMap_mapsTo_closedBall (T : StronglyContinuousSemigroup E)
   apply (ContinuousMap.dist_le hr).2
   intro t
   have hforcingBound : ∀ s ∈ Icc (0 : ℝ) (t : ℝ),
-      ‖F (IccExtend τ.property u s) - 0‖ ≤ (L : ℝ) * r + ‖F x₀‖ := by
+      ‖F (IccExtend τ.val_nonneg u s) - 0‖ ≤ (L : ℝ) * r + ‖F x₀‖ := by
     intro s _
-    let z := projIcc 0 (τ : ℝ) τ.property s
+    let z := projIcc 0 (τ : ℝ) τ.val_nonneg s
     have hdist := hF.dist_le_mul (u z) (hu' z) x₀ (Metric.mem_closedBall_self hr)
     calc
       _ = ‖F (u z)‖ := by
@@ -103,21 +103,21 @@ theorem picardMap_mapsTo_closedBall (T : StronglyContinuousSemigroup E)
         rw [← dist_eq_norm]
         exact add_le_add hdist le_rfl
       _ ≤ (L : ℝ) * r + ‖F x₀‖ :=
-        add_le_add (mul_le_mul_of_nonneg_left (hu' z) L.property) le_rfl
+        add_le_add (mul_le_mul_of_nonneg_left (hu' z) L.val_nonneg) le_rfl
   have hzero : T.duhamel (fun _ ↦ (0 : E)) t = 0 := by simp [duhamel]
   have hnorm := T.norm_duhamel_sub_le
     (F.continuous.comp u.continuous.Icc_extend') continuous_const
     hbound t.property hforcingBound
   rw [hzero, sub_zero] at hnorm
   change dist
-    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.property u s)) t)
+    (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg u s)) t)
     x₀ ≤ r
   calc
     _ ≤ dist
-          (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.property u s)) t)
+          (T (t : ℝ).toNNReal x₀ + T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg u s)) t)
           (T (t : ℝ).toNNReal x₀) + dist (T (t : ℝ).toNNReal x₀) x₀ :=
       dist_triangle _ _ _
-    _ = ‖T.duhamel (fun s ↦ F (IccExtend τ.property u s)) t‖ +
+    _ = ‖T.duhamel (fun s ↦ F (IccExtend τ.val_nonneg u s)) t‖ +
         dist (T (t : ℝ).toNNReal x₀) x₀ := by
       rw [dist_eq_norm, add_sub_cancel_left]
     _ ≤ (M : ℝ) * ((L : ℝ) * r + ‖F x₀‖) * (t : ℝ) + r / 2 :=
@@ -188,7 +188,7 @@ theorem exists_pos_existsUnique_mildSolutionOn_closedBall (T : StronglyContinuou
   have hforcingCoeff : 0 ≤ C * ((L : ℝ) * r + ‖F x₀‖) := by positivity
   have hforcingSmall : C * ((L : ℝ) * r + ‖F x₀‖) * t₁ ≤ r / 2 :=
     (mul_le_mul_of_nonneg_left ht₁ε₁ hforcingCoeff).trans (by nlinarith)
-  have hCL : 0 ≤ C * (L : ℝ) := mul_nonneg hC L.property
+  have hCL : 0 ≤ C * (L : ℝ) := mul_nonneg hC L.val_nonneg
   have hcontract : C * (L : ℝ) * t₁ < 1 :=
     (mul_le_mul_of_nonneg_left ht₁ε₂ hCL).trans_lt (by nlinarith)
   let τ : NNReal := ⟨t₁, ht₁.le⟩

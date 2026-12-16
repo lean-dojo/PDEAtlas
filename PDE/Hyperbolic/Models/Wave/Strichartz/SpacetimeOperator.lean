@@ -223,9 +223,11 @@ theorem ae_integrable_spacetimeNewtonKernel {F : ℝ × ℝ^3 → ℝ} (hF : Mea
   simp_rw [hFnorm] at hbound
   have hfin : MemLp (fun t ↦ eLpNorm
       (spacetimeNewtonMajorant (fun z ↦ ‖F z‖ₑ) t) 12 volume) 4 volume :=
-    hbound.trans_lt (ENNReal.mul_lt_top spacetime_newton_constant_lt_top hFfin)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (hbound.trans_lt (ENNReal.mul_lt_top
+      spacetime_newton_constant_lt_top ((memLp_iff_eLpNorm_of_ne_zero (by norm_num)).1 hFfin)))
   filter_upwards [hfin.ae_lt_top (by norm_num) (by norm_num)] with t ht
-  change MemLp (spacetimeNewtonMajorant (fun z ↦ ‖F z‖ₑ) t) 12 volume at ht
+  replace ht : MemLp (spacetimeNewtonMajorant (fun z ↦ ‖F z‖ₑ) t) 12 volume :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ht
   filter_upwards [ht.ae_lt_top (by norm_num) (by norm_num)] with x hx
   have hK : Measurable (fun z : ℝ × ℝ^3 ↦
       exteriorNewtonKernel |t - z.1| (x - z.2) * F z) := by
@@ -302,7 +304,8 @@ theorem exists_spacetimeNewtonLp {F : ℝ × ℝ^3 → ℝ} (hF : Measurable F)
               eLpNorm (fun s ↦ eLpNorm (fun y ↦ F (s, y)) (12 / 11) volume) (4 / 3) volume := by
   have hbound := mixed_eLpNorm_spacetimeNewtonIntegral_le hF
   have hfin : MemLp (fun t ↦ eLpNorm (spacetimeNewtonIntegral F t) 12 volume) 4 volume :=
-    hbound.trans_lt (ENNReal.mul_lt_top spacetime_newton_constant_lt_top hFfin)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (hbound.trans_lt (ENNReal.mul_lt_top
+      spacetime_newton_constant_lt_top ((memLp_iff_eLpNorm_of_ne_zero (by norm_num)).1 hFfin)))
   obtain ⟨u, hu, hnorm⟩ := exists_mixedLp_sections
     (by norm_num : (12 : ℝ≥0∞) ≠ ∞) (by norm_num : (4 : ℝ≥0∞) ≠ ∞)
     (measurable_spacetimeNewtonIntegral hF) hfin

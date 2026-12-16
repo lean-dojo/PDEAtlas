@@ -47,16 +47,16 @@ abbrev Cone := ↥cone
 instance : CompactSpace Cone := isCompact_iff_compactSpace.mp isCompact_cone
 
 /-- The time coordinate of a point in the cone. -/
-def coneTime (q : Cone) : ℝ := q.1.1
+def coneTime (q : Cone) : ℝ := q.val.1
 
 /-- The spatial coordinate of a point in the cone. -/
-def coneSpace (q : Cone) : ℝ^3 := q.1.2
+def coneSpace (q : Cone) : ℝ^3 := q.val.2
 
 /-- Normalized time lies in the unit interval. -/
-theorem coneTime_mem (q : Cone) : coneTime q ∈ Icc (0 : ℝ) 1 := q.2.1
+theorem coneTime_mem (q : Cone) : coneTime q ∈ Icc (0 : ℝ) 1 := q.property.1
 
 /-- The spatial distance to the axis is bounded by the remaining time. -/
-theorem norm_coneSpace_le (q : Cone) : ‖coneSpace q‖ ≤ 1 - coneTime q := q.2.2
+theorem norm_coneSpace_le (q : Cone) : ‖coneSpace q‖ ≤ 1 - coneTime q := q.property.2
 
 /-- The vertex at normalized time one. -/
 def vertex : Cone := ⟨(1, 0), by simp [cone]⟩
@@ -88,11 +88,11 @@ def descend (q r : Cone) : Cone := by
 /-- Cone restriction depends continuously on both cone points. -/
 theorem continuous_descend : Continuous (fun p : Cone × Cone ↦ descend p.1 p.2) := by
   apply Continuous.subtype_mk
-  exact ((continuous_subtype_val.fst.comp continuous_fst).mul
-    (continuous_subtype_val.fst.comp continuous_snd)).prodMk
-    ((continuous_subtype_val.snd.comp continuous_fst).add
-      ((continuous_subtype_val.fst.comp continuous_fst).smul
-        (continuous_subtype_val.snd.comp continuous_snd)))
+  exact ((continuous_subtypeVal.fst.comp continuous_fst).mul
+    (continuous_subtypeVal.fst.comp continuous_snd)).prodMk
+    ((continuous_subtypeVal.snd.comp continuous_fst).add
+      ((continuous_subtypeVal.fst.comp continuous_fst).smul
+        (continuous_subtypeVal.snd.comp continuous_snd)))
 
 /-- Restricting a cone twice agrees with the composed affine restriction. -/
 theorem descend_assoc (q r s : Cone) :
@@ -116,16 +116,16 @@ theorem descend_assoc (q r s : Cone) :
 
 /-- Points on the lateral boundary, parametrized by time and direction. -/
 def rim (s : I) (ω : Metric.sphere (0 : ℝ^3) 1) : Cone :=
-  ⟨((s : ℝ), (1 - (s : ℝ)) • (ω : ℝ^3)), s.2, by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr s.2.2),
-      mem_sphere_zero_iff_norm.mp ω.2, mul_one]⟩
+  ⟨((s : ℝ), (1 - (s : ℝ)) • (ω : ℝ^3)), s.property, by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr s.property.2),
+      mem_sphere_zero_iff_norm.mp ω.property, mul_one]⟩
 
 /-- The lateral boundary parametrization is continuous, including its vertex. -/
 theorem continuous_rim :
     Continuous (fun p : I × Metric.sphere (0 : ℝ^3) 1 ↦ rim p.1 p.2) := by
   apply Continuous.subtype_mk
-  exact (continuous_subtype_val.comp continuous_fst).prodMk
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-      (continuous_subtype_val.comp continuous_snd))
+  exact (continuous_subtypeVal.comp continuous_fst).prodMk
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+      (continuous_subtypeVal.comp continuous_snd))
 
 end WaveEquation.SmallData.Classical.LocalPower

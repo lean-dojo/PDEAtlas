@@ -144,7 +144,7 @@ theorem finiteDimensional_range_of_complexify {T : H →L[ℝ] H}
   have : FiniteDimensional ℝ (LinearMap.range (complexify T).toLinearMap) :=
     FiniteDimensional.trans ℝ ℂ _
   let f : LinearMap.range T.toLinearMap →ₗ[ℝ] LinearMap.range (complexify T).toLinearMap :=
-    { toFun x := ⟨ofReal x, ofReal_mem_range_complexify_iff.mpr x.2⟩
+    { toFun x := ⟨ofReal x, ofReal_mem_range_complexify_iff.mpr x.property⟩
       map_add' x y := Subtype.ext (by simp)
       map_smul' r x := Subtype.ext (by simp) }
   exact FiniteDimensional.of_injective f fun x y hxy ↦
@@ -157,12 +157,12 @@ theorem finiteDimensional_range_complexify {T : H →L[ℝ] H}
     FiniteDimensional ℂ (LinearMap.range (complexify T).toLinearMap) := by
   let g : (LinearMap.range T.toLinearMap × LinearMap.range T.toLinearMap) →ₗ[ℝ]
       LinearMap.range (complexify T).toLinearMap :=
-    { toFun p := ⟨mk p.1 p.2, mem_range_complexify_iff.mpr ⟨p.1.2, p.2.2⟩⟩
+    { toFun p := ⟨mk p.1 p.2, mem_range_complexify_iff.mpr ⟨p.1.property, p.2.property⟩⟩
       map_add' p q := Subtype.ext (by ext <;> simp)
       map_smul' r p := Subtype.ext (by ext <;> simp) }
   have hg : Function.Surjective g := fun w ↦ by
-    obtain ⟨hre, him⟩ := mem_range_complexify_iff.mp w.2
-    exact ⟨(⟨w.1.re, hre⟩, ⟨w.1.im, him⟩), Subtype.ext rfl⟩
+    obtain ⟨hre, him⟩ := mem_range_complexify_iff.mp w.property
+    exact ⟨(⟨w.val.re, hre⟩, ⟨w.val.im, him⟩), Subtype.ext rfl⟩
   have : Module.Finite ℝ (LinearMap.range (complexify T).toLinearMap) :=
     Module.Finite.of_surjective g hg
   exact Module.Finite.of_restrictScalars_finite ℝ ℂ _

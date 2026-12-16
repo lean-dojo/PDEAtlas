@@ -55,7 +55,7 @@ theorem neg_sphereIntegral_flux_sub_le_zero
     -sphereIntegral n (fun x ↦ w x * ⟪b x, NormedSpace.normalize (x - c)⟫) c r -
       R * sphereIntegral n w c r ≤ 0 := by
   let X : sphere (0 : ℝ^n) 1 → ℝ^n := fun ω ↦ c + r • (ω : ℝ^n)
-  have hX : Continuous X := continuous_const.add (continuous_subtype_val.const_smul r)
+  have hX : Continuous X := continuous_const.add (continuous_subtypeVal.const_smul r)
   have hnormal (ω : sphere (0 : ℝ^n) 1) :
       NormedSpace.normalize (X ω - c) = (ω : ℝ^n) := by
     simp only [X, add_sub_cancel_left, NormedSpace.normalize_smul_of_pos hr,
@@ -65,7 +65,7 @@ theorem neg_sphereIntegral_flux_sub_le_zero
       mem_sphere_zero_iff_norm.mp ω.property, mul_one, Real.norm_eq_abs, abs_of_pos hr]
   have hint : Integrable (fun ω : sphere (0 : ℝ^n) 1 ↦
       w (X ω) * ⟪b (X ω), (ω : ℝ^n)⟫) ((volume : Measure (ℝ^n)).toSphere) :=
-    ((hw.comp hX).mul ((hb.comp hX).inner continuous_subtype_val)).integrable_of_hasCompactSupport
+    ((hw.comp hX).mul ((hb.comp hX).inner continuous_subtypeVal)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hwi : Integrable (fun ω ↦ w (X ω)) ((volume : Measure (ℝ^n)).toSphere) :=
     (hw.comp hX).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

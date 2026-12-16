@@ -94,7 +94,7 @@ private theorem compactLpCurve {T : Type*} [TopologicalSpace T] [CompactSpace T]
   have : IsFiniteMeasure ((domainMeasure n (Metric.ball 0 r)).restrict K) :=
     isFiniteMeasure_restrict.mpr hK.measure_ne_top
   let G : C(T, C(K, ℝ)) := (⟨fun z : T × K ↦ f z.1 z.2,
-    hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))⟩ :
+    hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))⟩ :
       C(T × K, ℝ)).curry
   let L : C(K, ℝ) →L[ℝ] DerivLp n 2 (Metric.ball 0 r) :=
     (BoundedContinuousFunction.subtypeToLp (p := 2)

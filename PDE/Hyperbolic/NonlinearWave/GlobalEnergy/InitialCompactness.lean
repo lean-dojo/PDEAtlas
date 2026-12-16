@@ -109,7 +109,7 @@ theorem hasCompactSupport_initial_velocity_of_compact_slices {n : ℕ} [Fact (0 
   have hfzero : f 0 = 0 := reaction_zero_of_compact_slices
     isOpen_Ioi (show (Ioi (0 : ℝ)).Nonempty from ⟨1, by norm_num⟩) (fun x ↦ hu.continuous.comp
       ((contDiff_timeSpaceCons_uncurry n (m := 1)).continuous.comp
-        (continuous_subtype_val.prodMk continuous_const))) (fun s ↦ hs s s.property.le) hwave
+        (continuous_subtypeVal.prodMk continuous_const))) (fun s ↦ hs s s.property.le) hwave
   have hu2 : ContDiff ℝ 2 u := hu.of_le (by norm_num)
   have hpde (t : ℝ) (ht : 0 ≤ t) (x : ℝ^n) := waveOperator_add_eq_zero_of_nonneg hf hu2 hwave ht x
   by_cases hdiff : DifferentiableAt ℝ f 0

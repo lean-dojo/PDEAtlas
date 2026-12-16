@@ -64,12 +64,12 @@ theorem intervalTruncationOn_dirichlet_nonneg
        hbase, hderiv i, self_mem_ae_restrict hΩ.isOpen.measurableSet]
       with x hx hbv hd hxΩ
     simpa only [wkpCoordinateCLM_apply, B, hbv, hd, hb0 x hxΩ, true_and] using hx
-  have htest (φ : TestFunctionOn n Ω) (hφ0 : ∀ x, 0 ≤ φ.1.toFun x) :
+  have htest (φ : TestFunctionOn n Ω) (hφ0 : ∀ x, 0 ≤ φ.val.toFun x) :
       0 ≤ ℓ (testFunctionToWkp (k := 1) (p := 2) φ) := by
     have heq :
         ℓ (testFunctionToWkp (k := 1) (p := 2) φ) =
           ∑ i : Fin n, ∫ x,
-            (if b x < c then (∂[i] b) x else 0) * (∂[i] φ.1.toFun) x := by
+            (if b x < c then (∂[i] b) x else 0) * (∂[i] φ.val.toFun) x := by
       simp only [ℓ, sum_apply, ContinuousLinearMap.comp_apply,
         innerSL_apply_apply]
       apply Finset.sum_congr rfl
@@ -77,7 +77,7 @@ theorem intervalTruncationOn_dirichlet_nonneg
       rw [MeasureTheory.L2.inner_def]
       calc
         _ = ∫ x, (if b x < c then (∂[i] b) x else 0) *
-            (∂[i] φ.1.toFun) x ∂domainMeasure n Ω := by
+            (∂[i] φ.val.toFun) x ∂domainMeasure n Ω := by
           apply integral_congr_ae
           filter_upwards
             [hB i, testFunctionToWkp_coordinate_ae (k := 1) (p := 2) φ (singleDerivIndex n i)]
@@ -87,13 +87,13 @@ theorem intervalTruncationOn_dirichlet_nonneg
           simp only [RCLike.inner_apply, conj_trivial, wkpCoordinateCLM_apply,
             hx, hφ, mul_comm]
         _ = _ := setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ by
-          have hxs : x ∉ tsupport φ.1.toFun := fun hs ↦ hx (φ.2 hs)
+          have hxs : x ∉ tsupport φ.val.toFun := fun hs ↦ hx (φ.property hs)
           simp only [partialDeriv, fderiv_of_notMem_tsupport ℝ hxs,
             zero_apply, mul_zero]
     rw [heq]
     exact PDE.Elliptic.integral_sublevel_gradient_nonneg
-      (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport hφ0
-      (fun x hx ↦ hb x (φ.2 hx)) c (fun x hx ↦ hΔ x (φ.2 hx))
+      (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport hφ0
+      (fun x hx ↦ hb x (φ.property hx)) c (fun x hx ↦ hΔ x (φ.property hx))
   have h := nonneg_on_wkp0_of_nonneg_testFunctions hΩ.isOpen
     (by norm_num : (2 : ℝ≥0∞) ≠ ∞) ℓ htest t ht
   simpa only [ℓ, sum_apply, ContinuousLinearMap.comp_apply,

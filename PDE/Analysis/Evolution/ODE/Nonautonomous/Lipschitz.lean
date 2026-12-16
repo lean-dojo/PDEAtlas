@@ -38,21 +38,21 @@ theorem exists_eq_hasDerivAt_on_Icc_of_lipschitz {F : ℝ → E → E} {K : NNRe
     (hLip : ∀ t ∈ Icc a b, LipschitzWith K (F t)) (t₀ : Icc a b) (x₀ : E) :
     ∃ u : ℝ → E, Continuous u ∧ u t₀ = x₀ ∧
       ∀ t ∈ Icc a b, HasDerivAt u (F t (u t)) t := by
-  have hab : a ≤ b := t₀.2.1.trans t₀.2.2
+  have hab : a ≤ b := t₀.property.1.trans t₀.property.2
   let g : C(Icc a b, E) → ℝ → E := fun u t ↦ F t (IccExtend hab u t)
   have hg (u : C(Icc a b, E)) : Continuous (g u) :=
     hF.comp (continuous_id.prodMk (u.continuous.Icc_extend' (h := hab)))
   let P : C(Icc a b, E) → C(Icc a b, E) := fun u ↦
-    ⟨fun t ↦ x₀ + ∫ s in t₀.1..t.1, g u s,
+    ⟨fun t ↦ x₀ + ∫ s in t₀.val..t.val, g u s,
       continuous_const.add
         ((intervalIntegral.differentiable_integral_of_continuous (hg u)).continuous.comp
-          continuous_subtype_val)⟩
+          continuous_subtypeVal)⟩
   obtain ⟨v, hv, _⟩ := PDE.Analysis.ODE.existsUnique_isFixedPt_volterra t₀ P g x₀ K
     (fun u ↦ (hg u).continuousOn.integrableOn_compact isCompact_Icc)
     (fun _ _ ↦ rfl) (fun u v t ↦ by
-      simpa only [g, IccExtend_of_mem hab u t.2, IccExtend_of_mem hab v t.2,
-        dist_eq_norm] using (hLip t t.2).dist_le_mul (u t) (v t))
-  let u : ℝ → E := fun t ↦ x₀ + ∫ s in t₀.1..t, g v s
+      simpa only [g, IccExtend_of_mem hab u t.property, IccExtend_of_mem hab v t.property,
+        dist_eq_norm] using (hLip t t.property).dist_le_mul (u t) (v t))
+  let u : ℝ → E := fun t ↦ x₀ + ∫ s in t₀.val..t, g v s
   have heq (t : ℝ) (ht : t ∈ Icc a b) : u t = v ⟨t, ht⟩ :=
     congrArg (fun w : C(Icc a b, E) ↦ w ⟨t, ht⟩) hv
   refine ⟨u, continuous_const.add
@@ -60,7 +60,7 @@ theorem exists_eq_hasDerivAt_on_Icc_of_lipschitz {F : ℝ → E → E} {K : NNRe
     by simp [u], ?_⟩
   intro t ht
   have hd := (intervalIntegral.integral_hasDerivAt_right
-    ((hg v).intervalIntegrable t₀.1 t)
+    ((hg v).intervalIntegrable t₀.val t)
     (hg v).aestronglyMeasurable.stronglyMeasurableAtFilter
     (hg v).continuousAt).const_add x₀
   simpa only [g, IccExtend_of_mem hab v ht, heq t ht] using hd

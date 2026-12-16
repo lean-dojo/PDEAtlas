@@ -72,7 +72,7 @@ theorem integrable_add_orthogonal (f : 𝓢(E, F)) (K : Submodule ℝ E) (x : K)
     Integrable (fun y : Kᗮ ↦ f ((x : E) + (y : E))) := by
   obtain ⟨b, hb, hbound⟩ := f.exists_integrable_bound_add_orthogonal K
   exact hb.mono'
-    (f.continuous.comp (continuous_const.add continuous_subtype_val)).aestronglyMeasurable
+    (f.continuous.comp (continuous_const.add continuous_subtypeVal)).aestronglyMeasurable
     (Filter.Eventually.of_forall (hbound x))
 
 /-- Integrating out an orthogonal subspace preserves continuity of a
@@ -82,12 +82,12 @@ theorem continuous_orthogonalMarginal (f : 𝓢(E, F)) (K : Submodule ℝ E) :
   obtain ⟨b, hb, hbound⟩ := f.exists_integrable_bound_add_orthogonal K
   apply continuous_of_dominated (bound := b)
   · intro x
-    exact (f.continuous.comp (continuous_const.add continuous_subtype_val)).aestronglyMeasurable
+    exact (f.continuous.comp (continuous_const.add continuous_subtypeVal)).aestronglyMeasurable
   · intro x
     exact Filter.Eventually.of_forall (hbound x)
   · exact hb
   · exact Filter.Eventually.of_forall
-      (fun y ↦ f.continuous.comp (continuous_subtype_val.add continuous_const))
+      (fun y ↦ f.continuous.comp (continuous_subtypeVal.add continuous_const))
 
 /-- The hyperplane integral of a Schwartz function varies continuously with
 the signed displacement, for each fixed unit normal. -/

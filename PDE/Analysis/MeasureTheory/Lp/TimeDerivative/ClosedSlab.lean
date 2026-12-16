@@ -94,7 +94,7 @@ theorem exists_lp_top_timeDerivative_of_contDiffOn
   · exact Lp.lipschitzOnWith_top_of_ae_norm_sub_le D d hrep
       (fun s hs t ht ↦ Eventually.of_forall (hdiff s hs t ht))
   · intro t ht
-    apply Lp.norm_top_le_of_ae_bound M.coe_nonneg
+    apply Lp.norm_le_of_ae_bound_top M.coe_nonneg
     filter_upwards [hrep t ht] with x hx
     rw [hx]
     exact hbound t ht x

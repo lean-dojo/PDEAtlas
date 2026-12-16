@@ -6,7 +6,8 @@ Authors: PDEAtlas Team
 
 module
 
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
 public import PDE.Hyperbolic.HamiltonJacobi.OneDimensional.HopfLax
 import Mathlib.Analysis.Convex.Approximation
 import Mathlib.Analysis.Convex.Continuous

@@ -137,7 +137,7 @@ theorem shifted_posSemidef_of_rational
   have hpivotReal : 0 ≤ candidate.realPivot := by
     intro index
     change (0 : ℝ) ≤ (candidate.pivot index : ℝ)
-    exact_mod_cast (candidate.pivot index).property
+    exact_mod_cast (candidate.pivot index).val_nonneg
   have hdiagonal :
       (Matrix.diagonal candidate.realPivot).PosSemidef :=
     Matrix.PosSemidef.diagonal hpivotReal

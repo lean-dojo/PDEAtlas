@@ -72,9 +72,9 @@ theorem inner_l2Translate_left (y : ℝ^n) (u v : WholeSpaceL2 n) :
 /-- Translate a compact smooth scalar whole-space test. -/
 def translatedTest (y : ℝ^n) (φ : TestFunctionOn n Set.univ) :
     TestFunctionOn n Set.univ :=
-  ⟨TestFunction.mk (fun x ↦ φ.1.toFun (x + y))
-    (φ.1.contDiff.comp (contDiff_id.add contDiff_const))
-    (φ.1.hasCompactSupport.comp_homeomorph (Homeomorph.addRight y))
+  ⟨TestFunction.mk (fun x ↦ φ.val.toFun (x + y))
+    (φ.val.contDiff.comp (contDiff_id.add contDiff_const))
+    (φ.val.hasCompactSupport.comp_homeomorph (Homeomorph.addRight y))
     (Set.subset_univ _), Set.subset_univ _⟩
 
 /-- Translation of a test gradient is the gradient of the translated test. -/
@@ -88,7 +88,7 @@ theorem l2Translate_testGradient (y : ℝ^n) (φ : TestFunctionOn n Set.univ) :
   apply PiLp.ext
   intro i
   rw [ht, hg i, hs i]
-  exact (congrFun (PDE.partialDeriv_comp_add_right i φ.1.toFun y) x).symm
+  exact (congrFun (PDE.partialDeriv_comp_add_right i φ.val.toFun y) x).symm
 
 /-- Spatial translation preserves distributional solenoidality. -/
 theorem l2Translate_mem_solenoidal (y : ℝ^n) {u : WholeSpaceL2 n}

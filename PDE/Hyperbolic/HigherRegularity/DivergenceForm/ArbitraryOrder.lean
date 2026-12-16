@@ -92,7 +92,7 @@ theorem exists_sobolevTimeJet_of_divergenceFormWeakWaveChain (k : ℕ) (ht : t0 
       DerivLp n ∞ Omega) =ᵐ[domainMeasure n Omega] fun x ↦ a x i j)
     (haContDiff : ∀ i j, ContDiff ℝ (k + 1) (fun x ↦ a x i j)) (alpha : ℝ) (halpha : 0 < alpha)
     (hElliptic : ∀ x ∈ Omega, MatrixEllipticLowerBound (a x) alpha)
-    (forcing : (r : Fin (k + 2)) → SobolevTimeJet n r.1 Omega t0 t1)
+    (forcing : (r : Fin (k + 2)) → SobolevTimeJet n r.val Omega t0 t1)
     (u : Fin (k + 2) → Lp (H¹₀(Omega)) 2 (volume.restrict (Set.Ioc t0 t1)))
     (velocity : Fin (k + 2) → Lp (DerivLp n 2 Omega) 2 (volume.restrict (Set.Ioc t0 t1)))
     (acceleration : Fin (k + 2) →
@@ -138,16 +138,16 @@ theorem exists_sobolevTimeJet_of_divergenceFormWeakWaveChain (k : ℕ) (ht : t0 
   refine exists_sobolevTimeJet_of_finiteWeakWaveChain (m := k + 1) ht hOpen _ hL
     (fun r f ↦ ?_) forcing u velocity acceleration q0 p0 hWave hvelocityLink haccelerationLink
     huTop hvelocityTop
-  let Ar : Fin n → Fin n → W^{(r.1 + 1),∞}(Omega) := fun i j ↦
-    lowerOrderCLM (n := n) (k := r.1 + 1) (m := k + 1) (p := ∞) (Ω := Omega) (by omega) (A i j)
-  obtain ⟨representative, hbase⟩ := globalHigherRegularity_hasHigherSolutionLift r.1 hOmega
+  let Ar : Fin n → Fin n → W^{(r.val + 1),∞}(Omega) := fun i j ↦
+    lowerOrderCLM (n := n) (k := r.val + 1) (m := k + 1) (p := ∞) (Ω := Omega) (by omega) (A i j)
+  obtain ⟨representative, hbase⟩ := globalHigherRegularity_hasHigherSolutionLift r.val hOmega
     (fun i ↦ (hChart i).of_le (by gcongr; omega))
     (fun i ↦ (hChartSymm i).of_le (by gcongr; omega)) Ar a
     (fun i j ↦ by simpa [Ar] using haRep i j)
     (fun i j ↦ (haContDiff i j).of_le (by gcongr; omega)) alpha halpha hElliptic f
-  have hrestrict : (fun i j ↦ lowerOrderCLM (n := n) (k := 1) (m := r.1 + 1) (p := ∞)
+  have hrestrict : (fun i j ↦ lowerOrderCLM (n := n) (k := 1) (m := r.val + 1) (p := ∞)
       (Ω := Omega) (by omega) (Ar i j)) = A1 := funext₂ fun i j ↦
-    lowerOrderCLM_trans_apply (n := n) (r := 1) (k := r.1 + 1) (m := k + 1) (p := ∞)
+    lowerOrderCLM_trans_apply (n := n) (r := 1) (k := r.val + 1) (m := k + 1) (p := ∞)
       (Ω := Omega) (by omega) (by omega) (A i j)
   have hSolver : coerciveDirichletSolutionOperator _ hL =
       globalH2WeakSolveCLM hOmega A1 a haRep1 alpha halpha hElliptic := rfl

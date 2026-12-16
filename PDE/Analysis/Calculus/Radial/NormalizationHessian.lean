@@ -125,7 +125,7 @@ theorem norm_fderiv_fderiv_normalize_le {x : E} (hx : x ≠ 0) :
   have hid : fderiv ℝ (id : E → E) = fun _ ↦ ContinuousLinearMap.id ℝ E := by
     funext y
     exact (hasFDerivAt_id y).fderiv
-  simp only [hid, fderiv_fun_const, Pi.zero_apply, smul_zero, sub_zero, id_eq] at hbound
+  simp only [hid, fderiv_fun_const, smul_zero, sub_zero, id_eq] at hbound
   change ‖fderiv ℝ (fderiv ℝ (NormedSpace.normalize : E → E)) x‖ ≤ _ at hbound
   refine hbound.trans ?_
   rw [norm_fderiv_inv_norm hx]

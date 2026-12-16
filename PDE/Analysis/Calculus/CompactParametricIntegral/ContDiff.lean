@@ -87,8 +87,8 @@ theorem contDiff_integral_compact_parametrization
 instance isFiniteMeasure_comap_val_Icc_zero_one :
     IsFiniteMeasure (volume.comap (Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ)) := by
   have := IsFiniteMeasureOnCompacts.comap' (volume : Measure ℝ)
-    (continuous_subtype_val : Continuous (Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ))
-    (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+    (continuous_subtypeVal : Continuous (Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ))
+    (MeasurableEmbedding.subtypeVal measurableSet_Icc)
   infer_instance
 
 end PDE

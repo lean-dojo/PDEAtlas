@@ -59,7 +59,7 @@ theorem memLp_subtype_extend (hs : MeasurableSet s) (f : s →ᵇ E) :
       p (μ.restrict s) := by
   have hmeas :
       StronglyMeasurable (Function.extend Subtype.val f (fun _ : α ↦ (0 : E))) :=
-    (MeasurableEmbedding.subtype_coe hs).stronglyMeasurable_extend
+    (MeasurableEmbedding.subtypeVal hs).stronglyMeasurable_extend
       f.continuous.stronglyMeasurable stronglyMeasurable_const
   exact MemLp.of_bound hmeas.aestronglyMeasurable ‖f‖
     (Eventually.of_forall (norm_subtype_extend_le f))

@@ -42,7 +42,7 @@ theorem integral_sq_div_norm_sub_le_of_memLp_six
       calc
         _ = (3 * 2 : ℝ≥0∞) / 2 := by norm_num
         _ = 3 := ENNReal.mul_div_cancel_right (by norm_num) (by norm_num)
-    simpa [hdiv] using hw.norm_rpow_div 2
+    simpa [hdiv] using hw.norm_rpow_div (q := 2) (Or.inl (by norm_num)) (by norm_num)
   have hpq : (3 : ℝ).HolderConjugate (3 / 2) := by
     rw [Real.holderConjugate_iff]
     norm_num

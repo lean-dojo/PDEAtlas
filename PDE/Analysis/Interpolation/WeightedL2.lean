@@ -350,7 +350,7 @@ theorem lintegral_rpow_mul_le [SFinite μ] [SFinite ν] (hem : ∀ x, Measurable
   rw [lintegral_congr hpt, lintegral_const_mul' _ _
     (ENNReal.rpow_ne_top_of_nonneg hθ0.le ENNReal.coe_ne_top), ← mul_assoc]
   congr 1
-  have hM₀' : (0 : ℝ) < M₀ := lt_of_le_of_ne M₀.2 fun h ↦ hM₀ (NNReal.coe_eq_zero.1 h.symm)
+  have hM₀' : (0 : ℝ) < M₀ := lt_of_le_of_ne M₀.val_nonneg fun h ↦ hM₀ (NNReal.coe_eq_zero.1 h.symm)
   rw [← ENNReal.coe_rpow_of_nonneg _ hθ0.le, ← ENNReal.coe_rpow_of_nonneg _ hθ0.le,
     ← ENNReal.coe_rpow_of_nonneg _ (by linarith : 0 ≤ 1 - θ), ← ENNReal.coe_mul,
     ← ENNReal.coe_mul]

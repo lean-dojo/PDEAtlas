@@ -170,7 +170,7 @@ theorem subgradientSemigroup_eq_flow {x : H} (hx : x ∈ D) {u g : ℝ → H}
   let v := subgradientDomainFlow hproper hconvex hlsc ⟨x, hx⟩
   have heq := v.isFlow.eqOn_of_initial_eq hproper hflow (v.initial.trans hzero.symm)
   exact (congrArg Subtype.val
-    (subgradientSemigroup_of_mem hproper hconvex hlsc t ⟨x, hx⟩)).trans (heq t.property)
+    (subgradientSemigroup_of_mem hproper hconvex hlsc t ⟨x, hx⟩)).trans (heq t.val_nonneg)
 
 /-- The nonlinear contraction semigroup as a jointly continuous action of
 nonnegative time on the closure of the subdifferential domain. -/

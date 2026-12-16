@@ -49,12 +49,12 @@ variable {gauge : ℝ≥0∞}
 
 /-- Certified upper bound. -/
 abbrev upper (certificate : WeightedGaugeCertificate gauge) : ℝ≥0∞ :=
-  certificate.1
+  certificate.val
 
 /-- The stored bound dominates the gauge. -/
 theorem sound (certificate : WeightedGaugeCertificate gauge) :
     gauge ≤ certificate.upper :=
-  certificate.2
+  certificate.property
 
 /-- Weaken a weighted-gauge certificate to a larger upper bound. -/
 def weaken (certificate : WeightedGaugeCertificate gauge)
@@ -184,13 +184,13 @@ variable {gauge : ℝ → ℝ≥0∞} {l : Filter ℝ}
 /-- Eventual upper bound. -/
 abbrev upper
     (certificate : EventualFiniteGaugeCertificate gauge l) : NNReal :=
-  certificate.1
+  certificate.val
 
 /-- The gauge is eventually below the upper bound. -/
 theorem sound
     (certificate : EventualFiniteGaugeCertificate gauge l) :
     ∀ᶠ t in l, gauge t ≤ (certificate.upper : ℝ≥0∞) :=
-  certificate.2
+  certificate.property
 
 /-- The extended-real view of the stored upper bound is finite. -/
 theorem upper_ne_top

@@ -99,7 +99,8 @@ theorem ae_eq_zero_of_integral_mul_biharmonic_sub_laplacian (hn : 0 < n) {u : �
         ((∫ x, u x * (Δ (Δ g) x - Δ g x) : ℝ) : ℂ) := by
       rw [← integral_complex_ofReal]
       apply integral_congr_ae
-      filter_upwards [(schwartzBiharmonicSubLaplacian n G).coeFn_toLp 2 (volume : Measure (ℝ^n)),
+      filter_upwards [(schwartzBiharmonicSubLaplacian n G).coeFn_toLp (p := 2) two_ne_zero
+        (volume : Measure (ℝ^n)),
         hcoe] with x h1 h2
       rw [h1, h2, RCLike.inner_apply', hB, Complex.conj_ofReal]
       push_cast
@@ -148,8 +149,8 @@ theorem ae_eq_zero_of_integral_mul_biharmonic_sub_laplacian (hn : 0 < n) {u : �
     rw [← Lp.inner_fourier_eq, SchwartzMap.toLp_fourier_eq, L2.inner_def] at h0
     rw [← h0]
     apply integral_congr_ae
-    filter_upwards [(𝓕 (schwartzBiharmonicSubLaplacian n (𝓕⁻ G))).coeFn_toLp 2
-      (volume : Measure (ℝ^n))] with ξ h1
+    filter_upwards [(𝓕 (schwartzBiharmonicSubLaplacian n (𝓕⁻ G))).coeFn_toLp (p := 2)
+      two_ne_zero (volume : Measure (ℝ^n))] with ξ h1
     rw [h1, RCLike.inner_apply', fourier_schwartzBiharmonicSubLaplacian_apply,
       FourierTransform.fourier_fourierInv_eq]
     have hGξ : G ξ = ((g ξ : ℝ) : ℂ) := rfl

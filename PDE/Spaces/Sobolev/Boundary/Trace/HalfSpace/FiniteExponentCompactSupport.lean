@@ -190,8 +190,8 @@ theorem toUpperW1p_ofGlobalTestFunction (p : ℝ)
   rw [Trace.HalfSpace.globalTestFunctionToUpperW1pLinear_eq_mk]
   have hsmooth := GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
     (n := n + 1) (k := 1) (p := ENNReal.ofReal p)
-    (Ω := HalfSpace.upper (n + 1)) (f := φ.1.toFun)
-    φ.1.contDiff φ.1.hasCompactSupport a
+    (Ω := HalfSpace.upper (n + 1)) (f := φ.val.toFun)
+    φ.val.contDiff φ.val.hasCompactSupport a
   exact hc1.trans hsmooth.symm
 
 /-- Compactly supported `C1` functions have dense image in upper-half-space
@@ -365,12 +365,12 @@ private theorem boundaryLpLinear_ofGlobalTestFunction
       Trace.HalfSpace.globalTestFunctionBoundaryLpLinear n p φ := by
   apply MeasureTheory.Lp.ext
   have hmem :
-      MemLp (Trace.HalfSpace.smoothBoundaryValue φ.1.toFun)
+      MemLp (Trace.HalfSpace.smoothBoundaryValue φ.val.toFun)
         (ENNReal.ofReal p) (volume : Measure (ℝ^n)) :=
     (Trace.HalfSpace.smoothBoundaryValue_continuous
-      (n := n) φ.1.contDiff.continuous).memLp_of_hasCompactSupport
+      (n := n) φ.val.contDiff.continuous).memLp_of_hasCompactSupport
       (Trace.HalfSpace.smoothBoundaryValue_hasCompactSupport
-        (n := n) φ.1.hasCompactSupport)
+        (n := n) φ.val.hasCompactSupport)
   exact (boundaryLpLinear_apply_ae p (ofGlobalTestFunction φ)).trans
     (by
       simpa [ofGlobalTestFunction,

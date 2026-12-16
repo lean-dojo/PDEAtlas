@@ -38,7 +38,7 @@ private theorem fourier_toLp_schwartz_ae {n : ℕ} {s : ℝ} (hs : 0 ≤ s)
   have h := coeFn_fourier_toLp hs
     (SchwartzMap.memSobolev (p := 2) (s := s) f).toBesselPotentialSpace
   rw [toL2Fun_ofSchwartz, SchwartzMap.toLp_fourier_eq] at h
-  filter_upwards [h, (𝓕 f : 𝓢(ℝ^n, ℂ)).coeFn_toLp 2] with ξ h1 h2
+  filter_upwards [h, (𝓕 f : 𝓢(ℝ^n, ℂ)).coeFn_toLp two_ne_zero] with ξ h1 h2
   rw [h1, h2]
 
 /-- The bounded Bessel trace returns the Schwartz boundary value. -/

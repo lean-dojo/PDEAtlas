@@ -43,7 +43,7 @@ theorem exists_isHkFrozenOutput_of_classical
     (hzero : ∀ t ∈ Ioo 0 T, fields.velocity 0 t = 0) :
     ∃ (W₀ : W^{2,2}(ℝ^1)) (c : ℝ → ℝ → ℝ),
       IsHkFrozenOutput hT F F W₀ (fun x ↦ fields.vorticity x 0) c fields.vorticity := by
-  have hbase : Continuous (fun t ↦ (F t).val) := continuous_subtype_val.comp F.continuous
+  have hbase : Continuous (fun t ↦ (F t).val) := continuous_subtypeVal.comp F.continuous
   have hball (t : Icc (0 : ℝ) T) := (F t).property.1
   have hwc (t : Icc (0 : ℝ) T) : Continuous (fun x ↦ fields.vorticity x t) :=
     hw.comp (continuous_id.prodMk continuous_const)

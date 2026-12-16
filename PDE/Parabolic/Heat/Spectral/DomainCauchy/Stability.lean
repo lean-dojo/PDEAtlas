@@ -68,15 +68,15 @@ theorem norm_classicalPower_le_of_continuousOn (f : DerivLp n 2 Ω) {g : ℝ^n �
   have hδ : 0 < δ := div_pos hε (by linarith)
   obtain ⟨φ, hnear⟩ := exists_testFunction_uniform_approximation hopen hbounded hg hzero hδ
   let q := baseCoordCLM (testFunctionToH10 φ)
-  have hqbound (y : ℝ^n) (hy : y ∈ closure Ω) : ‖φ.1.toFun y‖ ≤ M + δ := by
-    have h := norm_le_norm_add_norm_sub' (φ.1.toFun y) (g y)
+  have hqbound (y : ℝ^n) (hy : y ∈ closure Ω) : ‖φ.val.toFun y‖ ≤ M + δ := by
+    have h := norm_le_norm_add_norm_sub' (φ.val.toFun y) (g y)
     have hn := hnear y hy
     rw [← Real.norm_eq_abs] at hn
     linarith [hbound y hy]
   have hdiff : ∀ᵐ y ∂domainMeasure n Ω, ‖(f - q) y‖ ≤ δ := by
     filter_upwards [Lp.coeFn_sub f q, hf, baseCoordCLM_testFunction_apply_ae φ,
       ae_restrict_mem hopen.measurableSet] with y hsub hfy hqy hy
-    rw [hsub, Pi.sub_apply, hfy, show q y = φ.1.toFun y from hqy,
+    rw [hsub, Pi.sub_apply, hfy, show q y = φ.val.toFun y from hqy,
       norm_sub_rev, Real.norm_eq_abs]
     exact (hnear y (subset_closure hy)).le
   have herr := S.norm_classicalPower_le_of_ae_bound hopen hbounded hgraph hγ

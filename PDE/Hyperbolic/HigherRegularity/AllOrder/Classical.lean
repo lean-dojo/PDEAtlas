@@ -88,7 +88,7 @@ theorem exists_allOrderSobolevTimeJet_of_finite_classical_wave
           MemLp (fun t ↦ (U.iteratedTimeDerivative r).head t) ∞
             (volume.restrict (Icc a b))) ∧
         (∀ r : Fin (m + 1), HasWeakTimeDerivativeOn (Ioo a b)
-          (fun t ↦ lowerOrderCLM (Nat.le_succ r.1)
+          (fun t ↦ lowerOrderCLM (Nat.le_succ r.val)
             ((U.iteratedTimeDerivative r.succ).head t))
           (U.iteratedTimeDerivative r.castSucc).head) ∧
         eLpNormEssSup (solutionSobolevNormSum U) (volume.restrict (Icc a b)) ≤
@@ -111,8 +111,8 @@ theorem exists_allOrderSobolevTimeJet_of_finite_classical_wave
   obtain ⟨M, hM, henergy⟩ := exists_uniform_energy_bound_of_classical_autonomous_coefficients
       hn hopen hbounded hab hA₁ hB₁ hC₀ hsymm halpha he
   obtain ⟨mu, Sfin, hSfin⟩ := exists_classical_full_higher_lifts_family
-    (fun r : Fin m ↦ r.1) hopen hbounded
-    (fun r ↦ hgraph.of_le (by exact_mod_cast (show r.1 + 2 ≤ m + 1 by omega))) A B C hA₁ hB₁ hC₀
+    (fun r : Fin m ↦ r.val) hopen hbounded
+    (fun r ↦ hgraph.of_le (by exact_mod_cast (show r.val + 2 ≤ m + 1 by omega))) A B C hA₁ hB₁ hC₀
     (fun r i j ↦ (hA i j).of_le (by omega))
     (fun r i ↦ (hB i).of_le (by omega)) (fun r ↦ hC.of_le (by omega)) halpha hell
   let S (r : ℕ) : W^{r,2}(Ω) →L[ℝ] W^{(r + 2),2}(Ω) := if hr : r < m then Sfin ⟨r, hr⟩ else 0
@@ -162,7 +162,7 @@ theorem exists_allOrderSobolevTimeJet_of_classical_wave
           MemLp (fun t ↦ (U.iteratedTimeDerivative r).head t) ∞
             (volume.restrict (Icc a b))) ∧
         (∀ r : Fin (m + 1), HasWeakTimeDerivativeOn (Ioo a b)
-          (fun t ↦ lowerOrderCLM (Nat.le_succ r.1)
+          (fun t ↦ lowerOrderCLM (Nat.le_succ r.val)
             ((U.iteratedTimeDerivative r.succ).head t))
           (U.iteratedTimeDerivative r.castSucc).head) ∧
         eLpNormEssSup (solutionSobolevNormSum U) (volume.restrict (Icc a b)) ≤

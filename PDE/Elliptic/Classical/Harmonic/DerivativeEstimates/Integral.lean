@@ -164,7 +164,7 @@ theorem IsHarmonicPDE.enorm_iteratedFDeriv_le_eLpNorm_one
     exact le_top
   · have hint : IntegrableOn u (ball x r) volume :=
       memLp_one_iff_integrable.mp
-        (show MemLp u 1 (volume.restrict (ball x r)) from lt_top_iff_ne_top.mpr htop)
+        ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (lt_top_iff_ne_top.mpr htop))
     have hnorm : ENNReal.ofReal (∫ y in ball x r, |u y|) =
         eLpNorm u 1 (volume.restrict (ball x r)) := by
       rw [eLpNorm_one_eq_lintegral_eNorm hint.aestronglyMeasurable]

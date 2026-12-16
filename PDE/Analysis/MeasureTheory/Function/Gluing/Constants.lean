@@ -56,7 +56,7 @@ theorem exists_aestronglyMeasurable_add_constants
     · simpa only [c, ite_eq_right hij] using hd i j
   let V (i : ι) : Set Ω := Subtype.val ⁻¹' U i
   have hVconn (i : ι) : IsPreconnected (V i) :=
-    (hconn i).preimage_of_isOpenMap Subtype.val_injective hΩ.isOpenMap_subtype_val
+    (hconn i).preimage_of_isOpenMap Subtype.val_injective hΩ.isOpenMap_subtypeVal
       (by simpa only [Subtype.range_val] using hsub i)
   have hVcover (x : Ω) : ∃ i, x ∈ V i := by
     obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover x.property)
@@ -80,7 +80,7 @@ theorem exists_aestronglyMeasurable_add_constants
       Measure.exists_mem_of_measure_ne_zero_of_ae (hW.measure_pos μ hWne).ne' ha
     exact heq
   obtain ⟨a, ha⟩ := Topology.exists_sub_eq_of_additive_cocycle
-    V (fun i ↦ (hopen i).preimage continuous_subtype_val) hVconn hVcover c
+    V (fun i ↦ (hopen i).preimage continuous_subtypeVal) hVconn hVcover c
     (fun i ↦ by simp [c]) hcocycle
   have hcompatible (i j : ι) :
       (fun x ↦ f i x + a i) =ᵐ[μ.restrict (U i ∩ U j)] fun x ↦ f j x + a j := by

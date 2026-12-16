@@ -48,7 +48,7 @@ theorem norm_fderiv_fderiv_smul_sub_le
   have hQd := hQ.differentiableAt two_ne_zero
   have hDχ := (hχ.fderiv_right (m := 1) (by decide)).differentiableAt_one
   have hDQ := (hQ.fderiv_right (m := 1) (by decide)).differentiableAt_one
-  let S := ContinuousLinearMap.smulRightL ℝ E F
+  let S := ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F
   let M := (fderiv ℝ χ x).smulRight (fderiv ℝ Q x)
   let R := (S.flip (Q x)).comp (fderiv ℝ (fderiv ℝ χ) x)
   have hnear : fderiv ℝ (fun y ↦ χ y • Q y) =ᶠ[𝓝 x]

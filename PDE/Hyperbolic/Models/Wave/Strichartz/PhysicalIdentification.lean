@@ -52,7 +52,8 @@ theorem spacetimePairing_compactTensor_eq_jointIntegral
   rw [ht]
   apply integral_congr_ae
   filter_upwards [Lp.jointRepresentative_section u t,
-    (SchwartzMap.compactTensorSchwartzLinearMap a t).coeFn_toLp (12 / 11) volume] with x hu ha
+    (SchwartzMap.compactTensorSchwartzLinearMap a t).coeFn_toLp (p := 12 / 11) (by norm_num)
+      volume] with x hu ha
   rw [← hu, ha, mul_comm]
 
 /-- Compact tensor pairings identify the mixed representative of any locally
@@ -113,7 +114,7 @@ theorem eLpNorm_fourierWave_eq (g h : 𝓢(ℝ^3, ℂ)) :
 theorem memLp_eLpNorm_fourierWave (g h : 𝓢(ℝ^3, ℂ)) :
     MemLp (fun t ↦ eLpNorm (fun x ↦ (Fourier.waveSolution
       (𝓕 g : 𝓢(ℝ^3, ℂ)) (𝓕 h : 𝓢(ℝ^3, ℂ)) (t, x)).re) 12 volume) 4 volume := by
-  change eLpNorm _ _ _ < (∞ : ℝ≥0∞)
+  refine (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ?_
   rw [eLpNorm_fourierWave_eq]
   exact eNorm_lt_top
 

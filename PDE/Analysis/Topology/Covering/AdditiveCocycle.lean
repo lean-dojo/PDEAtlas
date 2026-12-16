@@ -61,13 +61,13 @@ theorem exists_sub_eq_of_additive_cocycle
   obtain ⟨s, ⟨_, hs⟩, _⟩ :=
     hcov.existsUnique_continuousMap_lifts (ContinuousMap.id X) x₀
       (⟨x₀, (0 : A)⟩ : Z.TotalSpace) rfl
-  have hproj (x : X) : (s x).1 = x := congrFun hs x
+  have hproj (x : X) : (s x).proj = x := congrFun hs x
   let coord (i : ι) (x : X) : A := (Z.localTriv i (s x)).2
   have hcoord (i : ι) : ContinuousOn (coord i) (U i) := by
     apply continuous_snd.comp_continuousOn
     apply (Z.localTriv i).continuousOn.comp s.continuous.continuousOn
     intro x hx
-    change (s x).1 ∈ U i
+    change (s x).proj ∈ U i
     rwa [hproj x]
   let a (i : ι) : A := if h : (U i).Nonempty then coord i h.choose else 0
   have hconstant (i : ι) {x : X} (hx : x ∈ U i) : coord i x = a i := by
@@ -78,12 +78,12 @@ theorem exists_sub_eq_of_additive_cocycle
   refine ⟨a, ?_⟩
   rintro i j ⟨x, hxi, hxj⟩
   have htransition : coord i x + c i j = coord j x := by
-    change ((show A from (s x).2) + c (Z.indexAt (s x).1) i) + c i j =
-      (show A from (s x).2) + c (Z.indexAt (s x).1) j
-    have hmem : (s x).1 ∈ U (Z.indexAt (s x).1) ∩ U i ∩ U j :=
-      ⟨⟨Z.mem_baseSet_at (s x).1, by simpa only [hproj x] using hxi⟩,
+    change ((show A from (s x).snd) + c (Z.indexAt (s x).proj) i) + c i j =
+      (show A from (s x).snd) + c (Z.indexAt (s x).proj) j
+    have hmem : (s x).proj ∈ U (Z.indexAt (s x).proj) ∩ U i ∩ U j :=
+      ⟨⟨Z.mem_baseSet_at (s x).proj, by simpa only [hproj x] using hxi⟩,
         by simpa only [hproj x] using hxj⟩
-    rw [add_assoc, hcocycle _ i j (s x).1 hmem]
+    rw [add_assoc, hcocycle _ i j (s x).proj hmem]
   rw [hconstant i hxi, hconstant j hxj] at htransition
   exact (sub_eq_iff_eq_add).mpr (by simpa only [add_comm] using htransition.symm)
 

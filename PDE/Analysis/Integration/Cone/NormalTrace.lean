@@ -79,7 +79,7 @@ theorem continuous_coneAngularIntegral {H : ℝ^(n + 1) × ℝ^n → ℝ}
   let f (t : ℝ) (ω : Metric.sphere (0 : ℝ^n) 1) : ℝ :=
     H (timeSpaceCons t (c + (T - t) • (ω : ℝ^n)), ω)
   have hω : Continuous (fun p : ℝ × Metric.sphere (0 : ℝ^n) 1 ↦ (p.2 : ℝ^n)) :=
-    continuous_subtype_val.comp continuous_snd
+    continuous_subtypeVal.comp continuous_snd
   have hp : Continuous (fun p : ℝ × Metric.sphere (0 : ℝ^n) 1 ↦
       timeSpaceCons p.1 (c + (T - p.1) • (p.2 : ℝ^n))) :=
     (contDiff_timeSpaceCons_uncurry n (m := 1)).continuous.comp

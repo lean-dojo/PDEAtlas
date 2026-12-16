@@ -32,38 +32,38 @@ integral wave with bounded free input, without a prior bound on that wave. -/
 theorem norm_physicalCone_lt_of_bounded_free_barrier {T B A M : ℝ} (hB : 0 ≤ B) (hA : 0 ≤ A)
     {u : ℝ × ℝ^3 → ℝ} (hu : ContinuousOn u {q | |q.1| < T}) (H : C(ℝ × ℝ^3, ℝ)) (f : C(ℝ, ℝ))
     (hH : ∀ q : ℝ × ℝ^3, q.1 ∈ Ico 0 T → |H q| ≤ B) (hf : ∀ z : ℝ, ‖z‖ ≤ M → ‖f z‖ ≤ A)
-    (heq : ∀ q : {q : ℝ × ℝ^3 | |q.1| < T}, 0 ≤ q.1.1 → physicalCone hu q =
-      coneField H q.1 + q.1.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hu q)))
-    (q : {q : ℝ × ℝ^3 | |q.1| < T}) (hq : 0 ≤ q.1.1)
-    (hsmall : B + q.1.1 ^ 2 * ‖duhamelOperator‖ * A < M) :
+    (heq : ∀ q : {q : ℝ × ℝ^3 | |q.1| < T}, 0 ≤ q.val.1 → physicalCone hu q =
+      coneField H q.val + q.val.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hu q)))
+    (q : {q : ℝ × ℝ^3 | |q.1| < T}) (hq : 0 ≤ q.val.1)
+    (hsmall : B + q.val.1 ^ 2 * ‖duhamelOperator‖ * A < M) :
     ‖physicalCone hu q‖ < M := by
-  have ht (s : I) : |(s : ℝ) * q.1.1| ≤ |q.1.1| := by
-    rw [abs_mul, abs_of_nonneg s.2.1]
-    exact (mul_le_mul_of_nonneg_right s.2.2 (abs_nonneg _)).trans_eq (one_mul _)
+  have ht (s : I) : |(s : ℝ) * q.val.1| ≤ |q.val.1| := by
+    rw [abs_mul, abs_of_nonneg s.property.1]
+    exact (mul_le_mul_of_nonneg_right s.property.2 (abs_nonneg _)).trans_eq (one_mul _)
   let path : I → {q : ℝ × ℝ^3 | |q.1| < T} := fun s ↦
-    ⟨((s : ℝ) * q.1.1, q.1.2), (ht s).trans_lt q.2⟩
-  have hp (s : I) : 0 ≤ (path s).1.1 := mul_nonneg s.2.1 hq
-  have hfree (s : I) : ‖coneField H (path s).1‖ ≤ B := by
+    ⟨((s : ℝ) * q.val.1, q.val.2), (ht s).trans_lt q.property⟩
+  have hp (s : I) : 0 ≤ (path s).val.1 := mul_nonneg s.property.1 hq
+  have hfree (s : I) : ‖coneField H (path s).val‖ ≤ B := by
     apply (BoundedContinuousFunction.norm_le hB).mpr
     intro r
     rw [coneField_apply]
     apply hH
     exact ⟨mul_nonneg (hp s) (coneTime_mem r).1, (le_abs_self _).trans_lt
-        ((abs_physicalPoint_time_le (path s).1 r).trans_lt (path s).2)⟩
+        ((abs_physicalPoint_time_le (path s).val r).trans_lt (path s).property)⟩
   have hc : Continuous (fun s : I ↦ ‖physicalCone hu (path s)‖) :=
     ((continuous_physicalCone hu).comp
-      (((continuous_subtype_val.mul continuous_const).prodMk continuous_const).subtype_mk
-        (fun s ↦ (ht s).trans_lt q.2))).norm
+      (((continuous_subtypeVal.mul continuous_const).prodMk continuous_const).subtype_mk
+        (fun s ↦ (ht s).trans_lt q.property))).norm
   have hz : ‖physicalCone hu (path 0)‖ ≤ B := by
     rw [heq (path 0) (hp 0)]
-    have htime : (path 0).1.1 = 0 := by simp [path]
+    have htime : (path 0).val.1 = 0 := by simp [path]
     rw [htime, zero_pow (by decide : 2 ≠ 0), zero_smul, add_zero]
     exact hfree 0
   have ho : path 1 = q := by
     apply Subtype.ext
     simp [path]
   have hBM : B < M := lt_of_le_of_lt (le_add_of_nonneg_right (mul_nonneg
-      (mul_nonneg (sq_nonneg q.1.1) (norm_nonneg duhamelOperator)) hA)) hsmall
+      (mul_nonneg (sq_nonneg q.val.1) (norm_nonneg duhamelOperator)) hA)) hsmall
   by_contra! hbad
   obtain ⟨s, hs⟩ := intermediate_value_univ (0 : I) (1 : I) hc
     (show M ∈ Icc ‖physicalCone hu (path 0)‖ ‖physicalCone hu (path 1)‖ by
@@ -73,28 +73,28 @@ theorem norm_physicalCone_lt_of_bounded_free_barrier {T B A M : ℝ} (hB : 0 ≤
     apply (BoundedContinuousFunction.norm_le hA).mpr
     intro r
     exact hf _ (((physicalCone hu (path s)).norm_coe_le_norm r).trans hs.le)
-  have hsq : (path s).1.1 ^ 2 ≤ q.1.1 ^ 2 := by
-    have hle : (path s).1.1 ≤ q.1.1 := by
-      change (s : ℝ) * q.1.1 ≤ q.1.1
-      simpa only [one_mul] using mul_le_mul_of_nonneg_right s.2.2 hq
+  have hsq : (path s).val.1 ^ 2 ≤ q.val.1 ^ 2 := by
+    have hle : (path s).val.1 ≤ q.val.1 := by
+      change (s : ℝ) * q.val.1 ≤ q.val.1
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right s.property.2 hq
     exact sq_le_sq₀ (hp s) hq |>.mpr hle
   have hb : ‖physicalCone hu (path s)‖ < M := by
     calc
-      ‖physicalCone hu (path s)‖ = ‖coneField H (path s).1 + (path s).1.1 ^ 2 • duhamelOperator
+      ‖physicalCone hu (path s)‖ = ‖coneField H (path s).val + (path s).val.1 ^ 2 • duhamelOperator
             (composeCompact f (physicalCone hu (path s)))‖ := congrArg norm (heq _ (hp s))
-      _ ≤ ‖coneField H (path s).1‖ + ‖(path s).1.1 ^ 2 • duhamelOperator
+      _ ≤ ‖coneField H (path s).val‖ + ‖(path s).val.1 ^ 2 • duhamelOperator
             (composeCompact f (physicalCone hu (path s)))‖ := norm_add_le _ _
-      _ = ‖coneField H (path s).1‖ + (path s).1.1 ^ 2 *
+      _ = ‖coneField H (path s).val‖ + (path s).val.1 ^ 2 *
           ‖duhamelOperator (composeCompact f (physicalCone hu (path s)))‖ := by
         rw [norm_smul, Real.norm_of_nonneg (sq_nonneg _)]
-      _ ≤ B + (path s).1.1 ^ 2 * (‖duhamelOperator‖ * A) := by
+      _ ≤ B + (path s).val.1 ^ 2 * (‖duhamelOperator‖ * A) := by
         apply add_le_add (hfree s)
         exact mul_le_mul_of_nonneg_left ((duhamelOperator.le_opNorm _).trans
             (mul_le_mul_of_nonneg_left hN (norm_nonneg _))) (sq_nonneg _)
-      _ ≤ B + q.1.1 ^ 2 * (‖duhamelOperator‖ * A) :=
+      _ ≤ B + q.val.1 ^ 2 * (‖duhamelOperator‖ * A) :=
         add_le_add_right (mul_le_mul_of_nonneg_right hsq
           (mul_nonneg (norm_nonneg duhamelOperator) hA)) B
-      _ = B + q.1.1 ^ 2 * ‖duhamelOperator‖ * A := by rw [mul_assoc]
+      _ = B + q.val.1 ^ 2 * ‖duhamelOperator‖ * A := by rw [mul_assoc]
       _ < M := hsmall
   exact (hs ▸ hb).false
 

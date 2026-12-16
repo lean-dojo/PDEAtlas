@@ -66,7 +66,8 @@ theorem eLpNorm_re_waveSolution_six_le (g h : 𝓢(ℝ^3, ℂ)) (t : ℝ) :
   let H := (𝓕 h : 𝓢(ℝ^3, ℂ))
   let k : ℝ^3 → ℂ := fun ξ ↦ waveValue (2 * Real.pi * ‖ξ‖) (G ξ) (H ξ) t
   have hk : MemLp k 2 volume := by
-    apply ((G.memLp 2 volume).norm.add ((H.memLp 2 volume).norm.const_mul |t|)).of_le
+    apply ((G.memLp 2 two_ne_zero volume).norm.add
+      ((H.memLp 2 two_ne_zero volume).norm.const_mul |t|)).of_le
       (by dsimp only [k, waveValue, sineKernel]; fun_prop)
     filter_upwards with ξ
     change ‖k ξ‖ ≤ ‖‖G ξ‖ + |t| * ‖H ξ‖‖

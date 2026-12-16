@@ -294,11 +294,11 @@ theorem ae_integrable_convolution_of_memLp {G : Type*} [MeasurableSpace G]
   have hfp' : (∫⁻ x, ‖f x‖ₑ ^ p ∂μ) < ⊤ := by
     simpa only [ENNReal.toReal_ofReal hp.le] using
       lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-        (ne_of_gt (ENNReal.ofReal_pos.mpr hp)) ENNReal.ofReal_ne_top hfp
+        (ne_of_gt (ENNReal.ofReal_pos.mpr hp)) ENNReal.ofReal_ne_top hfp.eLpNorm_lt_top
   have hgq' : (∫⁻ x, ‖g x‖ₑ ^ q ∂μ) < ⊤ := by
     simpa only [ENNReal.toReal_ofReal hq.le] using
       lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-        (ne_of_gt (ENNReal.ofReal_pos.mpr hq)) ENNReal.ofReal_ne_top hgq
+        (ne_of_gt (ENNReal.ofReal_pos.mpr hq)) ENNReal.ofReal_ne_top hgq.eLpNorm_lt_top
   have hbound := ENNReal.lintegral_convolution_rpow_le μ hp hq hpr hqr hpqr hf.eNorm hg.eNorm
   have hfin : (∫⁻ x, (∫⁻ y, ‖f (x - y)‖ₑ * ‖g y‖ₑ ∂μ) ^ r ∂μ) < ⊤ :=
     hbound.trans_lt (ENNReal.mul_lt_top

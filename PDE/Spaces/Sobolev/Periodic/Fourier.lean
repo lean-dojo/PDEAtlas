@@ -28,12 +28,12 @@ namespace SobolevSpace.Periodic
 theorem mFourier_apply_add {n : ℕ} (k : Fin n → ℤ)
     (x y : UnitAddTorus (Fin n)) :
     mFourier k (x + y) = mFourier k x * mFourier k y := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, fourier_apply,
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, AddCircle.fourier_apply,
     zsmul_add, toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 /-- Restricting a torus character to a coordinate gives a circle character. -/
 theorem mFourier_coordinateShift {n : ℕ} (k : Fin n → ℤ) (i : Fin n) (t : ℝ) :
-    mFourier k (coordinateShift i t) = fourier (k i) (t : UnitAddCircle) := by
+    mFourier k (coordinateShift i t) = AddCircle.fourier (k i) (t : UnitAddCircle) := by
   classical
   simp only [mFourier, ContinuousMap.coe_mk, coordinateShift]
   rw [Finset.prod_eq_single i]
@@ -49,7 +49,7 @@ theorem hasDerivAt_mFourier_coordinate {n : ℕ} (k : Fin n → ℤ)
     HasDerivAt (fun s ↦ mFourier k (x + coordinateShift i s))
       ((2 * Real.pi * Complex.I * k i) * mFourier k (x + coordinateShift i t)) t := by
   simp_rw [mFourier_apply_add, mFourier_coordinateShift]
-  convert (hasDerivAt_fourier 1 (k i) t).const_mul (mFourier k x) using 1
+  convert (AddCircle.hasDerivAt_fourier 1 (k i) t).const_mul (mFourier k x) using 1
   simp [mul_comm, mul_left_comm, mul_assoc]
 
 /-- If `du` is the derivative of `u` along the `i`th coordinate flow, then

@@ -52,7 +52,7 @@ theorem contDiffOn_infty_maximalHigherSmooth_of_smoothCompact (hn : n < 4)
   have hpt : p.1 < (τ : ℝ) := (Real.toNNReal_lt_iff_lt_coe hp.1.1).mp hpτ
   have hfield := contDiffOn_infty_higherSmooth_trajectory_of_smoothCompact
     hn hk hq hs hf0 g h hg hh hgc hhc V hV
-  have heq : EqOn U (IccExtend τ.property V) (Icc 0 (τ : ℝ)) :=
+  have heq : EqOn U (IccExtend τ.val_nonneg V) (Icc 0 (τ : ℝ)) :=
     StronglyContinuousSemigroup.maximalMildSolution_eqOn (T := S) (F := F) hlocal hV
   have hlocalField : ContDiffOn ℝ (⊤ : ℕ∞)
       (fun q : ℝ × ℝ^n ↦ classicalRepresentativeCLM hq (U q.1).1 q.2)

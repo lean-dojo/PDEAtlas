@@ -193,7 +193,7 @@ theorem exists_hasComplexWeakDerivativeOn_of_besselEnergy_lt_top (α : List (Fin
     rw [eNorm_mul, mul_pow, ← mul_assoc]
     exact mul_le_mul' (enorm_derivSymbol_sq_le α ξ) le_rfl
   by_contra hcon
-  rw [MemLp, not_lt, top_le_iff] at hcon
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, not_lt, top_le_iff] at hcon
   rw [hcon] at h3
   exact absurd (h3.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top h)) (by simp)
 

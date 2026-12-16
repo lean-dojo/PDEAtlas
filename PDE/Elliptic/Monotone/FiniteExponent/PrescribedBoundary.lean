@@ -168,8 +168,8 @@ theorem eq_of_strictMonotone_wkpGradientFlux_reaction
     exact (hx.monovary monotone_id).sub_mul_sub_nonneg (Q v x) (Q u x)
   apply eq_of_strictMonotone_wkpGradientFlux_of_pairing_le
     hp a hmeas hh hgrowth hn hΩ hstrict u v huv
-  have hIu := integrable_inner_wkpGradientFlux ENNReal.coe_ne_top a hmeas hh hgrowth u w.1
-  have hIv := integrable_inner_wkpGradientFlux ENNReal.coe_ne_top a hmeas hh hgrowth v w.1
+  have hIu := integrable_inner_wkpGradientFlux ENNReal.coe_ne_top a hmeas hh hgrowth u w.val
+  have hIv := integrable_inner_wkpGradientFlux ENNReal.coe_ne_top a hmeas hh hgrowth v w.val
   calc
     _ = (∫ x, inner ℝ (a x (∇ u x)) (∇ (w : W^{1,p}(Ω)) x) ∂μ) -
           (∫ x, inner ℝ (a x (∇ v x)) (∇ (w : W^{1,p}(Ω)) x) ∂μ) := by

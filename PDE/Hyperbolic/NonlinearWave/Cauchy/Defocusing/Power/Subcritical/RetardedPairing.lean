@@ -43,7 +43,7 @@ theorem integral_oddDuhamelSolution_mul_eq {F : ℝ × ℝ^3 → ℝ} (hF : Cont
       (g := fun (q : I × ℝ^3) (ω : Direction) ↦
         F (t * (q.1 : ℝ), q.2 + (t * (1 - (q.1 : ℝ))) • (ω : ℝ^3)))
       (hF.comp (by fun_prop))
-    exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul (hc.div_const _)
+    exact (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul (hc.div_const _)
   have hi : Integrable (fun q : I × ℝ^3 ↦ A q.1 q.2 * φ q.2)
       ((volume : Measure I).prod volume) := by
     apply Continuous.integrable_of_hasCompactSupport (hA.mul (hφ.comp continuous_snd))

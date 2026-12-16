@@ -73,18 +73,18 @@ theorem exists_principal_eigenpair
       (∀ (lambda : ℂ) (U : ComplexWkSpaceOn n 1 Ω),
         U.re ∈ h10SubmoduleOn (n := n) (Ω := Ω) →
         U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω) →
-        U.1 (baseIndex n 1) ≠ 0 →
+        U.val (baseIndex n 1) ≠ 0 →
         (∀ v : H¹₀(Ω), P.complexForm hopen hbounded U v =
-          lambda * ∫ x, U.1 (baseIndex n 1) x *
+          lambda * ∫ x, U.val (baseIndex n 1) x *
             (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) →
         r ≤ lambda.re) ∧
       ∀ U : ComplexWkSpaceOn n 1 Ω,
         U.re ∈ h10SubmoduleOn (n := n) (Ω := Ω) →
         U.im ∈ h10SubmoduleOn (n := n) (Ω := Ω) →
         (∀ v : H¹₀(Ω), P.complexForm hopen hbounded U v =
-          (r : ℂ) * ∫ x, U.1 (baseIndex n 1) x *
+          (r : ℂ) * ∫ x, U.val (baseIndex n 1) x *
             (baseCoordCLM v x : ℂ) ∂domainMeasure n Ω) →
-        ∃ c : ℂ, U = complexOfRealGraphs ((c.re • u).1) ((c.im • u).1) := by
+        ∃ c : ℂ, U = complexOfRealGraphs ((c.re • u).val) ((c.im • u).val) := by
   obtain ⟨r, u, z, hr, hnorm, hz, hzraw, hzae, hboundary, hzpos, hload, heq, hbound⟩ :=
     P.exists_pos_eigenpair_spectral_bound hopen hbounded hconn hgraph halpha hell hc
   let Z := (hzraw 2).toWkpSpaceOn hopen hbounded 2

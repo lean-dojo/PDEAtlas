@@ -64,11 +64,12 @@ omit [CompleteSpace F] in
 private theorem compSMul_toLp (a : ℝ) (ha : a ≠ 0) (f : 𝓢(E, F)) :
     Lp.compSMul volume 2 a ha (f.toLp 2) = (schwartzDilation a ha f).toLp 2 := by
   apply Lp.ext
+  have h0 : (f.toLp 2 : E → F) =ᵐ[volume] f := f.coeFn_toLp (p := 2) (by norm_num) volume
   have hcomp : (fun x : E ↦ (f.toLp 2 : E → F) (a • x)) =ᵐ[volume]
       fun x ↦ f (a • x) :=
-    (Measure.quasiMeasurePreserving_smul volume ha).ae_eq_comp (f.coeFn_toLp 2)
+    (Measure.quasiMeasurePreserving_smul volume ha).ae_eq_comp h0
   filter_upwards [Lp.coeFn_compSMul (volume : Measure E) 2 a ha (f.toLp 2),
-    hcomp, (schwartzDilation a ha f).coeFn_toLp 2] with x h₁ h₂ h₃
+    hcomp, (schwartzDilation a ha f).coeFn_toLp (p := 2) (by norm_num) volume] with x h₁ h₂ h₃
   rw [h₁, h₃]
   simpa only [schwartzDilation, SchwartzMap.compCLMOfContinuousLinearEquiv_apply,
     Function.comp_apply, ContinuousLinearEquiv.smulLeft_apply_apply, Units.smul_def,

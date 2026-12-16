@@ -33,11 +33,11 @@ variable {E : Type*} [NormedAddCommGroup E]
 theorem dist_sq_iterate_apply_le_of_integral_dist_sq_le
     (hab : a ≤ b) (P : C(Icc a b, E) → C(Icc a b, E)) (K : ℝ≥0)
     (hP : ∀ u v (t : Icc a b), dist (P u t) (P v t) ^ 2 ≤
-      (K : ℝ) * ∫ s in a..t.1,
+      (K : ℝ) * ∫ s in a..t.val,
         dist (u (projIcc a b hab s)) (v (projIcc a b hab s)) ^ 2)
     (u v : C(Icc a b, E)) (n : ℕ) (t : Icc a b) :
     dist ((P^[n]) u t) ((P^[n]) v t) ^ 2 ≤
-      (((K : ℝ) * |t.1 - a|) ^ n / n.factorial) * dist u v ^ 2 := by
+      (((K : ℝ) * |t.val - a|) ^ n / n.factorial) * dist u v ^ 2 := by
   induction n generalizing t with
   | zero =>
       simpa using pow_le_pow_left₀ (dist_nonneg) (ContinuousMap.dist_apply_le_dist t) 2
@@ -45,22 +45,22 @@ theorem dist_sq_iterate_apply_le_of_integral_dist_sq_le
       rw [iterate_succ_apply', iterate_succ_apply']
       apply (hP _ _ t).trans
       calc
-        _ ≤ (K : ℝ) * ∫ s in a..t.1,
+        _ ≤ (K : ℝ) * ∫ s in a..t.val,
             (((K : ℝ) * |s - a|) ^ n / n.factorial) * dist u v ^ 2 := by
           apply mul_le_mul_of_nonneg_left _ K.coe_nonneg
-          apply intervalIntegral.integral_mono_on t.2.1
+          apply intervalIntegral.integral_mono_on t.property.1
             (Continuous.intervalIntegrable (by fun_prop) _ _)
             (Continuous.intervalIntegrable (by fun_prop) _ _)
           intro s hs
-          have hs' : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.2.2⟩
+          have hs' : s ∈ Icc a b := ⟨hs.1, hs.2.trans t.property.2⟩
           simpa only [projIcc_of_mem hab hs'] using hn ⟨s, hs'⟩
-        _ = (((K : ℝ) * |t.1 - a|) ^ (n + 1) / (n + 1).factorial) * dist u v ^ 2 := by
+        _ = (((K : ℝ) * |t.val - a|) ^ (n + 1) / (n + 1).factorial) * dist u v ^ 2 := by
           have hf (s : ℝ) :
               (((K : ℝ) * |s - a|) ^ n / n.factorial) * dist u v ^ 2 =
                 ((K : ℝ) ^ n / n.factorial * dist u v ^ 2) * |s - a| ^ n := by ring
           simp_rw [hf]
-          rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le t.2.1,
-            ← uIoc_of_le t.2.1, integral_pow_abs_sub_uIoc, Nat.factorial_succ, Nat.cast_mul,
+          rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le t.property.1,
+            ← uIoc_of_le t.property.1, integral_pow_abs_sub_uIoc, Nat.factorial_succ, Nat.cast_mul,
             Nat.cast_add, Nat.cast_one]
           simp only [div_eq_mul_inv, mul_inv_rev]
           ring
@@ -70,7 +70,7 @@ of the factorial bound. -/
 theorem dist_iterate_le_of_integral_dist_sq_le
     (hab : a ≤ b) (P : C(Icc a b, E) → C(Icc a b, E)) (K : ℝ≥0)
     (hP : ∀ u v (t : Icc a b), dist (P u t) (P v t) ^ 2 ≤
-      (K : ℝ) * ∫ s in a..t.1,
+      (K : ℝ) * ∫ s in a..t.val,
         dist (u (projIcc a b hab s)) (v (projIcc a b hab s)) ^ 2)
     (u v : C(Icc a b, E)) (n : ℕ) :
     dist ((P^[n]) u) ((P^[n]) v) ≤
@@ -82,15 +82,15 @@ theorem dist_iterate_le_of_integral_dist_sq_le
   rw [mul_pow, Real.sq_sqrt hC]
   apply (dist_sq_iterate_apply_le_of_integral_dist_sq_le hab P K hP u v n t).trans
   gcongr
-  rw [abs_of_nonneg (sub_nonneg.mpr t.2.1)]
-  exact sub_le_sub_right t.2.2 a
+  rw [abs_of_nonneg (sub_nonneg.mpr t.property.1)]
+  exact sub_le_sub_right t.property.2 a
 
 /-- A quadratic causal bound gives a unique fixed point on every finite
 closed interval in a Banach space. -/
 theorem existsUnique_isFixedPt_of_integral_dist_sq_le [CompleteSpace E]
     (hab : a ≤ b) (P : C(Icc a b, E) → C(Icc a b, E)) (K : ℝ≥0)
     (hP : ∀ u v (t : Icc a b), dist (P u t) (P v t) ^ 2 ≤
-      (K : ℝ) * ∫ s in a..t.1,
+      (K : ℝ) * ∫ s in a..t.val,
         dist (u (projIcc a b hab s)) (v (projIcc a b hab s)) ^ 2) :
     ∃! u : C(Icc a b, E), IsFixedPt P u := by
   obtain ⟨n, hn⟩ :=

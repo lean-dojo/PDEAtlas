@@ -119,11 +119,11 @@ theorem exists_pressure_compact_test_identity_of_minimizes_energy
     rw [Finset.sum_eq_single j (fun k _ hkj ↦ by simp [hkj]) (by simp)]
     simp
   have hsmooth (φ : TestFunctionOn n (Ω : Set (ℝ^n))) :
-      (∑ k, ∫ x, q k x * (∂[k] φ.1.toFun) x ∂domainMeasure n Ω) =
-        ∫ x, f x j * φ.1.toFun x ∂domainMeasure n Ω := by
+      (∑ k, ∫ x, q k x * (∂[k] φ.val.toFun) x ∂domainMeasure n Ω) =
+        ∫ x, f x j * φ.val.toFun x ∂domainMeasure n Ω := by
     let ψ : 𝓓^{1}(Ω, ℝ) :=
-      ⟨φ.1, φ.1.contDiff.of_le (by simp), φ.1.hasCompactSupport, φ.2⟩
-    rw [hsplit (fun k ↦ ∂[k] φ.1.toFun) (fun k ↦ (ψ.integrable_mul_partialDeriv
+      ⟨φ.val, φ.val.contDiff.of_le (by simp), φ.val.hasCompactSupport, φ.property⟩
+    rw [hsplit (fun k ↦ ∂[k] φ.val.toFun) (fun k ↦ (ψ.integrable_mul_partialDeriv
         (memLp_locallyIntegrableOn_domain (Lp.memLp _) (by norm_num)) k).integrableOn)
       (ψ.integrable_mul_partialDeriv hplocal j).integrableOn]
     exact sub_eq_iff_eq_add.mpr ((htest j φ).trans (add_comm _ _))

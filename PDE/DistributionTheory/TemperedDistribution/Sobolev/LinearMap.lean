@@ -47,7 +47,8 @@ theorem postcomp_toTemperedDistribution
   ext φ
   have := ENNReal.HolderConjugate.inv_one_sub_inv' hp.out
   have hφf : Integrable (fun x ↦ φ x • f x) :=
-    memLp_one_iff_integrable.mp ((φ.memLp (1 - p⁻¹)⁻¹).smul (Lp.memLp f))
+    memLp_one_iff_integrable.mp ((φ.memLp (1 - p⁻¹)⁻¹
+      (ENNReal.inv_ne_zero.2 (ENNReal.sub_ne_top ENNReal.one_ne_top))).smul (Lp.memLp f))
   change L ((f : 𝓢'(E, F)) φ) = (L.compLpL p volume f : 𝓢'(E, G)) φ
   rw [Lp.toTemperedDistribution_apply, Lp.toTemperedDistribution_apply,
     ← L.integral_comp_comm hφf]

@@ -38,11 +38,11 @@ namespace UnitTotal
 variable (L : X → Submodule ℝ E)
 
 /-- Projection of a unit vector to its base point. -/
-def proj (p : UnitTotal L) : X := p.1.1
+def proj (p : UnitTotal L) : X := p.val.1
 
 /-- The projection from the unit-vector total space to the base is continuous. -/
 theorem continuous_proj : Continuous (proj L) :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 end UnitTotal
 
@@ -78,37 +78,37 @@ variable (L : X → Submodule ℝ E) {U : Set X} (v : X → E)
 /-- Coordinates on the unit vectors above a neighborhood with a unit generator. -/
 def homeomorphPreimage : proj L ⁻¹' U ≃ₜ U × Sign where
   toFun p :=
-    (⟨proj L p, p.2⟩,
-      ⟨⟪v (proj L p), p.1.1.2⟫_ℝ,
-        abs_inner_eq_one_of_mem_span_singleton (hvn _ p.2)
-          ((hL _ p.2) ▸ p.1.2.1) p.1.2.2⟩)
+    (⟨proj L p, p.property⟩,
+      ⟨⟪v (proj L p), p.val.val.2⟫_ℝ,
+        abs_inner_eq_one_of_mem_span_singleton (hvn _ p.property)
+          ((hL _ p.property) ▸ p.val.property.1) p.val.property.2⟩)
   invFun p :=
-    ⟨⟨(p.1, p.2.1 • v p.1),
-      (hL _ p.1.2).symm ▸ smul_mem _ _ (mem_span_singleton_self _),
-      by simpa [norm_smul, hvn _ p.1.2, Real.norm_eq_abs] using p.2.2⟩, p.1.2⟩
+    ⟨⟨(p.1, p.2.val • v p.1),
+      (hL _ p.1.property).symm ▸ smul_mem _ _ (mem_span_singleton_self _),
+      by simpa [norm_smul, hvn _ p.1.property, Real.norm_eq_abs] using p.2.property⟩, p.1.property⟩
   left_inv p := by
     apply Subtype.ext
     apply Subtype.ext
     refine Prod.ext ?_ ?_
     · rfl
-    exact inner_smul_eq_of_mem_span_singleton (hvn _ p.2)
-      ((hL _ p.2) ▸ p.1.2.1)
+    exact inner_smul_eq_of_mem_span_singleton (hvn _ p.property)
+      ((hL _ p.property) ▸ p.val.property.1)
   right_inv p := by
     refine Prod.ext ?_ ?_
     · rfl
     apply Subtype.ext
-    simp [proj, inner_smul_right, hvn _ p.1.2]
+    simp [proj, inner_smul_right, hvn _ p.1.property]
   continuous_toFun := by
-    have hc : Continuous (fun p : proj L ⁻¹' U ↦ (⟨proj L p, p.2⟩ : U)) :=
-      ((continuous_proj L).comp continuous_subtype_val).subtype_mk _
+    have hc : Continuous (fun p : proj L ⁻¹' U ↦ (⟨proj L p, p.property⟩ : U)) :=
+      ((continuous_proj L).comp continuous_subtypeVal).subtype_mk _
     have hcv : Continuous (fun p : proj L ⁻¹' U ↦ v (proj L p)) :=
       (continuousOn_iff_continuous_domRestrict.mp hv).comp hc
     exact hc.prodMk ((hcv.inner (by fun_prop)).subtype_mk _)
   continuous_invFun := by
     have hcv : Continuous (fun p : U × Sign ↦ v p.1) :=
       (continuousOn_iff_continuous_domRestrict.mp hv).comp continuous_fst
-    exact ((continuous_subtype_val.comp continuous_fst).prodMk
-      ((continuous_subtype_val.comp continuous_snd).smul hcv)).subtype_mk _ |>.subtype_mk _
+    exact ((continuous_subtypeVal.comp continuous_fst).prodMk
+      ((continuous_subtypeVal.comp continuous_snd).smul hcv)).subtype_mk _ |>.subtype_mk _
 
 include hv hvn hL in
 /-- A local continuous unit generator gives an evenly covered neighborhood. -/
@@ -140,15 +140,15 @@ theorem existsUnique_continuous_unit_section
   obtain ⟨F, ⟨hF₀, hF⟩, huniq⟩ :=
     (isCoveringMap L h).existsUnique_continuousMap_lifts
       (ContinuousMap.id X) x₀ e₀ rfl
-  have hproj (x : X) : (F x).1.1 = x := congr_fun hF x
+  have hproj (x : X) : (F x).val.1 = x := congr_fun hF x
   let v : C(X, E) :=
-    ⟨fun x ↦ (F x).1.2, continuous_snd.comp (continuous_subtype_val.comp F.continuous)⟩
+    ⟨fun x ↦ (F x).val.2, continuous_snd.comp (continuous_subtypeVal.comp F.continuous)⟩
   refine ⟨v, ⟨?_, ?_⟩, ?_⟩
-  · exact congrArg (fun e : UnitTotal L ↦ e.1.2) hF₀
+  · exact congrArg (fun e : UnitTotal L ↦ e.val.2) hF₀
   · intro x
-    refine ⟨?_, (F x).2.2⟩
-    change (F x).1.2 ∈ L x
-    simpa only [hproj x] using (F x).2.1
+    refine ⟨?_, (F x).property.2⟩
+    change (F x).val.2 ∈ L x
+    simpa only [hproj x] using (F x).property.1
   · rintro w ⟨hw₀, hw⟩
     let G : C(X, UnitTotal L) :=
       ⟨fun x ↦ ⟨(x, w x), hw x⟩,
@@ -157,7 +157,7 @@ theorem existsUnique_continuous_unit_section
       apply Subtype.ext
       exact Prod.ext rfl hw₀, rfl⟩
     ext x
-    exact congrArg (fun H : C(X, UnitTotal L) ↦ (H x).1.2) hGF
+    exact congrArg (fun H : C(X, UnitTotal L) ↦ (H x).val.2) hGF
 
 end UnitTotal
 

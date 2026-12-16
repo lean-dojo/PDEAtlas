@@ -265,7 +265,7 @@ theorem WaveProblemData.IsCompatible.exists_regularWeakWave_of_stableGalerkinSch
     (hRitz : ∀ k, ∀ v : H¹₀(Omega), ∀ w : Sseq k,
       A (v - ((P k).energyProjection v : H¹₀(Omega))) (w : H¹₀(Omega)) = 0)
     (hreg : ∀ r : Fin m,
-      HasHigherSolutionLift (n := n) (Omega := Omega) r.1 (coerciveDirichletSolutionOperator A
+      HasHigherSolutionLift (n := n) (Omega := Omega) r.val (coerciveDirichletSolutionOperator A
         ⟨c, hc, fun v ↦ by simpa only [pow_two, mul_assoc] using hcoercive v⟩)) :
     ∃ (q0 : H¹₀(Omega)) (p0 : DerivLp n 2 Omega)
         (u : Lp (H¹₀(Omega)) 2 (volume.restrict (Set.Ioc t0 t1)))

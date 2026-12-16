@@ -33,17 +33,17 @@ private theorem coordinate_enorm_rpow_eq_lintegral
     (φ : GlobalTestFunction n) (i : Fin (n + 1)) :
     ‖GraphSpace.wkpCoordinateCLM (GraphSpace.singleDerivIndex (n + 1) i)
       (globalTestFunctionToUpperW1pLinear n p φ)‖ₑ ^ p =
-      ∫⁻ x in HalfSpace.upper (n + 1), ‖(∂[i] φ.1.toFun) x‖ₑ ^ p := by
+      ∫⁻ x in HalfSpace.upper (n + 1), ‖(∂[i] φ.val.toFun) x‖ₑ ^ p := by
   let v := GraphSpace.wkpCoordinateCLM (GraphSpace.singleDerivIndex (n + 1) i)
     (globalTestFunctionToUpperW1pLinear n p φ)
   have hv : (v : ℝ^(n + 1) → ℝ) =ᵐ[
-      domainMeasure (n + 1) (HalfSpace.upper (n + 1))] ∂[i] φ.1.toFun := by
+      domainMeasure (n + 1) (HalfSpace.upper (n + 1))] ∂[i] φ.val.toFun := by
     dsimp only [v]
     rw [GraphSpace.wkpCoordinateCLM_apply, globalTestFunctionToUpperW1pLinear_eq_mk]
     simpa only [GraphSpace.singleDerivIndex_toList, iteratedPartialDeriv] using
       GraphSpace.mkWkpSpaceOnOfContDiff_apply_ae
         (p := ENNReal.ofReal p) (Ω := HalfSpace.upper (n + 1))
-        φ.1.toFun φ.1.contDiff φ.1.hasCompactSupport
+        φ.val.toFun φ.val.contDiff φ.val.hasCompactSupport
         (GraphSpace.singleDerivIndex (n + 1) i)
   have hnorm : ‖v‖ₑ ^ p =
       ∫⁻ x, ‖v x‖ₑ ^ p ∂domainMeasure (n + 1) (HalfSpace.upper (n + 1)) := by
@@ -62,11 +62,11 @@ theorem lintegral_traceLp_sub_rpow_div_le_of_smooth
     (n : ℕ) (p : ℝ) [Fact (1 ≤ ENNReal.ofReal p)] (hp : 1 < p) (C : ℝ≥0)
     (hsmooth : ∀ φ : GlobalTestFunction n,
       (∫⁻ z : ℝ^n × ℝ^n,
-        ‖smoothBoundaryValue φ.1.toFun z.1 - smoothBoundaryValue φ.1.toFun z.2‖ₑ ^ p /
+        ‖smoothBoundaryValue φ.val.toFun z.1 - smoothBoundaryValue φ.val.toFun z.2‖ₑ ^ p /
           (ENNReal.ofReal ‖z.1 - z.2‖) ^ ((n : ℝ) + p - 1)
         ∂((volume : Measure (ℝ^n)).prod volume)) ≤
       (C : ℝ≥0∞) * ∑ i : Fin (n + 1),
-        ∫⁻ x in HalfSpace.upper (n + 1), ‖(∂[i] φ.1.toFun) x‖ₑ ^ p)
+        ∫⁻ x in HalfSpace.upper (n + 1), ‖(∂[i] φ.val.toFun) x‖ₑ ^ p)
     (u : W^{1,ENNReal.ofReal p}(HalfSpace.upper (n + 1))) :
     (∫⁻ z : ℝ^n × ℝ^n,
       ‖traceLp n p hp.le u z.1 - traceLp n p hp.le u z.2‖ₑ ^ p /
@@ -94,7 +94,7 @@ theorem lintegral_traceLp_sub_rpow_div_le_of_smooth
   obtain ⟨ns, hns, hlim⟩ :=
     (tendstoInMeasure_of_tendsto_Lp hTlim).exists_seq_tendsto_ae
   have hbound (ψ : GlobalTestFunction n) : energy (T (core ψ)) ≤ bound (core ψ) := by
-    have htrace : (T (core ψ) : ℝ^n → ℝ) =ᵐ[volume] smoothBoundaryValue ψ.1.toFun := by
+    have htrace : (T (core ψ) : ℝ^n → ℝ) =ᵐ[volume] smoothBoundaryValue ψ.val.toFun := by
       dsimp only [T, core]
       rw [traceLp_smooth]
       exact (smoothBoundaryValue_memLp_ofReal n p ψ).coeFn_toLp
@@ -103,12 +103,12 @@ theorem lintegral_traceLp_sub_rpow_div_le_of_smooth
     have hsnd := (Measure.quasiMeasurePreserving_snd
       (μ := (volume : Measure (ℝ^n))) (ν := (volume : Measure (ℝ^n)))).ae htrace
     calc
-      energy (T (core ψ)) = energy (smoothBoundaryValue ψ.1.toFun) := by
+      energy (T (core ψ)) = energy (smoothBoundaryValue ψ.val.toFun) := by
         apply lintegral_congr_ae
         filter_upwards [hfst, hsnd] with z hz₁ hz₂
         rw [hz₁, hz₂]
       _ ≤ (C : ℝ≥0∞) * ∑ i : Fin (n + 1),
-          ∫⁻ x in HalfSpace.upper (n + 1), ‖(∂[i] ψ.1.toFun) x‖ₑ ^ p := hsmooth ψ
+          ∫⁻ x in HalfSpace.upper (n + 1), ‖(∂[i] ψ.val.toFun) x‖ₑ ^ p := hsmooth ψ
       _ = bound (core ψ) := by
         congr 1
         exact Finset.sum_congr rfl fun i _ ↦

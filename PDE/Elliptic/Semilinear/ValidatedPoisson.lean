@@ -531,7 +531,7 @@ theorem exists_quadratic_dirichlet_solution :
         hopen.measurableSet (by norm_num) (by norm_num) (12 : ℝ≥0)
       intro φ
       have h := Inequalities.eLpNorm_le_explicit_mul_eLpNorm_fderiv_pStar
-        (φ.1.contDiff.of_le (by simp)) φ.1.hasCompactSupport
+        (φ.val.contDiff.of_le (by simp)) φ.val.hasCompactSupport
         (p := 2) (by norm_num) (by norm_num) (by norm_num)
       norm_num [Inequalities.pStar] at h ⊢
       exact h

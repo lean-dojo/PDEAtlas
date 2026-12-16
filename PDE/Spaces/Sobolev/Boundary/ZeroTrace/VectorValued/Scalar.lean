@@ -38,7 +38,7 @@ def scalarTestFunctionEquiv :
     𝓓(Ω, ℝ) ≃ₗ[ℝ] GraphSpace.TestFunctionOn n Ω where
   toFun φ :=
     ⟨⟨φ, φ.contDiff, φ.hasCompactSupport, Set.subset_univ _⟩, φ.tsupport_subset⟩
-  invFun φ := ⟨φ.1, φ.1.contDiff, φ.1.hasCompactSupport, φ.property⟩
+  invFun φ := ⟨φ.val, φ.val.contDiff, φ.val.hasCompactSupport, φ.property⟩
   left_inv φ := by ext; rfl
   right_inv φ := by apply Subtype.ext; ext; rfl
   map_add' φ ψ := by apply Subtype.ext; ext; rfl
@@ -46,7 +46,7 @@ def scalarTestFunctionEquiv :
 
 /-- The test-function identification leaves the ambient function unchanged. -/
 theorem scalarTestFunctionEquiv_toFun (φ : 𝓓(Ω, ℝ)) :
-    (scalarTestFunctionEquiv φ).1.toFun = φ.toFun :=
+    (scalarTestFunctionEquiv φ).val.toFun = φ.toFun :=
   rfl
 
 variable [Fact (1 ≤ p)]

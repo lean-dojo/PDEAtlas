@@ -53,7 +53,7 @@ theorem iteratedTimeDerivative_succ_timeDerivative
 /-- Every adjacent pair is an ordinary weak time derivative after
 the one required spatial restriction. -/
 theorem hasWeakTimeDerivative_iterated {m : ℕ} (U : SobolevTimeJet n m Ω a b) (r : Fin m) :
-    HasWeakTimeDerivativeOn (Ioo a b) (fun t ↦ lowerOrderCLM (Nat.le_succ r.1)
+    HasWeakTimeDerivativeOn (Ioo a b) (fun t ↦ lowerOrderCLM (Nat.le_succ r.val)
       ((U.iteratedTimeDerivative r.succ).head t)) (U.iteratedTimeDerivative r.castSucc).head := by
   have h := (U.iteratedTimeDerivative r.succ).hasWeakTimeDerivative_timeDerivative
   simpa only [iteratedTimeDerivative_succ_timeDerivative] using h

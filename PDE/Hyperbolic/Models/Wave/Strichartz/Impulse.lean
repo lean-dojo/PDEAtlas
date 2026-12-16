@@ -75,7 +75,7 @@ theorem re_inner_frequencyEnergyDatum_rotationColumn_eq_integral_wave (f : 𝓢(
     filter_upwards [Lp.coeFn_zero ℂ 2 (volume : Measure (ℝ^3))] with ξ hξ
     simpa only [Pi.zero_apply, zero_apply, smul_zero] using hξ
   have he := re_inner_frequencyEnergyDatum_input_eq_integral_wave f hfc 0 H
-    0 (H.toLp 2 volume) hzero (H.coeFn_toLp 2 volume) (t - s)
+    0 (H.toLp 2 volume) hzero (H.coeFn_toLp (p := 2) two_ne_zero volume) (t - s)
   rw [WithLp.prod_inner_apply] at he
   change (inner ℂ (cosineEnergyDatum _ (t - s)) 0 +
     inner ℂ (sineEnergyDatum _ (t - s)) (H.toLp 2 volume)).re = _ at he

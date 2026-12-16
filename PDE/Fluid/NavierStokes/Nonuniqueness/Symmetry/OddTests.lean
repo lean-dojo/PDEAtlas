@@ -177,8 +177,9 @@ theorem mem_space_oddSolenoidalTestSpace_iff (v : PiLp 2 (fun _ : Fin 3 ↦ H¹(
     refine Submodule.topologicalClosure_minimal _ ?_
       ((Stationary.divergenceCLM (n := 3)).isClosed_ker.inter oddSectorH1_isClosed)
     rintro _ ⟨φ, rfl⟩
-    exact ⟨Stationary.divergenceCLM_testFieldH1 φ.2.1.1 φ.2.1.2.1 φ.2.1.2.2,
-      φ.2.2.congr_ae (Stationary.representative_testFieldH1_ae φ.2.1.1 φ.2.1.2.1).symm⟩
+    exact ⟨Stationary.divergenceCLM_testFieldH1 φ.property.1.1 φ.property.1.2.1 φ.property.1.2.2,
+      φ.property.2.congr_ae
+        (Stationary.representative_testFieldH1_ae φ.property.1.1 φ.property.1.2.1).symm⟩
   refine ⟨fun hv ↦ hle hv, fun ⟨hdiv, hodd⟩ ↦ ?_⟩
   set w := v - K.starProjection v
   have hwK : w ∈ Kᗮ := K.sub_starProjection_mem_orthogonal v
@@ -198,7 +199,7 @@ theorem mem_space_oddSolenoidalTestSpace_iff (v : PiLp 2 (fun _ : Fin 3 ↦ H¹(
     refine Submodule.topologicalClosure_minimal _ ?_ (innerSL ℝ w).isClosed_ker
     rintro _ ⟨φ, rfl⟩
     rw [LinearMap.mem_ker]
-    exact inner_testFieldH1_eq_zero_of_symmetric_tests hwodd hodd_tests φ.2
+    exact inner_testFieldH1_eq_zero_of_symmetric_tests hwodd hodd_tests φ.property
   have hw0 : w = 0 := inner_self_eq_zero.mp (LinearMap.mem_ker.mp (hperp hwS))
   rw [sub_eq_zero.mp hw0]
   exact K.starProjection_apply_mem v

@@ -56,7 +56,7 @@ theorem norm_le_of_quadratic_exponentialLift_bound
       mul_le_mul_of_nonneg_left
         (pow_le_pow_left₀ (norm_nonneg _) (norm_exponentialLift_le η u t) 2) hC
     _ = Real.exp (2 * η * |t|) * (C * ‖u‖ ^ 2) := by
-      rw [mul_pow, ← Real.exp_nat_mul, Nat.cast_ofNat,
+      rw [mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat,
         show 2 * (η * |t|) = 2 * η * |t| by ring]
       ac_rfl
 

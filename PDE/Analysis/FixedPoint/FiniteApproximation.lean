@@ -55,7 +55,7 @@ theorem exists_continuous_finite_convexHull_approximation (hK : IsCompact K)
       obtain ⟨c, hcs, hxc⟩ := mem_iUnion₂.mp (hcover x.property)
       refine ⟨c, ?_⟩
       have hnear : ∀ᶠ y : K in 𝓝 x, (y : E) ∈ ball c ε :=
-        continuous_subtype_val.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds hxc)
+        continuous_subtypeVal.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds hxc)
       filter_upwards [hnear] with y hy
       exact ⟨subset_convexHull ℝ s hcs, by simpa only [mem_ball, dist_comm] using hy⟩)
   refine ⟨hs.toFinset, by simpa using hsK, p, ?_⟩

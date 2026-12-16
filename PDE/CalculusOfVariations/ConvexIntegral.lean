@@ -6,7 +6,7 @@ Authors: PDEAtlas Team
 
 module
 
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 import Mathlib.MeasureTheory.Function.L2Space

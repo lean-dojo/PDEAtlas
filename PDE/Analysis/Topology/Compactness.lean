@@ -396,14 +396,14 @@ theorem exists_subseq_tendsto_inner_of_norm_le {E : Type*} [NormedAddCommGroup E
     rw [h1]
     simpa [Metric.mem_closedBall, dist_zero_right] using hf
   · intro y
-    rw [tendsto_iff_forall_eval_tendsto_topDualPairing] at hlim
+    rw [WeakDual.tendsto_iff_forall_eval_tendsto] at hlim
     have h := hlim (M.orthogonalProjectionOnto y)
-    have e1 : ∀ n, topDualPairing ℝ M (v (φ n)) (M.orthogonalProjectionOnto y)
+    have e1 : ∀ n, v (φ n) (M.orthogonalProjectionOnto y)
         = inner ℝ (u (φ n)) y := by
       intro n
       change inner ℝ (w (φ n)) (M.orthogonalProjectionOnto y) = _
       exact Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left (w (φ n)) y
-    have e2 : topDualPairing ℝ M f (M.orthogonalProjectionOnto y)
+    have e2 : f (M.orthogonalProjectionOnto y)
         = inner ℝ ((InnerProductSpace.toDual ℝ M).symm (WeakDual.toStrongDual f) : E) y := by
       rw [← Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left,
           InnerProductSpace.toDual_symm_apply]

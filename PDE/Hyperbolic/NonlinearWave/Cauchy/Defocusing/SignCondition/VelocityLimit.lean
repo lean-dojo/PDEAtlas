@@ -124,18 +124,18 @@ theorem exists_weak_velocity_limit_of_local_reaction_convergence {n : ℕ} {g : 
     (baseCoordCLM_denseRange isOpen_univ).comp denseRange_testFunctionToH10Linear
       (baseCoordCLM (n := n) (Ω := univ)).continuous
   apply exists_weak_trajectory_limit_of_uniform_pairings test hd
-    (fun i t ↦ (u i t).2) (fun i ↦ (u i).continuous.snd.comp continuous_subtype_val)
+    (fun i t ↦ (u i t).2) (fun i ↦ (u i).continuous.snd.comp continuous_subtypeVal)
     x.2 (fun i ↦ congrArg Prod.snd (hu i).initial) M (fun i t ↦ hbound i t t.property)
   intro k φ
   obtain ⟨U, G, hU, hUsec, hG⟩ := hlocal k
-  have hs : IsCompact (tsupport φ.1.toFun) := φ.1.hasCompactSupport
-  have : IsFiniteMeasure ((domainMeasure n univ).restrict (tsupport φ.1.toFun)) :=
+  have hs : IsCompact (tsupport φ.val.toFun) := φ.val.hasCompactSupport
+  have : IsFiniteMeasure ((domainMeasure n univ).restrict (tsupport φ.val.toFun)) :=
     isFiniteMeasure_restrict.mpr hs.measure_ne_top
-  obtain ⟨C, hC⟩ := φ.1.hasCompactSupport.exists_bound_of_continuous φ.1.contDiff.continuous
-  have hb (y : ℝ^n) : ‖φ.1.toFun y‖ ≤ (⟨max C 0, le_max_right _ _⟩ : NNReal) :=
+  obtain ⟨C, hC⟩ := φ.val.hasCompactSupport.exists_bound_of_continuous φ.val.contDiff.continuous
+  have hb (y : ℝ^n) : ‖φ.val.toFun y‖ ≤ (⟨max C 0, le_max_right _ _⟩ : NNReal) :=
     (hC y).trans (le_max_left _ _)
   obtain ⟨hR, hconv⟩ := tendsto_L1_reaction_pairing_of_joint_convergence hg hg0 hU hUsec
-    (hG _ hs).1 (hG _ hs).2 (test φ) φ.1.contDiff.continuous.stronglyMeasurable hb
+    (hG _ hs).1 (hG _ hs).2 (test φ) φ.val.contDiff.continuous.stronglyMeasurable hb
     (fun y hy ↦ image_eq_zero_of_notMem_tsupport hy) (baseCoordCLM_testFunction_apply_ae φ)
   have hpair := tendstoUniformlyOn_velocity_pairing hu (hweak k) (testFunctionToH1 φ) hR hconv
   rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe] at hpair

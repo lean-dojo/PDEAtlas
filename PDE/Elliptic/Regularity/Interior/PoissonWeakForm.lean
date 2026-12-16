@@ -41,8 +41,8 @@ itself has no zero-trace requirement. -/
 theorem poisson_weakForm_of_integral_laplacian_eq
     (u : H¹(Ω)) (f : DerivLp n 2 Ω)
     (hweak : ∀ φ : TestFunctionOn n Ω,
-      (∫ x, baseRepresentative u x * laplacian φ.1.toFun x ∂domainMeasure n Ω) =
-        ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω)
+      (∫ x, baseRepresentative u x * laplacian φ.val.toFun x ∂domainMeasure n Ω) =
+        ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω)
     (v : H¹₀(Ω)) :
     (∑ i : Fin n, ⟪(u : WkpAmbientOn n 1 2 Ω) (singleDerivIndex n i),
       derivCoordCLM i v⟫_ℝ) = ⟪-f, baseCoordCLM v⟫_ℝ := by
@@ -73,8 +73,8 @@ the distribution represented by a locally integrable function. -/
 theorem laplacian_rows_eq_of_integral_laplacian_eq
     (hΩ : IsOpen Ω) (u : W^{2,2}(Ω)) (f : DerivLp n 2 Ω)
     (hweak : ∀ φ : TestFunctionOn n Ω,
-      (∫ x, baseRepresentative u x * laplacian φ.1.toFun x ∂domainMeasure n Ω) =
-        ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω) :
+      (∫ x, baseRepresentative u x * laplacian φ.val.toFun x ∂domainMeasure n Ω) =
+        ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω) :
     (∑ i : Fin n, (u : WkpAmbientOn n 2 2 Ω) (topPureDerivIndex n 2 i)) = f := by
   classical
   let d (i : Fin n) : DerivLp n 2 Ω :=

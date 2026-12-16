@@ -66,17 +66,17 @@ theorem isSeqCompact_of_isCompact {K : Set (WeakSpace ℝ E)} (hK : IsCompact K)
     IsSeqCompact K := by
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
   obtain ⟨ell, hsep⟩ := exists_countable_separating_evaluations (E := E)
-  let f (j : ℕ) (w : K) : ℝ := ell j ((toWeakSpace ℝ E).symm w.1)
+  let f (j : ℕ) (w : K) : ℝ := ell j ((toWeakSpace ℝ E).symm w.val)
   have hf (j : ℕ) : Continuous (f j) :=
-    (WeakBilin.eval_continuous (topDualPairing ℝ E).flip (ell j)).comp
-      continuous_subtype_val
+    (LinearMap.IsWeak.continuous_eval (WeakSpace.pairing ℝ E) (ell j)).comp
+      continuous_subtypeVal
   have hseparates {x y : K} (hxy : x ≠ y) : ∃ j, f j x ≠ f j y :=
     hsep ((toWeakSpace ℝ E).symm.injective.ne (Subtype.val_injective.ne hxy))
   have : MetrizableSpace K :=
     Metric.PiNatEmbed.TopologicalSpace.MetrizableSpace.of_countable_separating f hf
       (fun _ _ hxy ↦ hseparates hxy)
   have hval : SeqContinuous (Subtype.val : K → WeakSpace ℝ E) :=
-    continuous_iff_seqContinuous.mp continuous_subtype_val
+    continuous_iff_seqContinuous.mp continuous_subtypeVal
   simpa using IsSeqCompact.range hval
 
 /-- Every bounded sequence in a separable reflexive real normed space has a weakly

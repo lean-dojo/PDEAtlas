@@ -90,9 +90,9 @@ velocity.
 theorem exists_sobolevTimeJet_of_finiteWeakWaveChain (ht : t0 < t1) (hOmegaOpen : IsOpen Omega)
     (A : H¹₀(Omega) →L[ℝ] StrongDual ℝ (H¹₀(Omega)))
     (hA : @IsCoercive (H¹₀(Omega)) inferInstance inferInstance A)
-    (hreg : ∀ r : Fin m, HasHigherSolutionLift (n := n) (Omega := Omega) r.1
+    (hreg : ∀ r : Fin m, HasHigherSolutionLift (n := n) (Omega := Omega) r.val
       (coerciveDirichletSolutionOperator A hA))
-    (forcing : (r : Fin (m + 1)) → SobolevTimeJet n r.1 Omega t0 t1)
+    (forcing : (r : Fin (m + 1)) → SobolevTimeJet n r.val Omega t0 t1)
     (u : Fin (m + 1) → Lp (H¹₀(Omega)) 2 (volume.restrict (Set.Ioc t0 t1)))
     (velocity : Fin (m + 1) → Lp (DerivLp n 2 Omega) 2 (volume.restrict (Set.Ioc t0 t1)))
     (acceleration : Fin (m + 1) →

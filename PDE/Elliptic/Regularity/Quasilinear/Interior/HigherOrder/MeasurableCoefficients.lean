@@ -60,7 +60,7 @@ theorem exists_elliptic_jacobian_coefficients
         fun x ↦ jacobianMatrix A (g x) i j := (hmem i j).coeFn_toLp
   refine ⟨B, hrep, ?_, hθ, ?_⟩
   · intro i j
-    apply Lp.norm_top_le_of_ae_bound Λ.coe_nonneg
+    apply Lp.norm_le_of_ae_bound_top Λ.coe_nonneg
     exact (hrep i j).mono fun x hx ↦ by rw [hx]; exact hnorm (g x) i j
   · filter_upwards [ae_all_iff.mpr fun i ↦ ae_all_iff.mpr (hrep i)] with x hx
     intro ξ

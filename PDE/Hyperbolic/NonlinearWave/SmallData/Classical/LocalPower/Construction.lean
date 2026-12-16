@@ -52,8 +52,8 @@ theorem exists_solutionBefore_of_contDiff_two {f : ℝ → ℝ} (hf : ContDiff �
     congr 1 with s
     congr 3 with ω
     have hs : |t * (s : ℝ)| < S := by
-      rw [abs_of_nonneg (mul_nonneg ht.1 s.2.1)]
-      exact (mul_le_of_le_one_right ht.1 s.2.2).trans_lt ht.2
+      rw [abs_of_nonneg (mul_nonneg ht.1 s.property.1)]
+      exact (mul_le_of_le_one_right ht.1 s.property.2).trans_lt ht.2
     change f (V (timeSpaceContinuousLinearEquiv 3 (timeSpaceCons (t * (s : ℝ))
       (x + t • ((1 - (s : ℝ)) • (ω : ℝ^3)))))) = _
     simp only [timeSpaceContinuousLinearEquiv_apply, PDE.time, timeSpaceCons_zero,

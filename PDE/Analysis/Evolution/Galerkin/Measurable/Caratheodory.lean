@@ -162,7 +162,7 @@ theorem exists_aeGelfandGalerkinApproximation
       T S B ell t (U.trajectory t)
   have henergy :=
     gelfandGalerkin_integrated_energy_bound_ae
-      T S B ell U.trajectory du hab hC Mell.2
+      T S B ell U.trajectory du hab hC Mell.val_nonneg
       U.absolutely_continuous hderiv hduMem hcoercive hell_bound hequation
   refine ⟨{
     trajectory := U.trajectory

@@ -162,9 +162,9 @@ theorem exists_joint_repr_Lp_of_stronglyMeasurable {α : Type*} {β : Type*} {F 
         _ = ε n a + ε m a := by rw [eDist_eq_eNorm_sub, eDist_eq_eNorm_sub]
         _ ≤ S * 2⁻¹ ^ n + S * 2⁻¹ ^ m := add_le_add (hbound a ha n) (hbound a ha m)
         _ ≤ S * 2⁻¹ ^ N + S * 2⁻¹ ^ N :=
-            add_le_add (mul_le_mul' le_rfl (pow_le_pow_right_of_le_one'
+            add_le_add (mul_le_mul' le_rfl (pow_le_pow_right_of_le_one
                 (ENNReal.inv_le_one.2 one_le_two) hn))
-              (mul_le_mul' le_rfl (pow_le_pow_right_of_le_one'
+              (mul_le_mul' le_rfl (pow_le_pow_right_of_le_one
                   (ENNReal.inv_le_one.2 one_le_two) hm))
         _ = 2 * S * 2⁻¹ ^ N := by ring
         _ < 2 * S * 2⁻¹ ^ N + 2⁻¹ ^ N := ENNReal.lt_add_right hS hx0

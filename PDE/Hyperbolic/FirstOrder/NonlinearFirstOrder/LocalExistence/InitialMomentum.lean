@@ -117,7 +117,7 @@ theorem contDiffOn_initialMomentumResidual (n : ℕ) (F : SpaceTime k → ℝ �
   have hresidual : ContDiffOn ℝ n (fun yp : ℝ^k × SpaceTime k ↦ F yp.2 (data yp.1) (boundary yp.1))
       (W ×ˢ (Set.univ : Set (SpaceTime k))) := hF.comp_contDiffOn (contDiffOn_snd.prodMk
         ((hg.comp contDiffOn_fst hfirst).prodMk (hb.comp contDiffOn_fst hfirst)))
-  exact (htangent.clm_comp contDiffOn_const).add ((ContinuousLinearMap.smulRightL ℝ (ℝ^k × ℝ) ℝ
+  exact (htangent.clm_comp contDiffOn_const).add ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ^k × ℝ) ℝ
       (ContinuousLinearMap.snd ℝ ℝ^k ℝ)).contDiff.comp_contDiffOn hresidual)
 
 /-- The derivative of the compatibility covector with respect to momentum
@@ -134,7 +134,7 @@ theorem hasFDerivAt_initialMomentumResidual_snd (F : SpaceTime k → ℝ → Spa
       (fderiv ℝ boundary y)).comp (innerSL ℝ)
   let C : (ℝ^k →L[ℝ] ℝ) →L[ℝ] ((ℝ^k × ℝ) →L[ℝ] ℝ) :=
     (ContinuousLinearMap.compL ℝ (ℝ^k × ℝ) ℝ^k ℝ).flip (ContinuousLinearMap.fst ℝ ℝ^k ℝ)
-  let D : ℝ →L[ℝ] ((ℝ^k × ℝ) →L[ℝ] ℝ) := ContinuousLinearMap.smulRightL ℝ (ℝ^k × ℝ) ℝ
+  let D : ℝ →L[ℝ] ((ℝ^k × ℝ) →L[ℝ] ℝ) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ^k × ℝ) ℝ
       (ContinuousLinearMap.snd ℝ ℝ^k ℝ)
   have hFp : HasFDerivAt (fun q ↦ F q (data y) (boundary y))
       (innerSL ℝ (momentumGradient (n := k + 1) F p (data y) (boundary y))) p := by

@@ -56,12 +56,12 @@ theorem weakFlux_chartPullback_cutoff_identity
   intro φ
   let E := SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ (Ω := Ω) a
   let ψ : TestFunctionOn n (HalfSpace.upper n) :=
-    ⟨TestFunction.mul χ φ.1, tsupport_mul_subset_right.trans φ.2⟩
-  have hψχ : tsupport ψ.1.toFun ⊆ tsupport χ.toFun := tsupport_mul_subset_left
-  have hψE : tsupport ψ.1.toFun ⊆ E.target := by
+    ⟨TestFunction.mul χ φ.val, tsupport_mul_subset_right.trans φ.property⟩
+  have hψχ : tsupport ψ.val.toFun ⊆ tsupport χ.toFun := tsupport_mul_subset_left
+  have hψE : tsupport ψ.val.toFun ⊆ E.target := by
     rw [SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ_target_eq_target_inter_upper]
-    exact fun y hy ↦ ⟨hχ (hψχ hy), ψ.2 hy⟩
-  let ψE : TestFunctionOn n E.target := ⟨ψ.1, hψE⟩
+    exact fun y hy ↦ ⟨hχ (hψχ hy), ψ.property hy⟩
+  let ψE : TestFunctionOn n E.target := ⟨ψ.val, hψE⟩
   have hEupper : E.target ⊆ HalfSpace.upper n :=
     SobolevSpace.Boundary.C1ExtensionAtlas.Charts.chartOnΩ_target_subset_upper a
   rw [cutoffH10_testFunction]

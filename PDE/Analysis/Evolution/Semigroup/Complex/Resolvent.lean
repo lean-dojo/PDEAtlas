@@ -198,7 +198,7 @@ theorem exists_isResolventAtOn {P : X →L[ℂ] X} (hPT : ∀ t, Commute P (hT.c
       rw [uIoc_of_le (by exact_mod_cast Nat.le_succ n)] at hs
       have hs0 : 0 ≤ s := (Nat.cast_nonneg n).trans hs.1.le
       have hexp : Real.exp (-(z.re - ω) * s) ≤ Real.exp (-(z.re - ω)) ^ n := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         have := mul_le_mul_of_nonneg_left hs.1.le hε.le
         exact Real.exp_le_exp.mpr (by linarith)
       refine (hdecay s.toNNReal u).trans ?_
@@ -219,7 +219,7 @@ theorem exists_isResolventAtOn {P : X →L[ℂ] X} (hPT : ∀ t, Commute P (hT.c
       (fun n ↦ ?_) ?_
     · have h := hdecay (n : NNReal) u
       rwa [rescale_apply, smul_apply, NNReal.coe_natCast, mul_comm (-(z.re - ω)),
-        Real.exp_nat_mul] at h
+        Real.exp_natCast_mul] at h
     · have h := ((tendsto_pow_atTop_nhds_zero_of_lt_one (Real.exp_nonneg _)
         (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hε))).const_mul M).mul_const ‖u‖
       simpa using h

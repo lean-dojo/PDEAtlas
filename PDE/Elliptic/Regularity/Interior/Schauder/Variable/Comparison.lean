@@ -66,7 +66,7 @@ theorem exists_frozen_comparison_with_mean_error
     filter_upwards [ae_all_iff.mpr fun j ↦ ae_all_iff.mpr (hb j)] with x hx
     simpa only [hx] using hell
   have hbΛ (j k : Fin n) : ‖b j k‖ ≤ Λ := by
-    apply Lp.norm_top_le_of_ae_bound hΛ
+    apply Lp.norm_le_of_ae_bound_top hΛ
     filter_upwards [hb j k] with x hx
     rw [hx]
     exact hAz j k

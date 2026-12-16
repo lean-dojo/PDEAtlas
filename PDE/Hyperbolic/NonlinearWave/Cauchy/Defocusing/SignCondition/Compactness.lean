@@ -63,7 +63,7 @@ theorem exists_local_weak_limit_of_lipschitz_inclusion {H E : Type*} [NormedAddC
   let X (k : ℕ) : Type := Icc (0 : ℝ) (k : ℝ)
   let incl (k : ℕ) (t : X k) : Ici (0 : ℝ) := ⟨t.val, t.property.1⟩
   let w (i k : ℕ) : X k →ᵇ H := BoundedContinuousFunction.mkOfCompact
-    ⟨fun t ↦ q i t, (q i).continuous.comp continuous_subtype_val⟩
+    ⟨fun t ↦ q i t, (q i).continuous.comp continuous_subtypeVal⟩
   have hpair (k : ℕ) (e : E) : ∃ N : ℕ, Equicontinuous
       (fun i : Ici N ↦ fun t : X k ↦ inner ℝ (J.adjoint e) (w i.val k t)) := by
     refine ⟨0, ?_⟩
@@ -102,10 +102,10 @@ theorem exists_local_weak_limit_of_lipschitz_inclusion {H E : Type*} [NormedAddC
     have hk : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
     have hcont : Continuous (fun s : Ici (0 : ℝ) ↦
         toWeakSpace ℝ H (p k (projIcc 0 (k : ℝ) hk s.val))) :=
-      (hc k).comp (continuous_projIcc.comp continuous_subtype_val)
+      (hc k).comp (continuous_projIcc.comp continuous_subtypeVal)
     apply hcont.continuousAt.congr_of_eventuallyEq
     have hnear : ∀ᶠ s : Ici (0 : ℝ) in 𝓝 t, s.val < (k : ℝ) :=
-      (isOpen_lt continuous_subtype_val continuous_const).mem_nhds (hindex t)
+      (isOpen_lt continuous_subtypeVal continuous_const).mem_nhds (hindex t)
     filter_upwards [hnear] with s hs
     rw [projIcc_of_mem hk ⟨s.property, hs.le⟩]
     exact congrArg (toWeakSpace ℝ H) (hagree k ⟨s.val, s.property, hs.le⟩)

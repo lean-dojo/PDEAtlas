@@ -92,7 +92,7 @@ theorem norm_baseL2_selfsimilarHeatSobolev_le (hn : 2 ≤ n) {k : ℕ} (τ : ℝ
   have : (2 : ℝ) - n ≤ 0 := by
     have : (2 : ℝ) ≤ n := by exact_mod_cast hn
     linarith
-  have hτ : (0 : ℝ) ≤ τ := τ.property
+  have hτ : (0 : ℝ) ≤ τ := τ.val_nonneg
   nlinarith
 
 /-- At similarity time `τ`, the semigroup `selfsimilarHeatSobolevSemigroup n k` is the operator
@@ -150,7 +150,7 @@ theorem fourier_baseL2_selfsimilarHeatSobolev_ae {k : ℕ} (τ : ℝ≥0) (u : W
   have hainv : a⁻¹ = Real.exp (-(τ / 2)) := by
     rw [ha_def, selfsimilarFactor, ← Real.exp_neg]
   have haJ : a * J = Real.exp ((1 - n) * τ / 2) := by
-    rw [hJ_def, ha_def, selfsimilarFactor, ← Real.exp_nat_mul, ← Real.exp_neg,
+    rw [hJ_def, ha_def, selfsimilarFactor, ← Real.exp_natCast_mul, ← Real.exp_neg,
       abs_of_pos (Real.exp_pos _), ← Real.exp_add]
     congr 1
     ring
@@ -160,7 +160,7 @@ theorem fourier_baseL2_selfsimilarHeatSobolev_ae {k : ℕ} (τ : ℝ≥0) (u : W
       ht_def, coe_selfsimilarHeatTime]
     congr 3
     have hsq : a⁻¹ ^ 2 = Real.exp (-τ) := by
-      rw [hainv, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [hainv, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [hsq]
     have : (Real.exp τ - 1) * Real.exp (-τ) = 1 - Real.exp (-τ) := by
       rw [sub_mul, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
@@ -333,7 +333,7 @@ theorem jacobian_mul_resolventKernel_dilation (n : ℕ) (μ s : ℝ) (η : ℝ^n
       Real.exp ((3 / 2 - μ) * s) * (4 * Real.pi ^ 2 * ‖η‖ ^ 2) *
         Real.exp (-((Real.exp s - 1) * (4 * Real.pi ^ 2 * ‖η‖ ^ 2))) := by
   have hnorm : ‖Real.exp (s / 2) • η‖ ^ 2 = Real.exp s * ‖η‖ ^ 2 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), mul_pow, ← Real.exp_nat_mul]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), mul_pow, ← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring
@@ -438,7 +438,7 @@ theorem lintegral_resolventKernel_mul_le (hn : 2 ≤ n) {μ : ℝ} (hμ : 1 / 2 
       simp only [hsimp] at hcv
       rw [hcv]
       have hjac : |(Real.exp (-(s / 2)) ^ n)⁻¹| = Real.exp (n * s / 2) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_neg, abs_of_pos (Real.exp_pos _)]
+        rw [← Real.exp_natCast_mul, ← Real.exp_neg, abs_of_pos (Real.exp_pos _)]
         congr 1
         ring
       rw [hjac, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
@@ -743,7 +743,7 @@ theorem exists_wkpSpace_two_selfsimilarResolvent (hn : 2 ≤ n) {μ : ℝ} (hμ 
       (by norm_num)).trans (add_le_add hzL hsq)).trans_eq ?_
     rw [← ENNReal.ofReal_add (by positivity) (by positivity), add_mul]
   have hmem : MemLp (fun ξ ↦ besselSymbol n ((2 : ℕ) : ℝ) ξ * z ξ) 2 volume :=
-    lt_of_le_of_lt hsum ENNReal.ofReal_lt_top
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hsum ENNReal.ofReal_lt_top)
   obtain ⟨V, hV, hVnorm⟩ := exists_wkpSpace_of_memLp_besselWeight 2
     (selfsimilarResolvent n hn hμ0 f) hmem
   exact ⟨V, hV, hVnorm.trans (mul_le_mul_of_nonneg_left

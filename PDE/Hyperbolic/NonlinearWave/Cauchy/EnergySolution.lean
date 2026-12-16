@@ -158,7 +158,7 @@ constructed linear evolution. -/
 def energyTrace (u : C(ℝ, H¹(ℝ^n) × DerivLp n 2 univ)) (τ : NNReal) :
     C(Icc (0 : ℝ) (τ : ℝ), EnergyState n) :=
   ⟨fun t ↦ (C).symm (u t),
-    (C).symm.continuous.comp (u.continuous.comp continuous_subtype_val)⟩
+    (C).symm.continuous.comp (u.continuous.comp continuous_subtypeVal)⟩
 
 /-- `IsEnergySolutionOn A x I u`: the curve `u` of states `(u, u_t)` is an energy solution of
 `u_tt = A(u, u_t)` on the time set `I` with data `x`. It is continuous on `I` in `H¹ × L²`,

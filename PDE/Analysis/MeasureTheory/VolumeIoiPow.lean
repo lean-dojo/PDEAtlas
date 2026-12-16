@@ -28,19 +28,19 @@ namespace MeasureTheory.Measure
 /-- The pushforward of `r^n dr` under multiplication by a positive constant. -/
 theorem map_volumeIoiPow_mul (n : ℕ) {a : ℝ} (ha : 0 < a) :
     map (fun r : Ioi (0 : ℝ) ↦
-      (⟨a * r.1, mul_pos ha r.2⟩ : Ioi (0 : ℝ))) (volumeIoiPow n) =
+      (⟨a * r.val, mul_pos ha r.property⟩ : Ioi (0 : ℝ))) (volumeIoiPow n) =
       ENNReal.ofReal (a⁻¹ ^ (n + 1)) • volumeIoiPow n := by
   let d : Ioi (0 : ℝ) → Ioi (0 : ℝ) :=
-    fun r ↦ ⟨a * r.1, mul_pos ha r.2⟩
+    fun r ↦ ⟨a * r.val, mul_pos ha r.property⟩
   have hd : Measurable d := by
     dsimp [d]
     fun_prop
   have hIio (x : Ioi (0 : ℝ)) :
       map d (volumeIoiPow n) (Iio x) =
         (ENNReal.ofReal (a⁻¹ ^ (n + 1)) • volumeIoiPow n) (Iio x) := by
-    have hpre : d ⁻¹' Iio x = Iio (⟨x.1 / a, div_pos x.2 ha⟩ : Ioi (0 : ℝ)) := by
+    have hpre : d ⁻¹' Iio x = Iio (⟨x.val / a, div_pos x.property ha⟩ : Ioi (0 : ℝ)) := by
       ext r
-      change a * r.1 < x.1 ↔ r.1 < x.1 / a
+      change a * r.val < x.val ↔ r.val < x.val / a
       rw [lt_div_iff₀ ha, mul_comm]
     rw [map_apply hd measurableSet_Iio, hpre, volumeIoiPow_apply_Iio,
       smul_apply, smul_eq_mul, volumeIoiPow_apply_Iio,
@@ -65,11 +65,11 @@ theorem map_volumeIoiPow_mul (n : ℕ) {a : ℝ} (ha : 0 < a) :
 by `a^(-(n+2))`, independently of the axial translation. -/
 theorem map_volumeIoiPow_prod_mul_sub (n : ℕ) {a : ℝ} (ha : 0 < a) (b : ℝ) :
     map (Prod.map
-      (fun r : Ioi (0 : ℝ) ↦ (⟨a * r.1, mul_pos ha r.2⟩ : Ioi (0 : ℝ)))
+      (fun r : Ioi (0 : ℝ) ↦ (⟨a * r.val, mul_pos ha r.property⟩ : Ioi (0 : ℝ)))
       (fun z : ℝ ↦ a * (z - b))) ((volumeIoiPow n).prod volume) =
       ENNReal.ofReal (a⁻¹ ^ (n + 2)) • (volumeIoiPow n).prod volume := by
   have hd : Measurable
-      (fun r : Ioi (0 : ℝ) ↦ (⟨a * r.1, mul_pos ha r.2⟩ : Ioi (0 : ℝ))) := by
+      (fun r : Ioi (0 : ℝ) ↦ (⟨a * r.val, mul_pos ha r.property⟩ : Ioi (0 : ℝ))) := by
     fun_prop
   have hz : Measurable (fun z : ℝ ↦ a * (z - b)) := by fun_prop
   have hzmap : map (fun z : ℝ ↦ a * (z - b)) volume =
@@ -96,11 +96,11 @@ theorem integral_volumeIoiPow_prod_mul_sub
     {g : Ioi (0 : ℝ) × ℝ → ℝ}
     (hg : Integrable g ((Measure.volumeIoiPow n).prod volume)) :
     (∫ q : Ioi (0 : ℝ) × ℝ,
-      g (⟨a * q.1.1, mul_pos ha q.1.2⟩, a * (q.2 - b))
+      g (⟨a * q.1.val, mul_pos ha q.1.property⟩, a * (q.2 - b))
         ∂(Measure.volumeIoiPow n).prod volume) =
       a⁻¹ ^ (n + 2) * ∫ q, g q ∂(Measure.volumeIoiPow n).prod volume := by
   let φ := Prod.map
-    (fun r : Ioi (0 : ℝ) ↦ (⟨a * r.1, mul_pos ha r.2⟩ : Ioi (0 : ℝ)))
+    (fun r : Ioi (0 : ℝ) ↦ (⟨a * r.val, mul_pos ha r.property⟩ : Ioi (0 : ℝ)))
     (fun z : ℝ ↦ a * (z - b))
   have hφ : Measurable φ := by
     dsimp [φ]

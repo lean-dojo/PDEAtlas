@@ -199,7 +199,7 @@ theorem satisfiesDynamicRescalingLawsAt_ofRates (hl₀ : 0 < l₀) {cl cω : ℝ
   sourceScale_eq := by
     rw [ofRates_temperatureScale, ofRates_spatialScale, ofRates_vorticityScale,
       show ∀ a b : ℝ, a / l₀ * (l₀ * b) = a * b from fun a b ↦ by field_simp,
-      ← Real.exp_add, ← Real.exp_nat_mul, intervalIntegral.integral_add (f := cl)
+      ← Real.exp_add, ← Real.exp_natCast_mul, intervalIntegral.integral_add (f := cl)
       (g := fun s ↦ 2 * cω s) (hcl.intervalIntegrable _ _)
       ((continuous_const.mul hcω).intervalIntegrable _ _), intervalIntegral.integral_const_mul]
     congr 1

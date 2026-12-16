@@ -66,7 +66,7 @@ theorem norm_finiteHigherHolderRepresentative_le
   · apply (pi_norm_le_iff_of_nonneg hC).mpr
     intro a
     exact (C0GammaOn.norm_restrict_le (closure Ω) _).trans
-      (norm_higherMorreyField_le hp hpq U a.1)
+      (norm_higherMorreyField_le hp hpq U a.val)
 
 end SobolevSpace.GraphSpace
 

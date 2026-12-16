@@ -70,8 +70,8 @@ def injectiveMapEquivOrderedSelectionPerm (size ambient : ℕ) :
     {selection : Fin size → Fin ambient // Injective selection} ≃
       (Fin size ↪o Fin ambient) × Equiv.Perm (Fin size) where
   toFun selection :=
-    (orderedSelectionOfInjective selection.1 selection.2,
-      (Tuple.sort selection.1)⁻¹)
+    (orderedSelectionOfInjective selection.val selection.property,
+      (Tuple.sort selection.val)⁻¹)
   invFun selection :=
     ⟨selection.1 ∘ selection.2,
       selection.1.injective.comp selection.2.injective⟩
@@ -79,9 +79,9 @@ def injectiveMapEquivOrderedSelectionPerm (size ambient : ℕ) :
     apply Subtype.ext
     funext index
     change
-      selection.1
-          (Tuple.sort selection.1 ((Tuple.sort selection.1)⁻¹ index)) =
-        selection.1 index
+      selection.val
+          (Tuple.sort selection.val ((Tuple.sort selection.val)⁻¹ index)) =
+        selection.val index
     simp
   right_inv selection := by
     rcases selection with ⟨ordered, permutation⟩
@@ -202,8 +202,8 @@ theorem det_mul_rectangular
         determinantExpansion_eq_zero_of_not_injective left right (by simpa using hselection)).symm
     _ = ∑ selection : {selection : Fin size → Fin middle // Injective selection},
           ∑ permutation : Perm (Fin size), ((sign permutation : ℤ) : R) *
-            ∏ index, left (permutation index) (selection.1 index) *
-              right (selection.1 index) index := by
+            ∏ index, left (permutation index) (selection.val index) *
+              right (selection.val index) index := by
       simpa using (Finset.sum_subtype_eq_sum_filter (s := Finset.univ)
         (p := fun selection : Fin size → Fin middle ↦ Injective selection)
         (f := fun selection ↦ ∑ permutation : Perm (Fin size), ((sign permutation : ℤ) : R) *
@@ -215,7 +215,7 @@ theorem det_mul_rectangular
               right (data.1 (data.2 index)) index := by
       let equivalence := injectiveMapEquivOrderedSelectionPerm size middle
       refine Fintype.sum_equiv equivalence _ _ fun selection ↦ ?_
-      have hdecompose : (equivalence selection).1 ∘ (equivalence selection).2 = selection.1 :=
+      have hdecompose : (equivalence selection).1 ∘ (equivalence selection).2 = selection.val :=
         congrArg Subtype.val (equivalence.symm_apply_apply selection)
       simp_rw [← congrFun hdecompose]
       rfl

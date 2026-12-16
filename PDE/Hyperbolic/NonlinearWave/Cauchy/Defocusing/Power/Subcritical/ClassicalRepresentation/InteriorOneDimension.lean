@@ -58,7 +58,7 @@ theorem eq_dAlembertDuhamel_of_interior_zero_data {v f : ℝ^2 → ℝ} {L : ℝ
       (h₁.differentiable (by norm_num) _)).hasDerivWithinAt (s := Ici 0)
     rw [ht'.derivWithin (uniqueDiffWithinAt_Ici 0)]
     change (∂[0] (fun z ↦ v z - dAlembertDuhamelSolution f z)) (timeSpaceCons 0 y) = _
-    simp only [derivWithin_fun_const, Pi.zero_apply]
+    simp only [derivWithin_fun_const]
     rw [partialDeriv_sub (hv.differentiable (by norm_num) _)
         (hd.differentiable (by norm_num) _), hinitial,
       partialDeriv_dAlembertDuhamelSolution_initial hf.contDiffOn, sub_self]

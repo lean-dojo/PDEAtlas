@@ -155,6 +155,7 @@ theorem memLp_heightAverage (p : ℝ) (hp : 1 ≤ p) (ε : ℝ) (hε : 0 < ε)
     {f : ℝ^(n + 1) → F}
     (hf : MemLp f (ENNReal.ofReal p) (volume.restrict ℝ^(n + 1)₊)) :
     MemLp (heightAverage ε f) (ENNReal.ofReal p) volume := by
+  rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (zero_lt_one.trans_le hp))]
   apply lt_of_le_of_lt (eLpNorm_heightAverage_le p hp ε hε hf)
   exact ENNReal.mul_lt_top
     (lt_top_iff_ne_top.mpr (ENNReal.rpow_ne_top_of_ne_zero

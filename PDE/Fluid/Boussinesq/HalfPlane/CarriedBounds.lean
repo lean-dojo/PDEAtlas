@@ -576,8 +576,8 @@ theorem continuous_integral_of_continuousOn {X F : Type*} [TopologicalSpace X]
   have hab : a ≤ b := h0.1.trans h0.2
   have hc : Continuous fun p : X × ℝ ↦ f p.1 (projIcc a b hab p.2) :=
     hf.comp_continuous (continuous_fst.prodMk
-      (continuous_subtype_val.comp ((continuous_projIcc (h := hab)).comp continuous_snd)))
-      fun p ↦ ⟨mem_univ _, (projIcc a b hab p.2).2⟩
+      (continuous_subtypeVal.comp ((continuous_projIcc (h := hab)).comp continuous_snd)))
+      fun p ↦ ⟨mem_univ _, (projIcc a b hab p.2).property⟩
   have hi := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
     (f := fun y r ↦ f y (projIcc a b hab r)) hc 0 t (μ := MeasureTheory.volume)
   refine hi.congr fun y ↦ intervalIntegral.integral_congr fun r hr ↦ ?_

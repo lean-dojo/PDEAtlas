@@ -75,27 +75,27 @@ abbrev ComplexWkSpaceOn (n k : ℕ) (Ω : Set (ℝ^n)) : Type :=
 
 /-- The real weak-derivative graph of a complex graph. -/
 def ComplexWkSpaceOn.re (U : ComplexWkSpaceOn n k Ω) : W^{k,2}(Ω) :=
-  ⟨realCoordinateTuple Complex.reCLM U.1, U.2.1⟩
+  ⟨realCoordinateTuple Complex.reCLM U.val, U.property.1⟩
 
 /-- The imaginary weak-derivative graph of a complex graph. -/
 def ComplexWkSpaceOn.im (U : ComplexWkSpaceOn n k Ω) : W^{k,2}(Ω) :=
-  ⟨realCoordinateTuple Complex.imCLM U.1, U.2.2⟩
+  ⟨realCoordinateTuple Complex.imCLM U.val, U.property.2⟩
 
 /-- The real part `U.re` of a complex Sobolev graph `U` has norm at most `‖U‖`. -/
 theorem ComplexWkSpaceOn.norm_re_le (U : ComplexWkSpaceOn n k Ω) : ‖U.re‖ ≤ ‖U‖ :=
-  norm_realCoordinateTuple_le Complex.reCLM (by simp) U.1
+  norm_realCoordinateTuple_le Complex.reCLM (by simp) U.val
 
 /-- The imaginary part `U.im` of a complex Sobolev graph `U` has norm at most `‖U‖`. -/
 theorem ComplexWkSpaceOn.norm_im_le (U : ComplexWkSpaceOn n k Ω) : ‖U.im‖ ≤ ‖U‖ :=
-  norm_realCoordinateTuple_le Complex.imCLM (by simp) U.1
+  norm_realCoordinateTuple_le Complex.imCLM (by simp) U.val
 
 /-- The graph constraints give the complex distributional derivatives of the base function. -/
 theorem ComplexWkSpaceOn.hasComplexWeakDerivativeOn
     (U : ComplexWkSpaceOn n k Ω) (a : DerivIndex n k) :
-    HasComplexWeakDerivativeOn Ω a.toList (U.1 (baseIndex n k)) (U.1 a) :=
-  ⟨(U.re.2 a).congr_ae (Complex.reCLM.coeFn_compLpL _)
+    HasComplexWeakDerivativeOn Ω a.toList (U.val (baseIndex n k)) (U.val a) :=
+  ⟨(U.re.property a).congr_ae (Complex.reCLM.coeFn_compLpL _)
       (Complex.reCLM.coeFn_compLpL _),
-    (U.im.2 a).congr_ae (Complex.imCLM.coeFn_compLpL _)
+    (U.im.property a).congr_ae (Complex.imCLM.coeFn_compLpL _)
       (Complex.imCLM.coeFn_compLpL _)⟩
 
 /-- Conversely, complex weak derivatives satisfy the graph constraints. -/
@@ -147,24 +147,24 @@ theorem re_im_complexLp (f g : Lp ℝ 2 (domainMeasure n Ω)) :
 
 /-- Recombine two real Sobolev graphs, retaining the complex `ℓ²(L²)` norm. -/
 def complexOfRealGraphs (U V : W^{k,2}(Ω)) : ComplexWkSpaceOn n k Ω :=
-  ⟨WithLp.toLp 2 (fun a ↦ complexLp (U.1 a) (V.1 a)), by
+  ⟨WithLp.toLp 2 (fun a ↦ complexLp (U.val a) (V.val a)), by
     constructor
     · have heq : realCoordinateTuple Complex.reCLM
-          (WithLp.toLp 2 (fun a ↦ complexLp (U.1 a) (V.1 a))) = U.1 := by
+          (WithLp.toLp 2 (fun a ↦ complexLp (U.val a) (V.val a))) = U.val := by
         apply PiLp.ext
         intro a
-        exact (re_im_complexLp (U.1 a) (V.1 a)).1
+        exact (re_im_complexLp (U.val a) (V.val a)).1
       change realCoordinateTuple Complex.reCLM _ ∈ wkpSubmoduleOn n k 2 Ω
       rw [heq]
-      exact U.2
+      exact U.property
     · have heq : realCoordinateTuple Complex.imCLM
-          (WithLp.toLp 2 (fun a ↦ complexLp (U.1 a) (V.1 a))) = V.1 := by
+          (WithLp.toLp 2 (fun a ↦ complexLp (U.val a) (V.val a))) = V.val := by
         apply PiLp.ext
         intro a
-        exact (re_im_complexLp (U.1 a) (V.1 a)).2
+        exact (re_im_complexLp (U.val a) (V.val a)).2
       change realCoordinateTuple Complex.imCLM _ ∈ wkpSubmoduleOn n k 2 Ω
       rw [heq]
-      exact V.2⟩
+      exact V.property⟩
 
 /-- Complexification of a real derivative tuple is a contraction. -/
 theorem norm_ofReal_tuple_le (U : WkpAmbientOn n k 2 Ω) :
@@ -187,28 +187,28 @@ theorem norm_complexOfRealGraphs_le (U V : W^{k,2}(Ω)) :
     ‖complexOfRealGraphs U V‖ ≤ ‖U‖ + ‖V‖ := by
   let A (W : WkpAmbientOn n k 2 Ω) : ComplexWkAmbientOn n k Ω :=
     WithLp.toLp 2 fun a ↦ Complex.ofRealCLM.compLpL 2 (domainMeasure n Ω) (W a)
-  have heq : (complexOfRealGraphs U V).1 = A U.1 + Complex.I • A V.1 := by
+  have heq : (complexOfRealGraphs U V).val = A U.val + Complex.I • A V.val := by
     apply PiLp.ext
     intro a
     rfl
-  change ‖(complexOfRealGraphs U V).1‖ ≤ _
+  change ‖(complexOfRealGraphs U V).val‖ ≤ _
   rw [heq]
   calc
-    _ ≤ ‖A U.1‖ + ‖Complex.I • A V.1‖ := norm_add_le _ _
-    _ = ‖A U.1‖ + ‖A V.1‖ := by rw [norm_smul, Complex.norm_I, one_mul]
-    _ ≤ ‖U‖ + ‖V‖ := add_le_add (norm_ofReal_tuple_le U.1) (norm_ofReal_tuple_le V.1)
+    _ ≤ ‖A U.val‖ + ‖Complex.I • A V.val‖ := norm_add_le _ _
+    _ = ‖A U.val‖ + ‖A V.val‖ := by rw [norm_smul, Complex.norm_I, one_mul]
+    _ ≤ ‖U‖ + ‖V‖ := add_le_add (norm_ofReal_tuple_le U.val) (norm_ofReal_tuple_le V.val)
 
 /-- Every derivative word of length at most `k` is represented in the complex graph. -/
 theorem ComplexWkSpaceOn.hasComplexWeakDerivativeOn_list
     (U : ComplexWkSpaceOn n k Ω) (α : List (Fin n)) (hα : α.length ≤ k) :
-    HasComplexWeakDerivativeOn Ω α (U.1 (baseIndex n k))
-      (U.1 (derivIndexOfList α hα)) :=
+    HasComplexWeakDerivativeOn Ω α (U.val (baseIndex n k))
+      (U.val (derivIndexOfList α hα)) :=
   (U.hasComplexWeakDerivativeOn (derivIndexOfList α hα)).perm
     (derivIndexOfList_toList_perm α hα)
 
 /-- On an open domain the base function determines all complex weak-derivative coordinates. -/
 theorem ComplexWkSpaceOn.ext_base_ae (hΩ : IsOpen Ω) {U V : ComplexWkSpaceOn n k Ω}
-    (hbase : U.1 (baseIndex n k) =ᵐ[domainMeasure n Ω] V.1 (baseIndex n k)) :
+    (hbase : U.val (baseIndex n k) =ᵐ[domainMeasure n Ω] V.val (baseIndex n k)) :
     U = V := by
   apply Subtype.ext
   apply PiLp.ext

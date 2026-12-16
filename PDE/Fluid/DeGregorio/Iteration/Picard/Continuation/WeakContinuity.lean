@@ -49,7 +49,7 @@ theorem exists_weaklyContinuous_h2_graph
   rw [continuous_iff_continuousAt]
   intro t
   apply tendsto_weak_hk_of_base isOpen_univ W (W t) hb
-  simpa only [hWbase, Function.comp_def, toWeakSpaceCLM_eq_toWeakSpace] using
+  simpa only [hWbase, Function.comp_def, toWeakSpaceCLM_apply] using
     ((toWeakSpaceCLM ℝ (DerivLp 1 2 univ)).continuous.comp hF).tendsto t
 
 /-- The weak second derivative of a bounded H² base curve has weak L²

@@ -104,7 +104,7 @@ theorem exists_annulus_subset_resolventSet {r : ℝ} (hr : 0 < r)
     ∃ δ, 0 < δ ∧ δ < r ∧
       ∀ z : ℂ, r - δ < ‖z‖ → ‖z‖ < r + δ → z ∈ resolventSet ℂ a := by
   obtain ⟨δ, hδ, hδr, h⟩ := exists_annulus_subset_of_sphere_subset
-    (spectrum.isOpen_resolventSet a) hr (sphere_subset_resolventSet hfree)
+    (isOpen_resolventSet ℂ a) hr (sphere_subset_resolventSet hfree)
   exact ⟨δ, hδ, hδr, fun z h₁ h₂ ↦ h z (by rwa [dist_zero_right]) (by rwa [dist_zero_right])⟩
 
 /-- The weighted integral does not change across a closed annulus free of spectrum on which
@@ -117,7 +117,7 @@ theorem rieszIntegral_eq_of_annulus {g : ℂ → ℂ} {r₁ r₂ : ℝ} (h₀ : 
   have hmem : ∀ z ∈ closedBall (0 : ℂ) r₂ \ ball 0 r₁, r₁ ≤ ‖z‖ ∧ ‖z‖ ≤ r₂ := fun z hz ↦
     ⟨not_lt.mp fun h ↦ hz.2 (mem_ball_zero_iff.mpr h), mem_closedBall_zero_iff.mp hz.1⟩
   exact dunfordIntegral_eq_of_annulus (isPseudoResolventOn_resolvent a)
-    (spectrum.isOpen_resolventSet a) h₀ hle
+    (isOpen_resolventSet ℂ a) h₀ hle
     (fun z hz ↦ hres z (hmem z hz).1 (hmem z hz).2) fun z hz ↦ hg z (hmem z hz).1 (hmem z hz).2
 
 /-- The Riesz projection does not change across a closed annulus free of spectrum. -/
@@ -150,7 +150,7 @@ private theorem rieszInner_idem_of_pos (hr : 0 < r)
     (hfree : ∀ z : ℂ, ‖z‖ = r → z ∉ spectrum ℂ a) : IsIdempotentElem (rieszInner a r) := by
   rw [rieszInner_eq_rieszProjection]
   exact isIdempotentElem_rieszProjection (isPseudoResolventOn_resolvent a)
-    (spectrum.isOpen_resolventSet a) hr (sphere_subset_resolventSet hfree)
+    (isOpen_resolventSet ℂ a) hr (sphere_subset_resolventSet hfree)
 
 /-- **Idempotence of the Riesz projection.** If the circle of radius `r` carries no spectrum of
 `a`, then `rieszInner a r` is idempotent. For `r ≤ 0` the hypothesis is empty and the

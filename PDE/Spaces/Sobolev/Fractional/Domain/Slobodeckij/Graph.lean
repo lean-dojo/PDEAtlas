@@ -213,7 +213,7 @@ theorem differenceQuotient_apply_ae
 theorem toLp_injective :
     Function.Injective (toLp n s Ω (p := p) (F := F)) := by
   intro u v huv
-  change (WithLp.ofLp u.1).1 = (WithLp.ofLp v.1).1 at huv
+  change (WithLp.ofLp u.val).1 = (WithLp.ofLp v.val).1 at huv
   apply Subtype.ext
   apply WithLp.ofLp_injective
   apply Prod.ext huv
@@ -305,7 +305,7 @@ theorem norm_rpow_eq (hp : p ≠ ∞)
     ‖u‖ ^ p.toReal =
       ‖toLp n s Ω u‖ ^ p.toReal + ‖differenceQuotient n s Ω u‖ ^ p.toReal := by
   have hp₀ : 0 < p.toReal := p.toReal_pos_iff_ne_top.mpr hp
-  change ‖u.1‖ ^ p.toReal = ‖u.1.fst‖ ^ p.toReal + ‖u.1.snd‖ ^ p.toReal
+  change ‖u.val‖ ^ p.toReal = ‖u.val.fst‖ ^ p.toReal + ‖u.val.snd‖ ^ p.toReal
   rw [WithLp.prod_norm_eq_add hp₀, one_div, Real.rpow_inv_rpow]
   · exact add_nonneg (Real.rpow_nonneg (norm_nonneg _) _)
       (Real.rpow_nonneg (norm_nonneg _) _)
@@ -314,7 +314,7 @@ theorem norm_rpow_eq (hp : p ≠ ∞)
 /-- At exponent infinity the graph norm is the maximum of its coordinate norms. -/
 theorem norm_top (u : GagliardoSpace n s Ω (p := ∞) (F := F)) :
     ‖u‖ = max ‖toLp n s Ω u‖ ‖differenceQuotient n s Ω u‖ :=
-  WithLp.prod_norm_eq_sup u.1
+  WithLp.prod_norm_eq_sup u.val
 
 end GagliardoSpace
 

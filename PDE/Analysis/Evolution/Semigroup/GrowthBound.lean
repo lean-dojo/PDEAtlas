@@ -98,7 +98,7 @@ theorem norm_map_mul_le_of_norm_pow_mul_le {𝔸 : Type*} [SeminormedRing 𝔸] 
       exact Real.exp_le_exp.mpr (by linarith)
   have hexp : ρ ^ n ≤ max 1 ρ⁻¹ * Real.exp (ω * ((n * t₀ + s : NNReal) : ℝ)) := by
     have e : ρ ^ n = Real.exp (-(ω * s)) * Real.exp (ω * ((n * t₀ + s : NNReal) : ℝ)) := by
-      rw [← Real.exp_add, ← Real.exp_log hρ, ← Real.exp_nat_mul, ← hωt₀, NNReal.coe_add,
+      rw [← Real.exp_add, ← Real.exp_log hρ, ← Real.exp_natCast_mul, ← hωt₀, NNReal.coe_add,
         NNReal.coe_mul, NNReal.coe_natCast]
       congr 1
       ring

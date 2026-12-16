@@ -42,13 +42,13 @@ private theorem cutoff_smul_bound {q : ℝ≥0∞} {f : ℝ^(n + 1) → F}
   have hc : Continuous (fun z : ℝ^(n + 1) ↦ heightCutoff (splitTangentialNormal z).2) :=
     contDiff_heightCutoff.continuous.comp
       tangentialNormalContinuousLinearEquiv.continuous.snd
-  have hbound := eLpNorm_mono_ae (p := q)
-    (hc.aestronglyMeasurable.smul hf.aestronglyMeasurable)
-    (Filter.Eventually.of_forall fun z ↦ show
-      ‖heightCutoff (splitTangentialNormal z).2 • f z‖ ≤ ‖f z‖ by
-        rw [norm_smul, Real.norm_of_nonneg (heightCutoff_nonneg _)]
-        exact mul_le_of_le_one_left (norm_nonneg _) (heightCutoff_le_one _))
-  exact ⟨hbound.trans_lt hf, hbound⟩
+  have hmeas := hc.aestronglyMeasurable.smul hf.aestronglyMeasurable
+  have hle : ∀ᵐ z ∂(volume.restrict ℝ^(n + 1)₊),
+      ‖heightCutoff (splitTangentialNormal z).2 • f z‖ ≤ ‖f z‖ :=
+    Filter.Eventually.of_forall fun z ↦ by
+      rw [norm_smul, Real.norm_of_nonneg (heightCutoff_nonneg _)]
+      exact mul_le_of_le_one_left (norm_nonneg _) (heightCutoff_le_one _)
+  exact ⟨hf.of_le hmeas hle, eLpNorm_mono_ae (p := q) hmeas hle⟩
 
 omit [CompleteSpace F] in
 /-- The boundary coordinate of fractional data is an `Lᵖ` function on the whole boundary. -/

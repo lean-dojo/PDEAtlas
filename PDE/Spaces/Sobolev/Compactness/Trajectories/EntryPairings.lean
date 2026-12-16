@@ -85,10 +85,10 @@ theorem half_line_of_entry_pairings
   let : ∀ j, FiniteDimensional ℝ (trials.space j) := trials.finiteDimensional
   let : ∀ j, SeparableSpace (trials.space j) := fun _ ↦ inferInstance
   let : SeparableSpace H := hdense.separableSpace
-    (continuous_sigma fun _ ↦ continuous_subtype_val)
+    (continuous_sigma fun _ ↦ continuous_subtypeVal)
   obtain ⟨uLimit, φ, hφ, hlimit, hcont, hweak⟩ := exists_weak_trajectory_limit_Ici
     a test hdense (fun n t ↦ u n t)
-      (fun n ↦ (hu n).comp_continuous continuous_subtype_val (fun t ↦ t.property))
+      (fun n ↦ (hu n).comp_continuous continuous_subtypeVal (fun t ↦ t.property))
       M (fun n t ↦ hbound n t t.property) hpairTail
   refine ⟨uLimit, φ, hφ, hlimit, hcont, hweak, ?_⟩
   intro k d recover χ

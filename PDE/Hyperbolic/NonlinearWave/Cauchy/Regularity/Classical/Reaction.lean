@@ -111,20 +111,23 @@ theorem classicalRepresentative_higherReciprocalCLM
 /-- The positive multiplier is a bounded linear isomorphism on Hᵏ. -/
 def higherResolventEquiv (hk : (n : ℝ) < 2 * ((k : ℝ) - 1))
     (u : W^{k,2}(ℝ^n)) : W^{k,2}(ℝ^n) ≃L[ℝ] W^{k,2}(ℝ^n) :=
-  ContinuousLinearEquiv.equivOfInverse (higherResolventCLM hk u) (higherReciprocalCLM hk u)
+  ContinuousLinearEquiv.ofContinuousLinearMap (higherResolventCLM hk u)
+    (higherReciprocalCLM hk u)
     (by
-      intro v
+      ext1 v
       apply classicalRepresentativeCLM_injective hk
       ext x
-      rw [classicalRepresentative_higherReciprocalCLM,
-        classicalRepresentative_higherResolventCLM, mul_div_cancel_left₀]
+      rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
+        classicalRepresentative_higherResolventCLM,
+        classicalRepresentative_higherReciprocalCLM, mul_div_cancel₀]
       positivity)
     (by
-      intro v
+      ext1 v
       apply classicalRepresentativeCLM_injective hk
       ext x
-      rw [classicalRepresentative_higherResolventCLM,
-        classicalRepresentative_higherReciprocalCLM, mul_div_cancel₀]
+      rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
+        classicalRepresentative_higherReciprocalCLM,
+        classicalRepresentative_higherResolventCLM, mul_div_cancel_left₀]
       positivity)
 
 /-- Higher composition is an operator inverse applied to the input. -/

@@ -49,19 +49,17 @@ theorem boundaryValue_fractionalTrace_lifting
 /-- The canonical change of atlas lifts with the source atlas and traces with the target atlas. -/
 def atlasEquiv :
     HalfOrderBoundarySpace (hΩ := A) ≃L[ℝ] HalfOrderBoundarySpace (hΩ := B) :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     ((fractionalTrace (hΩ := B)).comp (lifting (hΩ := A)))
     ((fractionalTrace (hΩ := A)).comp (lifting (hΩ := B)))
-    (by
-      intro g
-      apply boundaryValue_injective (hΩ := A)
-      exact (boundaryValue_fractionalTrace_lifting B A _).trans
-        (boundaryValue_fractionalTrace_lifting A B g))
-    (by
-      intro g
+    (ContinuousLinearMap.ext fun g ↦ by
       apply boundaryValue_injective (hΩ := B)
       exact (boundaryValue_fractionalTrace_lifting A B _).trans
         (boundaryValue_fractionalTrace_lifting B A g))
+    (ContinuousLinearMap.ext fun g ↦ by
+      apply boundaryValue_injective (hΩ := A)
+      exact (boundaryValue_fractionalTrace_lifting B A _).trans
+        (boundaryValue_fractionalTrace_lifting A B g))
 
 /-- The change of atlas uses the bounded lifting and fractional trace. -/
 theorem atlasEquiv_apply (g : HalfOrderBoundarySpace (hΩ := A)) :

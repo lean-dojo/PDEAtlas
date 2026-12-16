@@ -77,7 +77,7 @@ theorem norm_sq_compactified_eq_sum_sq (hs : 0 < s) (hc : ∀ x, x ≠ 0 → Con
     have hpol : Continuous fun ω : Metric.sphere (0 : ℝ^3) 1 ↦ polarAngle ω :=
       continuous_iff_continuousAt.mpr fun ω ↦
         (continuousAt_polarAngle (ne_zero_of_mem_unit_sphere ω)).comp
-          continuous_subtype_val.continuousAt
+          continuous_subtypeVal.continuousAt
     exact continuous_finsetSum _ fun k _ ↦
       (((hT k).comp (Continuous.prodMk_right β)).comp hpol).pow 2
   exact congrFun (Continuous.ext_on dense_sphere_notMem_symmetryAxis hL hR hoff) ω

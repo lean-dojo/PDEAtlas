@@ -34,7 +34,7 @@ theorem contDiff_unitSphereAverage {f : ℝ^n → ℝ} (hf : ContDiff ℝ k f) :
       (fun p : (ℝ^n × ℝ) × ℝ^n ↦ f (p.1.1 + p.1.2 • p.2)) :=
     hf.comp ((contDiff_fst.fst).add ((contDiff_fst.snd).smul contDiff_snd))
   exact (contDiff_integral_compact_parametrization
-    (μ := (volume : Measure (ℝ^n)).toSphere) hfamily continuous_subtype_val).div_const _
+    (μ := (volume : Measure (ℝ^n)).toSphere) hfamily continuous_subtypeVal).div_const _
 
 /-- A center derivative passes through spherical averaging. -/
 theorem partialDeriv_unitSphereAverage {f : ℝ^n → ℝ} (hf : ContDiff ℝ 1 f)

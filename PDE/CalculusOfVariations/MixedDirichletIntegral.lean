@@ -183,7 +183,7 @@ theorem exists_minimizer_mixedIntegralEnergy_prescribed_boundary
     intro w hw
     let l : Filter S := comap (Subtype.val : S → WeakSpace ℝ H¹₀(Ω)) (𝓝 w)
     have : l.NeBot := mem_closure_iff_comap_neBot.mp hw
-    let family (v : S) : H¹₀(Ω) := (toWeakSpace ℝ H¹₀(Ω)).symm v.1
+    let family (v : S) : H¹₀(Ω) := (toWeakSpace ℝ H¹₀(Ω)).symm v.val
     let w₀ : H¹₀(Ω) := (toWeakSpace ℝ H¹₀(Ω)).symm w
     have hfamily : Bornology.IsBounded (range family) :=
       (hJbounded r).subset (by

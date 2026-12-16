@@ -119,7 +119,7 @@ theorem exists_norm_correctionLoad_sub_le_of_norm_le (J : H¹₀(Ω) →L[ℝ] D
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
         (add_le_add
           ((e.le_opNorm u).trans (mul_le_mul_of_nonneg_left hu (norm_nonneg e)))
-          ((e.le_opNorm v).trans (mul_le_mul_of_nonneg_left hv (norm_nonneg e)))) q.property)
+          ((e.le_opNorm v).trans (mul_le_mul_of_nonneg_left hv (norm_nonneg e)))) q.val_nonneg)
         (norm_nonneg _)
     _ = _ := by change _ = (q * (2 * ‖e‖ * ρ)) * _; ring
 

@@ -61,7 +61,7 @@ theorem continuous_sphere_smul (r : ℝ) :
       (fun ω : Metric.sphere (0 : ℝ^n) 1 ↦
         r • (ω : ℝ^n)) := by
   have hr : Continuous (fun _ : Metric.sphere (0 : ℝ^n) 1 ↦ r) := continuous_const
-  exact hr.smul continuous_subtype_val
+  exact hr.smul continuous_subtypeVal
 
 /-- Scaling a point on the unit sphere by a nonnegative radius places it on the sphere of that
 radius. -/
@@ -82,7 +82,7 @@ theorem continuous_snd_sphere_val {X : Type*} [TopologicalSpace X] :
       (Prod.snd :
         X × Metric.sphere (0 : ℝ^n) 1 →
           Metric.sphere (0 : ℝ^n) 1))
-  exact continuous_subtype_val.comp continuous_snd
+  exact continuous_subtypeVal.comp continuous_snd
 
 /-- An interior point and a point on the boundary sphere have positive distance. -/
 theorem distance_pos_of_mem_ball_mem_sphere {r : ℝ}

@@ -433,7 +433,8 @@ theorem memLp_of_tendsto_velocitySlice {u₀ : ℝ^n → ℝ^n} (hclass : Classi
     MemLp u₀ 2 volume := by
   have h1 := htrace.eventually (gt_mem_nhds (show (0 : ℝ≥0∞) < 1 from one_pos))
   obtain ⟨t, h1t, h2t⟩ := (h1.and (Ioc_mem_nhdsGT hclass.time_pos)).exists
-  have hdiff : MemLp (velocitySlice u t - u₀) 2 volume := h1t.trans ENNReal.one_lt_top
+  have hdiff : MemLp (velocitySlice u t - u₀) 2 volume :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (h1t.trans ENNReal.one_lt_top)
   simpa using (hclass.velocity_memLp t h2t).sub hdiff
 
 end Slab

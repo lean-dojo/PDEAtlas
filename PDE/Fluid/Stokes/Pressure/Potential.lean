@@ -137,20 +137,20 @@ theorem exists_pressure_test_identity_of_minimizes_energy
       (∀ K : Set (ℝ^n), IsCompact K → K ⊆ Ω → MemLp p 2 (domainMeasure n K)) ∧
       ∀ j : Fin n, ∀ φ : TestFunctionOn n (Ω : Set (ℝ^n)),
         (∑ k : Fin n, ∫ x in (Ω : Set (ℝ^n)),
-          derivCoordCLM k (u j) x * (∂[k] (φ.1 : ℝ^n → ℝ)) x) =
-        (∫ x in (Ω : Set (ℝ^n)), p x * (∂[j] (φ.1 : ℝ^n → ℝ)) x) +
-          ∫ x in (Ω : Set (ℝ^n)), f x j * φ.1 x := by
+          derivCoordCLM k (u j) x * (∂[k] (φ.val : ℝ^n → ℝ)) x) =
+        (∫ x in (Ω : Set (ℝ^n)), p x * (∂[j] (φ.val : ℝ^n → ℝ)) x) +
+          ∫ x in (Ω : Set (ℝ^n)), f x j * φ.val x := by
   obtain ⟨p, hp, hpLp, hplocal, hpD⟩ :=
     exists_pressure_distribution_of_minimizes_energy f u hu hmin
   refine ⟨p, hp, hpLp, fun j φ ↦ ?_⟩
-  let ψ : 𝓓(Ω, ℝ) := ⟨φ.1, φ.1.contDiff, φ.1.hasCompactSupport, φ.2⟩
+  let ψ : 𝓓(Ω, ℝ) := ⟨φ.val, φ.val.contDiff, φ.val.hasCompactSupport, φ.property⟩
   have h := congrArg (fun T : 𝓓'(Ω, ℝ) ↦ T ψ) (hpD j)
   rw [Distribution.lineDerivCLM_apply, Distribution.ofFun_apply_eq_setIntegral_mul hplocal,
     residual_apply] at h
-  change -(∫ x in (Ω : Set (ℝ^n)), p x * (∂[j] (φ.1 : ℝ^n → ℝ)) x) =
+  change -(∫ x in (Ω : Set (ℝ^n)), p x * (∂[j] (φ.val : ℝ^n → ℝ)) x) =
     -(∑ k : Fin n, ∫ x in (Ω : Set (ℝ^n)),
-      derivCoordCLM k (u j) x * (∂[k] (φ.1 : ℝ^n → ℝ)) x) +
-      (∫ x in (Ω : Set (ℝ^n)), f x j * φ.1 x) at h
+      derivCoordCLM k (u j) x * (∂[k] (φ.val : ℝ^n → ℝ)) x) +
+      (∫ x in (Ω : Set (ℝ^n)), f x j * φ.val x) at h
   linarith only [h]
 
 end IncompressibleFlow.Stokes

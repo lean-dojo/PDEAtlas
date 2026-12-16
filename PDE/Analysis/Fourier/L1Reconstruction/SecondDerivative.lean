@@ -49,10 +49,10 @@ theorem hasDerivAt_derivativeDatum (ξ : E) {v d : ℝ → F} {v' d' : F} {t : �
     (hv : HasDerivAt v v' t) (hd : HasDerivAt d d' t) :
     HasDerivAt (fun s ↦ derivativeDatum ξ (v s) (d s))
       (derivativeDatum ξ v' d') t := by
-  have hd' := (ContinuousLinearMap.smulRightL ℝ (ℝ × E) F
+  have hd' := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × E) F
     (ContinuousLinearMap.fst ℝ ℝ E)).hasFDerivAt.comp_hasDerivAt
       (E := (ℝ × E) →L[ℝ] F) t hd
-  have hv' := (ContinuousLinearMap.smulRightL ℝ (ℝ × E) F
+  have hv' := (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × E) F
     ((innerSL ℝ ξ).comp (ContinuousLinearMap.snd ℝ ℝ E))).hasFDerivAt.comp_hasDerivAt
       (E := (ℝ × E) →L[ℝ] F) t hv
   simpa only [derivativeDatum, Function.comp_def, Pi.add_def, Pi.smul_def,

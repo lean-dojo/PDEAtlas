@@ -54,7 +54,7 @@ theorem isContraction_vectorSelfsimilarHeatSemigroup (hn : 2 ≤ n) :
   have : (2 : ℝ) - n ≤ 0 := by
     have : (2 : ℝ) ≤ n := by exact_mod_cast hn
     linarith
-  have hτ : (0 : ℝ) ≤ τ := τ.property
+  have hτ : (0 : ℝ) ≤ τ := τ.val_nonneg
   nlinarith
 
 /-- The componentwise free resolvent is the Laplace transform of the vector free evolution. -/

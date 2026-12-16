@@ -772,12 +772,12 @@ theorem exists_fixedPoint_norm_le_two_mul {Y : Type*} [NormedAddCommGroup Y] [Co
   have : Nonempty (Metric.closedBall (0 : Y) (2 * A)) :=
     ⟨⟨0, by rw [Metric.mem_closedBall, dist_self]; linarith⟩⟩
   let Ψ : Metric.closedBall (0 : Y) (2 * A) → Metric.closedBall (0 : Y) (2 * A) :=
-    fun z ↦ ⟨Φ z, hmaps z z.2⟩
+    fun z ↦ ⟨Φ z, hmaps z z.property⟩
   have hc : ContractingWith (1 / 2 : NNReal) Ψ := by
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun z z' ↦ ?_⟩
     change dist (Φ z) (Φ z') ≤ ((1 / 2 : NNReal) : ℝ) * dist (z : Y) z'
-    have hz := z.2
-    have hz' := z'.2
+    have hz := z.property
+    have hz' := z'.property
     rw [Metric.mem_closedBall, dist_zero_right] at hz hz'
     rw [dist_eq_norm, dist_eq_norm]
     have h1 : q * (‖(z : Y)‖ + ‖(z' : Y)‖) ≤ 1 / 2 := by
@@ -787,8 +787,8 @@ theorem exists_fixedPoint_norm_le_two_mul {Y : Type*} [NormedAddCommGroup Y] [Co
       _ = ((1 / 2 : NNReal) : ℝ) * ‖(z : Y) - z'‖ := by norm_num
   have hfix : Ψ (ContractingWith.fixedPoint Ψ hc) = ContractingWith.fixedPoint Ψ hc :=
     hc.fixedPoint_isFixedPt
-  refine ⟨(ContractingWith.fixedPoint Ψ hc).1, congrArg Subtype.val hfix, ?_⟩
-  have h := (ContractingWith.fixedPoint Ψ hc).2
+  refine ⟨(ContractingWith.fixedPoint Ψ hc).val, congrArg Subtype.val hfix, ?_⟩
+  have h := (ContractingWith.fixedPoint Ψ hc).property
   rwa [Metric.mem_closedBall, dist_zero_right] at h
 
 /-- Let `E`, `F`, `G` be real normed spaces, `H` a normed additive commutative group, and let
@@ -903,7 +903,7 @@ theorem exists_sum_smul_sub_le_of_dense {K E : Type*} [TopologicalSpace K] [Comp
   obtain ⟨T, hT⟩ := isCompact_univ.elim_finite_subcover U hUo
     (fun t _ ↦ mem_iUnion.2 ⟨t, by simp [U, Metric.mem_ball, hε2]⟩)
   let e := T.equivFin
-  let pts : Fin T.card → K := fun l ↦ (e.symm l).1
+  let pts : Fin T.card → K := fun l ↦ (e.symm l).val
   have hcov : (univ : Set K) ⊆ ⋃ l, U (pts l) := by
     intro t ht
     obtain ⟨s, hs, hts⟩ := mem_iUnion₂.1 (hT ht)
@@ -1094,7 +1094,7 @@ theorem locallyLipschitzOn_bilin_apply {E : Type*} {F : Type*} {G : Type*} {H : 
     have h2 : dist y x < 1 := hy.2
     have h3 : ‖u y‖ - ‖u x‖ ≤ dist (u y) (u x) := by rw [dist_eq_norm]; exact norm_sub_norm_le _ _
     have h4 : (Ku : ℝ) * dist y x ≤ Ku := by
-      have := Ku.2
+      have := Ku.val_nonneg
       nlinarith [dist_nonneg (x := y) (y := x)]
     linarith
   have bv : ∀ y ∈ tu ∩ tv ∩ Metric.ball x 1, ‖v y‖ ≤ ‖v x‖ + Kv := by
@@ -1103,7 +1103,7 @@ theorem locallyLipschitzOn_bilin_apply {E : Type*} {F : Type*} {G : Type*} {H : 
     have h2 : dist y x < 1 := hy.2
     have h3 : ‖v y‖ - ‖v x‖ ≤ dist (v y) (v x) := by rw [dist_eq_norm]; exact norm_sub_norm_le _ _
     have h4 : (Kv : ℝ) * dist y x ≤ Kv := by
-      have := Kv.2
+      have := Kv.val_nonneg
       nlinarith [dist_nonneg (x := y) (y := x)]
     linarith
   refine ⟨‖B‖₊ * (Ku * (‖v x‖₊ + Kv) + (‖u x‖₊ + Ku) * Kv), _, ht, ?_⟩
@@ -1315,7 +1315,7 @@ theorem locallyLipschitz_bilin_apply {X E F G : Type*} [PseudoMetricSpace X] [No
       rw [dist_eq_norm]
       have := norm_le_insert' (f z) (f x)
       linarith [norm_sub_rev (f z) (f x)]
-    nlinarith [K1.2]
+    nlinarith [K1.val_nonneg]
   have hb2 : ∀ z ∈ Metric.ball x r, ‖h z‖ ≤ M2 := by
     intro z hz
     have h1 := hh'.dist_le_mul z hz x hx
@@ -1324,7 +1324,7 @@ theorem locallyLipschitz_bilin_apply {X E F G : Type*} [PseudoMetricSpace X] [No
       rw [dist_eq_norm]
       have := norm_le_insert' (h z) (h x)
       linarith [norm_sub_rev (h z) (h x)]
-    nlinarith [K2.2]
+    nlinarith [K2.val_nonneg]
   have hStrain : 0 ≤ M1 := le_trans (norm_nonneg _) (hb1 x hx)
   have hM2 : 0 ≤ M2 := le_trans (norm_nonneg _) (hb2 x hx)
   refine ⟨Real.toNNReal (‖B‖ * (K1 * M2 + M1 * K2)), Metric.ball x r, Metric.ball_mem_nhds x hr, ?_⟩

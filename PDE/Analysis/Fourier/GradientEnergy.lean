@@ -46,7 +46,7 @@ theorem sum_integral_norm_sq_lineDerivOp_eq_fourier
       ∫ ξ, (2 * Real.pi * ‖ξ‖) ^ 2 * ‖𝓕 f ξ‖ ^ 2 := by
   have hi (i : ι) (_ : i ∈ Finset.univ) :
       Integrable (fun ξ ↦ ‖𝓕 (∂_{b i} f) ξ‖ ^ 2) :=
-    ((𝓕 (∂_{b i} f)).memLp 2 volume).integrable_norm_pow (by norm_num)
+    ((𝓕 (∂_{b i} f)).memLp 2 two_ne_zero volume).integrable_norm_pow (by norm_num)
   simp_rw [← integral_norm_sq_fourier (∂_{b _} f)]
   rw [← integral_finsetSum Finset.univ hi]
   apply integral_congr_ae
@@ -61,7 +61,7 @@ theorem memLp_frequency_smul_fourier (f : 𝓢(V, H)) :
   let b := stdOrthonormalBasis ℝ V
   have hi : Integrable (fun ξ ↦ ∑ i, ‖𝓕 (∂_{b i} f) ξ‖ ^ 2) :=
     integrable_finsetSum Finset.univ fun i _ ↦
-      ((𝓕 (∂_{b i} f)).memLp 2 volume).integrable_norm_pow (by norm_num)
+      ((𝓕 (∂_{b i} f)).memLp 2 two_ne_zero volume).integrable_norm_pow (by norm_num)
   apply (memLp_two_iff_integrable_sq_norm (by fun_prop)).mpr
   apply hi.congr
   filter_upwards with ξ

@@ -44,41 +44,41 @@ variable {A : Type*} [TopologicalSpace A] {a b : ℝ}
 
 /-- Translate an interval control and its time interval by the same amount. -/
 def translate (a b c : ℝ) : ControlOn A a b ≃ ControlOn A (a + c) (b + c) where
-  toFun α := ⟨fun t ↦ α.1 (t - c), by
+  toFun α := ⟨fun t ↦ α.val (t - c), by
     have hs : (fun t : ℝ ↦ t - c) ⁻¹' Icc a b = Icc (a + c) (b + c) := by
       ext t
       simp only [mem_preimage, mem_Icc, le_sub_iff_add_le, sub_le_iff_le_add]
     have hm := (measurePreserving_sub_right (volume : Measure ℝ) c).restrict_preimage
       (measurableSet_Icc : MeasurableSet (Icc a b))
     rw [hs] at hm
-    exact α.2.comp_measurePreserving hm⟩
-  invFun β := ⟨fun t ↦ β.1 (t + c), by
+    exact α.property.comp_measurePreserving hm⟩
+  invFun β := ⟨fun t ↦ β.val (t + c), by
     have hs : (fun t : ℝ ↦ t + c) ⁻¹' Icc (a + c) (b + c) = Icc a b := by
       ext t
       simp only [mem_preimage, mem_Icc, add_le_add_iff_right]
     have hm := (measurePreserving_add_right (volume : Measure ℝ) c).restrict_preimage
       (measurableSet_Icc : MeasurableSet (Icc (a + c) (b + c)))
     rw [hs] at hm
-    exact β.2.comp_measurePreserving hm⟩
+    exact β.property.comp_measurePreserving hm⟩
   left_inv α := by
     apply Subtype.ext
     funext t
-    exact congrArg α.1 (add_sub_cancel_right t c)
+    exact congrArg α.val (add_sub_cancel_right t c)
   right_inv β := by
     apply Subtype.ext
     funext t
-    exact congrArg β.1 (sub_add_cancel t c)
+    exact congrArg β.val (sub_add_cancel t c)
 
 /-- The translated control reads the original control at the original time. -/
 @[simp]
 theorem translate_apply (c : ℝ) (α : ControlOn A a b) (t : ℝ) :
-    (translate a b c α).1 t = α.1 (t - c) :=
+    (translate a b c α).val t = α.val (t - c) :=
   rfl
 
 /-- The inverse translation reads the translated control at the translated time. -/
 @[simp]
 theorem translate_symm_apply (c : ℝ) (β : ControlOn A (a + c) (b + c)) (t : ℝ) :
-    ((translate a b c).symm β).1 t = β.1 (t + c) :=
+    ((translate a b c).symm β).val t = β.val (t + c) :=
   rfl
 
 end ControlOn

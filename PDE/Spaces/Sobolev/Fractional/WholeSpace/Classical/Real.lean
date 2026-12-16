@@ -41,38 +41,38 @@ theorem c1Representative_ae_eq_toL2Fun (hs : (n : ℝ) < 2 * (s - 1))
 /-- The canonical complex representative of a real datum is real at every point. -/
 theorem HsSpaceReal.im_c1Representative_eq_zero
     (hs : (n : ℝ) < 2 * (s - 1)) (f : HsSpaceReal n s) (x : ℝ^n) :
-    (BesselPotentialSpace.c1Representative (by simpa using hs) f.1 x).im = 0 := by
+    (BesselPotentialSpace.c1Representative (by simpa using hs) f.val x).im = 0 := by
   have hs0 : 0 ≤ s := by
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
   have hae : (fun y : ℝ^n ↦
-      (BesselPotentialSpace.c1Representative (by simpa using hs) f.1 y).im)
+      (BesselPotentialSpace.c1Representative (by simpa using hs) f.val y).im)
       =ᵐ[volume] fun _ ↦ (0 : ℝ) := by
-    filter_upwards [c1Representative_ae_eq_toL2Fun hs hs0 f.1,
+    filter_upwards [c1Representative_ae_eq_toL2Fun hs hs0 f.val,
       f.isRealL2_toL2Fun hs0] with y hy him
     rw [hy, him]
   exact congrFun (Measure.eq_of_ae_eq hae
     (Complex.continuous_im.comp
-      (BesselPotentialSpace.c1Representative (by simpa using hs) f.1).continuous)
+      (BesselPotentialSpace.c1Representative (by simpa using hs) f.val).continuous)
     continuous_const) x
 
 /-- The natural real `C¹` representative of a real fractional datum. -/
 def HsSpaceReal.c1Representative (hs : (n : ℝ) < 2 * (s - 1))
     (f : HsSpaceReal n s) (x : ℝ^n) : ℝ :=
-  (BesselPotentialSpace.c1Representative (by simpa using hs) f.1 x).re
+  (BesselPotentialSpace.c1Representative (by simpa using hs) f.val x).re
 
 /-- The natural representative is jointly differentiable in the spatial variables. -/
 theorem HsSpaceReal.contDiff_c1Representative (hs : (n : ℝ) < 2 * (s - 1))
     (f : HsSpaceReal n s) :
     ContDiff ℝ 1 (f.c1Representative hs) :=
   Complex.reCLM.contDiff.comp
-    (BesselPotentialSpace.contDiff_c1Representative (by simpa using hs) f.1)
+    (BesselPotentialSpace.contDiff_c1Representative (by simpa using hs) f.val)
 
 /-- The canonical real representative is the original physical real `L²` datum. -/
 theorem HsSpaceReal.c1Representative_ae_eq (hs : (n : ℝ) < 2 * (s - 1))
     (hs0 : 0 ≤ s) (f : HsSpaceReal n s) :
     f.c1Representative hs =ᵐ[volume] (HsSpaceReal.toL2FunCLM n hs0 f : ℝ^n → ℝ) := by
-  filter_upwards [c1Representative_ae_eq_toL2Fun hs hs0 f.1,
+  filter_upwards [c1Representative_ae_eq_toL2Fun hs hs0 f.val,
     HsSpaceReal.toL2FunCLM_apply_ae hs0 f] with x hx hreal
   exact (congrArg Complex.re hx).trans hreal.symm
 

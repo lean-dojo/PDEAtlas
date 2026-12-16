@@ -91,9 +91,9 @@ def IsWeakPoissonSolution
     ∀ φ : TestFunctionOn n Ω,
       (∑ i : Fin n,
         ∫ x, (derivCoordCLM (n := n) (Ω := Ω) i u :
-            ℝ^n → ℝ) x * (∂[i] φ.1.toFun) x
+            ℝ^n → ℝ) x * (∂[i] φ.val.toFun) x
           ∂domainMeasure n Ω) =
-        ∫ x, (f : ℝ^n → ℝ) x * φ.1.toFun x ∂domainMeasure n Ω
+        ∫ x, (f : ℝ^n → ℝ) x * φ.val.toFun x ∂domainMeasure n Ω
 
 /-- The Hilbert-space equation is equivalent to the distributional weak Poisson equation. -/
 theorem isWeakSolution_iff_isWeakPoissonSolution

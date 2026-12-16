@@ -78,8 +78,8 @@ theorem one_add_norm_le_sublinearBound {E : Type*} [NormedAddCommGroup E] [Norme
   -- extend the rate continuously to the line
   set c' : ℝ → ℝ := fun s ↦ c (projIcc 0 T hT s) with hc'def
   have hc'cont : Continuous c' :=
-    hc.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
-      (fun s ↦ (projIcc 0 T hT s).2)
+    hc.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
+      (fun s ↦ (projIcc 0 T hT s).property)
   have hc'eq : ∀ s ∈ Icc 0 T, c' s = c s := fun s hs ↦ by
     simp only [c', projIcc_of_mem hT hs]
   set I : ℝ → ℝ := fun s ↦ ∫ r in (0)..s, c' r with hIdef

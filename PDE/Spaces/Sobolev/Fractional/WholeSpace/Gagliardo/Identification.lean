@@ -105,11 +105,11 @@ complexification agrees almost everywhere with the `L²` representative of some 
 `H^s(ℝ^n; ℝ)`. -/
 theorem memGagliardo_univ_iff_exists_hsSpaceReal (hs0 : 0 < s) (hs1 : s < 1) (v : ℝ^n → ℝ) :
     MemGagliardo n s Set.univ v ↔
-      ∃ u : H^{s}(ℝ^n; ℝ), (fun x ↦ (v x : ℂ)) =ᵐ[volume] (toL2Fun hs0.le u.1 : ℝ^n → ℂ) := by
+      ∃ u : H^{s}(ℝ^n; ℝ), (fun x ↦ (v x : ℂ)) =ᵐ[volume] (toL2Fun hs0.le u.val : ℝ^n → ℂ) := by
   rw [memGagliardo_univ_iff_exists_hsSpace hs0 hs1 v]
   exact ⟨fun ⟨u, hu⟩ ↦
       ⟨HsSpaceReal.ofPhysical hs0.le u (isRealL2_of_ae_eq_ofReal hu), hu⟩,
-    fun ⟨u, hu⟩ ↦ ⟨u.1, hu⟩⟩
+    fun ⟨u, hu⟩ ↦ ⟨u.val, hu⟩⟩
 
 /-- For `0 < s < 1`, every smooth compactly supported real function on `ℝ^n` satisfies the
 Gagliardo condition on `ℝ^n`. -/
@@ -138,7 +138,7 @@ theorem memGagliardo_univ_of_schwartz_ae (hs0 : 0 < s) (hs1 : s < 1) (v : ℝ^n 
     (φ : 𝓢(ℝ^n, ℂ)) (hv : (fun x ↦ (v x : ℂ)) =ᵐ[volume] (φ : ℝ^n → ℂ)) :
     MemGagliardo n s Set.univ v := by
   have hcx : MemLp (fun x ↦ (v x : ℂ)) 2 (volume : Measure (ℝ^n)) :=
-    (φ.memLp 2 volume).ae_eq hv.symm
+    (φ.memLp 2 two_ne_zero volume).ae_eq hv.symm
   refine (memGagliardo_univ_iff v).2 ⟨by simpa using hcx.re, ?_⟩
   rw [gagliardoSq_univ_eq_gagDouble, gagDouble_congr (s := s) hv]
   exact gagDouble_schwartz_lt_top hs0 hs1 φ

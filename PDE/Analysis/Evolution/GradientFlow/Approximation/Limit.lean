@@ -63,7 +63,8 @@ theorem exists_yosidaFlow_limit (hproper : IsProper I)
         exact ht.2
       _ = _ := by ring
   choose w hw using fun t : Ici (0 : ℝ) ↦
-    cauchySeq_tendsto_of_complete ((hcauchy t.1 t.2).cauchySeq (right_mem_Icc.2 t.2))
+    cauchySeq_tendsto_of_complete
+      ((hcauchy t.val t.property).cauchySeq (right_mem_Icc.2 t.property))
   let u := fun t : ℝ ↦ w ⟨max t 0, le_max_right t 0⟩
   have hlimit {t : ℝ} (ht : 0 ≤ t) : Tendsto (fun n ↦ f n t) atTop (𝓝 (u t)) := by
     simpa only [u, max_eq_left ht] using hw ⟨t, ht⟩

@@ -94,10 +94,10 @@ theorem ballForm_apply (b : Fin n → DerivLp n ∞ univ) (K : T.space →L[ℝ]
 /-- On a ball space the shifted linearization is the ball form. -/
 theorem ballForm_eq (b : Fin n → DerivLp n ∞ univ) (K : T.space →L[ℝ] StrongDual ℝ T.space)
     (μ : ℝ) (R : ℝ) (v w : T.ballSpace R) :
-    T.ballForm b K μ R v w = (T.linearization b ⟨v, T.mem_graphDomain_of_mem_ballSpace v.2⟩ +
+    T.ballForm b K μ R v w = (T.linearization b ⟨v, T.mem_graphDomain_of_mem_ballSpace v.property⟩ +
       K v + μ • T.l2Form v) w := by
   rw [ballForm_apply, linearization_add_apply,
-    T.dilationDrift_of_mem_ballSpace ⟨v, T.mem_graphDomain_of_mem_ballSpace v.2⟩ v.2,
+    T.dilationDrift_of_mem_ballSpace ⟨v, T.mem_graphDomain_of_mem_ballSpace v.property⟩ v.property,
     restrictForm_apply]
 
 /-- Coercivity on the test fields gives coercivity of the ball forms. -/
@@ -107,7 +107,7 @@ theorem coercive_ballForm (b : Fin n → DerivLp n ∞ univ)
       (T.linearization b (T.graphPoint φ) + K (T.point φ) + μ • T.l2Form (T.point φ)) (T.point φ))
     (R : ℝ) (v : T.ballSpace R) : κ * ‖v‖ ^ 2 ≤ T.ballForm b K μ R v v := by
   rw [ballForm_eq, ← Submodule.norm_coe]
-  exact T.coercive_graphDomain b K hcoer ⟨v, T.mem_graphDomain_of_mem_ballSpace v.2⟩
+  exact T.coercive_graphDomain b K hcoer ⟨v, T.mem_graphDomain_of_mem_ballSpace v.property⟩
 
 /-- The shifted linearization tested against one test field, as a functional of the unknown. -/
 def testedOperator (b : Fin n → DerivLp n ∞ univ) (K : T.space →L[ℝ] StrongDual ℝ T.space)
@@ -146,7 +146,7 @@ theorem exists_testedOperator_eq (b : Fin n → DerivLp n ∞ univ)
       T.testedOperator b K μ φ (u R) + 0 = f (T.point φ) := by
     intro φ
     filter_upwards [T.eventually_point_mem_ballSpace φ] with R hR
-    rw [add_zero, testedOperator_apply, ← T.cutoffDrift_toH1 (u R).2 φ]
+    rw [add_zero, testedOperator_apply, ← T.cutoffDrift_toH1 (u R).property φ]
     have h := hu R ⟨T.point φ, hR⟩
     rwa [ballForm_apply] at h
   have hbounded : Bornology.IsBounded (range fun R : ℕ ↦ (u R : T.space)) := by

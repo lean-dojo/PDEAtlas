@@ -59,7 +59,8 @@ theorem weighted_lp_bound_of_denseRange
           rw [← ofReal_lpNorm (hF n).1]
           exact ENNReal.ofReal_le_ofReal (hF n).2)
       _ = _ := ((ENNReal.continuous_ofReal.tendsto (C * ‖U‖)).comp hb).liminf_eq
-  refine ⟨hnorm.trans_lt ENNReal.ofReal_lt_top, ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (hnorm.trans_lt ENNReal.ofReal_lt_top), ?_⟩
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hnorm).trans_eq
     (ENNReal.toReal_ofReal (mul_nonneg hC (norm_nonneg U)))
 

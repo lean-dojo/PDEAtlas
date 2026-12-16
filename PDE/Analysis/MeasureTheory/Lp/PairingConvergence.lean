@@ -80,7 +80,8 @@ theorem exists_eLpNorm_slice_le {E : Type*} [NormedAddCommGroup E] {F : ℝ^(n +
     fun t ↦ (hF.comp (contDiff_timeSpaceCons_spatial n t (m := 0)).continuous).aestronglyMeasurable
   refine ⟨(eLpNorm (K.indicator fun _ ↦ C) 2 volume).toReal, ENNReal.toReal_nonneg,
     fun t ↦ ⟨?_, ?_⟩⟩
-  · exact (eLpNorm_mono_real (hmeas t) (hle t)).trans_lt hg
+  · exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+      ((eLpNorm_mono_real (hmeas t) (hle t)).trans_lt hg.eLpNorm_lt_top)
   · exact ENNReal.toReal_mono hg.eLpNorm_ne_top (eLpNorm_mono_real (hmeas t) (hle t))
 
 /-- The Cauchy–Schwarz inequality for the norms of two square-integrable functions. -/

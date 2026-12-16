@@ -94,8 +94,8 @@ theorem exists_classical_representative_of_c2_integral_eq {f : ℝ → ℝ} (hf 
     congr 1 with s
     congr 3 with θ
     have hs : |p.1 * (s : ℝ)| < S := by
-      rw [abs_of_nonneg (mul_nonneg hp.1 s.2.1)]
-      exact (mul_le_of_le_one_right hp.1 s.2.2).trans_lt hp.2
+      rw [abs_of_nonneg (mul_nonneg hp.1 s.property.1)]
+      exact (mul_le_of_le_one_right hp.1 s.property.2).trans_lt hp.2
     change f (V (timeSpaceContinuousLinearEquiv 3 (timeSpaceCons (p.1 * (s : ℝ))
       (p.2 + p.1 • ((1 - (s : ℝ)) • (θ : ℝ^3)))))) = _
     simp only [timeSpaceContinuousLinearEquiv_apply, PDE.time, timeSpaceCons_zero,

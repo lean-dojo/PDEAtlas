@@ -112,7 +112,7 @@ canonical forcing traces. The last velocity uses `f_{m-1}(a)`, never `f_m(a)`. -
 def compatibilityData
     (L : ∀ r, W^{(r + 2),2}(Ω) →L[ℝ] W^{r,2}(Ω)) :
     {m : ℕ} → WaveProblemData n m Ω a b →
-      (r : Fin (m + 1)) → WaveProblemData n r.1 Ω a b
+      (r : Fin (m + 1)) → WaveProblemData n r.val Ω a b
   | 0, D, r => Fin.lastCases D (fun s ↦ Fin.elim0 s) r
   | m + 1, D, r => Fin.lastCases D
       (fun s ↦ compatibilityData L

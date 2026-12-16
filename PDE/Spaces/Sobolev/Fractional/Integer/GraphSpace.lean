@@ -286,14 +286,14 @@ noncomputable def toWkpSpaceLinear (n k : ℕ) :
     HsSpaceReal n (k : ℝ)
       →ₗ[ℝ] W^{k,2}((Set.univ : Set (ℝ^n))) where
   toFun u :=
-    toWkpSpace (Nat.cast_nonneg k) u.1
+    toWkpSpace (Nat.cast_nonneg k) u.val
       (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) u)
   map_add' u v :=
-    toWkpSpace_add (Nat.cast_nonneg k) u.1 v.1
+    toWkpSpace_add (Nat.cast_nonneg k) u.val v.val
       (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) u)
       (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) v)
   map_smul' c u :=
-    toWkpSpace_smul (Nat.cast_nonneg k) c u.1
+    toWkpSpace_smul (Nat.cast_nonneg k) c u.val
       (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) u)
       (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) (c • u))
 
@@ -301,7 +301,7 @@ noncomputable def toWkpSpaceLinear (n k : ℕ) :
 `H^k` element, with realness supplied by `HsSpaceReal.isRealL2_toL2Fun`. -/
 @[simp] theorem toWkpSpaceLinear_apply (u : HsSpaceReal n (k : ℝ)) :
     toWkpSpaceLinear n k u =
-      toWkpSpace (Nat.cast_nonneg k) u.1
+      toWkpSpace (Nat.cast_nonneg k) u.val
         (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) u) := rfl
 
 end SobolevSpace.Fractional

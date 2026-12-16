@@ -33,7 +33,7 @@ open PDE.Analysis.Evolution
 /-- A continuous energy trajectory restricted to a finite interval in product coordinates. -/
 def solutionTrace (u : C(ℝ, H¹(ℝ^n) × DerivLp n 2 univ)) (τ : NNReal) :
     C(Icc (0 : ℝ) (τ : ℝ), H¹(ℝ^n) × DerivLp n 2 univ) :=
-  ⟨fun t ↦ u t, u.continuous.comp continuous_subtype_val⟩
+  ⟨fun t ↦ u t, u.continuous.comp continuous_subtypeVal⟩
 
 /-- The integrated PDE implies the constructed mild equation in product coordinates: a forward
 energy solution is a mild solution of `N.vectorField` for `productSemigroup n` on every positive

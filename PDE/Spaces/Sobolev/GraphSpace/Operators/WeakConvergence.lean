@@ -61,7 +61,7 @@ theorem continuous_weak_hk_of_joint_continuous
   have : IsFiniteMeasure ((domainMeasure n (Metric.ball 0 r)).restrict K) :=
     isFiniteMeasure_restrict.mpr hK.measure_ne_top
   let G : C(T, C(K, ℝ)) := (⟨fun z : T × K ↦ f z.1 z.2,
-    hf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))⟩ :
+    hf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))⟩ :
       C(T × K, ℝ)).curry
   let L : C(K, ℝ) →L[ℝ] DerivLp n 2 (Metric.ball 0 r) :=
     (BoundedContinuousFunction.subtypeToLp (p := 2)

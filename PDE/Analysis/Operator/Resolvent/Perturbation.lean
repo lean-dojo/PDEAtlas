@@ -57,8 +57,8 @@ theorem mem_graph_add_iff {x y : E} :
   constructor
   · intro h
     obtain ⟨u, rfl, rfl⟩ := (mem_graph_iff _).mp h
-    exact ⟨A ⟨u, u.2.1⟩, B ⟨u, u.2.2⟩, A.mem_graph ⟨u, u.2.1⟩, B.mem_graph ⟨u, u.2.2⟩,
-      add_apply A B u⟩
+    exact ⟨A ⟨u, u.property.1⟩, B ⟨u, u.property.2⟩, A.mem_graph ⟨u, u.property.1⟩,
+      B.mem_graph ⟨u, u.property.2⟩, add_apply A B u⟩
   · rintro ⟨y₁, y₂, h₁, h₂, rfl⟩
     have hx₁ := mem_domain_of_mem_graph h₁
     have hx₂ := mem_domain_of_mem_graph h₂

@@ -61,9 +61,9 @@ theorem norm_le_toHsSpaceReal (hn : 1 ≤ n) (hs0 : 0 < s) (hs1 : s < 1)
   rw [← norm_toL2CLM_eq, norm_differenceQuotient_eq hn hs0 hs1,
     ← norm_toL2Fun_toHsSpaceReal hs0 hs1] at hsum
   calc
-    ‖u‖ ≤ ‖toL2Fun hs0.le (toHsSpaceReal hs0 hs1 u).1‖ +
+    ‖u‖ ≤ ‖toL2Fun hs0.le (toHsSpaceReal hs0 hs1 u).val‖ +
         √(gagliardoFourierConstant n s hn) *
-          ‖homogeneousFourierLp hs0.le (toHsSpaceReal hs0 hs1 u).1‖ := hsum
+          ‖homogeneousFourierLp hs0.le (toHsSpaceReal hs0 hs1 u).val‖ := hsum
     _ ≤ ‖toHsSpaceReal hs0 hs1 u‖ +
         √(gagliardoFourierConstant n s hn) * ‖toHsSpaceReal hs0 hs1 u‖ :=
       add_le_add (norm_toL2Fun_le hs0.le _)

@@ -51,7 +51,7 @@ theorem inner_hessianMatrix (f : ℝ^n → ℝ)
     inner ℝ v (Matrix.toEuclideanLin (hessianMatrix f x) v) =
       fderiv ℝ (fderiv ℝ f) x v v := by
   rw [EuclideanSpace.inner_eq_star_dotProduct, Matrix.ofLp_toLpLin,
-    Matrix.toLin'_apply, star_trivial, dotProduct_comm]
+    star_trivial, dotProduct_comm]
   have hrepr : ⇑((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.repr v) = v.ofLp := by
     funext i
     exact (EuclideanSpace.basisFun (Fin n) ℝ).coe_toBasis_repr_apply v i

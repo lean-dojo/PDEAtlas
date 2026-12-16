@@ -172,7 +172,7 @@ theorem add_pow_ten_mul_gaussian_le (a s : ℝ) (hs : 0 < s) :
     nlinarith [sq_nonneg (a - s)]
   have h2 : 1 + u / 5 ≤ Real.exp (u / 5) := by linarith [Real.add_one_le_exp (u / 5)]
   have he : Real.exp (u / 5) ^ 5 = Real.exp u := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← exp_natCast_mul]; congr 1; push_cast; ring
   have h3 : (a + s) ^ 10 ≤ 40 ^ 5 * s ^ 10 * Real.exp u := by
     calc (a + s) ^ 10 = ((a + s) ^ 2) ^ 5 := by ring
       _ ≤ (40 * s ^ 2 * Real.exp (u / 5)) ^ 5 := by

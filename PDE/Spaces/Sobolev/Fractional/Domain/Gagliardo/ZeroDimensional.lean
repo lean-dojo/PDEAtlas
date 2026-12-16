@@ -65,8 +65,8 @@ theorem norm_toLp_zero_dimensional
         ‖WithLp.toLp p (toLp 0 s Ω u, (0 : Lp F p (gagliardoProductMeasure 0 Ω)))‖ :=
       (WithLp.norm_toLp_fst p _ _ _).symm
     _ = ‖u‖ := by
-      change ‖WithLp.toLp p (u.1.fst, 0)‖ = ‖u.1‖
-      rw [← show u.1.snd = 0 from differenceQuotient_zero_dimensional u]
+      change ‖WithLp.toLp p (u.val.fst, 0)‖ = ‖u.val‖
+      rw [← show u.val.snd = 0 from differenceQuotient_zero_dimensional u]
       rfl
 
 /-- Every `L^p` class on a subset of `ℝ^0` has zero difference quotient. -/

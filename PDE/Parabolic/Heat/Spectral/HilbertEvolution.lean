@@ -37,7 +37,8 @@ noncomputable def spectralHeatCoefficients (b : HilbertBasis ι 𝕜 H) (lambda 
     (lp.memℓp (b.repr f)).mono' fun i ↦ by
       rw [norm_mul, RCLike.norm_ofReal, abs_of_pos (Real.exp_pos _)]
       exact mul_le_of_le_one_left (norm_nonneg _)
-        (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) t.2))⟩
+        (Real.exp_le_one_iff.mpr
+          (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) t.val_nonneg))⟩
 
 /-- The heat evolution defined by damping Hilbert-basis coordinates and reconstructing. -/
 noncomputable def spectralHeatEvolution (b : HilbertBasis ι 𝕜 H) (lambda : ι → ℝ)
@@ -69,7 +70,8 @@ theorem norm_spectralHeatEvolution_le (b : HilbertBasis ι 𝕜 H) (lambda : ι 
   change ‖(Real.exp (-lambda i * t) : 𝕜) * b.repr f i‖ ≤ ‖b.repr f i‖
   rw [norm_mul, RCLike.norm_ofReal, abs_of_pos (Real.exp_pos _)]
   exact mul_le_of_le_one_left (norm_nonneg _)
-    (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) t.2))
+    (Real.exp_le_one_iff.mpr
+      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) t.val_nonneg))
 
 /-- At time zero the spectral construction is exactly the initial vector. -/
 @[simp] theorem spectralHeatEvolution_zero (b : HilbertBasis ι 𝕜 H) (lambda : ι → ℝ)
@@ -101,7 +103,7 @@ theorem norm_spectralHeatEvolution_sub_sq (b : HilbertBasis ι 𝕜 H) (lambda :
       spectralHeatEvolution b lambda hlambda f s))
   rw [b.repr.norm_map] at h
   simpa only [ENNReal.toReal_ofNat, Real.rpow_two, map_sub,
-    lp.coeFn_sub, Pi.sub_apply, spectralHeatEvolution_repr] using h
+    FunLike.coe_sub, Pi.sub_apply, spectralHeatEvolution_repr] using h
 
 /-- The evolution is strongly continuous on nonnegative time, including at time zero.
 The dominating series is supplied by square summability of the initial coordinates. -/
@@ -118,10 +120,11 @@ theorem continuous_spectralHeatEvolution (b : HilbertBasis ι 𝕜 H) (lambda : 
         (Real.exp (-lambda i * s) : 𝕜) * b.repr f i‖ ^ 2‖ ≤
         ‖b.repr f i‖ ^ 2 := by
     have he : Real.exp (-lambda i * t) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) t.2)
+      Real.exp_le_one_iff.mpr
+        (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) t.val_nonneg)
     have hes : Real.exp (-lambda i * s) ≤ 1 :=
       Real.exp_le_one_iff.mpr
-        (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) s.2)
+        (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hlambda i)) s.val_nonneg)
     have hnorm : ‖(Real.exp (-lambda i * t) : 𝕜) -
         (Real.exp (-lambda i * s) : 𝕜)‖ ≤ 1 := by
       rw [← RCLike.ofReal_sub, RCLike.norm_ofReal]

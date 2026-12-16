@@ -221,7 +221,7 @@ theorem continuousOn_differenceEnergy (h : IsClassicalSolutionFrom w₀ T fields
   have hsub : (univ : Set ℝ) ×ˢ Icc 0 T' ⊆ univ ×ˢ Ico 0 T :=
     fun p hp ↦ ⟨mem_univ _, hp.2.1, hp.2.2.trans_lt hT'⟩
   have hp : Continuous (fun p : ℝ × ℝ ↦ (p.1, (projIcc 0 T' hT'0 p.2 : ℝ))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp
+    continuous_fst.prodMk (continuous_subtypeVal.comp
       ((continuous_projIcc).comp continuous_snd))
   have hmaps (p : ℝ × ℝ) :
       (p.1, (projIcc 0 T' hT'0 p.2 : ℝ)) ∈ (univ : Set ℝ) ×ˢ Icc 0 T' :=

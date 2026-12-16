@@ -57,35 +57,35 @@ theorem dist_control_response_le {a b : ℝ} (hab : a ≤ b)
   have hc (z : E) : Continuous (X hab α z) :=
     (control_response_lipschitz f hf K M hK hM hab α z).continuous
   have hi (z : E) :
-      IntervalIntegrable (fun s ↦ f (X hab α z s) (α.1 s)) volume a b := by
+      IntervalIntegrable (fun s ↦ f (X hab α z s) (α.val s)) volume a b := by
     apply (intervalIntegrable_iff_integrableOn_Icc_of_le hab).2
     apply IntegrableOn.of_bound measure_Icc_lt_top
-      (hf.comp_aestronglyMeasurable ((hc z).aestronglyMeasurable.prodMk α.2)) (M : ℝ)
-    exact Eventually.of_forall fun s ↦ hM (X hab α z s) (α.1 s)
+      (hf.comp_aestronglyMeasurable ((hc z).aestronglyMeasurable.prodMk α.property)) (M : ℝ)
+    exact Eventually.of_forall fun s ↦ hM (X hab α z s) (α.val s)
   have heq (z : E) (s : ℝ) (hs : s ∈ Icc a b) :
-      X hab α z s = z + ∫ r in a..s, f (X hab α z r) (α.1 r) := (Classical.choose_spec
-      (exists_measurable_control_response hab f hf K M hK hM α.1 α.2 z)).2.2.2.1 s hs
+      X hab α z s = z + ∫ r in a..s, f (X hab α z r) (α.val r) := (Classical.choose_spec
+      (exists_measurable_control_response hab f hf K M hK hM α.val α.property z)).2.2.2.1 s hs
   apply PDE.Analysis.Evolution.le_mul_exp_of_le_const_add_mul_intervalIntegral
-    ((hc x).dist (hc y)).continuousOn K.property _ t ht
+    ((hc x).dist (hc y)).continuousOn K.val_nonneg _ t ht
   intro s hs
   have hsub : uIcc a s ⊆ uIcc a b := by
     rw [uIcc_of_le hs.1, uIcc_of_le hab]
     exact Icc_subset_Icc_right hs.2
   have hid := intervalIntegral.integral_sub ((hi x).mono_set hsub) ((hi y).mono_set hsub)
-  have hnorm : ‖∫ r in a..s, f (X hab α x r) (α.1 r) - f (X hab α y r) (α.1 r)‖ ≤
+  have hnorm : ‖∫ r in a..s, f (X hab α x r) (α.val r) - f (X hab α y r) (α.val r)‖ ≤
         (K : ℝ) * ∫ r in a..s, dist (X hab α x r) (X hab α y r) := by
     rw [← intervalIntegral.integral_const_mul]
     apply intervalIntegral.norm_integral_le_of_norm_le hs.1
     · exact Eventually.of_forall fun r _hr ↦ by
-        simpa only [← dist_eq_norm] using (hK (α.1 r)).dist_le_mul (X hab α x r) (X hab α y r)
+        simpa only [← dist_eq_norm] using (hK (α.val r)).dist_le_mul (X hab α x r) (X hab α y r)
     · exact (continuous_const.mul ((hc x).dist (hc y))).continuousOn.intervalIntegrable_of_Icc hs.1
   calc
     dist (X hab α x s) (X hab α y s) = ‖(x - y) + ∫ r in a..s,
-          f (X hab α x r) (α.1 r) - f (X hab α y r) (α.1 r)‖ := by
+          f (X hab α x r) (α.val r) - f (X hab α y r) (α.val r)‖ := by
       rw [dist_eq_norm, heq x s hs, heq y s hs, hid]
       congr 1
       abel
-    _ ≤ ‖x - y‖ + ‖∫ r in a..s, f (X hab α x r) (α.1 r) - f (X hab α y r) (α.1 r)‖ :=
+    _ ≤ ‖x - y‖ + ‖∫ r in a..s, f (X hab α x r) (α.val r) - f (X hab α y r) (α.val r)‖ :=
       norm_add_le _ _
     _ ≤ dist x y + (K : ℝ) * ∫ r in a..s, dist (X hab α x r) (X hab α y r) := by
       rw [← dist_eq_norm]

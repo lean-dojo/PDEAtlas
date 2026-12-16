@@ -237,7 +237,7 @@ theorem exists_solution_with_spatial_h2_data_bounds :
     change ⟪ut t, baseCoordCLM v⟫_ℝ + P t (u t) v =
       ⟪f t, baseCoordCLM v⟫_ℝ - ⟪L.operator t (u t), baseCoordCLM v⟫_ℝ at heq
     linarith
-  · have hr' := hrnorm.trans (mul_le_mul_of_nonneg_left hunorm L.operatorBound.2)
+  · have hr' := hrnorm.trans (mul_le_mul_of_nonneg_left hunorm L.operatorBound.val_nonneg)
     have hforcing : ‖f - r‖ + ‖uInit‖ ≤ (1 + L.operatorBound * K₀) * (‖f‖ + ‖uInit‖) := by
       linarith [norm_sub_le f r]
     exact hnorm.trans ((mul_le_mul_of_nonneg_left hforcing hK₁.le).trans_eq

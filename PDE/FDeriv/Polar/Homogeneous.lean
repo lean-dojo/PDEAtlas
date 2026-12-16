@@ -140,7 +140,7 @@ private theorem rotatedAngle_smul {t : ℝ} (ht : 0 < t) (x : ℝ^2) :
       (t : ℂ) * Complex.equivRealProd.symm (x 1, -x 0) := by
     apply Complex.ext <;> simp [Complex.equivRealProd_symm_apply]
   simp only [rotatedAngle, polarCoord_apply]
-  rw [hw, Complex.arg_real_mul _ ht]
+  rw [hw, Complex.arg_ofReal_mul ht]
 
 /-- The representative `χ(|x|) |x|^m g(rotated angle)` of a separated polar profile. -/
 private def rep (χ g : ℝ → ℝ) (m : ℝ) (x : ℝ^2) : ℝ :=

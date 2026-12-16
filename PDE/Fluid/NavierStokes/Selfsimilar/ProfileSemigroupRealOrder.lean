@@ -103,7 +103,7 @@ theorem profileSemigroup_exists_besselEnergy_le_nat (hk : ∀ k, ProfileCoeffici
     push_cast
     ring
   have h2 : Real.exp (ω₀ * t) ^ 2 ≤ Real.exp (2 * |ω₀| * t) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     refine Real.exp_le_exp.2 ?_
     push_cast
     nlinarith [le_abs_self ω₀, ht'.le]

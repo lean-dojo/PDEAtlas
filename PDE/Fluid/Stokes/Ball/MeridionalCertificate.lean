@@ -334,6 +334,75 @@ private theorem mul_meridionalBoundaryJ_pos_of_rootPointSigns {l n : ℕ} (hn : 
   exact mul_meridionalBoundaryJ_pos (natCast_div_two_pow_forty_pos hn)
     ((rootPointSigns_sound l n).2.2.1 hc0)
 
+/-- `γ² = l (l - 1) (l + 2)` as a real number, for `l ≥ 1`. -/
+private theorem gammaSq_cast {l : ℕ} (hl : 1 ≤ l) :
+    (gammaSq l : ℝ) = l * ((l : ℝ) - 1) * (l + 2) := by
+  rw [gammaSq]
+  push_cast [Nat.cast_sub hl]
+  ring
+
+/-- When `γ` is not a breakpoint, `γ² = 0` (for `l = 1`) or `γ² ≥ 10 ^ 4`. -/
+private theorem gammaSq_eq_zero_or_le {l : ℕ} (hl : 1 ≤ l) (ha : gammaActive l ≠ true) :
+    (gammaSq l : ℝ) = 0 ∨ 10 ^ 4 ≤ (gammaSq l : ℝ) := by
+  have hact : gammaActive l = true ↔ 2 ≤ l ∧ gammaSq l < 10 ^ 4 := decide_eq_true_iff
+  rw [ne_eq, hact, not_and, not_lt] at ha
+  rcases Nat.lt_or_ge l 2 with h2 | h2
+  · obtain rfl : l = 1 := by omega
+    exact Or.inl (by rw [gammaSq_cast le_rfl]; norm_num)
+  · exact Or.inr (by exact_mod_cast ha h2)
+
+/-- When `γ` is a breakpoint, `0 < γ < 100`. -/
+private theorem sqrt_gammaSq_pos_lt {l : ℕ} (ha : gammaActive l = true) :
+    0 < Real.sqrt (gammaSq l) ∧ Real.sqrt (gammaSq l) < 100 := by
+  have hact : gammaActive l = true ↔ 2 ≤ l ∧ gammaSq l < 10 ^ 4 := decide_eq_true_iff
+  have hl : (2 : ℝ) ≤ l := mod_cast (hact.mp ha).1
+  refine ⟨Real.sqrt_pos.2 ?_, (Real.sqrt_lt' (by norm_num)).2 ?_⟩
+  · rw [gammaSq_cast (by have := (hact.mp ha).1; omega)]
+    exact mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)
+  · have : (gammaSq l : ℝ) < 10 ^ 4 := by exact_mod_cast (hact.mp ha).2
+    linarith
+
+/-- `y² ≠ γ²` for `0 < y < 100`, provided `y ≠ γ` when `γ` is a breakpoint. -/
+private theorem sq_sub_gammaSq_ne_zero {l : ℕ} (hl : 1 ≤ l) {y : ℝ} (hy0 : 0 < y)
+    (hy : y < 100) (hγ : gammaActive l = true → y ≠ Real.sqrt (gammaSq l)) :
+    y ^ 2 - gammaSq l ≠ 0 := by
+  by_cases ha : gammaActive l = true
+  · intro h
+    apply hγ ha
+    rw [← Real.sqrt_sq hy0.le, sub_eq_zero.1 h]
+  · rcases gammaSq_eq_zero_or_le hl ha with h0 | h4
+    · rw [h0, sub_zero]
+      exact (pow_pos hy0 2).ne'
+    · nlinarith [pow_lt_pow_left₀ hy hy0.le two_ne_zero]
+
+/-- At a zero `y > 0` of `j_l` with `y² ≠ γ²`, the meridional boundary function does not
+vanish. -/
+private theorem meridionalBoundaryJ_ne_zero_of_zero {l : ℕ} (hl : 1 ≤ l) {y : ℝ} (hy0 : 0 < y)
+    (hjy : sphericalBesselJ l y = 0) (hyG : y ^ 2 - gammaSq l ≠ 0) :
+    meridionalBoundaryJ l y ≠ 0 := by
+  rw [meridionalBoundaryJ_of_sphericalBesselJ_eq_zero hjy, ← gammaSq_cast hl]
+  exact mul_ne_zero hyG (sphericalBesselJ_succ_ne_zero_of_eq_zero hy0.ne' hjy)
+
+/-- On a region `(a, b) ⊆ (0, 100]` that does not contain `γ` when `γ` is a breakpoint, the sign
+`gammaSign l n` read at `n / 2 ^ 40 ∈ (a, b]` is the sign of `x² - γ²`. -/
+private theorem gammaSign_mul_sub_pos_of_region {l n : ℕ} (hl : 1 ≤ l) {a b x : ℝ}
+    (ha0 : 0 ≤ a) (hx : x ∈ Set.Ioo a b) (hn : a < n / 2 ^ 40) (hnb : (n : ℝ) / 2 ^ 40 ≤ b)
+    (hb : b ≤ 100)
+    (hγ : gammaActive l = true → b ≤ Real.sqrt (gammaSq l) ∨ Real.sqrt (gammaSq l) ≤ a) :
+    0 < (gammaSign l n : ℝ) * (x ^ 2 - gammaSq l) := by
+  have hx0 : 0 < x := ha0.trans_lt hx.1
+  have hR0 : 0 < (n : ℝ) / 2 ^ 40 := ha0.trans_lt hn
+  by_cases ha : gammaActive l = true
+  · rcases hγ ha with hb' | hb'
+    · exact gammaSign_mul_sub_pos_of_lt_sqrt hx0.le (hx.2.trans_le hb') (hnb.trans hb')
+    · exact gammaSign_mul_sub_pos_of_sqrt_lt (hb'.trans_lt hx.1) (hb'.trans_lt hn)
+  · rcases gammaSq_eq_zero_or_le hl ha with h0 | h4
+    · have hγ' : Real.sqrt (gammaSq l) = 0 := by rw [h0, Real.sqrt_zero]
+      exact gammaSign_mul_sub_pos_of_sqrt_lt (hγ'.trans_lt hx0) (hγ'.trans_lt hR0)
+    · have h100 : 100 ≤ Real.sqrt (gammaSq l) := Real.le_sqrt_of_sq_le (by linarith)
+      exact gammaSign_mul_sub_pos_of_lt_sqrt hx0.le ((hx.2.trans_le hb).trans_le h100)
+        ((hnb.trans hb).trans h100)
+
 /-- **Meridional roots below `100`.** If `E` encloses the zeros of `j_l` in `(0, 100]` and
 `meridionalCheck l E F` succeeds, then every meridional root in `(0, 100)` lies in an interval of
 `F`, and each interval of `F` contains exactly one meridional root. -/
@@ -353,18 +422,10 @@ theorem meridional_roots_of_check {l : ℕ} (hl : 1 ≤ l) {E F : List (ℕ × �
   set G : ℝ := (gammaSq l : ℝ) with hGdef
   set γ : ℝ := Real.sqrt G with hγdef
   have hγsq : γ ^ 2 = G := Real.sq_sqrt (Nat.cast_nonneg _)
-  have hGl : G = l * ((l : ℝ) - 1) * (l + 2) := by
-    rw [hGdef, gammaSq]
-    push_cast [Nat.cast_sub hl]
-    ring
+  have hGl : G = l * ((l : ℝ) - 1) * (l + 2) := gammaSq_cast hl
   have hact : gammaActive l = true ↔ 2 ≤ l ∧ gammaSq l < 10 ^ 4 := decide_eq_true_iff
   have hl₂ : gammaActive l = true → (2 : ℝ) ≤ l := fun ha ↦ mod_cast (hact.mp ha).1
-  have hnact : gammaActive l ≠ true → G = 0 ∨ 10 ^ 4 ≤ G := fun ha ↦ by
-    rw [ne_eq, hact, not_and, not_lt] at ha
-    rcases Nat.lt_or_ge l 2 with h2 | h2
-    · obtain rfl : l = 1 := by omega
-      exact Or.inl (by rw [hGl]; norm_num)
-    · exact Or.inr (by rw [hGdef]; exact_mod_cast ha h2)
+  have hnact : gammaActive l ≠ true → G = 0 ∨ 10 ^ 4 ≤ G := gammaSq_eq_zero_or_le hl
   -- the zeros of `j_l`
   choose! z hz using fun k (hk : k < N) ↦ (hE.existsUnique k hk).exists
   have hzu : ∀ j < N, ∀ y ∈ Set.Ioo (enclosureLo E j) (enclosureHi E j),
@@ -386,25 +447,11 @@ theorem meridional_roots_of_check {l : ℕ} (hl : 1 ≤ l) {E F : List (ℕ × �
     fun ha j hj hjP ↦ (hz j hj).1.2.trans (hhiγ ha j hj hjP)
   have hγz : gammaActive l = true → ∀ j < N, P ≤ j → γ < z j :=
     fun ha j hj hjP ↦ (hγlo ha j hj hjP).trans (hz j hj).1.1
-  have hγpos : gammaActive l = true → 0 < γ := fun ha ↦ Real.sqrt_pos.2 <| by
-    have := hl₂ ha
-    rw [hGl]
-    exact mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)
-  have hγ100 : gammaActive l = true → γ < 100 := fun ha ↦ (Real.sqrt_lt' (by norm_num)).2 <| by
-    have : G < 10 ^ 4 := by rw [hGdef]; exact_mod_cast (hact.mp ha).2
-    linarith
-  have hzB : ∀ j < N, z j ^ 2 - G ≠ 0 := by
-    intro j hj
-    by_cases ha : gammaActive l = true
-    · rcases lt_or_ge j P with hjP | hjP
-      · exact sub_ne_zero.2 (hγsq ▸ (pow_lt_pow_left₀ (hzγ ha j hj hjP) (hz0 j hj).le
-          two_ne_zero).ne)
-      · exact sub_ne_zero.2 (hγsq ▸ (pow_lt_pow_left₀ (hγz ha j hj hjP) (Real.sqrt_nonneg _)
-          two_ne_zero).ne')
-    · rcases hnact ha with h0 | h4
-      · rw [h0, sub_zero]
-        exact (pow_pos (hz0 j hj) 2).ne'
-      · nlinarith [pow_lt_pow_left₀ (hz100 j hj) (hz0 j hj).le two_ne_zero]
+  have hγpos : gammaActive l = true → 0 < γ := fun ha ↦ (sqrt_gammaSq_pos_lt ha).1
+  have hγ100 : gammaActive l = true → γ < 100 := fun ha ↦ (sqrt_gammaSq_pos_lt ha).2
+  have hzB : ∀ j < N, z j ^ 2 - G ≠ 0 := fun j hj ↦ sq_sub_gammaSq_ne_zero hl (hz0 j hj)
+    (hz100 j hj) fun ha ↦ (lt_or_ge j P).elim (fun hjP ↦ (hzγ ha j hj hjP).ne)
+      fun hjP ↦ (hγz ha j hj hjP).ne'
   -- the breakpoints
   set β : ℕ → ℝ := fun i ↦
     if i = 0 then 0 else if i ≤ cnt then (meridionalBreakpoint l E i).elim γ z else 100
@@ -521,9 +568,7 @@ theorem meridional_roots_of_check {l : ℕ} (hl : 1 ≤ l) {E F : List (ℕ × �
   have hβf : ∀ k, 0 < k → k < cnt + 1 → meridionalBoundaryJ l (β k) ≠ 0 := by
     intro k hk₀ hkc
     rcases hβv k hk₀ (by omega) with ⟨j, hj, hβj, -⟩ | ⟨ha, -, hβj, -⟩
-    · have hzj := (hz j hj).2
-      rw [hβj, meridionalBoundaryJ_of_sphericalBesselJ_eq_zero hzj, ← hGl]
-      exact mul_ne_zero (hzB j hj) (sphericalBesselJ_succ_ne_zero_of_eq_zero (hz0 j hj).ne' hzj)
+    · exact hβj ▸ meridionalBoundaryJ_ne_zero_of_zero hl (hz0 j hj) (hz j hj).2 (hzB j hj)
     · have hjγ : sphericalBesselJ l γ ≠ 0 := fun h0 ↦ by
         obtain ⟨j, hj, hγj⟩ := hE.complete γ ⟨hγpos ha, (hγ100 ha).le⟩ h0
         rcases lt_or_ge j P with hjP | hjP
@@ -536,7 +581,7 @@ theorem meridional_roots_of_check {l : ℕ} (hl : 1 ≤ l) {E F : List (ℕ × �
   have hs : ∀ k < cnt + 1, ∀ x ∈ Set.Ioo (β k) (β (k + 1)), meridionalBoundaryJ l x = 0 →
       0 < s k * deriv (meridionalBoundaryJ l) x := by
     intro k hk x hx hfx
-    obtain ⟨hx0, hx100⟩ := hreg k hk x hx
+    obtain ⟨hx0, -⟩ := hreg k hk x hx
     -- the signs are read at `R k / 2 ^ 40 ∈ (β k, β (k + 1)]`
     obtain ⟨hRβ, hRβ', hA⟩ : β k < (R k : ℝ) / 2 ^ 40 ∧ (R k : ℝ) / 2 ^ 40 ≤ β (k + 1) ∧
         (rootPointSigns l (R k)).1 ≠ 0 := by
@@ -552,20 +597,15 @@ theorem meridional_roots_of_check {l : ℕ} (hl : 1 ≤ l) {E F : List (ℕ × �
       ⟨hRβ, hRβ'⟩ (mul_sphericalBesselJ_pos_of_reduced hR0 ((rootPointSigns_sound l (R k)).1 hA))
       x hx
     -- the sign of `x² - γ²`
-    have hΓ : 0 < (gammaSign l (R k) : ℝ) * (x ^ 2 - G) := by
-      by_cases ha : gammaActive l = true
-      · obtain ⟨hγb, hPc⟩ := hγβ ha
-        by_cases hkP : k + 1 ≤ P + 1
-        · have hb : β (k + 1) ≤ γ := hγb ▸ hmono' (k + 1) (P + 1) hkP (by omega)
-          exact gammaSign_mul_sub_pos_of_lt_sqrt hx0.le (hx.2.trans_le hb) (hRβ'.trans hb)
-        · have hb : γ ≤ β k := hγb ▸ hmono' (P + 1) k (by omega) (by omega)
-          exact gammaSign_mul_sub_pos_of_sqrt_lt (hb.trans_lt hx.1) (hb.trans_lt hRβ)
-      · rcases hnact ha with h0 | h4
-        · have hγ' : γ = 0 := by rw [hγdef, h0, Real.sqrt_zero]
-          exact gammaSign_mul_sub_pos_of_sqrt_lt (hγ'.trans_lt hx0) (hγ'.trans_lt hR0)
-        · have h100 : 100 ≤ γ := Real.le_sqrt_of_sq_le (by linarith)
-          exact gammaSign_mul_sub_pos_of_lt_sqrt hx0.le (hx100.trans_le h100)
-            ((hRβ'.trans (hβ01 (k + 1) hk).2).trans h100)
+    have hΓ : 0 < (gammaSign l (R k) : ℝ) * (x ^ 2 - G) :=
+      gammaSign_mul_sub_pos_of_region hl (hβ01 k hk.le).1 hx hRβ hRβ' (hβ01 (k + 1) hk).2
+        fun ha ↦ by
+          obtain ⟨hγb, hPc⟩ := hγβ ha
+          by_cases hkP : k + 1 ≤ P + 1
+          · have hb : β (k + 1) ≤ γ := hγb ▸ hmono' (k + 1) (P + 1) hkP (by omega)
+            exact Or.inl hb
+          · have hb : γ ≤ β k := hγb ▸ hmono' (P + 1) k (by omega) (by omega)
+            exact Or.inr hb
     rw [hGl] at hΓ
     exact mul_deriv_meridionalBoundaryJ_pos hl hx0 hfx hJ hΓ
   -- conclusion

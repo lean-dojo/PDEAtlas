@@ -75,7 +75,7 @@ theorem fresnel_coefficient {b : ℝ} (hb : b ≠ 0) :
         ((Real.pi / -b : ℝ) : ℂ) * -I := by
       push_cast
       field_simp
-      simp [I_sq, div_eq_mul_inv]
+      simp [I_sq]
     rw [heq, cpow_half_mul_neg_I (div_pos Real.pi_pos (neg_pos.mpr hb)),
       abs_of_neg hb, Real.sign_of_neg hb]
     congr 2
@@ -85,7 +85,7 @@ theorem fresnel_coefficient {b : ℝ} (hb : b ≠ 0) :
         ((Real.pi / b : ℝ) : ℂ) * I := by
       push_cast
       field_simp
-      simp [I_sq, div_eq_mul_inv]
+      simp [I_sq]
     rw [heq, cpow_half_mul_I (div_pos Real.pi_pos hb),
       abs_of_pos hb, Real.sign_of_pos hb]
     simp

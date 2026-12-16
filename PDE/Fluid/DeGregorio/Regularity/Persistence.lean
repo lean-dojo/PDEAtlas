@@ -65,7 +65,7 @@ theorem contDiff_vorticity (h : IsClassicalSolutionFrom w₀ T fields)
     fun p hp ↦ ⟨mem_univ _, hp.2.1, hp.2.2.trans_lt ht.2⟩
   have hw : Continuous (fun p : ℝ × Icc (0 : ℝ) t ↦ fields.vorticity p.1 p.2) :=
     (h.vorticity_contDiffOn.continuousOn.mono hsub).comp_continuous
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
       (fun p ↦ ⟨mem_univ _, p.2.property⟩)
   have hs (s : Icc (0 : ℝ) t) : Function.support (fun x ↦ fields.vorticity x s) ⊆ Icc (-L) L := by
     intro x hx

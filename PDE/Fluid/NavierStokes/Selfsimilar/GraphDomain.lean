@@ -87,7 +87,7 @@ variable (T : DilationTestSpace n)
 
 /-- The `H¹` field of a test field. -/
 def toH1 (φ : T.carrier) : H :=
-  testFieldH1 φ (T.contDiff φ φ.2) (T.hasCompactSupport φ φ.2)
+  testFieldH1 φ (T.contDiff φ φ.property) (T.hasCompactSupport φ φ.property)
 
 /-- The `H¹` embedding of the test fields as a linear map. -/
 def toH1Linear : T.carrier →ₗ[ℝ] H where
@@ -129,7 +129,7 @@ theorem denseRange_point : DenseRange T.point := by
   intro v
   rw [Topology.IsInducing.subtypeVal.closure_eq_preimage_closure_image, Set.mem_preimage,
     ← Set.range_comp]
-  have hv : (v : H) ∈ ((LinearMap.range T.toH1Linear).topologicalClosure : Set H) := v.2
+  have hv : (v : H) ∈ ((LinearMap.range T.toH1Linear).topologicalClosure : Set H) := v.property
   rw [Submodule.topologicalClosure_coe, LinearMap.coe_range] at hv
   exact hv
 
@@ -149,7 +149,7 @@ theorem span_testFieldsOf :
     · rintro ⟨φ, _, _, hφ, rfl⟩
       exact ⟨⟨φ, hφ⟩, rfl⟩
     · rintro ⟨φ, rfl⟩
-      exact ⟨φ, T.contDiff φ φ.2, T.hasCompactSupport φ φ.2, φ.2, rfl⟩
+      exact ⟨φ, T.contDiff φ φ.property, T.hasCompactSupport φ φ.property, φ.property, rfl⟩
   rw [hset, Submodule.span_eq]
 
 end DilationTestSpace
@@ -307,7 +307,7 @@ variable (T : DilationTestSpace n)
 
 /-- The tested drift `h ↦ ∫ ((x·D)h)·φ` at a test field `φ` of the space. -/
 def driftAt (φ : T.carrier) : StrongDual ℝ H :=
-  testedDrift (T.contDiff φ φ.2).continuous (T.hasCompactSupport φ φ.2)
+  testedDrift (T.contDiff φ φ.property).continuous (T.hasCompactSupport φ φ.property)
 
 /-- The graph domain of the weak self-similar linearization on the closed span `E` of the test
 fields: the fields `h ∈ E` whose tested drift `φ ↦ ∫ ((x·D)h)·φ` extends from the test fields to a
@@ -329,7 +329,7 @@ def graphDomain : Submodule ℝ T.space where
 with `g (T.point φ) = T.driftAt φ h` for every test field `φ`. -/
 theorem exists_dilationDrift (h : T.graphDomain) :
     ∃ g : StrongDual ℝ T.space, ∀ φ, g (T.point φ) = T.driftAt φ ((h : T.space) : H) :=
-  h.2
+  h.property
 
 /-- The dilation drift `⟨(x·D)h, ·⟩` of a field of the graph domain: the continuous linear
 functional on `E` extending its tested drift. -/
@@ -380,7 +380,7 @@ theorem dilationDrift_self (h : T.graphDomain) :
   have hd : ((h : T.space) : H) ∈
       (Submodule.span ℝ (testFieldsOf (· ∈ T.carrier))).topologicalClosure := by
     rw [T.span_testFieldsOf]
-    exact (h : T.space).2
+    exact (h : T.space).property
   have hid := drift_eq_neg_half_mul_massPairing (· ∈ T.carrier)
     (fun φ _ hφ s hs ↦ T.comp_smul_mem φ hφ s hs) _ Ψ hΛ hd
   rw [hΨ (h : T.space), hΨ₀] at hid
@@ -478,7 +478,7 @@ theorem point_mem_ballSpace {R : ℝ} {φ : T.carrier}
 /-- Every test field lies in the ball spaces of all large radii. -/
 theorem eventually_point_mem_ballSpace (φ : T.carrier) :
     ∀ᶠ R : ℕ in atTop, T.point φ ∈ T.ballSpace R := by
-  obtain ⟨r, hr⟩ := (T.hasCompactSupport φ φ.2).isCompact.isBounded.subset_ball 0
+  obtain ⟨r, hr⟩ := (T.hasCompactSupport φ φ.property).isCompact.isBounded.subset_ball 0
   obtain ⟨N, hN⟩ := exists_nat_ge r
   filter_upwards [eventually_ge_atTop N] with R hR
   exact T.point_mem_ballSpace

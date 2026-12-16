@@ -46,7 +46,7 @@ theorem exists_stableTrialSystem_le_of_dense [SeparableSpace H]
   classical
   let d : ℕ → D := denseSeq D
   have hd : DenseRange (fun n ↦ (d n : H)) :=
-    hD.denseRange_val.comp (denseRange_denseSeq D) continuous_subtype_val
+    hD.denseRange_subtypeVal.comp (denseRange_denseSeq D) continuous_subtypeVal
   let S (n : ℕ) : Submodule ℝ H :=
     Submodule.span ℝ ((fun i ↦ (d i : H)) '' (Finset.range n : Set ℕ))
   have hfinite (n : ℕ) : FiniteDimensional ℝ (S n) :=

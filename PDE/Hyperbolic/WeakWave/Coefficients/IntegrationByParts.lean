@@ -49,7 +49,7 @@ theorem abs_inner_mul_deriv_le_base_left (hΩ : IsOpen Ω) (b : W^{1,∞}(Ω)) (
   have hibp : ⟪B • derivCoordCLM i u, baseCoordCLM v⟫_ℝ =
         -(⟪B • derivCoordCLM i v, baseCoordCLM u⟫_ℝ +
           ⟪D • baseCoordCLM u, baseCoordCLM v⟫_ℝ) := by
-    have h := inner_mul_deriv_add_inner_mul_deriv_H10 hΩ b i u.1 v
+    have h := inner_mul_deriv_add_inner_mul_deriv_H10 hΩ b i u.val v
     change ⟪B • derivCoordCLM i u, baseCoordCLM v⟫_ℝ + ⟪B • derivCoordCLM i v, baseCoordCLM u⟫_ℝ =
         -⟪D • baseCoordCLM u, baseCoordCLM v⟫_ℝ at h
     linarith only [h]

@@ -271,7 +271,8 @@ private theorem toLp_cxSchwartz {f : ℝ^n → ℝ} (hf : ContDiff ℝ (⊤ : �
     (hcs : HasCompactSupport f) (h : MemLp f 2 (volume : Measure (ℝ^n))) :
     (cxSchwartz f hf hcs).toLp 2 (volume : Measure (ℝ^n)) = cxL2 h := by
   refine Lp.ext_iff.mpr ?_
-  filter_upwards [SchwartzMap.coeFn_toLp (cxSchwartz f hf hcs) 2 (volume : Measure (ℝ^n)),
+  filter_upwards [SchwartzMap.coeFn_toLp (cxSchwartz f hf hcs) two_ne_zero
+    (volume : Measure (ℝ^n)),
     coeFn_cxL2 h] with x h1 h2
   rw [h1, h2, cxSchwartz_apply]
 
@@ -365,12 +366,13 @@ private theorem smulLeftCLM_pureSymbol_fourier_cxSchwartz (i : Fin n) {f : ℝ^n
   rw [SchwartzMap.toLp_fourier_eq, SchwartzMap.toLp_fourier_eq]
   refine (Lp.smulLeft_toTemperedDistribution_eq_iff
     (hasTemperateGrowth_pureSymbol i)).2 ?_
-  filter_upwards [SchwartzMap.coeFn_toLp (𝓕 (cxSchwartz f hf hcs)) 2
+  filter_upwards [SchwartzMap.coeFn_toLp (𝓕 (cxSchwartz f hf hcs)) two_ne_zero
       (volume : Measure (ℝ^n)),
     SchwartzMap.coeFn_toLp (𝓕 (cxSchwartz
       (fun x ↦ iteratedPartialDeriv (n := n) (List.replicate k i) f x)
       (PDE.contDiff_top_iteratedPartialDeriv hf _)
-      (hasCompactSupport_iteratedPartialDeriv hcs _))) 2 (volume : Measure (ℝ^n))]
+      (hasCompactSupport_iteratedPartialDeriv hcs _))) two_ne_zero
+      (volume : Measure (ℝ^n))]
     with ξ h1 h2
   rw [h1, h2]
   exact (fourier_cxSchwartz_iteratedPartialDeriv_replicate i hf hcs k ξ).symm
@@ -716,7 +718,7 @@ noncomputable def toWkpSpaceEquiv (n k : ℕ) :
     (isRealL2_toL2Fun_ofWkpSpace U)
   left_inv u :=
     Subtype.ext
-      (ofWkpSpace_toWkpSpace u.1
+      (ofWkpSpace_toWkpSpace u.val
         (HsSpaceReal.isRealL2_toL2Fun (Nat.cast_nonneg k) u))
   right_inv U := toWkpSpace_ofWkpSpace U
 

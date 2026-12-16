@@ -37,24 +37,24 @@ theorem norm_physicalCone_lt_of_barrier {p T M : ℝ}
       simpa only [Real.norm_eq_abs] using
         (contDiff_norm_rpow hp : ContDiff ℝ 1 (fun x : ℝ ↦ ‖x‖ ^ p)).continuous⟩
     (∀ q : {q : ℝ × ℝ^3 | |q.1| < T},
-      physicalCone hv q = freeField g.toContinuousMap q.1 +
-        q.1.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv q))) →
+      physicalCone hv q = freeField g.toContinuousMap q.val +
+        q.val.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv q))) →
     ∀ q : {q : ℝ × ℝ^3 | |q.1| < T},
-      |q.1.1| * ‖g‖ + q.1.1 ^ 2 * ‖duhamelOperator‖ * M ^ p < M →
+      |q.val.1| * ‖g‖ + q.val.1 ^ 2 * ‖duhamelOperator‖ * M ^ p < M →
       ‖physicalCone hv q‖ < M := by
   intro f heq q hsmall
-  have ht (s : I) : |(s : ℝ) * q.1.1| ≤ |q.1.1| := by
-    rw [abs_mul, abs_of_nonneg s.2.1]
-    exact (mul_le_mul_of_nonneg_right s.2.2 (abs_nonneg _)).trans_eq (one_mul _)
+  have ht (s : I) : |(s : ℝ) * q.val.1| ≤ |q.val.1| := by
+    rw [abs_mul, abs_of_nonneg s.property.1]
+    exact (mul_le_mul_of_nonneg_right s.property.2 (abs_nonneg _)).trans_eq (one_mul _)
   let path : I → {q : ℝ × ℝ^3 | |q.1| < T} := fun s ↦
-    ⟨((s : ℝ) * q.1.1, q.1.2), (ht s).trans_lt q.2⟩
+    ⟨((s : ℝ) * q.val.1, q.val.2), (ht s).trans_lt q.property⟩
   have hc : Continuous (fun s : I ↦ ‖physicalCone hv (path s)‖) :=
     ((continuous_physicalCone hv).comp
-      (((continuous_subtype_val.mul continuous_const).prodMk continuous_const).subtype_mk
-        (fun s ↦ (ht s).trans_lt q.2))).norm
+      (((continuous_subtypeVal.mul continuous_const).prodMk continuous_const).subtype_mk
+        (fun s ↦ (ht s).trans_lt q.property))).norm
   have hz : physicalCone hv (path 0) = 0 := by
     ext r
-    simpa [physicalCone_apply, path, physicalPoint] using hzero q.1.2
+    simpa [physicalCone_apply, path, physicalPoint] using hzero q.val.2
   have ho : path 1 = q := by
     apply Subtype.ext
     simp [path]
@@ -64,30 +64,30 @@ theorem norm_physicalCone_lt_of_barrier {p T M : ℝ}
       rw [hz, norm_zero, ho]
       exact ⟨hM.le, hbad⟩)
   have hN := norm_composeCompact_abs_rpow_le hp (physicalCone hv (path s)) hs.le
-  have hsq : ((s : ℝ) * q.1.1) ^ 2 ≤ q.1.1 ^ 2 := by
-    nlinarith [sq_abs ((s : ℝ) * q.1.1), sq_abs q.1.1, ht s,
-      abs_nonneg ((s : ℝ) * q.1.1), abs_nonneg q.1.1]
+  have hsq : ((s : ℝ) * q.val.1) ^ 2 ≤ q.val.1 ^ 2 := by
+    nlinarith [sq_abs ((s : ℝ) * q.val.1), sq_abs q.val.1, ht s,
+      abs_nonneg ((s : ℝ) * q.val.1), abs_nonneg q.val.1]
   have hb : ‖physicalCone hv (path s)‖ < M := by
     calc
-      ‖physicalCone hv (path s)‖ = ‖freeField g.toContinuousMap (path s).1 +
-          (path s).1.1 ^ 2 • duhamelOperator
+      ‖physicalCone hv (path s)‖ = ‖freeField g.toContinuousMap (path s).val +
+          (path s).val.1 ^ 2 • duhamelOperator
             (composeCompact f (physicalCone hv (path s)))‖ := congrArg norm (heq _)
-      _ ≤ ‖freeField g.toContinuousMap (path s).1‖ + ‖(path s).1.1 ^ 2 • duhamelOperator
+      _ ≤ ‖freeField g.toContinuousMap (path s).val‖ + ‖(path s).val.1 ^ 2 • duhamelOperator
             (composeCompact f (physicalCone hv (path s)))‖ := norm_add_le _ _
-      _ = ‖freeField g.toContinuousMap (path s).1‖ + (path s).1.1 ^ 2 * ‖duhamelOperator
+      _ = ‖freeField g.toContinuousMap (path s).val‖ + (path s).val.1 ^ 2 * ‖duhamelOperator
             (composeCompact f (physicalCone hv (path s)))‖ := by
-        rw [norm_smul, Real.norm_of_nonneg (sq_nonneg (path s).1.1)]
-      _ ≤ |(path s).1.1| * ‖g‖ + (path s).1.1 ^ 2 *
+        rw [norm_smul, Real.norm_of_nonneg (sq_nonneg (path s).val.1)]
+      _ ≤ |(path s).val.1| * ‖g‖ + (path s).val.1 ^ 2 *
           (‖duhamelOperator‖ * M ^ p) := by
         apply add_le_add (norm_freeField_le g _)
         exact mul_le_mul_of_nonneg_left ((duhamelOperator.le_opNorm _).trans
             (mul_le_mul_of_nonneg_left hN (norm_nonneg duhamelOperator))) (sq_nonneg _)
-      _ ≤ |q.1.1| * ‖g‖ + q.1.1 ^ 2 * (‖duhamelOperator‖ * M ^ p) := by
+      _ ≤ |q.val.1| * ‖g‖ + q.val.1 ^ 2 * (‖duhamelOperator‖ * M ^ p) := by
         apply add_le_add
         · exact mul_le_mul_of_nonneg_right (ht s) (norm_nonneg g)
         · exact mul_le_mul_of_nonneg_right hsq
             (mul_nonneg (norm_nonneg duhamelOperator) (Real.rpow_nonneg hM.le _))
-      _ = |q.1.1| * ‖g‖ + q.1.1 ^ 2 * ‖duhamelOperator‖ * M ^ p := by rw [mul_assoc]
+      _ = |q.val.1| * ‖g‖ + q.val.1 ^ 2 * ‖duhamelOperator‖ * M ^ p := by rw [mul_assoc]
       _ < M := hsmall
   exact (hs ▸ hb).false
 
@@ -101,11 +101,11 @@ theorem exists_time_uniform_cone_control {p T : ℝ} (hp : 1 < p) (hT : 0 < T)
       simpa only [Real.norm_eq_abs] using
         (contDiff_norm_rpow hp : ContDiff ℝ 1 (fun x : ℝ ↦ ‖x‖ ^ p)).continuous⟩
     (∀ q : {q : ℝ × ℝ^3 | |q.1| < T},
-      physicalCone hv q = freeField g.toContinuousMap q.1 +
-        q.1.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv q))) →
+      physicalCone hv q = freeField g.toContinuousMap q.val +
+        q.val.1 ^ 2 • duhamelOperator (composeCompact f (physicalCone hv q))) →
     ∃ τ : ℝ, 0 < τ ∧ τ ≤ T ∧
-      ∀ q : {q : ℝ × ℝ^3 | |q.1| < T}, |q.1.1| < τ →
-        ‖physicalCone hv q‖ < 1 ∧ q.1.1 ^ 2 * ‖duhamelOperator‖ * p ≤ 1 / 2 := by
+      ∀ q : {q : ℝ × ℝ^3 | |q.1| < T}, |q.val.1| < τ →
+        ‖physicalCone hv q‖ < 1 ∧ q.val.1 ^ 2 * ‖duhamelOperator‖ * p ≤ 1 / 2 := by
   intro f heq
   have hb : ContinuousAt (fun t : ℝ ↦ |t| * ‖g‖ + t ^ 2 * ‖duhamelOperator‖) 0 := by
     fun_prop
@@ -115,7 +115,7 @@ theorem exists_time_uniform_cone_control {p T : ℝ} (hp : 1 < p) (hT : 0 < T)
     (hb.eventually_lt_const (by simp)).and (hd.eventually_lt_const (by norm_num))
   obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp hsmall
   refine ⟨min T δ, lt_min hT hδ, min_le_left _ _, fun q hq ↦ ?_⟩
-  have hmem : q.1.1 ∈ Metric.ball 0 δ := by
+  have hmem : q.val.1 ∈ Metric.ball 0 δ := by
     simpa only [Metric.mem_ball, Real.dist_eq, sub_zero] using hq.trans_le (min_le_right T δ)
   have hs := hball hmem
   refine ⟨norm_physicalCone_lt_of_barrier hp zero_lt_one hv hzero g heq q ?_, hs.2.le⟩

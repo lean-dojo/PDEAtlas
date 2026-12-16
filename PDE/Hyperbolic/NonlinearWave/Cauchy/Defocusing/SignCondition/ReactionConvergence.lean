@@ -113,7 +113,8 @@ theorem integrable_reaction_and_tendsto_L1 {α : Type*} [MeasurableSpace α] {μ
   have ht : ∀ᵐ x ∂μ, Tendsto (fun i ↦ g i (u i x)) atTop (𝓝 (f (v x))) := by
     filter_upwards [hv] with x hx using tendsto_reaction_of_expanding_agreement hf hagree hr hx
   exact ⟨hui.integrable_of_ae_tendsto ht, tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top
-      (fun i ↦ (hg i).comp_aestronglyMeasurable (hu i)) (hui.memLp_of_ae_tendsto ht) hui.1 ht⟩
+      (fun i ↦ (hg i).comp_aestronglyMeasurable (hu i)) (hui.memLp_of_ae_tendsto ht one_ne_zero)
+      hui.unifIntegrable ht⟩
 
 /-- Local convergence in measure suffices for the nonlinear limit. Uniform product
 control derives integrability of the limit and upgrades the whole sequence to L¹,
@@ -139,6 +140,6 @@ theorem integrable_reaction_and_tendsto_L1_of_tendstoInMeasure {α : Type*} [Mea
   have hui := uniformIntegrable_reaction_of_product_bound hf hg hdom hu hprod
   exact ⟨hui.integrable_of_tendstoInMeasure ht,
     tendsto_Lp_finite_of_tendstoInMeasure le_rfl ENNReal.one_ne_top hmeas
-      (hui.memLp_of_tendstoInMeasure ht) hui.1 ht⟩
+      (hui.memLp_of_tendstoInMeasure ht one_ne_zero) hui.unifIntegrable ht⟩
 
 end PDE.Hyperbolic.NonlinearWave.Cauchy.Defocusing.SignCondition

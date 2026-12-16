@@ -36,7 +36,7 @@ namespace WaveEquation
 
 /-- The inclusion of one closed time strip into a longer strip. -/
 def stripEmbedding {S T : NNReal} (hST : S ≤ T) : C(ForwardStrip S, ForwardStrip T) where
-  toFun p := (⟨p.1.1, ⟨p.1.property.1, p.1.property.2.trans hST⟩⟩, p.2)
+  toFun p := (⟨p.1.val, ⟨p.1.property.1, p.1.property.2.trans hST⟩⟩, p.2)
   continuous_toFun := by fun_prop
 
 /-- Restriction preserves bounded joint continuity. -/
@@ -58,15 +58,15 @@ theorem stripEmbedding_projection_of_mem {S T : NNReal} (hST : S ≤ T)
 /-- A solution on a longer strip restricts to the same nonlinear integral problem. -/
 theorem stripRestriction_satisfies_integralEquation {S T : NNReal} (hST : S ≤ T) {f g h : ℝ → ℝ}
     (u : ForwardStrip T →ᵇ ℝ)
-    (hu : ∀ p : ForwardStrip T, u p = dAlembertFormula g h p.2 p.1.1 -
+    (hu : ∀ p : ForwardStrip T, u p = dAlembertFormula g h p.2 p.1.val -
       dAlembertDuhamelSolution (fun q ↦ f (u (stripProjection T q))) (stripInclusion p)) :
-    ∀ p : ForwardStrip S, stripRestriction hST u p = dAlembertFormula g h p.2 p.1.1 -
+    ∀ p : ForwardStrip S, stripRestriction hST u p = dAlembertFormula g h p.2 p.1.val -
       dAlembertDuhamelSolution (fun q ↦ f (stripRestriction hST u (stripProjection S q)))
       (stripInclusion p) := by
   intro p
   change u (stripEmbedding hST p) = _
   rw [hu]
-  change dAlembertFormula g h p.2 p.1.1 -
+  change dAlembertFormula g h p.2 p.1.val -
       dAlembertDuhamelSolution (fun q ↦ f (u (stripProjection T q))) (stripInclusion p) = _
   congr 1
   refine dAlembertDuhamelSolution_eq_of_eqOn_past p.1.property.1 fun s hs x ↦ ?_
@@ -83,7 +83,7 @@ def nonlinearStripSolution {L : NNReal} {f : ℝ → ℝ}
 /-- The selected strip field satisfies the nonlinear Duhamel equation. -/
 theorem nonlinearStripSolution_satisfies_integralEquation {L : NNReal} {f : ℝ → ℝ}
     (hf : LipschitzWith L f) (g h : ℝ →ᵇ ℝ) (T : NNReal) (p : ForwardStrip T) :
-    nonlinearStripSolution hf g h T p = dAlembertFormula g h p.2 p.1.1 - dAlembertDuhamelSolution
+    nonlinearStripSolution hf g h T p = dAlembertFormula g h p.2 p.1.val - dAlembertDuhamelSolution
       (fun q ↦ f (nonlinearStripSolution hf g h T (stripProjection T q))) (stripInclusion p) :=
   (Classical.choose_spec
     (existsUnique_nonlinearStrip_of_boundedContinuousData_anyTime (T := T) hf g h)).1 p
