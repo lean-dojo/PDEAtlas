@@ -6,7 +6,7 @@ Authors: PDEAtlas Team
 import Lean
 
 /-!
-# Audit of the compiled library: axioms, duplicate statements, compiled code
+# Audit of the compiled library: axioms, duplicate statements, compiled code, names
 
 Run from the repository root, after `lake build`:
 
@@ -14,7 +14,7 @@ Run from the repository root, after `lake build`:
 lake env lean --run scripts/Audit.lean
 ```
 
-The script imports every module under `PDE/` (the examples included) and makes three checks on
+The script imports every module under `PDE/` (the examples included) and makes four checks on
 the declarations of these modules. It exits with code 1 if one of them fails.
 
 1. Axioms. From every declaration it follows the constants that the statement and the proof
@@ -34,6 +34,13 @@ the declarations of these modules. It exits with code 1 if one of them fails.
    differ from the definitions that the kernel sees (it does not look for `@[extern]`). It fails
    if the counts are not those of `expectedCompiled` below. `TRUST.md` says what these constants
    are and why none of them can reach a theorem; a change of the counts needs a change there.
+4. Names. It fails on a declaration of PDEAtlas that has the name of a declaration of
+   `import Mathlib`, all of Mathlib and not only the modules that PDEAtlas imports, since a file
+   that imports both stops with "environment already contains". For this check the script
+   imports Mathlib a second time, into an environment of its own. The names that Lean generates
+   are left out, as in the second check: an equation lemma `eq_1` or `eq_def` and a `congr_simp`
+   lemma of a definition with a shared name are made again in each library, and Lean does not
+   stop on them.
 
 What the second check does not see: a module of a dependency that PDEAtlas does not import; a
 statement whose hypotheses stand in another order; a statement that agrees with another one
@@ -224,10 +231,20 @@ def isAccepted (a b : Name) : Bool :=
   let b := privateToUserName b
   accepted.any fun (x, y, _) => (x == a && y == b) || (x == b && y == a)
 
+/-- The names among `names` that `import Mathlib` also declares, each with its module in Mathlib. -/
+def mathlibClashes (names : Array Name) : IO (Array (Name × Name)) := do
+  let env ← importModules #[{ module := `Mathlib }] {} 0
+  let modOf (n : Name) : Name :=
+    match env.getModuleIdxFor? n with
+    | some i => env.header.moduleNames[i.toNat]!
+    | none => .anonymous
+  return ((names.filter env.contains).map fun n => (n, modOf n)).qsort
+    fun a b => a.1.toString < b.1.toString
+
 end Audit
 
 open Audit in
-/-- Imports every module under `PDE/` and the root module `PDE`, makes the three checks of the
+/-- Imports every module under `PDE/` and the root module `PDE`, makes the four checks of the
 module doc and prints the counts. Returns 1 if a check fails and 0 otherwise. -/
 unsafe def main : IO UInt32 := do
   let mods := (← modulesUnder "PDE").push `PDE
@@ -299,6 +316,13 @@ unsafe def main : IO UInt32 := do
     unless seen.any fun (a, b) => (a == x && b == y) || (a == y && b == x) do
       failed := true
       IO.eprintln s!"the accepted pair {x}, {y} is no longer a pair: remove it from the list"
+  -- 4. names
+  let clashes ← mathlibClashes (decls.filter fun n => !isGenerated env n)
+  IO.println s!"declarations of PDEAtlas with the name of a declaration of Mathlib, generated \
+    ones apart: {clashes.size}"
+  for (n, m) in clashes do
+    failed := true
+    IO.eprintln s!"name of Mathlib: {n}, declared in {m}"
   if failed then
     return 1
   IO.println "audit passed"

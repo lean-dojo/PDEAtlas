@@ -107,7 +107,7 @@ and `‖B F‖ ≤ q`, so `‖B (μ - A)⁻¹‖ < 1`. -/
 theorem exists_mem_resolventSet_generator_add_of_isMiyadera
     (hR : hT.generator.IsResolventAt z₀ R) (hC : ∀ y, (R y, C y) ∈ B.graph)
     (h : T.IsMiyadera C R α q) :
-    ∃ μ₀ : ℝ, ∀ μ : ℝ, μ₀ ≤ μ → (μ : ℂ) ∈ (hT.generator + B).resolventSet := by
+    ∃ μ₀ : ℝ, ∀ μ : ℝ, μ₀ ≤ μ → (μ : ℂ) ∈ (hT.generator + B).boundedResolventSet := by
   have hα : ((α.toNNReal : NNReal) : ℝ) = α := Real.coe_toNNReal α h.pos.le
   have hθ : 0 < (1 - q) / 2 := by linarith [h.lt_one]
   -- `e^{-μα} ‖T(α)‖` is small for large `μ`

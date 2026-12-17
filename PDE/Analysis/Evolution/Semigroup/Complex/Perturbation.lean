@@ -79,7 +79,7 @@ theorem exists_mem_resolventSet_generator_add (hdom : hT.generator.domain ≤ B.
     (hB : ∀ ⦃x y w⦄, (x, y) ∈ hT.generator.graph → (x, w) ∈ B.graph →
       ‖w‖ ≤ a * ‖y‖ + b * ‖x‖)
     (hM : ∀ t : NNReal, ‖T t‖ ≤ M * Real.exp (ω * t)) (hsmall : a * (M + 1) < 1) :
-    ∃ z₀ : ℝ, ∀ z : ℝ, z₀ ≤ z → (z : ℂ) ∈ (hT.generator + B).resolventSet := by
+    ∃ z₀ : ℝ, ∀ z : ℝ, z₀ ≤ z → (z : ℂ) ∈ (hT.generator + B).boundedResolventSet := by
   have hM0 : 0 ≤ M := by simpa using (norm_nonneg _).trans (hM 0)
   have hθ : 0 < 1 - a * (M + 1) := sub_pos.mpr hsmall
   refine ⟨ω + ((a * |ω| + b) * M + 1) / (1 - a * (M + 1)), fun z hz ↦ ?_⟩
@@ -119,7 +119,7 @@ is in the resolvent set of `A'`, then `A'` is the generator of `S`: large real n
 in the resolvent set of the generator, and an operator with a resolvent has no proper extension
 with the same resolvent point. -/
 theorem generator_eq_of_le_of_mem_resolventSet {A' : X →ₗ.[ℂ] X} (hle : A' ≤ hS.generator)
-    (hres : ∃ z₀ : ℝ, ∀ z : ℝ, z₀ ≤ z → (z : ℂ) ∈ A'.resolventSet) : hS.generator = A' := by
+    (hres : ∃ z₀ : ℝ, ∀ z : ℝ, z₀ ≤ z → (z : ℂ) ∈ A'.boundedResolventSet) : hS.generator = A' := by
   obtain ⟨z₀, hz₀⟩ := hres
   obtain ⟨M', ω', hM'⟩ := S.exists_norm_le_exp
   obtain ⟨R₁, hR₁⟩ := hz₀ (max z₀ (ω' + 1)) (le_max_left _ _)

@@ -139,14 +139,15 @@ def rieszGroup (μ : ℂ) (r : ℝ) (τ : ℝ) : E →L[ℂ] E :=
 variable {A}
 
 /-- The Riesz projection commutes with `N = (A - μ) P`. -/
-theorem commute_rieszProjection_rieszNilpotent (hr : 0 ≤ r) (hs : sphere μ r ⊆ A.resolventSet) :
+theorem commute_rieszProjection_rieszNilpotent (hr : 0 ≤ r)
+    (hs : sphere μ r ⊆ A.boundedResolventSet) :
     Commute (rieszProjection A.resolvent μ r) (A.rieszNilpotent μ r) :=
   (commute_dunfordIntegral_resolvent hr hs
     (fun _ _ h ↦ rieszProjection_resolvent_map_mem_graph hr hs h) _).sub_right
       ((Commute.refl _).smul_right μ)
 
 /-- On the range of the Riesz projection, `A = μ + N`. -/
-theorem mem_graph_rieszNilpotent (hr : 0 ≤ r) (hs : sphere μ r ⊆ A.resolventSet) {v : E}
+theorem mem_graph_rieszNilpotent (hr : 0 ≤ r) (hs : sphere μ r ⊆ A.boundedResolventSet) {v : E}
     (hv : rieszProjection A.resolvent μ r v = v) :
     (v, A.rieszNilpotent μ r v + μ • v) ∈ A.graph := by
   have h := rieszProjection_resolvent_mem_graph hr hs v
@@ -162,7 +163,7 @@ theorem rieszGroup_zero (A : E →ₗ.[ℂ] E) (μ : ℂ) (r : ℝ) :
   simp [rieszGroup, NormedSpace.exp_zero]
 
 /-- **The group law** `G(τ + σ) = G(τ) G(σ)`. -/
-theorem rieszGroup_add (hr : 0 < r) (hs : sphere μ r ⊆ A.resolventSet) (τ σ : ℝ) :
+theorem rieszGroup_add (hr : 0 < r) (hs : sphere μ r ⊆ A.boundedResolventSet) (τ σ : ℝ) :
     A.rieszGroup μ r (τ + σ) = A.rieszGroup μ r τ * A.rieszGroup μ r σ := by
   have hP := isIdempotentElem_rieszProjection_resolvent hr hs
   have hc := commute_rieszProjection_rieszNilpotent hr.le hs
@@ -191,12 +192,12 @@ theorem rieszGroup_add (hr : 0 < r) (hs : sphere μ r ⊆ A.resolventSet) (τ σ
 `k` the rank of `P`, for an isolated point of the spectrum. The range of `P` is
 `ker (A - μ)^k`, and `N` lowers the order of a generalized eigenvector. -/
 theorem rieszNilpotent_pow_mul_eq_zero (hr : 0 < r)
-    (hiso : closedBall μ r \ {μ} ⊆ A.resolventSet)
+    (hiso : closedBall μ r \ {μ} ⊆ A.boundedResolventSet)
     [FiniteDimensional ℂ (LinearMap.range (rieszProjection A.resolvent μ r).toLinearMap)] :
     A.rieszNilpotent μ r ^
         Module.finrank ℂ (LinearMap.range (rieszProjection A.resolvent μ r).toLinearMap) *
       rieszProjection A.resolvent μ r = 0 := by
-  have hs : sphere μ r ⊆ A.resolventSet := sphere_subset_of_closedBall_sdiff_subset hr hiso
+  have hs : sphere μ r ⊆ A.boundedResolventSet := sphere_subset_of_closedBall_sdiff_subset hr hiso
   have hP := isIdempotentElem_rieszProjection_resolvent hr hs
   have hc := commute_rieszProjection_rieszNilpotent hr.le hs
   have hrange := range_rieszProjection_resolvent_eq_genEigenspace hr hiso
@@ -229,7 +230,7 @@ projection of finite rank and every `δ > 0`, `‖G(τ)‖ ≤ C e^{Re μ τ + �
 This is the growth of the semigroup on one spectral subspace, forward and backward in time.
 The factor `e^{μτ}` has modulus `e^{Re μ τ}`, and `exp(τ N) P` is a polynomial in `τ` because
 `N^k P = 0` (`NormedSpace.exists_norm_exp_smul_mul_le`). -/
-theorem exists_norm_rieszGroup_le (hr : 0 < r) (hiso : closedBall μ r \ {μ} ⊆ A.resolventSet)
+theorem exists_norm_rieszGroup_le (hr : 0 < r) (hiso : closedBall μ r \ {μ} ⊆ A.boundedResolventSet)
     [FiniteDimensional ℂ (LinearMap.range (rieszProjection A.resolvent μ r).toLinearMap)]
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, ∀ τ : ℝ, ‖A.rieszGroup μ r τ‖ ≤ C * Real.exp (μ.re * τ + δ * |τ|) := by
@@ -246,12 +247,12 @@ spectrum with a Riesz projection `P` of finite rank and every `δ > 0`,
 in the range of `P` cannot decay faster than its eigenvalue allows, forward or backward in
 time. The proof applies the upper bound at `-τ` to `f = G(-τ) G(τ) f`. -/
 theorem exists_le_norm_rieszGroup_apply (hr : 0 < r)
-    (hiso : closedBall μ r \ {μ} ⊆ A.resolventSet)
+    (hiso : closedBall μ r \ {μ} ⊆ A.boundedResolventSet)
     [FiniteDimensional ℂ (LinearMap.range (rieszProjection A.resolvent μ r).toLinearMap)]
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (τ : ℝ) (f : E), rieszProjection A.resolvent μ r f = f →
       Real.exp (μ.re * τ - δ * |τ|) * ‖f‖ ≤ C * ‖A.rieszGroup μ r τ f‖ := by
-  have hs : sphere μ r ⊆ A.resolventSet := sphere_subset_of_closedBall_sdiff_subset hr hiso
+  have hs : sphere μ r ⊆ A.boundedResolventSet := sphere_subset_of_closedBall_sdiff_subset hr hiso
   obtain ⟨C, hC⟩ := exists_norm_rieszGroup_le hr hiso hδ
   refine ⟨max C 1, lt_max_of_lt_right one_pos, fun τ f hf ↦ ?_⟩
   have h1 : A.rieszGroup μ r (-τ) (A.rieszGroup μ r τ f) = f := by
@@ -314,7 +315,7 @@ theorem apply_eq_exp_smul_apply {W : X →L[ℂ] X} {x : X}
 extends the semigroup on the range of `P` to negative times. On that range
 the generator of the rescaled semigroup `e^{-μt} T(t)` is the bounded operator `N`, so its
 orbits are `exp(t N) x` (`apply_eq_exp_smul_apply`). -/
-theorem clm_mul_rieszProjection (hr : 0 < r) (hs : sphere μ r ⊆ hT.generator.resolventSet)
+theorem clm_mul_rieszProjection (hr : 0 < r) (hs : sphere μ r ⊆ hT.generator.boundedResolventSet)
     (t : NNReal) :
     hT.clm t * rieszProjection hT.generator.resolvent μ r = hT.generator.rieszGroup μ r t := by
   have hP := LinearPMap.isIdempotentElem_rieszProjection_resolvent hr hs
@@ -352,14 +353,14 @@ the generator with a Riesz projection `P` of finite rank and every `δ > 0`,
 `‖T(t) P‖ ≤ C e^{(Re μ + δ) t}` for all `t ≥ 0`. This is `exists_norm_rieszGroup_le` at
 nonnegative times, where the group is the semigroup. -/
 theorem exists_norm_clm_mul_rieszProjection_le (hr : 0 < r)
-    (hiso : closedBall μ r \ {μ} ⊆ hT.generator.resolventSet)
+    (hiso : closedBall μ r \ {μ} ⊆ hT.generator.boundedResolventSet)
     [FiniteDimensional ℂ
       (LinearMap.range (rieszProjection hT.generator.resolvent μ r).toLinearMap)]
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t : NNReal,
       ‖hT.clm t * rieszProjection hT.generator.resolvent μ r‖ ≤
         C * Real.exp ((μ.re + δ) * t) := by
-  have hs : sphere μ r ⊆ hT.generator.resolventSet :=
+  have hs : sphere μ r ⊆ hT.generator.boundedResolventSet :=
     sphere_subset_of_closedBall_sdiff_subset hr hiso
   obtain ⟨C, hC⟩ := LinearPMap.exists_norm_rieszGroup_le hr hiso hδ
   refine ⟨max C 0, le_max_right _ _, fun t ↦ ?_⟩
@@ -388,7 +389,7 @@ line of (2.14)). -/
 theorem exists_unstable_decomposition (h : hT.essGrowthBound < 0) :
     ∃ (Λ : Finset ℂ) (r : ℝ), 0 < r ∧
       (∀ z : ℂ, z ∈ Λ ↔ z ∈ hT.generator.spectrum ∧ 0 < z.re) ∧
-      (∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.resolventSet) ∧
+      (∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.boundedResolventSet) ∧
       (∀ μ ∈ Λ, ∀ ν ∈ Λ, μ ≠ ν → Disjoint (closedBall μ r) (closedBall ν r)) ∧
       (∀ μ ∈ Λ, ∃ x, x ≠ 0 ∧ (x, μ • x) ∈ hT.generator.graph) ∧
       (∀ μ ∈ Λ, FiniteDimensional ℂ
@@ -400,7 +401,7 @@ theorem exists_unstable_decomposition (h : hT.essGrowthBound < 0) :
   obtain ⟨ω', Λ₀, r, M, hω', hr, hspec, hrre, hrdist, heig, hfin, hM⟩ :=
     hT.exists_spectral_gap (ω := 0) (by simpa using h)
   have hM0 : 0 ≤ M := by simpa using (norm_nonneg _).trans (hM 0)
-  have hiso : ∀ μ ∈ Λ₀, closedBall μ r \ {μ} ⊆ hT.generator.resolventSet := fun μ hμ ↦
+  have hiso : ∀ μ ∈ Λ₀, closedBall μ r \ {μ} ⊆ hT.generator.boundedResolventSet := fun μ hμ ↦
     LinearPMap.closedBall_sdiff_subset_resolventSet hspec hrre hrdist hμ
   refine ⟨Λ₀.filter fun z ↦ 0 < z.re, r, hr, fun z ↦ ?_,
     fun μ hμ ↦ hiso μ (Finset.mem_filter.mp hμ).1, fun μ hμ ν hν hne ↦ ?_,
@@ -454,7 +455,7 @@ theorem exists_norm_le_exp_of_spectrum_re_lt {ω : ℝ} (hω : hT.essGrowthBound
   obtain ⟨ω₁, Λ, r, M, hω₁, hr, hspec, hrre, hrdist, -, hfin, hM⟩ :=
     hT.exists_spectral_gap hω
   have hM0 : 0 ≤ M := by simpa using (norm_nonneg _).trans (hM 0)
-  have hiso : ∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.resolventSet := fun μ hμ ↦
+  have hiso : ∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.boundedResolventSet := fun μ hμ ↦
     LinearPMap.closedBall_sdiff_subset_resolventSet hspec hrre hrdist hμ
   have hΛre : ∀ μ ∈ Λ, μ.re < ω := fun μ hμ ↦
     hσ μ ((hspec μ (by have := hrre μ hμ; linarith)).mpr hμ)
@@ -538,7 +539,7 @@ assembles that theorem, `clm_mul_rieszProjection`, `exists_norm_rieszGroup_le` a
 theorem exists_unstable_decomposition_bounds (h : hT.essGrowthBound < 0) :
     ∃ (Λ : Finset ℂ) (r : ℝ), 0 < r ∧
       (∀ z : ℂ, z ∈ Λ ↔ z ∈ hT.generator.spectrum ∧ 0 < z.re) ∧
-      (∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.resolventSet) ∧
+      (∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.boundedResolventSet) ∧
       (∀ μ ∈ Λ, ∀ ν ∈ Λ, μ ≠ ν → Disjoint (closedBall μ r) (closedBall ν r)) ∧
       (∀ μ ∈ Λ, ∃ x, x ≠ 0 ∧ (x, μ • x) ∈ hT.generator.graph) ∧
       IsIdempotentElem (1 - ∑ μ ∈ Λ, rieszProjection hT.generator.resolvent μ r) ∧
@@ -558,7 +559,7 @@ theorem exists_unstable_decomposition_bounds (h : hT.essGrowthBound < 0) :
             C * Real.exp (δ * t) := by
   obtain ⟨Λ, r, hr, hΛ, hiso, hdisj, heig, hfin, hstable⟩ :=
     hT.exists_unstable_decomposition h
-  have hs : ∀ μ ∈ Λ, sphere μ r ⊆ hT.generator.resolventSet := fun μ hμ ↦
+  have hs : ∀ μ ∈ Λ, sphere μ r ⊆ hT.generator.boundedResolventSet := fun μ hμ ↦
     sphere_subset_of_closedBall_sdiff_subset hr (hiso μ hμ)
   refine ⟨Λ, r, hr, hΛ, hiso, hdisj, heig,
     (LinearPMap.isIdempotentElem_sum_rieszProjection_resolvent hr hs hdisj).one_sub,

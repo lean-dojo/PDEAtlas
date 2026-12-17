@@ -247,7 +247,7 @@ theorem exists_isResolventAtOn {P : X →L[ℂ] X} (hPT : ∀ t, Commute P (hT.c
 /-- **The half-plane to the right of the growth rate is in the resolvent set.** If
 `‖T(t)‖ ≤ M e^{ωt}`, every `z` with `Re z > ω` is in the resolvent set of the generator. -/
 theorem mem_resolventSet_generator {M ω : ℝ} (hM : ∀ t : NNReal, ‖T t‖ ≤ M * Real.exp (ω * t))
-    (hz : ω < z.re) : z ∈ hT.generator.resolventSet := by
+    (hz : ω < z.re) : z ∈ hT.generator.boundedResolventSet := by
   obtain ⟨L, hL, -⟩ := hT.exists_isResolventAtOn (P := 1) (fun t ↦ Commute.one_left _)
     (fun t ↦ by rw [mul_one, norm_clm]; exact hM t) hz
   exact ⟨L, LinearPMap.isResolventAtOn_one_iff.mp hL⟩
@@ -266,7 +266,7 @@ theorem norm_resolvent_generator_le {M ω : ℝ} (hM : ∀ t : NNReal, ‖T t‖
   exact le_of_tendsto' hlim.norm fun n ↦ hT.norm_truncatedTransform_mul_le hM' hz n
 
 /-- The generator of a complex-linear semigroup on a Banach space has a resolvent. -/
-theorem resolventSet_generator_nonempty : hT.generator.resolventSet.Nonempty := by
+theorem resolventSet_generator_nonempty : hT.generator.boundedResolventSet.Nonempty := by
   obtain ⟨M, ω, hM⟩ := T.exists_norm_le_exp
   exact ⟨(ω + 1 : ℝ), hT.mem_resolventSet_generator hM (by simp)⟩
 
@@ -328,7 +328,7 @@ invertible for some time `t`, then `z` is in the resolvent set of the generator 
 resolvent. -/
 theorem mem_resolventSet_generator_of_exp_mem_resolventSet {t : NNReal}
     (h : Complex.exp (z * ((t : ℝ) : ℂ)) ∈ resolventSet ℂ (hT.clm t)) :
-    z ∈ hT.generator.resolventSet := by
+    z ∈ hT.generator.boundedResolventSet := by
   have hunit : IsUnit (1 - Complex.exp (-z * ((t : ℝ) : ℂ)) • hT.clm t) := by
     have h1 := (spectrum.mem_resolventSet_iff.mp h).smul
       (Units.mk0 _ (Complex.exp_ne_zero (-z * ((t : ℝ) : ℂ))))

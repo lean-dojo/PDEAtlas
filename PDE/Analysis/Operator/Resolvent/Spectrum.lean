@@ -9,6 +9,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Resolvent
 public import PDE.Analysis.Operator.Resolvent.Set
 public import PDE.Analysis.Spectral.PseudoResolvent
 
@@ -16,17 +17,19 @@ public import PDE.Analysis.Spectral.PseudoResolvent
 # The resolvent set, the spectrum and the resolvent of an unbounded operator
 
 For a partial operator `A` on a normed space over any nontrivially normed field, we define when a
-bounded operator `R` is the resolvent `(z - A)⁻¹` (`IsResolventAt`), the resolvent set, the
-spectrum, the resolvent itself (`0` off the resolvent set), the generalized eigenspaces
-`ker (A - μ)^k` on their natural domains, and, over `ℂ`, the spectral bound. Mathlib has spectra
-of elements of an algebra only, while the linearization of the self-similar Navier–Stokes
-equations is an unbounded operator on a complex space. For an everywhere defined bounded
-operator the definitions are Mathlib's, and for a closed operator on a real Banach space the
-resolvent set and the resolvent are the real ones of `PDE.Analysis.Operator.Resolvent.Set`. The
-Riesz projection of an unbounded operator (`LinearPMap.isIdempotentElem_rieszProjection_resolvent`)
-and the resolvent of a semigroup generator at complex parameters are built on this module. The
-parts of the spectrum (point, continuous, residual) are not defined, eigenvalues are handled
-through the graph, and the point `0` of the spectrum of `(z₀ - A)⁻¹` is not related to `A`.
+bounded operator `R` is the resolvent `(z - A)⁻¹` (`IsResolventAt`), the resolvent set
+(`boundedResolventSet`), the spectrum, the resolvent itself (`0` off the resolvent set), the
+generalized eigenspaces `ker (A - μ)^k` on their natural domains, and, over `ℂ`, the spectral
+bound. Mathlib has spectra of elements of an algebra, and for partial maps only the algebraic
+resolvent set `LinearPMap.resolventSet`, where `z - A` is bijective, while the linearization of
+the self-similar Navier–Stokes equations is an unbounded operator on a complex space. For an
+everywhere defined bounded operator the definitions are Mathlib's, and for a closed operator on a
+real Banach space the resolvent set and the resolvent are the real ones of
+`PDE.Analysis.Operator.Resolvent.Set`. The Riesz projection of an unbounded operator
+(`LinearPMap.isIdempotentElem_rieszProjection_resolvent`) and the resolvent of a semigroup
+generator at complex parameters are built on this module. The parts of the spectrum (point,
+continuous, residual) are not defined, eigenvalues are handled through the graph, and the point
+`0` of the spectrum of `(z₀ - A)⁻¹` is not related to `A`.
 
 ## Main results
 
@@ -43,6 +46,9 @@ through the graph, and the point `0` of the spectrum of `(z₀ - A)⁻¹` is not
 * `IsResolventAt.bijective`, `mem_resolventSet_iff_bijective`: for a closed operator on a Banach
   space, `z` is in the resolvent set exactly when `z - A` is a bijection from the domain onto
   the space.
+* `boundedResolventSet_subset_resolventSet`, `boundedResolventSet_eq_resolventSet`: the resolvent
+  set is contained in Mathlib's `LinearPMap.resolventSet`, and equals it for a closed operator on
+  a Banach space.
 * `mem_spectrum_of_mem_graph_smul`: an eigenvalue is in the spectrum.
 * `IsResolventAt.map_mem_graph`, `IsResolventAt.commute_of_map_mem_graph`: a bounded operator
   commutes with one resolvent exactly when it maps the graph of `A` into itself, and then it
@@ -96,15 +102,18 @@ structure IsResolventAt (z : 𝕜) (R : E →L[𝕜] E) : Prop where
   apply_eq : ∀ ⦃x y⦄, (x, y) ∈ A.graph → R (z • x - y) = x
 
 /-- The resolvent set of `A`: the `z` for which `z - A` has a bounded two-sided inverse with
-values in the domain of `A`. -/
-def resolventSet : Set 𝕜 := {z | ∃ R, A.IsResolventAt z R}
+values in the domain of `A`. Mathlib's `LinearPMap.resolventSet` asks only that `z - A` be a
+bijection from the domain onto the space; it contains this set
+(`boundedResolventSet_subset_resolventSet`) and equals it for a closed operator on a Banach space
+(`boundedResolventSet_eq_resolventSet`). -/
+def boundedResolventSet : Set 𝕜 := {z | ∃ R, A.IsResolventAt z R}
 
 /-- The spectrum of `A`: the complement of the resolvent set. -/
-def spectrum : Set 𝕜 := A.resolventSetᶜ
+def spectrum : Set 𝕜 := A.boundedResolventSetᶜ
 
 open Classical in
 /-- The resolvent `(z - A)⁻¹` of `A` as a bounded operator; `0` outside the resolvent set. -/
-def resolvent (z : 𝕜) : E →L[𝕜] E := if h : z ∈ A.resolventSet then Exists.choose h else 0
+def resolvent (z : 𝕜) : E →L[𝕜] E := if h : z ∈ A.boundedResolventSet then Exists.choose h else 0
 
 variable {A} {z w : 𝕜} {R S : E →L[𝕜] E}
 
@@ -191,11 +200,12 @@ theorem of_inverse (h : A.IsResolventAt z R) (h1 : (1 + (w - z) • R) * S = 1)
 end IsResolventAt
 
 /-- A parameter with a resolvent is in the resolvent set. -/
-theorem IsResolventAt.mem_resolventSet (h : A.IsResolventAt z R) : z ∈ A.resolventSet :=
+theorem IsResolventAt.mem_resolventSet (h : A.IsResolventAt z R) : z ∈ A.boundedResolventSet :=
   ⟨R, h⟩
 
 /-- On the resolvent set, `A.resolvent z` is the resolvent of `A` at `z`. -/
-theorem isResolventAt_resolvent (hz : z ∈ A.resolventSet) : A.IsResolventAt z (A.resolvent z) := by
+theorem isResolventAt_resolvent (hz : z ∈ A.boundedResolventSet) :
+    A.IsResolventAt z (A.resolvent z) := by
   rw [resolvent, dite_eq_left hz]
   exact hz.choose_spec
 
@@ -204,14 +214,14 @@ theorem IsResolventAt.resolvent_eq (h : A.IsResolventAt z R) : A.resolvent z = R
   (isResolventAt_resolvent h.mem_resolventSet).unique h
 
 /-- Outside the resolvent set, `A.resolvent z = 0`. -/
-theorem resolvent_of_notMem (hz : z ∉ A.resolventSet) : A.resolvent z = 0 := by
+theorem resolvent_of_notMem (hz : z ∉ A.boundedResolventSet) : A.resolvent z = 0 := by
   rw [resolvent, dite_eq_right hz]
 
 /-- A parameter is in the spectrum exactly when it is not in the resolvent set. -/
-theorem mem_spectrum_iff : z ∈ A.spectrum ↔ z ∉ A.resolventSet := Iff.rfl
+theorem mem_spectrum_iff : z ∈ A.spectrum ↔ z ∉ A.boundedResolventSet := Iff.rfl
 
 /-- The resolvent of an operator satisfies the first resolvent identity on the resolvent set. -/
-theorem isPseudoResolventOn_resolvent : IsPseudoResolventOn A.resolvent A.resolventSet :=
+theorem isPseudoResolventOn_resolvent : IsPseudoResolventOn A.resolvent A.boundedResolventSet :=
   fun _ hz _ hw ↦ (isResolventAt_resolvent hz).sub_eq (isResolventAt_resolvent hw)
 
 /-- Two resolvents of an operator commute. -/
@@ -221,11 +231,11 @@ theorem IsResolventAt.commute (h : A.IsResolventAt z R) (h' : A.IsResolventAt w 
   exact isPseudoResolventOn_resolvent.commute h.mem_resolventSet h'.mem_resolventSet
 
 /-- An operator with a nonempty resolvent set is closed. -/
-theorem isClosed_of_mem_resolventSet (hz : z ∈ A.resolventSet) : A.IsClosed :=
+theorem isClosed_of_mem_resolventSet (hz : z ∈ A.boundedResolventSet) : A.IsClosed :=
   (isResolventAt_resolvent hz).isClosed
 
 /-- The range of the resolvent is the domain of the operator. -/
-theorem range_resolvent (hz : z ∈ A.resolventSet) :
+theorem range_resolvent (hz : z ∈ A.boundedResolventSet) :
     LinearMap.range (A.resolvent z).toLinearMap = A.domain := by
   have h := isResolventAt_resolvent hz
   refine le_antisymm ?_ fun x hx ↦ ⟨z • x - A ⟨x, hx⟩, h.resolvent_apply ⟨x, hx⟩⟩
@@ -234,7 +244,7 @@ theorem range_resolvent (hz : z ∈ A.resolventSet) :
 
 /-- An eigenvector of `A` is an eigenvector of the resolvent: if `A x = μ x`, then
 `(z - μ) (z - A)⁻¹ x = x`. -/
-theorem smul_resolvent_apply_of_mem_graph_smul (hz : z ∈ A.resolventSet) {μ : 𝕜} {x : E}
+theorem smul_resolvent_apply_of_mem_graph_smul (hz : z ∈ A.boundedResolventSet) {μ : 𝕜} {x : E}
     (hx : (x, μ • x) ∈ A.graph) : (z - μ) • A.resolvent z x = x := by
   have h := (isResolventAt_resolvent hz).apply_eq hx
   rwa [← sub_smul, _root_.map_smul] at h
@@ -250,7 +260,7 @@ Its inverse is `μ⁻¹ (1 + μ⁻¹ (z₀ - μ⁻¹ - A)⁻¹)`, and the resolv
 `μ B (μ - B)⁻¹`. -/
 theorem IsResolventAt.mem_resolventSet_iff {z₀ μ : 𝕜} {B : E →L[𝕜] E}
     (hB : A.IsResolventAt z₀ B) (hμ : μ ≠ 0) :
-    μ ∈ _root_.resolventSet 𝕜 B ↔ z₀ - μ⁻¹ ∈ A.resolventSet := by
+    μ ∈ _root_.resolventSet 𝕜 B ↔ z₀ - μ⁻¹ ∈ A.boundedResolventSet := by
   rw [spectrum.mem_resolventSet_iff, Algebra.algebraMap_eq_smul_one]
   constructor
   · rintro ⟨u, hu⟩
@@ -300,13 +310,13 @@ theorem IsResolventAt.mem_resolventSet_iff {z₀ μ : 𝕜} {B : E →L[𝕜] E}
 /-- **The spectrum of the resolvent.** For `z₀` in the resolvent set of `A` and `μ ≠ 0`, the
 bounded operator `μ - (z₀ - A)⁻¹` is invertible exactly when `z₀ - μ⁻¹` is in the resolvent set
 of `A`. -/
-theorem mem_resolventSet_resolvent_iff {z₀ μ : 𝕜} (hz₀ : z₀ ∈ A.resolventSet) (hμ : μ ≠ 0) :
-    μ ∈ _root_.resolventSet 𝕜 (A.resolvent z₀) ↔ z₀ - μ⁻¹ ∈ A.resolventSet :=
+theorem mem_resolventSet_resolvent_iff {z₀ μ : 𝕜} (hz₀ : z₀ ∈ A.boundedResolventSet) (hμ : μ ≠ 0) :
+    μ ∈ _root_.resolventSet 𝕜 (A.resolvent z₀) ↔ z₀ - μ⁻¹ ∈ A.boundedResolventSet :=
   (isResolventAt_resolvent hz₀).mem_resolventSet_iff hμ
 
 /-- **The spectrum of the resolvent.** Away from `0`, the spectrum of the bounded operator
 `(z₀ - A)⁻¹` is the image of the spectrum of `A` under `z ↦ (z₀ - z)⁻¹`. -/
-theorem spectrum_resolvent_sdiff_zero {z₀ : 𝕜} (hz₀ : z₀ ∈ A.resolventSet) :
+theorem spectrum_resolvent_sdiff_zero {z₀ : 𝕜} (hz₀ : z₀ ∈ A.boundedResolventSet) :
     _root_.spectrum 𝕜 (A.resolvent z₀) \ {0} = (fun z ↦ (z₀ - z)⁻¹) '' A.spectrum := by
   ext μ
   constructor
@@ -322,11 +332,11 @@ theorem spectrum_resolvent_sdiff_zero {z₀ : 𝕜} (hz₀ : z₀ ∈ A.resolven
 
 /-- The resolvent of an operator is differentiable within the resolvent set. On a Banach space
 the resolvent set is open, and this says that the resolvent is holomorphic. -/
-theorem differentiableOn_resolvent : DifferentiableOn 𝕜 A.resolvent A.resolventSet :=
+theorem differentiableOn_resolvent : DifferentiableOn 𝕜 A.resolvent A.boundedResolventSet :=
   isPseudoResolventOn_resolvent.differentiableOn
 
 /-- The resolvent of an operator is continuous on the resolvent set. -/
-theorem continuousOn_resolvent : ContinuousOn A.resolvent A.resolventSet :=
+theorem continuousOn_resolvent : ContinuousOn A.resolvent A.boundedResolventSet :=
   isPseudoResolventOn_resolvent.continuousOn
 
 section Complete
@@ -336,7 +346,7 @@ variable [CompleteSpace E]
 /-- If `R` is the resolvent of `A` at `z` and `|w - z| ‖R‖ < 1`, then `w` is in the resolvent
 set of `A`. -/
 theorem IsResolventAt.mem_resolventSet_of_norm_lt (h : A.IsResolventAt z R)
-    (hw : ‖w - z‖ * ‖R‖ < 1) : w ∈ A.resolventSet := by
+    (hw : ‖w - z‖ * ‖R‖ < 1) : w ∈ A.boundedResolventSet := by
   have hu : IsUnit (1 + (w - z) • R) := by
     rw [← sub_neg_eq_add]
     refine IsUnit.one_sub_of_norm_lt_one ?_
@@ -346,7 +356,7 @@ theorem IsResolventAt.mem_resolventSet_of_norm_lt (h : A.IsResolventAt z R)
     (by rw [← hu]; exact u.inv_mul)).mem_resolventSet
 
 /-- The resolvent set of an operator on a Banach space is open. -/
-theorem isOpen_resolventSet : IsOpen A.resolventSet := by
+theorem isOpen_resolventSet : IsOpen A.boundedResolventSet := by
   refine Metric.isOpen_iff.mpr fun z hz ↦
     ⟨1 / (‖A.resolvent z‖ + 1), by positivity, fun w hw ↦ ?_⟩
   refine (isResolventAt_resolvent hz).mem_resolventSet_of_norm_lt ?_
@@ -359,7 +369,7 @@ theorem isClosed_spectrum : _root_.IsClosed A.spectrum :=
 
 /-- The resolvent of an operator on a Banach space is differentiable at every point of the
 resolvent set, with derivative `-(z - A)⁻²`. -/
-theorem hasDerivAt_resolvent (hz : z ∈ A.resolventSet) :
+theorem hasDerivAt_resolvent (hz : z ∈ A.boundedResolventSet) :
     HasDerivAt A.resolvent (-(A.resolvent z * A.resolvent z)) z :=
   isPseudoResolventOn_resolvent.hasDerivAt (isOpen_resolventSet.mem_nhds hz)
 
@@ -508,7 +518,7 @@ theorem genEigenspace_mono (A : E →ₗ.[𝕜] E) (μ : 𝕜) : Monotone (A.gen
     exact mem_genEigenspace_succ.mpr ⟨y, hxy, ih hy⟩
 
 /-- A point of the resolvent set has no generalized eigenvectors. -/
-theorem genEigenspace_eq_bot_of_mem_resolventSet (hz : z ∈ A.resolventSet) (k : ℕ) :
+theorem genEigenspace_eq_bot_of_mem_resolventSet (hz : z ∈ A.boundedResolventSet) (k : ℕ) :
     A.genEigenspace z k = ⊥ := by
   induction k with
   | zero => rfl
@@ -548,7 +558,7 @@ theorem isResolventAt_toPMap_top_iff {T : E →L[𝕜] E} :
 /-- For an everywhere defined bounded operator, the resolvent set is Mathlib's resolvent set of
 an element of the algebra of bounded operators. -/
 theorem resolventSet_toPMap_top (T : E →L[𝕜] E) :
-    (T.toLinearMap.toPMap ⊤).resolventSet = _root_.resolventSet 𝕜 T := by
+    (T.toLinearMap.toPMap ⊤).boundedResolventSet = _root_.resolventSet 𝕜 T := by
   ext z
   rw [spectrum.mem_resolventSet_iff, isUnit_iff_exists]
   exact exists_congr fun R ↦ isResolventAt_toPMap_top_iff
@@ -607,7 +617,7 @@ theorem isResolventAt_iff :
 `z` is in the resolvent set exactly when `z - A` is a bijection from the domain onto the space:
 its inverse is bounded by the closed graph theorem. -/
 theorem mem_resolventSet_iff_bijective [CompleteSpace E] (hA : A.IsClosed) :
-    z ∈ A.resolventSet ↔ Function.Bijective (z • A.domain.subtype - A.toFun) := by
+    z ∈ A.boundedResolventSet ↔ Function.Bijective (z • A.domain.subtype - A.toFun) := by
   constructor
   · rintro ⟨R, h⟩
     exact h.bijective
@@ -643,6 +653,25 @@ theorem mem_resolventSet_iff_bijective [CompleteSpace E] (hA : A.IsClosed) :
       exact hA.preimage (continuous_snd.prodMk ((continuous_snd.const_smul z).sub continuous_fst))
     exact ⟨ContinuousLinearMap.ofIsClosedGraph hclosed, hmem, happ⟩
 
+/-- Mathlib's resolvent set, stated with the shift `z • A.domain.subtype - A.toFun`. -/
+private theorem mem_resolventSet_iff_shift :
+    z ∈ A.resolventSet ↔ Function.Bijective (z • A.domain.subtype - A.toFun) := by
+  rw [LinearPMap.mem_resolventSet_iff]
+  refine Iff.of_eq (congrArg Function.Bijective (funext fun x ↦ ?_))
+  simp [sub_eq_add_neg]
+
+/-- The resolvent set is contained in Mathlib's algebraic resolvent set `LinearPMap.resolventSet`:
+a bounded two-sided inverse makes `z - A` a bijection from the domain onto the space. -/
+theorem boundedResolventSet_subset_resolventSet : A.boundedResolventSet ⊆ A.resolventSet :=
+  fun _ ⟨_, h⟩ ↦ mem_resolventSet_iff_shift.mpr h.bijective
+
+/-- For a closed operator on a Banach space, the resolvent set is Mathlib's algebraic resolvent
+set `LinearPMap.resolventSet`: the inverse of a bijective `z - A` is bounded by the closed graph
+theorem. -/
+theorem boundedResolventSet_eq_resolventSet [CompleteSpace E] (hA : A.IsClosed) :
+    A.boundedResolventSet = A.resolventSet :=
+  Set.ext fun _ ↦ (mem_resolventSet_iff_bijective hA).trans mem_resolventSet_iff_shift.symm
+
 section Real
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {B : F →ₗ.[ℝ] F}
@@ -652,7 +681,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
 `realResolventSet`, defined by bijectivity: the shift is bijective on the domain exactly when it
 has a bounded inverse. -/
 theorem realResolventSet_eq_resolventSet (hB : B.IsClosed) :
-    B.realResolventSet = B.resolventSet :=
+    B.realResolventSet = B.boundedResolventSet :=
   Set.ext fun _ ↦ (mem_resolventSet_iff_bijective hB).symm
 
 /-- For a closed operator on a real Banach space, the resolvent is the real resolvent

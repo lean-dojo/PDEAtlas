@@ -415,9 +415,9 @@ theorem exists_spectral_gap {ω : ℝ} (hω : hT.essGrowthBound < ω) :
     have h1 := hrdist z hzΛ μ hμ hzμ
     have h2 : dist z μ ≤ r := hz
     linarith
-  have hiso : ∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.resolventSet := fun μ hμ ↦
+  have hiso : ∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ hT.generator.boundedResolventSet := fun μ hμ ↦
     LinearPMap.closedBall_sdiff_subset_resolventSet hspec hrre hrdist hμ
-  have hsph : ∀ μ ∈ Λ, sphere μ r ⊆ hT.generator.resolventSet := fun μ hμ ↦
+  have hsph : ∀ μ ∈ Λ, sphere μ r ⊆ hT.generator.boundedResolventSet := fun μ hμ ↦
     sphere_subset_of_closedBall_sdiff_subset hr (hiso μ hμ)
   -- the Riesz projection of `A` at `μ ∈ Λ` vanishes on the stable part: Cauchy's theorem
   have hPPin : ∀ μ ∈ Λ, rieszProjection hT.generator.resolvent μ r * Pin = 0 := by

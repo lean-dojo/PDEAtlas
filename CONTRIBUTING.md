@@ -228,7 +228,8 @@ The audit reads the compiled library. It fails on an axiom other than `propext`,
 `Classical.choice` and `Quot.sound`. For duplicates it skips Lean's generated auxiliaries and
 fails on a theorem that restates one in the library or its imports. It also fails on a pair of
 equal definitions that its list doesn't accept, and on a change in the counts of compiled code
-that TRUST.md accounts for.
+that TRUST.md accounts for. Last, it fails on a declaration whose name Mathlib also declares
+(Lean's generated names apart), since no file could import both.
 `scripts/counts.sh` counts the sources (lines, theorems, modules, References sections, the modules
 of NOTICE) and checks the layout of the library, and the lines marked "must be 0" have to print 0.
 When a number that `README.md` or `TRUST.md` states changes, update it there. The ledger check

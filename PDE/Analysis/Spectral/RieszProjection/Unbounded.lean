@@ -77,7 +77,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
   {A : E →ₗ.[ℂ] E} {c μ : ℂ} {r : ℝ} {g : ℂ → ℂ} {x y : E}
 
 /-- `Φ(g)` maps into the domain of `A`, and `A Φ(g) y = Φ(z g) y - ((2πi)⁻¹ ∮ g) y`. -/
-theorem dunfordIntegral_resolvent_mem_graph (hr : 0 ≤ r) (hs : sphere c r ⊆ A.resolventSet)
+theorem dunfordIntegral_resolvent_mem_graph (hr : 0 ≤ r) (hs : sphere c r ⊆ A.boundedResolventSet)
     (hg : ContinuousOn g (sphere c r)) (y : E) :
     (dunfordIntegral A.resolvent c r g y,
       dunfordIntegral A.resolvent c r (fun z ↦ z * g z) y -
@@ -109,7 +109,7 @@ theorem dunfordIntegral_resolvent_mem_graph (hr : 0 ≤ r) (hs : sphere c r ⊆ 
 
 /-- On the domain of `A`, `Φ(g) A x = Φ(z g) x - ((2πi)⁻¹ ∮ g) x`. -/
 theorem dunfordIntegral_resolvent_apply_of_mem_graph (hr : 0 ≤ r)
-    (hs : sphere c r ⊆ A.resolventSet) (hg : ContinuousOn g (sphere c r))
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hg : ContinuousOn g (sphere c r))
     (hxy : (x, y) ∈ A.graph) :
     dunfordIntegral A.resolvent c r g y =
       dunfordIntegral A.resolvent c r (fun z ↦ z * g z) x -
@@ -123,7 +123,7 @@ theorem dunfordIntegral_resolvent_apply_of_mem_graph (hr : 0 ≤ r)
 
 /-- A bounded operator that maps the graph of `A` into itself commutes with every Dunford
 integral of the resolvent of `A`. -/
-theorem commute_dunfordIntegral_resolvent (hr : 0 ≤ r) (hs : sphere c r ⊆ A.resolventSet)
+theorem commute_dunfordIntegral_resolvent (hr : 0 ≤ r) (hs : sphere c r ⊆ A.boundedResolventSet)
     {S : E →L[ℂ] E} (hS : ∀ ⦃x y⦄, (x, y) ∈ A.graph → (S x, S y) ∈ A.graph) (g : ℂ → ℂ) :
     Commute S (dunfordIntegral A.resolvent c r g) :=
   commute_dunfordIntegral hr
@@ -131,14 +131,14 @@ theorem commute_dunfordIntegral_resolvent (hr : 0 ≤ r) (hs : sphere c r ⊆ A.
 
 /-- **The Riesz projection commutes with what commutes with `A`.** A bounded operator that maps
 the graph of `A` into itself commutes with the Riesz projection of `A`. -/
-theorem commute_rieszProjection_resolvent (hr : 0 ≤ r) (hs : sphere c r ⊆ A.resolventSet)
+theorem commute_rieszProjection_resolvent (hr : 0 ≤ r) (hs : sphere c r ⊆ A.boundedResolventSet)
     {S : E →L[ℂ] E} (hS : ∀ ⦃x y⦄, (x, y) ∈ A.graph → (S x, S y) ∈ A.graph) :
     Commute S (rieszProjection A.resolvent c r) :=
   commute_dunfordIntegral_resolvent hr hs hS 1
 
 /-- **`A P` is bounded.** The Riesz projection `P` maps into the domain of `A`, and
 `A P y = (2πi)⁻¹ ∮ z (z - A)⁻¹ y dz`. -/
-theorem rieszProjection_resolvent_mem_graph (hr : 0 ≤ r) (hs : sphere c r ⊆ A.resolventSet)
+theorem rieszProjection_resolvent_mem_graph (hr : 0 ≤ r) (hs : sphere c r ⊆ A.boundedResolventSet)
     (y : E) :
     (rieszProjection A.resolvent c r y, dunfordIntegral A.resolvent c r (fun z ↦ z) y) ∈
       A.graph := by
@@ -149,13 +149,13 @@ theorem rieszProjection_resolvent_mem_graph (hr : 0 ≤ r) (hs : sphere c r ⊆ 
   exact h
 
 /-- The Riesz projection of `A` maps into the domain of `A`. -/
-theorem rieszProjection_resolvent_mem_domain (hr : 0 ≤ r) (hs : sphere c r ⊆ A.resolventSet)
+theorem rieszProjection_resolvent_mem_domain (hr : 0 ≤ r) (hs : sphere c r ⊆ A.boundedResolventSet)
     (y : E) : rieszProjection A.resolvent c r y ∈ A.domain :=
   mem_domain_of_mem_graph (rieszProjection_resolvent_mem_graph hr hs y)
 
 /-- **The Riesz projection commutes with `A`**: if `A x = y`, then `A (P x) = P y`. -/
 theorem rieszProjection_resolvent_map_mem_graph (hr : 0 ≤ r)
-    (hs : sphere c r ⊆ A.resolventSet) (hxy : (x, y) ∈ A.graph) :
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hxy : (x, y) ∈ A.graph) :
     (rieszProjection A.resolvent c r x, rieszProjection A.resolvent c r y) ∈ A.graph := by
   obtain ⟨z₀, hz₀⟩ := (NormedSpace.sphere_nonempty (x := c)).mpr hr
   exact (isResolventAt_resolvent (hs hz₀)).map_mem_graph (commute_rieszProjection hr
@@ -164,12 +164,14 @@ theorem rieszProjection_resolvent_map_mem_graph (hr : 0 ≤ r)
 /-- **The Riesz projection of an operator is a projection**, for a circle of positive radius in
 the resolvent set. -/
 theorem isIdempotentElem_rieszProjection_resolvent (hr : 0 < r)
-    (hs : sphere c r ⊆ A.resolventSet) : IsIdempotentElem (rieszProjection A.resolvent c r) :=
+    (hs : sphere c r ⊆ A.boundedResolventSet) :
+    IsIdempotentElem (rieszProjection A.resolvent c r) :=
   isIdempotentElem_rieszProjection isPseudoResolventOn_resolvent isOpen_resolventSet hr hs
 
 /-- **Projections for disjoint discs annihilate each other.** -/
 theorem rieszProjection_resolvent_mul_of_disjoint {c₁ c₂ : ℂ} {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁)
-    (h₂ : 0 ≤ r₂) (hs₁ : sphere c₁ r₁ ⊆ A.resolventSet) (hs₂ : sphere c₂ r₂ ⊆ A.resolventSet)
+    (h₂ : 0 ≤ r₂) (hs₁ : sphere c₁ r₁ ⊆ A.boundedResolventSet)
+    (hs₂ : sphere c₂ r₂ ⊆ A.boundedResolventSet)
     (hdisj : Disjoint (closedBall c₁ r₁) (closedBall c₂ r₂)) :
     rieszProjection A.resolvent c₁ r₁ * rieszProjection A.resolvent c₂ r₂ = 0 :=
   rieszProjection_mul_rieszProjection_of_disjoint isPseudoResolventOn_resolvent h₁ h₂ hs₁ hs₂
@@ -179,7 +181,7 @@ theorem rieszProjection_resolvent_mul_of_disjoint {c₁ c₂ : ℂ} {r₁ r₂ :
 radius `r` in the resolvent set whose closed discs are pairwise disjoint, the sum of the Riesz
 projections is idempotent. -/
 theorem isIdempotentElem_sum_rieszProjection_resolvent {Λ : Finset ℂ} (hr : 0 < r)
-    (hs : ∀ μ ∈ Λ, sphere μ r ⊆ A.resolventSet)
+    (hs : ∀ μ ∈ Λ, sphere μ r ⊆ A.boundedResolventSet)
     (hd : ∀ μ ∈ Λ, ∀ ν ∈ Λ, μ ≠ ν → Disjoint (closedBall μ r) (closedBall ν r)) :
     IsIdempotentElem (∑ μ ∈ Λ, rieszProjection A.resolvent μ r) := by
   rw [IsIdempotentElem, Finset.sum_mul_sum]
@@ -196,7 +198,7 @@ closed disc, `Φ((z - w)⁻¹)` inverts `z - A` relative to the Riesz projection
 has no spectrum outside the closed disc. The two identities are the domain rule for
 `g(w) = (z - w)⁻¹`, whose circle integral vanishes because `z` is outside. -/
 theorem isResolventAtOn_dunfordIntegral_of_notMem_closedBall (hr : 0 ≤ r)
-    (hs : sphere c r ⊆ A.resolventSet) {z : ℂ} (hz : z ∉ closedBall c r) :
+    (hs : sphere c r ⊆ A.boundedResolventSet) {z : ℂ} (hz : z ∉ closedBall c r) :
     A.IsResolventAtOn z (rieszProjection A.resolvent c r)
       (dunfordIntegral A.resolvent c r fun w ↦ (z - w)⁻¹) := by
   have hzs : z ∉ sphere c r := fun h ↦ hz (sphere_subset_closedBall h)
@@ -222,7 +224,7 @@ theorem isResolventAtOn_dunfordIntegral_of_notMem_closedBall (hr : 0 ≤ r)
 inside the open disc, `-Φ((z - w)⁻¹)` inverts `z - A` relative to `1 - P`. In words: on the
 kernel of `P` the operator has no spectrum inside the open disc. -/
 theorem isResolventAtOn_neg_dunfordIntegral_of_mem_ball (hr : 0 ≤ r)
-    (hs : sphere c r ⊆ A.resolventSet) {z : ℂ} (hz : z ∈ ball c r) :
+    (hs : sphere c r ⊆ A.boundedResolventSet) {z : ℂ} (hz : z ∈ ball c r) :
     A.IsResolventAtOn z (1 - rieszProjection A.resolvent c r)
       (-dunfordIntegral A.resolvent c r fun w ↦ (z - w)⁻¹) := by
   have hzs : z ∉ sphere c r := fun h ↦ (mem_ball.mp hz).ne (mem_sphere.mp h)
@@ -257,7 +259,7 @@ theorem isResolventAtOn_neg_dunfordIntegral_of_mem_ball (hr : 0 ≤ r)
 /-- On an eigenvector `A x = μ x` with `μ` off the circle, the Riesz projection is
 multiplication by the winding number `(2πi)⁻¹ ∮ (z - μ)⁻¹ dz` of the circle around `μ`. -/
 theorem rieszProjection_resolvent_apply_of_mem_graph_smul (hr : 0 ≤ r)
-    (hs : sphere c r ⊆ A.resolventSet) (hμ : μ ∉ sphere c r) (hx : (x, μ • x) ∈ A.graph) :
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hμ : μ ∉ sphere c r) (hx : (x, μ • x) ∈ A.graph) :
     rieszProjection A.resolvent c r x = ((2 * π * I)⁻¹ * ∮ z in C(c, r), (z - μ)⁻¹) • x := by
   have hne : ∀ z ∈ sphere c r, z - μ ≠ 0 := fun z hz h ↦ hμ (sub_eq_zero.mp h ▸ hz)
   have hg : ContinuousOn (fun z : ℂ ↦ (z - μ)⁻¹) (sphere c r) :=
@@ -276,7 +278,7 @@ theorem rieszProjection_resolvent_apply_of_mem_graph_smul (hr : 0 ≤ r)
 
 /-- The Riesz projection fixes an eigenvector whose eigenvalue is inside the circle. -/
 theorem rieszProjection_resolvent_apply_eq_self_of_mem_graph_smul (hr : 0 ≤ r)
-    (hs : sphere c r ⊆ A.resolventSet) (hμ : μ ∈ ball c r) (hx : (x, μ • x) ∈ A.graph) :
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hμ : μ ∈ ball c r) (hx : (x, μ • x) ∈ A.graph) :
     rieszProjection A.resolvent c r x = x := by
   rw [rieszProjection_resolvent_apply_of_mem_graph_smul hr hs
     (fun h ↦ (mem_ball.mp hμ).ne (mem_sphere.mp h)) hx,
@@ -284,7 +286,8 @@ theorem rieszProjection_resolvent_apply_eq_self_of_mem_graph_smul (hr : 0 ≤ r)
 
 /-- The Riesz projection kills an eigenvector whose eigenvalue is outside the closed disc. -/
 theorem rieszProjection_resolvent_apply_eq_zero_of_mem_graph_smul (hr : 0 ≤ r)
-    (hs : sphere c r ⊆ A.resolventSet) (hμ : μ ∉ closedBall c r) (hx : (x, μ • x) ∈ A.graph) :
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hμ : μ ∉ closedBall c r)
+    (hx : (x, μ • x) ∈ A.graph) :
     rieszProjection A.resolvent c r x = 0 := by
   rw [rieszProjection_resolvent_apply_of_mem_graph_smul hr hs
     (fun h ↦ hμ (sphere_subset_closedBall h)) hx,
@@ -294,7 +297,7 @@ theorem rieszProjection_resolvent_apply_eq_zero_of_mem_graph_smul (hr : 0 ≤ r)
 `(A - μ)^k x = 0` and `μ` is inside the circle, then `P x = x`. By induction on `k`: the vector
 `x - P x` is an eigenvector in the kernel of `P`, which `P` fixes. -/
 theorem rieszProjection_resolvent_apply_eq_self_of_mem_genEigenspace (hr : 0 < r)
-    (hs : sphere c r ⊆ A.resolventSet) (hμ : μ ∈ ball c r) {k : ℕ}
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hμ : μ ∈ ball c r) {k : ℕ}
     (hx : x ∈ A.genEigenspace μ k) : rieszProjection A.resolvent c r x = x := by
   have hP := isIdempotentElem_rieszProjection_resolvent hr hs
   set P := rieszProjection A.resolvent c r
@@ -320,7 +323,7 @@ theorem rieszProjection_resolvent_apply_eq_self_of_mem_genEigenspace (hr : 0 < r
 `(A - μ)^k x = 0` and `μ` is outside the closed disc, then `P x = 0`. By induction on `k`: the
 vector `P x` is an eigenvector in the range of `P`, which `P` kills. -/
 theorem rieszProjection_resolvent_apply_eq_zero_of_mem_genEigenspace (hr : 0 < r)
-    (hs : sphere c r ⊆ A.resolventSet) (hμ : μ ∉ closedBall c r) {k : ℕ}
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hμ : μ ∉ closedBall c r) {k : ℕ}
     (hx : x ∈ A.genEigenspace μ k) : rieszProjection A.resolvent c r x = 0 := by
   have hP := isIdempotentElem_rieszProjection_resolvent hr hs
   set P := rieszProjection A.resolvent c r
@@ -340,7 +343,7 @@ theorem rieszProjection_resolvent_apply_eq_zero_of_mem_genEigenspace (hr : 0 < r
 /-- The generalized eigenspaces of a point inside the circle are in the range of the Riesz
 projection. -/
 theorem genEigenspace_le_range_rieszProjection_resolvent (hr : 0 < r)
-    (hs : sphere c r ⊆ A.resolventSet) (hμ : μ ∈ ball c r) (k : ℕ) :
+    (hs : sphere c r ⊆ A.boundedResolventSet) (hμ : μ ∈ ball c r) (k : ℕ) :
     A.genEigenspace μ k ≤ LinearMap.range (rieszProjection A.resolvent c r).toLinearMap :=
   fun x hx ↦ ⟨x, rieszProjection_resolvent_apply_eq_self_of_mem_genEigenspace hr hs hμ hx⟩
 
@@ -353,11 +356,11 @@ eigenvectors of `A` (`le_iSup_genEigenspace_inf`). A generalized eigenvector for
 than `c` vanishes: inside the circle that point is in the resolvent set, and outside `P` both
 fixes and kills the vector. -/
 theorem range_rieszProjection_resolvent_eq_genEigenspace (hr : 0 < r)
-    (hiso : closedBall c r \ {c} ⊆ A.resolventSet)
+    (hiso : closedBall c r \ {c} ⊆ A.boundedResolventSet)
     [FiniteDimensional ℂ (LinearMap.range (rieszProjection A.resolvent c r).toLinearMap)] :
     LinearMap.range (rieszProjection A.resolvent c r).toLinearMap = A.genEigenspace c
       (Module.finrank ℂ (LinearMap.range (rieszProjection A.resolvent c r).toLinearMap)) := by
-  have hs : sphere c r ⊆ A.resolventSet := sphere_subset_of_closedBall_sdiff_subset hr hiso
+  have hs : sphere c r ⊆ A.boundedResolventSet := sphere_subset_of_closedBall_sdiff_subset hr hiso
   have hP := isIdempotentElem_rieszProjection_resolvent hr hs
   set P := rieszProjection A.resolvent c r
   have hPV : ∀ v ∈ LinearMap.range P.toLinearMap, P v = v := by
@@ -397,7 +400,7 @@ centre, is in the resolvent set. The hypotheses are three clauses of
 theorem closedBall_sdiff_subset_resolventSet {Λ : Finset ℂ} {ω' : ℝ}
     (hspec : ∀ z : ℂ, ω' < z.re → (z ∈ A.spectrum ↔ z ∈ Λ))
     (hre : ∀ μ ∈ Λ, ω' < μ.re - r) (hdist : ∀ μ ∈ Λ, ∀ ν ∈ Λ, μ ≠ ν → 2 * r < dist μ ν)
-    (hμ : μ ∈ Λ) : closedBall μ r \ {μ} ⊆ A.resolventSet := by
+    (hμ : μ ∈ Λ) : closedBall μ r \ {μ} ⊆ A.boundedResolventSet := by
   rintro z ⟨hz, hzμ⟩
   by_contra hzρ
   have hzre : ω' < z.re := by

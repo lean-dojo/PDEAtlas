@@ -128,7 +128,7 @@ resolvent set of `A + B`. -/
 theorem IsResolventAt.mem_resolventSet_add [CompleteSpace E] (h : A.IsResolventAt z R)
     (hdom : A.domain ≤ B.domain) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hB : ∀ ⦃x y w⦄, (x, y) ∈ A.graph → (x, w) ∈ B.graph → ‖w‖ ≤ a * ‖y‖ + b * ‖x‖)
-    (hsmall : a * (‖z‖ * ‖R‖ + 1) + b * ‖R‖ < 1) : z ∈ (A + B).resolventSet := by
+    (hsmall : a * (‖z‖ * ‖R‖ + 1) + b * ‖R‖ < 1) : z ∈ (A + B).boundedResolventSet := by
   obtain ⟨W, hW, hWn⟩ := h.exists_comp_of_relBound hdom ha hb hB
   obtain ⟨V, -, -, hV⟩ := h.add_of_norm_lt_one hW (hWn.trans_lt hsmall)
   exact hV.mem_resolventSet

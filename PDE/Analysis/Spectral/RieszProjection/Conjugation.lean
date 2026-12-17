@@ -102,7 +102,7 @@ theorem isResolventAt_conj
 /-- The resolvent set of a real operator is symmetric about the real axis. -/
 theorem conj_mem_resolventSet_iff
     (hA : ∀ ⦃x y⦄, (x, y) ∈ A.graph → (conjLIE x, conjLIE y) ∈ A.graph) :
-    conj z ∈ A.resolventSet ↔ z ∈ A.resolventSet := by
+    conj z ∈ A.boundedResolventSet ↔ z ∈ A.boundedResolventSet := by
   constructor
   · rintro ⟨R, hR⟩
     have h := isResolventAt_conj hA hR
@@ -121,7 +121,7 @@ theorem conj_mem_spectrum_iff
 theorem conjOp_resolvent_of_real
     (hA : ∀ ⦃x y⦄, (x, y) ∈ A.graph → (conjLIE x, conjLIE y) ∈ A.graph) (z : ℂ) :
     conjOp (A.resolvent z) = A.resolvent (conj z) := by
-  by_cases hz : z ∈ A.resolventSet
+  by_cases hz : z ∈ A.boundedResolventSet
   · exact (isResolventAt_conj hA (LinearPMap.isResolventAt_resolvent hz)).resolvent_eq.symm
   · rw [LinearPMap.resolvent_of_notMem hz,
       LinearPMap.resolvent_of_notMem fun h ↦ hz ((conj_mem_resolventSet_iff hA).mp h), map_zero]
