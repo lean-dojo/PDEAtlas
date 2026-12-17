@@ -7,10 +7,13 @@ fluid mechanics and verified computation.
 
 ## Published site
 
-The published site is rendered on Lean 4.36, the Lean version of the library.
+The published site is rendered on Lean 4.36.
 `lakefile.lean` pins VersoBlueprint at 7f28c4a, where its port to Lean 4.36
 ([leanprover/verso-blueprint#510](https://github.com/leanprover/verso-blueprint/pull/510))
-was merged into its `v4.36.0` release branch.
+was merged into its `v4.36.0` release branch. The library is on Lean 4.37, and the
+Blueprint moves to it once VersoBlueprint's `v4.37.0` branch, still on 4.37.0-rc2,
+moves to the release. Until then the build scripts stop with a message, since the two
+`lean-toolchain` files differ.
 
 ## Build scripts
 
